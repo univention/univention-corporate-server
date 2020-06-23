@@ -87,7 +87,6 @@ Depends:
  python3-cryptography,
  python3-jwt,
  python3-openssl,
- python3-pam,
  python3-polib,
  python3-psycopg2,
  python3-pycurl,

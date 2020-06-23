@@ -675,6 +675,12 @@ SPDX-License-Identifier = "LicenseRef-Univention-Proprietary"
 SPDX-FileCopyrightText = "2024-2026 Univention GmbH"
 
 [[annotations]]
+path = "management/univention-management-console/src/univention/management/console/PAM.py"
+precedence = "override"
+SPDX-License-Identifier = "MIT"
+SPDX-FileCopyrightText = "2020-2026 Florian Best"
+
+[[annotations]]
 path = "management/univention-management-console/umc-module-templates/**"
 precedence = "override"
 SPDX-License-Identifier = "AGPL-3.0-only"
