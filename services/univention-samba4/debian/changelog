@@ -1,3 +1,9 @@
+univention-samba4 (11.7.1) unstable; urgency=medium
+
+  * Bug #56886: Add identities S-1-18-*
+
+ -- Arvid <requate@univention.de>  Tue, 30 Nov 2026 12:02:03 +0100
+
 univention-samba4 (11.7.0) UNRELEASED; urgency=medium
 
   * Bug #59722: UCS 5.2-7 version bump
