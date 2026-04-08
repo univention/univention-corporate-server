@@ -39,6 +39,7 @@ Issues = "https://forge.univention.org/bugzilla/"
 platforms = ["Univention Corporate Server"]
 license-files = ["debian/copyright"]
 packages = []
+py-modules = ["univention.license"]
 include-package-data = false
 
 [tool.setuptools.package-dir]
