@@ -1,3 +1,9 @@
+univention-s4-connector (17.0.1) unstable; urgency=medium
+
+  * Bug #59409: UCS 5.3-0 version bump
+
+ -- Florian Best <best@univention.de>  Fri, 04 Dec 2026 14:06:13 +0100
+
 univention-s4-connector (16.8.1) unstable; urgency=medium
 
   * Bug #60194: migrate package metadata to pyproject.toml

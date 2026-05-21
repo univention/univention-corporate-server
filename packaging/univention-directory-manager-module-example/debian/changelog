@@ -1,3 +1,9 @@
+univention-directory-manager-module-example (12.0.1) unstable; urgency=medium
+
+  * Bug #59409: UCS 5.3-0 version bump
+
+ -- Florian Best <best@univention.de>  Thu, 03 Dec 2026 20:02:54 +0100
+
 univention-directory-manager-module-example (11.8.0) unstable; urgency=medium
 
   [ Ivan Barbecho Delgado ]
