@@ -1,3 +1,9 @@
+univention-fetchmail (16.0.1) unstable; urgency=medium
+
+  * Bug #59409: UCS 5.3-0 version bump
+
+ -- Florian Best <best@univention.de>  Mon, 14 Dec 2026 18:23:50 +0100
+
 univention-fetchmail (15.8.1) unstable; urgency=medium
 
   * Bug #60185: increase joinscript version to apply new LDAP ACLs

@@ -1,8 +1,14 @@
-univention-errata-level (5.2.8-747) unstable; urgency=medium
+univention-errata-level (5.3.0-0) unstable; urgency=medium
+
+  * Bug #59409: UCS 5.3-0 version bump
+
+ -- Florian Best <best@univention.de>  Mon, 14 Dec 2026 18:23:51 +0100
+
+univention-errata-level (5.2.8-738) unstable; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump
 
- -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:47:03 +0100
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Mon, 14 Dec 2026 18:23:51 +0100
 
 univention-errata-level (5.2.7-606) unstable; urgency=medium
 

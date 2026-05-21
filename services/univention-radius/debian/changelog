@@ -1,3 +1,15 @@
+univention-radius (10.0.1) unstable; urgency=medium
+
+  * Bug #59409: UCS 5.3-0 version bump
+
+ -- Florian Best <best@univention.de>  Mon, 14 Dec 2026 18:23:47 +0100
+
+univention-radius (9.8.2) UNRELEASED; urgency=medium
+
+  * Bug #60226: UCS 5.2-8 version bump
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Mon, 14 Dec 2026 18:23:47 +0100
+
 univention-radius (9.8.1) unstable; urgency=medium
 
   [ Ivan Barbecho Delgado ]
