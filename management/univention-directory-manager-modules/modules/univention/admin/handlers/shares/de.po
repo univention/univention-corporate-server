@@ -1,4 +1,3 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: univention-directory-manager-modules\n"
@@ -12,396 +11,188 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: modules/univention/admin/handlers/shares/printer.py:28
-msgid "Allow all users."
-msgstr "Zugriff für alle Benutzer/Gruppen zulassen."
-
-#: modules/univention/admin/handlers/shares/printer.py:29
-msgid "Allow only chosen users/groups."
-msgstr "Zugriff nur für ausgewählte Benutzer/Gruppen zulassen."
-
-#: modules/univention/admin/handlers/shares/printer.py:30
-msgid "Deny chosen users/groups."
-msgstr "Zugriff für ausgewählte Benutzer/Gruppen verweigern."
-
-#: modules/univention/admin/handlers/shares/printer.py:34
-msgid "https://docs.software-univention.de/manual-5.2.html#print::shares"
-msgstr "https://docs.software-univention.de/handbuch-5.2.html#print::shares"
-
-#: modules/univention/admin/handlers/shares/printer.py:40
-msgid "Printer share: Printer"
-msgstr "Druckerfreigabe: Drucker"
-
-#: modules/univention/admin/handlers/shares/printer.py:41
-msgid "Printer"
-msgstr "Drucker"
-
-#: modules/univention/admin/handlers/shares/printer.py:42
-msgid "Printers"
-msgstr "Drucker"
-
-#: modules/univention/admin/handlers/shares/printer.py:54
-#: modules/univention/admin/handlers/shares/printergroup.py:35
-#: modules/univention/admin/handlers/shares/print.py:29
-#: modules/univention/admin/handlers/shares/share.py:56
-msgid "Name"
-msgstr "Name"
-
-#: modules/univention/admin/handlers/shares/printer.py:63
-msgid "Location"
-msgstr "Standort"
-
-#: modules/univention/admin/handlers/shares/printer.py:69
-msgid "Description"
-msgstr "Beschreibung"
-
-#: modules/univention/admin/handlers/shares/printer.py:75
-#: modules/univention/admin/handlers/shares/printergroup.py:44
-#: modules/univention/admin/handlers/shares/print.py:38
-msgid "Print server"
-msgstr "Druckserver"
-
-#: modules/univention/admin/handlers/shares/printer.py:82
-msgid "Connection"
-msgstr "Verbindung"
-
-#: modules/univention/admin/handlers/shares/printer.py:89
-msgid "Printer model"
-msgstr "Drucker-Modell"
-
-#: modules/univention/admin/handlers/shares/printer.py:96
-msgid "Printer producer"
-msgstr "Drucker-Hersteller"
-
-#: modules/univention/admin/handlers/shares/printer.py:101
-#: modules/univention/admin/handlers/shares/printergroup.py:58
-#: modules/univention/admin/handlers/shares/print.py:45
-#: modules/univention/admin/handlers/shares/share.py:155
-msgid "Windows name"
-msgstr "Windows-Name"
-
-#: modules/univention/admin/handlers/shares/printer.py:107
-#: modules/univention/admin/handlers/shares/printer.py:136
-#: modules/univention/admin/handlers/shares/printer.py:137
-msgid "Access control"
-msgstr "Zugriffskontrolle"
-
-#: modules/univention/admin/handlers/shares/printer.py:108
-msgid "Access list can allow or deny listed users and groups."
-msgstr ""
-"Zugriffslisten können Benutzer oder Gruppen freischalten oder zurückweisen."
-
-#: modules/univention/admin/handlers/shares/printer.py:113
-msgid "Allowed/denied users"
-msgstr "Zugelassene/abgewiesene Benutzer"
-
-#: modules/univention/admin/handlers/shares/printer.py:114
-msgid "For the given users printing is explicitly allowed or denied."
-msgstr ""
-"Für die angegebenen Benutzer wird der Zugriff erlaubt oder abgewiesen."
-
-#: modules/univention/admin/handlers/shares/printer.py:119
-msgid "Allowed/denied groups"
-msgstr "Zugelassene/abgewiesene Gruppen"
-
-#: modules/univention/admin/handlers/shares/printer.py:120
-msgid "For the given groups printing is explicitly allowed or denied."
-msgstr "Für die angegebenen Gruppen wird der Zugriff erlaubt oder abgewiesen."
-
-#: modules/univention/admin/handlers/shares/printer.py:127
-#: modules/univention/admin/handlers/shares/printergroup.py:66
-#: modules/univention/admin/handlers/shares/share.py:466
-msgid "General"
-msgstr "Allgemein"
-
-#: modules/univention/admin/handlers/shares/printer.py:127
-#: modules/univention/admin/handlers/shares/printergroup.py:66
-#: modules/univention/admin/handlers/shares/share.py:466
-msgid "General settings"
-msgstr "Grundeinstellungen"
-
-#: modules/univention/admin/handlers/shares/printer.py:128
-msgid "General printer share settings"
-msgstr "Grundeinstellungen - Druckerfreigabe"
-
-#: modules/univention/admin/handlers/shares/printer.py:135
-msgid ""
-"For information about how to manage Windows printer drivers and "
-"troubleshooting, see <a href=\"https://help.univention.com/t/overview-"
-"windows-printer-driver-distribution-known-issues-and-workarounds/13387\" "
-"target=\"_blank\" rel=\"noreferrer noopener\">here</a>."
-msgstr ""
-"Informationen über die Verwaltung von Windows-Druckertreibern und eine "
-"Anleitung zur Fehlerbehebung finden Sie <a "
-"href=\"https://help.univention.com/t/overview-windows-printer-driver-"
-"distribution-known-issues-and-workarounds/13387\" target=\"_blank\" "
-"rel=\"noreferrer noopener\">hier</a>."
-
-#: modules/univention/admin/handlers/shares/printer.py:136
-msgid "Access control for users and groups"
-msgstr "Zugriffskontrolle für Benutzer und Gruppen"
-
-#: modules/univention/admin/handlers/shares/printer.py:233
-msgid "Protocol and destination parts can not be parsed."
-msgstr "Protokoll- und Zielteile können nicht analysiert werden."
-
-#: modules/univention/admin/handlers/shares/printer.py:251
-#: modules/univention/admin/handlers/shares/printergroup.py:106
 #, python-format
-msgid "%(name)s is the last member of the printer group %(group)s. "
-msgstr "%(name)s ist das letzte Mitglied in der Druckergruppe %(group)s."
+msgid " and %s more"
+msgstr "und %s mehr"
 
-#: modules/univention/admin/handlers/shares/printergroup.py:21
-msgid "Printer share: Printer group"
-msgstr "Druckerfreigabe: Druckergruppe"
+#, python-format
+msgid "%(name)s (%(path)s on %(host)s)"
+msgstr "%(name)s (%(path)s auf %(host)s)"
 
-#: modules/univention/admin/handlers/shares/printergroup.py:22
-msgid "Printer share group"
-msgstr "Druckerfreigabegruppe"
-
-#: modules/univention/admin/handlers/shares/printergroup.py:23
-msgid "Printer share groups"
-msgstr "Druckerfreigabegruppen"
-
-#: modules/univention/admin/handlers/shares/printergroup.py:51
-msgid "Group members"
-msgstr "Gruppenmitglieder"
-
-#: modules/univention/admin/handlers/shares/printergroup.py:67
-msgid "General printer group share settings"
-msgstr "Grundeinstellungen - Druckergruppen-Freigabe"
-
-#: modules/univention/admin/handlers/shares/printergroup.py:120
 #, python-format
 msgid "%(name)s is not a valid printer on Spoolhost %(host)s."
 msgstr "%(name)s ist kein gültiger Drucker auf dem Server %(host)s."
 
-#: modules/univention/admin/handlers/shares/print.py:20
-#: modules/univention/admin/handlers/shares/print.py:21
-msgid "Printer share"
-msgstr "Druckerfreigabe"
+#, python-format
+msgid "%(name)s is the last member of the printer group %(group)s. "
+msgstr "%(name)s ist das letzte Mitglied in der Druckergruppe %(group)s."
 
-#: modules/univention/admin/handlers/shares/print.py:22
-msgid "Printer shares"
-msgstr "Druckerfreigaben"
-
-#: modules/univention/admin/handlers/shares/share.py:23
-msgid "manual"
-msgstr "manuell"
-
-#: modules/univention/admin/handlers/shares/share.py:23
-msgid "documents"
-msgstr "Dokumente"
-
-#: modules/univention/admin/handlers/shares/share.py:23
-msgid "programs"
-msgstr "Programme"
-
-#: modules/univention/admin/handlers/shares/share.py:23
-msgid "disable"
-msgstr "deaktivieren"
-
-#: modules/univention/admin/handlers/shares/share.py:30
-msgid "Share: Directory"
-msgstr "Freigabe: Verzeichnis"
-
-#: modules/univention/admin/handlers/shares/share.py:31
-msgid "Share directory"
-msgstr "Freigabe-Verzeichnis"
-
-#: modules/univention/admin/handlers/shares/share.py:32
-msgid "Share directories"
-msgstr "Freigabe-Verzeichnisse"
-
-#: modules/univention/admin/handlers/shares/share.py:42
-msgid "Export for Samba clients"
-msgstr "Für Samba-Clients exportieren"
-
-#: modules/univention/admin/handlers/shares/share.py:48
-msgid "Export for NFS clients (NFSv3 and NFSv4)"
-msgstr "Für NFS-Clients exportieren (NFSv3 und NFSv4)"
-
-#: modules/univention/admin/handlers/shares/share.py:57
-msgid "Name of the share"
-msgstr "Name der Freigabe"
-
-#: modules/univention/admin/handlers/shares/share.py:64
-msgid "Comment"
-msgstr "Kommentar"
-
-#: modules/univention/admin/handlers/shares/share.py:65
 msgid "A comment e.g. shown in the file browser."
 msgstr "Ein Kommentar, der z.B. im Dateibrowser angezeigt wird."
 
-#: modules/univention/admin/handlers/shares/share.py:69
-#: modules/univention/admin/handlers/shares/share.py:70
-msgid "Printable name"
-msgstr "Anzeigename"
-
-#: modules/univention/admin/handlers/shares/share.py:75
-msgid "Host"
-msgstr "Server"
-
-#: modules/univention/admin/handlers/shares/share.py:76
-msgid "The computer that exports this share"
-msgstr "Der Rechner, auf dem die Freigabe eingerichtet wird."
-
-#: modules/univention/admin/handlers/shares/share.py:82
-msgid "Directory"
-msgstr "Pfad"
-
-#: modules/univention/admin/handlers/shares/share.py:83
-msgid "Directory that is exported."
-msgstr "Verzeichnis, das freigegeben wird."
-
-#: modules/univention/admin/handlers/shares/share.py:88
-msgid "Directory owner of the share's root directory"
-msgstr "Besitzer des Wurzelverzeichnis der Freigabe"
-
-#: modules/univention/admin/handlers/shares/share.py:89
 msgid ""
-"The owner of the exported root directory. If none is given root will be "
-"owner."
-msgstr "Besitzer des Wurzelverzeichnisses der Freigabe. Vorgabe ist root."
-
-#: modules/univention/admin/handlers/shares/share.py:94
-msgid "Directory owner group of the share's root directory"
-msgstr "Besitzergruppe für das Wurzelverzeichnis der Freigabe"
-
-#: modules/univention/admin/handlers/shares/share.py:95
-msgid ""
-"The primary group of the exported root directory, if none is given group 0 "
-"will be used."
+"A name beginning with the character + will be exclusively considered as a "
+"UNIX group, a name beginning with the character & will be exclusively "
+"considered as a NIS net-group."
 msgstr ""
-"Primäre Besitzergruppe für das Wurzelverzeichnis der Freigabe. Ohne Angabe "
-"wird 0 verwendet."
+"Ein Name, der mit dem Zeichen + beginnt, wird ausschließlich als eine UNIX-"
+"Gruppe, ein Name, der mit dem Zeichen & beginnt, wird ausschließlich als NIS-"
+"Netzgruppe betrachtet."
 
-#: modules/univention/admin/handlers/shares/share.py:100
-msgid "Permissions for the share's root directory"
-msgstr "Dateiberechtigungen für das Wurzelverzeichnis der Freigabe"
-
-#: modules/univention/admin/handlers/shares/share.py:101
 msgid ""
-"UNIX Access rights to the exported root directory. If the setgid option is "
-"set for a directory, files saved there inherit the directories owner group. "
-"If further directories are created, they also inherit the option. If the "
-"sticky bit option is enabled for a directory, files in this directory can "
-"only be deleted by the owner of the file or the root user."
+"A name beginning with the character @ will first be interpreted as a NIS net-"
+"group. Should no NIS net-group of this name be found, the name will be "
+"considered as a UNIX group."
 msgstr ""
-"UNIX Zugriffsrechte auf das exportierte Stammverzeichnis. Wenn die Option "
-"setgid für ein Verzeichnis gesetzt ist, erben die dort gespeicherten Dateien"
-" die Eigentümergruppe des Verzeichnisses. Wenn weitere Verzeichnisse "
-"angelegt werden, erben diese ebenfalls die Option. Wenn die Option sticky "
-"bit für ein Verzeichnis aktiviert ist, können Dateien in diesem Verzeichnis "
-"nur vom Eigentümer der Datei oder dem Root-Benutzer gelöscht werden."
+"Ein Name, der mit dem Zeichen @ beginnt, wird zunächst als NIS-Netzgruppe "
+"interpretiert. Sollte keine NIS-Netzgruppe dieses Namens gefunden werden, "
+"wird der Name als eine UNIX-Gruppe interpretiert."
 
-#: modules/univention/admin/handlers/shares/share.py:108
-msgid "NFS write access"
-msgstr "NFS-Schreibzugriff"
-
-#: modules/univention/admin/handlers/shares/share.py:109
-msgid "Define if the share is writable when accessed via NFS."
-msgstr "Gibt an, ob die Freigabe beim Zugriff über NFS schreibbar ist."
-
-#: modules/univention/admin/handlers/shares/share.py:116
-msgid "NFS synchronisation"
-msgstr "NFS-Synchronisation"
-
-#: modules/univention/admin/handlers/shares/share.py:117
-msgid "Use synchronous or asynchronous mode for the NFS share."
-msgstr "Verwende synchronen oder asynchronen Modus für die NFS-Freigabe."
-
-#: modules/univention/admin/handlers/shares/share.py:124
-msgid "Subtree checking"
-msgstr "Subtree-Überprüfung"
-
-#: modules/univention/admin/handlers/shares/share.py:125
 msgid ""
-"When only a subtree of a mounted filesystem is exported this option ensures "
-"that an accessed file really is in that subtree. (May cause complications "
-"with renamed files.)"
+"A name beginning with the characters +&, will first be interpreted as a UNIX "
+"group. Should no UNIX group of this name be found, the name will be "
+"considered as a NIS net-group. The characters &+ as the beginning of a name "
+"correspond to the character @."
 msgstr ""
-"Wird nur ein Unterverzeichnis eines eingebundenen Dateisystems exportiert, "
-"so stellt diese Option sicher, dass eine Datei auf die zugegriffen wird "
-"wirklich innerhalb dieses Unterverzeichnisses liegt. (Kann Probleme mit "
-"umbenannten Dateien verursachen.)"
+"Ein Name, der mit den Zeichen +& beginnt, wird zunächst als UNIX-Gruppe "
+"interpretiert. Gruppe interpretiert. Sollte keine UNIX-Gruppe dieses Namens "
+"gefunden werden, wird der Name als NIS-Netzgruppe interpretiert. Die Zeichen "
+"&+ am Anfang eines Namensentsprechen dem Zeichen @."
 
-#: modules/univention/admin/handlers/shares/share.py:132
-msgid "Modify user ID for root user (root squashing)"
-msgstr "User-ID für Root-Benutzer ändern (Root-Squashing)"
+msgid "Access control"
+msgstr "Zugriffskontrolle"
 
-#: modules/univention/admin/handlers/shares/share.py:133
-msgid "Redirect root user access to a non-privileged uid."
-msgstr "Zugriff auf eine nicht privilegierte uid Kennung umlenken."
+msgid "Access control for users and groups"
+msgstr "Zugriffskontrolle für Benutzer und Gruppen"
 
-#: modules/univention/admin/handlers/shares/share.py:140
-msgid "Only allow access for this host, IP address or network"
-msgstr "Zugriff begrenzen auf Rechner, IP-Adresse oder Netz"
-
-#: modules/univention/admin/handlers/shares/share.py:141
-msgid ""
-"May contain hostnames, IP addresses or networks (e.g. 10.1.1.1/24 or "
-"10.1.1.1/255.255.255.0"
+msgid "Access list can allow or deny listed users and groups."
 msgstr ""
-"Kann Hostnamen, IP-Adressen oder Netze enthalten (z.B. 10.1.1.1/24 oder "
-"10.1.1.1/255.255.255.0"
+"Zugriffslisten können Benutzer oder Gruppen freischalten oder zurückweisen."
 
-#: modules/univention/admin/handlers/shares/share.py:147
+msgid "Additional NTACL elements for the base directory of Samba file shares."
+msgstr ""
+"Zusätzliche NTACL-Elemente für das Basisverzeichnis von Samba-Dateifreigaben."
+
 msgid "Allow Samba write access"
 msgstr "Samba-Schreibzugriff erlauben"
 
-#: modules/univention/admin/handlers/shares/share.py:148
+msgid "Allow all users."
+msgstr "Zugriff für alle Benutzer/Gruppen zulassen."
+
+msgid "Allow anonymous read-only access with a guest user"
+msgstr "Anonymen Nur-Lese-Zugriff mit Gastbenutzer erlauben"
+
+msgid "Allow guest access"
+msgstr "Gastzugriff erlauben"
+
+msgid "Allow only chosen users/groups."
+msgstr "Zugriff nur für ausgewählte Benutzer/Gruppen zulassen."
+
+msgid "Allowed host/network"
+msgstr "Zugelassene(r/s) Rechner/Netz"
+
+msgid "Allowed/denied groups"
+msgstr "Zugelassene/abgewiesene Gruppen"
+
+msgid "Allowed/denied users"
+msgstr "Zugelassene/abgewiesene Benutzer"
+
+msgid "Append NTACLs for Samba file shares"
+msgstr "NTACLs für Samba-Dateifreigaben anfügen"
+
+msgid "Block size"
+msgstr "Blockgröße"
+
+msgid "Blocking locks"
+msgstr "Blocking Locks"
+
+msgid "Client-side caching policy"
+msgstr "Richtlinie für das Caching beim Client"
+
+msgid "Comment"
+msgstr "Kommentar"
+
+msgid ""
+"Configure additional settings for this share which are added to the /etc/"
+"exports file."
+msgstr ""
+"Konfigurieren von zusätzlichen Einstellungen für diese Freigabe, die der "
+"Datei /etc/exports hinzugefügt werden."
+
+msgid ""
+"Configure additional smb.conf settings for this share, which are added in the "
+"form key = value"
+msgstr ""
+"Konfigurieren von zusätzlichen smb.conf Einstellungen für diese Freigabe. "
+"Diese werden in der Form Schlüssel = Wert der Freigabendefinition hinzugefügt."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Create files/directories with permissions of the parent directory"
+msgstr ""
+"Neue Dateien und Verzeichnisse erhalten die Zugriffsrechte des übergeordneten "
+"Verzeichnisses"
+
+msgid "Create files/directories with the owner of the parent directory"
+msgstr ""
+"Neue Dateien und Verzeichnisse erhalten den Besitzer des übergeordneten "
+"Verzeichnisses"
+
+msgid "Define if the share is writable when accessed via NFS."
+msgstr "Gibt an, ob die Freigabe beim Zugriff über NFS schreibbar ist."
+
 msgid ""
 "Define if the share is writable when accessed via Samba. If this is "
-"deactivated users still can have write access via the \"Restrict write "
-"access to these users/groups\" list."
+"deactivated users still can have write access via the \"Restrict write access "
+"to these users/groups\" list."
 msgstr ""
 "Legt fest, ob die Freigabe beim Zugriff über Samba beschreibbar ist. Wenn "
 "dies deaktiviert ist, können Benutzer immer noch Schreibzugriff über die "
 "Liste \"Schreibberechtigung auf diese Benutzer/Gruppen beschränken\" haben."
 
-#: modules/univention/admin/handlers/shares/share.py:156
-msgid ""
-"This is the NetBIOS name. Among other places, it appears in the Windows "
-"Network Neighborhood."
-msgstr ""
-"Der NetBIOS-Name. Er erscheint unter anderem in der Windows-"
-"Netzwerkumgebung."
+msgid "Denied host/network"
+msgstr "Nicht zugelassene(r/s) Rechner/Netz"
 
-#: modules/univention/admin/handlers/shares/share.py:162
-msgid "Show share in Windows network environment"
-msgstr "Freigabe in der Windows-Netzwerkumgebung anzeigen"
+msgid "Deny chosen users/groups."
+msgstr "Zugriff für ausgewählte Benutzer/Gruppen verweigern."
 
-#: modules/univention/admin/handlers/shares/share.py:163
-msgid ""
-"Share is browseable, i.e. it is listed in the Windows network environment"
-msgstr "Freigabe wird in der Windows-Netzwerkumgebung angezeigt"
+msgid "Description"
+msgstr "Beschreibung"
 
-#: modules/univention/admin/handlers/shares/share.py:170
-msgid "Allow anonymous read-only access with a guest user"
-msgstr "Anonymen Nur-Lese-Zugriff mit Gastbenutzer erlauben"
+msgid "Directory"
+msgstr "Pfad"
 
-#: modules/univention/admin/handlers/shares/share.py:171
-msgid "Allow guest access"
-msgstr "Gastzugriff erlauben"
+msgid "Directory mode"
+msgstr "Verzeichnis-Modus"
 
-#: modules/univention/admin/handlers/shares/share.py:178
-msgid "Users with write access may modify permissions"
-msgstr "Benutzer mit Schreibrechten dürfen die Berechtigungen verändern"
+msgid "Directory owner group of the share's root directory"
+msgstr "Besitzergruppe für das Wurzelverzeichnis der Freigabe"
 
-#: modules/univention/admin/handlers/shares/share.py:179
-msgid ""
-"Users who have write access to a file or directory are able to change the "
-"permissions "
-msgstr ""
-"Benutzer, die Schreibrechte an Dateien und/oder Verzeichnissen haben, dürfen"
-" die Zugriffsrechte verändern"
+msgid "Directory owner of the share's root directory"
+msgstr "Besitzer des Wurzelverzeichnis der Freigabe"
 
-#: modules/univention/admin/handlers/shares/share.py:186
-msgid "Hide unreadable files/directories"
-msgstr "Verstecke nicht lesbare Dateien und Verzeichnisse"
+msgid "Directory security mode"
+msgstr "Verzeichnis-Sicherheitsmodus"
 
-#: modules/univention/admin/handlers/shares/share.py:187
+msgid "Directory that is exported."
+msgstr "Verzeichnis, das freigegeben wird."
+
+msgid "Export for NFS clients (NFSv3 and NFSv4)"
+msgstr "Für NFS-Clients exportieren (NFSv3 und NFSv4)"
+
+msgid "Export for Samba clients"
+msgstr "Für Samba-Clients exportieren"
+
+msgid "Export share as MSDFS root"
+msgstr "Freigabe als MSDFS-Wurzel freigeben"
+
+msgid "Fake oplocks"
+msgstr "Fake Oplocks"
+
+msgid "File mode"
+msgstr "Dateimodus"
+
 msgid ""
 "Files and directories with no read access are hidden. New files and "
 "directories receive permissions of the superordinate directory."
@@ -409,289 +200,205 @@ msgstr ""
 "Nicht lesbare Dateien und Verzeichnisse werden versteckt. Neue Dateien und "
 "Verzeichnisse erhalten die Zugriffsrechte des übergeordneten Verzeichnisses."
 
-#: modules/univention/admin/handlers/shares/share.py:194
-msgid "File mode"
-msgstr "Dateimodus"
-
-#: modules/univention/admin/handlers/shares/share.py:195
 msgid ""
-"When a file is created, the necessary permissions are calculated according "
-"to the mapping from DOS modes to UNIX permissions, and the resulting UNIX "
-"mode is then bit-wise 'AND'ed with this parameter. This parameter may be "
-"thought of as a bit-wise MASK for the UNIX modes of a file. Any bit not set "
-"here will be removed from the modes set on a file when it is created."
+"For information about how to manage Windows printer drivers and "
+"troubleshooting, see <a href=\"https://help.univention.com/t/overview-windows-"
+"printer-driver-distribution-known-issues-and-workarounds/13387\" "
+"target=\"_blank\" rel=\"noreferrer noopener\">here</a>."
 msgstr ""
-"Wird eine Datei erstellt, erfolgt die Vergabe von Unix-Dateirechten anhand "
-"der gegebenen DOS-Dateirechte und anschließendem Bit-weisem UND mit den hier"
-" angegebenen Rechten. Dieser Parameter kann als Bitmaske für die Unix-Rechte"
-" einer Datei betrachtet werden. Ein Bit, das hier nicht gesetzt ist, wird "
-"aus den Rechten entfernt, wenn die Datei angelegt wird."
+"Informationen über die Verwaltung von Windows-Druckertreibern und eine "
+"Anleitung zur Fehlerbehebung finden Sie <a href=\"https://help.univention.com/"
+"t/overview-windows-printer-driver-distribution-known-issues-and-workarounds/"
+"13387\" target=\"_blank\" rel=\"noreferrer noopener\">hier</a>."
 
-#: modules/univention/admin/handlers/shares/share.py:202
-msgid "Directory mode"
-msgstr "Verzeichnis-Modus"
+msgid "For the given groups printing is explicitly allowed or denied."
+msgstr "Für die angegebenen Gruppen wird der Zugriff erlaubt oder abgewiesen."
 
-#: modules/univention/admin/handlers/shares/share.py:203
-msgid ""
-"When a directory is created, the necessary permissions are calculated  "
-"according to the mapping from DOS modes to UNIX permissions, and the "
-"resulting UNIX mode is then bit-wise 'AND'ed with this parameter. This "
-"parameter may be thought of as a bit-wise MASK for the UNIX modes of a "
-"directory. Any bit not set here will be removed from the modes set on a "
-"directory when it is created."
-msgstr ""
-"Wird ein Verzeichnis erstellt, erfolgt die Vergabe von Unix-Dateirechten "
-"anhand der gegebenen DOS-Dateirechte und anschließendem Bit-weisem UND mit "
-"den hier angegebenen Rechten. Dieser Parameter kann als Bitmaske für die "
-"Unix-Rechte eines Verzeichnisses betrachtet werden. Ein Bit, das hier nicht "
-"gesetzt ist, wird aus den Rechten entfernt, wenn das Verzeichnis angelegt "
-"wird."
+msgid "For the given users printing is explicitly allowed or denied."
+msgstr "Für die angegebenen Benutzer wird der Zugriff erlaubt oder abgewiesen."
 
-#: modules/univention/admin/handlers/shares/share.py:210
-msgid "Force file mode"
-msgstr "Erzwinge Dateimodus"
-
-#: modules/univention/admin/handlers/shares/share.py:211
-msgid ""
-"This parameter specifies a set of UNIX mode bit permissions that will always"
-" be set on a file created by Samba. This is done by bitwise 'OR'ing these "
-"bits onto the mode bits of a file that is being created or having its "
-"permissions changed. The modes in this parameter are bitwise 'OR'ed onto the"
-" file mode after the mask set in the create mask parameter is applied."
-msgstr ""
-"Die hier definierten Dateirechte werden mit den übermittelten DOS-Rechten "
-"durch Bit-weises ODER abgeglichen, so dass Dateien immer mindestens diese "
-"Zugriffsrechte bekommen. Dies wird nach der 'Dateimodus' Maske ausgewertet."
-
-#: modules/univention/admin/handlers/shares/share.py:218
 msgid "Force directory mode"
 msgstr "Erzwinge Verzeichnismodus"
 
-#: modules/univention/admin/handlers/shares/share.py:219
-msgid ""
-"This parameter specifies a set of UNIX mode bit permissions that will always"
-" be set on a directory created by Samba. This is done by bitwise 'OR'ing "
-"these bits onto the mode bits of a directory that is being created or having"
-" its permissions changed. The modes in this parameter are bitwise 'OR'ed "
-"onto the directory mode after the mask set in the create mask parameter is "
-"applied."
-msgstr ""
-"Die hier definierten Verzeichnisrechte werden mit den übermittelten DOS-"
-"Rechten durch Bit-weises ODER abgeglichen, so dass Verzeichnisse immer "
-"mindestens diese Zugriffsrechte bekommen. Dies wird nach der "
-"'Verzeichnismodus' Maske ausgewertet."
-
-#: modules/univention/admin/handlers/shares/share.py:226
-msgid "Security mode"
-msgstr "Sicherheitsmodus"
-
-#: modules/univention/admin/handlers/shares/share.py:227
-msgid ""
-"This parameter controls what UNIX permission bits can be modified when an "
-"SMB client is manipulating the UNIX permission on a file using the native "
-"Windows security dialog box. This parameter is applied as a mask (AND'ed "
-"with) to the changed permission bits, thus preventing any bits not in this "
-"mask from being modified. Essentially, zero bits in this mask may be treated"
-" as a set of bits the user is not allowed to change."
-msgstr ""
-"Die hier definierten Dateirechte werden bei Änderungen mit den durch Windows"
-" übermittelten Rechten durch Bit-weises UND abgeglichen. Es können von "
-"Windows-Clients daher Zugriffsrechte, die nicht in dieser Maske sind, nicht "
-"geändert werden. Im Prinzip können Nullbits in dieser Maske betrachtet "
-"werden als Bits, die der Benutzer nicht ändern darf."
-
-#: modules/univention/admin/handlers/shares/share.py:234
-msgid "Directory security mode"
-msgstr "Verzeichnis-Sicherheitsmodus"
-
-#: modules/univention/admin/handlers/shares/share.py:235
-msgid ""
-"This parameter controls what UNIX permission bits can be modified when an "
-"SMB client is manipulating the UNIX permission on a directory using the "
-"native Windows security dialog box. This parameter is applied as a mask "
-"(AND'ed with) to the changed permission bits, thus preventing any bits not "
-"in this mask from being modified. Essentially, zero bits in this mask may be"
-" treated as a set of bits the user is not allowed to change."
-msgstr ""
-"Die hier definierten Verzeichnisrechte werden bei Änderungen mit den durch "
-"Windows übermittelten Rechten durch Bit-weises UND abgeglichen. Es können "
-"von Windows-Clients daher Zugriffsrechte, die nicht in dieser Maske sind, "
-"nicht geändert werden. Im Prinzip können Nullbits in dieser Maske betrachtet"
-" werden als Bits, die der Benutzer nicht ändern darf."
-
-#: modules/univention/admin/handlers/shares/share.py:242
-msgid "Force security mode"
-msgstr "Erzwinge Sicherheitsmodus"
-
-#: modules/univention/admin/handlers/shares/share.py:243
-msgid ""
-"This parameter controls what UNIX permission bits can be modified when an "
-"SMB client is manipulating the UNIX permission on a file using the native "
-"Windows security dialog box. This parameter is applied as a mask (OR'ed "
-"with) to the changed permission bits, thus forcing any bits in this mask "
-"that the user may have modified to be on. Essentially, one bits in this mask"
-" may be treated as a set of bits that, when modifying security on a file, "
-"the user has always set to be 'on'."
-msgstr ""
-"Dieser Parameter kontrolliert, welche Unix-Rechte-Bits geändert werden "
-"dürfen, wenn ein SMB-Client die Unix-rechte einer Datei mittels des Windows "
-"Sicherheits Dialogs anpasst. Dieser Parameter wird als Maske ( Oder-Maske ) "
-"auf die geänderten Rechte-Bits angewendet, schaltet also alle Bits in der "
-"Maske, die der Benutzer geändert haben könnte an. Im Prinzip bedeuten "
-"eingeschaltete Bits in dieser Maske, wenn die Sicherheit einer Datei "
-"geändert wird, dass diese Bits immer 'an' bleiben."
-
-#: modules/univention/admin/handlers/shares/share.py:250
 msgid "Force directory security mode"
 msgstr "Erzwinge Verzeichnis-Sicherheitsmodus"
 
-#: modules/univention/admin/handlers/shares/share.py:251
+msgid "Force file mode"
+msgstr "Erzwinge Dateimodus"
+
+msgid "Force group"
+msgstr "Erzwungene Gruppe"
+
+msgid "Force security mode"
+msgstr "Erzwinge Sicherheitsmodus"
+
+msgid "Force user"
+msgstr "Erzwungener Benutzer"
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "General NFS settings"
+msgstr "NFS-Grundeinstellungen"
+
+msgid "General Samba settings"
+msgstr "Samba-Grundeinstellungen"
+
+msgid "General directory share settings"
+msgstr "Grundeinstellungen - Verzeichnisfreigabe"
+
+msgid "General printer group share settings"
+msgstr "Grundeinstellungen - Druckergruppen-Freigabe"
+
+msgid "General printer share settings"
+msgstr "Grundeinstellungen - Druckerfreigabe"
+
+msgid "General settings"
+msgstr "Grundeinstellungen"
+
+msgid "Group members"
+msgstr "Gruppenmitglieder"
+
+msgid "Hidden files"
+msgstr "Verstecke Dateien"
+
+msgid "Hide unreadable files/directories"
+msgstr "Verstecke nicht lesbare Dateien und Verzeichnisse"
+
+msgid "Host"
+msgstr "Server"
+
 msgid ""
-"This parameter controls what UNIX permission bits can be modified when an "
-"SMB client is manipulating the UNIX permission on a directory using the "
-"native Windows security dialog box. This parameter is applied as a mask "
-"(OR'ed with) to the changed permission bits, thus forcing any bits in this "
-"mask that the user may have modified to be on. Essentially, one bits in this"
-" mask may be treated as a set of bits that, when modifying security on a "
-"directory, the user has always set to be 'on'."
+"Hosts listed here are not permitted access to the share. If a host appears "
+"also in the allowed list, it is permitted to access the share. The syntax is "
+"identical to he one for allowed hosts."
 msgstr ""
-"Dieser Parameter kontrolliert, welche Unix-Rechte-Bits geändert werden "
-"dürfen, wenn ein SMB-Client die Unix-rechte eines Verzeichnisses mittels des"
-" Windows Sicherheits Dialogs anpasst. Dieser Parameter wird als Maske ( "
-"Oder-Maske ) auf die geänderten Rechte-Bits angewendet, schaltet also alle "
-"Bits in der Maske, die der Benutzer geändert haben könnte an. Im Prinzip "
-"bedeuten eingeschaltete Bits in dieser Maske, wenn die Sicherheit eines "
-"Verzeichnisses geändert wird, dass diese Bits immer 'an' bleiben."
+"Den hier aufgeführten Hosts ist der Zugriff auf die Freigabe nicht gestattet. "
+"Wenn ein Host auch in der Liste der erlaubten Hosts erscheint, ist ihm der "
+"Zugriff auf die Freigabe erlaubt. Die Syntax ist identisch mit derjenigen für "
+"erlaubte Hosts."
 
-#: modules/univention/admin/handlers/shares/share.py:258
-msgid "Locking"
-msgstr "Locking"
-
-#: modules/univention/admin/handlers/shares/share.py:259
 msgid ""
-"This controls whether or not locking will be performed by the server in "
-"response to lock requests from the client. Be careful about disabling "
-"locking, as lack of locking may result in data corruption."
+"Hosts, IP or network addresses which are permitted to access the share (e.g. "
+"150.203.5.6, myhost.mynet.edu.au, 150.203.15.0/255.255.255.0, 150.203. EXCEPT "
+"150.203.6.66)."
 msgstr ""
-"Kontrolliert, ob der Server Datei-Locking betreiben soll, wenn Clients "
-"Locking-Requests senden. Deaktivieren von Datei-Locking wird nicht "
-"empfohlen, da es zu Datenverlusten führen kann. "
+"Hosts, IP- oder Netzwerkadressen, die für den Zugriff auf die Freigabe "
+"zugelassen sind (z.B. 150.203.5.6, myhost.mynet.edu.au, "
+"150.203.15.0/255.255.255.0, 150.203. AUSSER 150.203.6.66)."
 
-#: modules/univention/admin/handlers/shares/share.py:266
-msgid "Blocking locks"
-msgstr "Blocking Locks"
-
-#: modules/univention/admin/handlers/shares/share.py:267
 msgid ""
-"This parameter controls the behavior of Samba when given a request by a "
-"client to obtain a byte range lock on a region of an open file, and the "
-"request has a time limit associated with it. If this parameter is set and "
-"the lock range requested cannot be immediately satisfied, samba will "
-"internally queue the lock request, and periodically attempt to obtain the "
-"lock until the timeout period expires."
+"If (and only if) \"Allow Samba write access\" is deactivated only the users "
+"and groups listed here have write permission for this share. Groups can be "
+"assigned with the same syntax as \"Valid users or groups\". If the connecting "
+"user is in this list then they will be given write access, no matter what the "
+"read only option is set to."
 msgstr ""
-"Bestimmt das Verhalten des Servers bei Locking-Anfragen auf Dateibereiche, "
-"die von anderen Locks blockiert werden. Ist dieser Parameter aktiviert und "
-"die Lock-Anfrage kann nicht sofort erfüllt werden, kommt die Anfrage in eine"
-" Warteschlage, und es wird regelmäßig versucht, das Lock zu bekommen, bis "
-"ein Timeout auftritt."
+"Wenn (und nur wenn) \"Samba-Schreibzugriff zulassen\" deaktiviert ist, haben "
+"nur die hier aufgeführten Benutzer und Gruppen Schreibrechte für diese "
+"Freigabe. Gruppen können mit der gleichen Syntax wie bei \"Gültige Benutzer "
+"oder Gruppen\" zugewiesen werden. Wenn der Benutzer, der die Verbindung "
+"herstellt, in dieser Liste steht, erhält er Schreibzugriff, unabhängig davon, "
+"wie die Option \"Nur Lesen\" eingestellt ist."
 
-#: modules/univention/admin/handlers/shares/share.py:274
-msgid "Strict locking"
-msgstr "Strict Locking"
+msgid "Inherit ACLs"
+msgstr "Ererbte ACLs"
 
-#: modules/univention/admin/handlers/shares/share.py:275
-msgid ""
-"This value controls the handling of file locking in the server. If strict "
-"locking is set to Auto (the default), the server performs file lock checks "
-"only on non-oplocked files. As most Windows redirectors perform file locking"
-" checks locally on oplocked files this is a good trade-off for improved "
-"performance. If set to yes, the server will check every read and write "
-"access for file locks, and deny access if locks exist. This can be slow on "
-"some systems. If strict locking is disabled, the server performs file lock "
-"checks only if the client explicitly asks for them."
-msgstr ""
-"Dieser Schalter bestimmt die Überprüfung von Datei-Locking bei "
-"Schreibzugriffen. Wenn Strict Locking auf 'Auto' (Standardwert) gesetzt ist,"
-" führt der Server Datei-Locking überprüfungen nur für Dateien durch, die "
-"keinen Oplock besitzen. Da die meisten Windows Redirectoren für Dateizugriff"
-" Locking-Überprüfungen lokal bei Dateien mit Oplock durchführen, ist 'Auto' "
-"ein guter Kompromiss zur Verbesserung der Performance. Ist Strict Locking "
-"aktiv, werden bei allen Zugriffen die existierenden Locks überprüft, und der"
-" Zugriff unterbunden, wenn Locks existieren. Dies kann auf einigen Systemen "
-"langsam sein. Wenn Strict Locking deaktiviert ist, findet die Überprüfung "
-"nur auf Anfrage des Clients statt."
+msgid "Invalid users or groups"
+msgstr "Nicht erlaubte Benutzer oder Gruppen"
 
-#: modules/univention/admin/handlers/shares/share.py:281
-msgid "Oplocks"
-msgstr "Oplocks"
-
-#: modules/univention/admin/handlers/shares/share.py:282
 #, python-format
-msgid ""
-"This boolean option tells Samba whether to issue oplocks (opportunistic "
-"locks) to file open requests on this share. The oplock code can dramatically"
-" (approx. 30% or more) improve the speed of access to files on Samba "
-"servers. It allows the clients to aggressively cache files locally and you "
-"may want to disable this option for unreliable network environments (it is "
-"turned on by default in Windows Servers)."
-msgstr ""
-"Dieser Schalter sagt Samba, ob Oplocks (opportunistic locks) gegen Datei-"
-"Öffnungsanfragen für diese Freigabe ausgestellt werden sollen. Der Oplock-"
-"Code kann den Zugriff auf Dateien auf Samba-Servern dramatisch (etwa 30% "
-"oder mehr) beschleunigen. Dies erlaubt den Clients Dateien massiv lokal "
-"zwischen zu speichern und es ist ratsam diese Option in unzuverlässigen "
-"Netzen zu deaktivieren. (Sie ist auf Windows Servern standardmäßig "
-"aktiviert)"
+msgid "It is not valid to set %s as a share."
+msgstr "Es ist nicht erlaubt, %s als Freigabe einzutragen"
 
-#: modules/univention/admin/handlers/shares/share.py:289
 msgid "Level 2 oplocks"
 msgstr "Level 2 Oplocks"
 
-#: modules/univention/admin/handlers/shares/share.py:290
 msgid ""
-"This parameter controls whether Samba supports level2 (read-only) oplocks on"
-" a share. Level2, or read-only oplocks allow SMB clients that have an oplock"
-" on a file to downgrade from a read-write oplock to a read-only oplock once "
-"a second client opens the file (instead of releasing all oplocks on a second"
-" open, as in traditional, exclusive oplocks). This allows all openers of the"
-" file that support level2 oplocks to cache the file for read-ahead only (ie."
-" they may not cache writes or lock requests) and increases performance for "
-"many accesses of files that are not commonly written (such as application "
-".EXE files). Once one of the clients which have a read-only oplock writes to"
-" the file all clients are notified (no  reply  is  needed or waited for) and"
-" told to break their oplocks to \"none\" and delete any read-ahead caches. "
-"It is recommended that this parameter be turned on to speed access to shared"
-" executables."
+"List of files or directories that are not visible but are accessible. Entries "
+"must be separated by \"/\" (e.g. /.*/DesktopFolderDB/TrashFor%m/"
+"resource.frk/)."
 msgstr ""
-"Erlaubt die Verwendung von Level 2 oplocks (read-only oplocks). Level 2, "
-"oder nur-lese Opplocks erlauben SMB-Clients die ein Oplock auf eine Datei "
-"haben dieses von einem schreib-lese Oplock in ein nur-lese Oplock zu "
-"verringern, wenn ein zweiter Client diese Datei öffnet (anstatt alle Oplocks"
-" bei einem zweiten Öffnen freizugeben, wie bei den traditionellen exclusiven"
-" Oplocks). Dies erlaubt allen Clients, die eine Datei öffnen und Level 2 "
-"Oplocks unterstützen, diese Datei lokal zwischenzuspeichern für read-ahead "
-"(also nicht für Schreib-, oder Lockingzugriffe) und verbessert die "
-"Performance bei vielen Zugriffen auf Dateien auf die normalerweise kein "
-"Schreibzugriff stattfindet (wie .EXE Dateien von Anwendungen). Wenn einer "
-"der Clients, die ein nur-lese Oplock haben, in die Datei schreibt, werden "
-"alle anderen benachrichtigt (es wird keine Antwort benötigt oder erwartet) "
-"und angewiesen ihr Oplock abzugeben und alle Lese-Zwischenspeicher zu "
-"löschen. Es ist ratsam diese Option zu Aktivieren um den Zugriff auf "
-"gemeinsame Programme zu beschleunigen."
+"Liste von Dateien oder Verzeichnissen, die nicht sichtbar aber zugänglich "
+"sind. Einträe müssen mit \"/\" separiert werden (z.B. /.*/DesktopFolderDB/"
+"TrashFor%m/resource.frk/)."
 
-#: modules/univention/admin/handlers/shares/share.py:297
-msgid "Fake oplocks"
-msgstr "Fake Oplocks"
+msgid "List of users or groups that are given read-only access to the share."
+msgstr ""
+"Liste der Benutzer oder Gruppen, die nur Lesezugriff auf die Freigabe haben."
 
-#: modules/univention/admin/handlers/shares/share.py:298
+msgid "Location"
+msgstr "Standort"
+
+msgid "Locking"
+msgstr "Locking"
+
+msgid ""
+"May contain hostnames, IP addresses or networks (e.g. 10.1.1.1/24 or "
+"10.1.1.1/255.255.255.0"
+msgstr ""
+"Kann Hostnamen, IP-Adressen oder Netze enthalten (z.B. 10.1.1.1/24 oder "
+"10.1.1.1/255.255.255.0"
+
+msgid "Modify user ID for root user (root squashing)"
+msgstr "User-ID für Root-Benutzer ändern (Root-Squashing)"
+
+msgid "NFS"
+msgstr "NFS"
+
+msgid "NFS custom settings"
+msgstr "Erweiterte NFS-Einstellungen"
+
+msgid "NFS synchronisation"
+msgstr "NFS-Synchronisation"
+
+msgid "NFS write access"
+msgstr "NFS-Schreibzugriff"
+
+msgid "NT ACL support"
+msgstr "NT ACL Support"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Name of the share"
+msgstr "Name der Freigabe"
+
+msgid ""
+"Names of users or groups which are authorized to access this Samba share. To "
+"all other users, access is denied. If the field is empty, all users may "
+"access the share - if necessary after entering a password. This option is "
+"useful for securing access to a share at file server level beyond the file "
+"permissions."
+msgstr ""
+"Namen von Benutzern oder Gruppen, die zum Zugriff auf diese Samba-Freigabe "
+"berechtigt sind. Allen anderen Benutzern wird der Zugriff verweigert. Ist das "
+"Feld leer, können alle Benutzer - ggf. nach Eingabe eines Passworts - auf die "
+"Freigabe zugreifen. Diese Option ist nützlich, um den Zugriff auf eine "
+"Freigabe auf Dateiserverebene über die Dateiberechtigungen hinaus zu sichern."
+
+#, python-format
+msgid "Need %(samba)s or %(nfs)s in options to create a share."
+msgstr "Benötige %(samba)s oder %(nfs)s in Optionen um eine Freigabe anzulegen."
+
+msgid "New files and directories inherit the mode of the parent directory."
+msgstr ""
+"Neue Dateien und Verzeichnisse erhalten die Zugriffsrechte des übergeordneten "
+"Verzeichnisses."
+
+msgid "Only allow access for this host, IP address or network"
+msgstr "Zugriff begrenzen auf Rechner, IP-Adresse oder Netz"
+
+msgid "Oplocks"
+msgstr "Oplocks"
+
 msgid ""
 "Oplocks are the way that Samba clients get permission from a server to "
 "locally cache file operations.  If a server grants an oplock (opportunistic "
-"lock) then the client is free to assume that it is the only one accessing "
-"the file and it will aggressively cache file data. With some  oplock  types "
-"the client may even cache file open/close operations. This can give enormous"
-" performance benefits. When you activate this parameter, Samba will always "
+"lock) then the client is free to assume that it is the only one accessing the "
+"file and it will aggressively cache file data. With some  oplock  types the "
+"client may even cache file open/close operations. This can give enormous "
+"performance benefits. When you activate this parameter, Samba will always "
 "grant oplock requests no matter how many clients are using the file. It is "
 "generally much better to use the real oplocks support rather than this "
 "parameter. If you enable this option on all read-only shares or shares that "
@@ -705,291 +412,36 @@ msgstr ""
 "Dateizugriffe lokal zwischen zu speichern.  Wenn ein Server ein Oplock "
 "(opportunistic lock) genehmigt, kann der Client davon ausgehen, dass er der "
 "einzige ist, der darauf zugreift, und wird massiv Daten dieser Datei "
-"zwischenspeichern. Bei einigen Oplock-Arten kann der Client sogar das Öffnen"
-" und Schliessen von Dateien zwischenspeichern. Dies kann enorme "
+"zwischenspeichern. Bei einigen Oplock-Arten kann der Client sogar das Öffnen "
+"und Schliessen von Dateien zwischenspeichern. Dies kann enorme "
 "Geschwindigkeitsvorteile bedeuten. Wird dieser Parameter aktiviert, so "
 "genehmigt Samba jede Oplock-Anfrage, egal wie viele Clients eine Datei "
-"benutzen. Es ist im Algemeinen viel besser die echte Oplock-Unterstützung zu"
-" verwenden, als diesen Parameter zu aktivieren. Wenn diese Option bei allen "
+"benutzen. Es ist im Algemeinen viel besser die echte Oplock-Unterstützung zu "
+"verwenden, als diesen Parameter zu aktivieren. Wenn diese Option bei allen "
 "Nur-Lese-Freigaben aktiviert wird, oder bei Freigaben von denen sicher ist, "
-"dass nur ein Client zur selben Zeit auf sie zugreift, wie ein physikalisches"
-" Nur-Lese-Laufwerk etwa ein CDROM-Laufwerk, kann ein deutlicher "
-"Geschwindigkeitsvorteil bei vielen Operationen beobachtet werden. Wird diese"
-" Option auf Freigaben aktiviert, wo mehrere Clients Schreib-Lese-Zugriff zur"
-" selben Zeit haben, kann das zu Datenkorruption führen. Diese Option sollte "
+"dass nur ein Client zur selben Zeit auf sie zugreift, wie ein physikalisches "
+"Nur-Lese-Laufwerk etwa ein CDROM-Laufwerk, kann ein deutlicher "
+"Geschwindigkeitsvorteil bei vielen Operationen beobachtet werden. Wird diese "
+"Option auf Freigaben aktiviert, wo mehrere Clients Schreib-Lese-Zugriff zur "
+"selben Zeit haben, kann das zu Datenkorruption führen. Diese Option sollte "
 "vorsichtig verwendet werden!"
 
-#: modules/univention/admin/handlers/shares/share.py:305
-msgid "Block size"
-msgstr "Blockgröße"
+msgid "Option name in exports file"
+msgstr "Optionsname aus exports Datei"
 
-#: modules/univention/admin/handlers/shares/share.py:311
-msgid "Client-side caching policy"
-msgstr "Richtlinie für das Caching beim Client"
+msgid "Option name in smb.conf and its value"
+msgstr "Optionsname aus smb.conf und ihr Wert"
 
-#: modules/univention/admin/handlers/shares/share.py:312
 msgid ""
-"The way clients capable of offline caching will cache the files in the "
-"share."
+"Ownership for new files and directories is controlled by the ownership of the "
+"parent directory."
 msgstr ""
-"Bestimmt das Verfahren, mit dem Clients Dateiinhalte lokal "
-"zwischenspeichern."
+"Neue Dateien und Verzeichnisse erhalten den Besitzer des übergeordneten "
+"Verzeichnisses."
 
-#: modules/univention/admin/handlers/shares/share.py:318
-msgid "Allowed host/network"
-msgstr "Zugelassene(r/s) Rechner/Netz"
+msgid "Permissions for the share's root directory"
+msgstr "Dateiberechtigungen für das Wurzelverzeichnis der Freigabe"
 
-#: modules/univention/admin/handlers/shares/share.py:319
-msgid ""
-"Hosts, IP or network addresses which are permitted to access the share (e.g."
-" 150.203.5.6, myhost.mynet.edu.au, 150.203.15.0/255.255.255.0, 150.203. "
-"EXCEPT 150.203.6.66)."
-msgstr ""
-"Hosts, IP- oder Netzwerkadressen, die für den Zugriff auf die Freigabe "
-"zugelassen sind (z.B. 150.203.5.6, myhost.mynet.edu.au, "
-"150.203.15.0/255.255.255.0, 150.203. AUSSER 150.203.6.66)."
-
-#: modules/univention/admin/handlers/shares/share.py:325
-msgid "Denied host/network"
-msgstr "Nicht zugelassene(r/s) Rechner/Netz"
-
-#: modules/univention/admin/handlers/shares/share.py:326
-msgid ""
-"Hosts listed here are not permitted access to the share. If a host appears "
-"also in the allowed list, it is permitted to access the share. The syntax is"
-" identical to he one for allowed hosts."
-msgstr ""
-"Den hier aufgeführten Hosts ist der Zugriff auf die Freigabe nicht "
-"gestattet. Wenn ein Host auch in der Liste der erlaubten Hosts erscheint, "
-"ist ihm der Zugriff auf die Freigabe erlaubt. Die Syntax ist identisch mit "
-"derjenigen für erlaubte Hosts."
-
-#: modules/univention/admin/handlers/shares/share.py:332
-msgid "Valid users or groups"
-msgstr "Gültige Benutzer oder Gruppen"
-
-#: modules/univention/admin/handlers/shares/share.py:334
-msgid ""
-"Names of users or groups which are authorized to access this Samba share. To"
-" all other users, access is denied. If the field is empty, all users may "
-"access the share - if necessary after entering a password. This option is "
-"useful for securing access to a share at file server level beyond the file "
-"permissions."
-msgstr ""
-"Namen von Benutzern oder Gruppen, die zum Zugriff auf diese Samba-Freigabe "
-"berechtigt sind. Allen anderen Benutzern wird der Zugriff verweigert. Ist "
-"das Feld leer, können alle Benutzer - ggf. nach Eingabe eines Passworts - "
-"auf die Freigabe zugreifen. Diese Option ist nützlich, um den Zugriff auf "
-"eine Freigabe auf Dateiserverebene über die Dateiberechtigungen hinaus zu "
-"sichern."
-
-#: modules/univention/admin/handlers/shares/share.py:335
-msgid ""
-"The entries are to be separated by spaces. The special characters @, + and &"
-" can be used in connection with the group name for assigning certain "
-"permissions to the users of the stated group for accessing the Samba share:"
-msgstr ""
-"Die Einträge sind durch Leerzeichen zu trennen. Die Sonderzeichen @, + und &"
-" können in Verbindung mit dem Gruppennamen verwendet werden, um den "
-"Benutzern der angegebenen Gruppe bestimmte Rechte für den Zugriff auf die "
-"Samba-Freigabe zuzuweisen:"
-
-#: modules/univention/admin/handlers/shares/share.py:336
-msgid ""
-"A name beginning with the character @ will first be interpreted as a NIS "
-"net-group. Should no NIS net-group of this name be found, the name will be "
-"considered as a UNIX group."
-msgstr ""
-"Ein Name, der mit dem Zeichen @ beginnt, wird zunächst als NIS-Netzgruppe "
-"interpretiert. Sollte keine NIS-Netzgruppe dieses Namens gefunden werden, "
-"wird der Name als eine UNIX-Gruppe interpretiert."
-
-#: modules/univention/admin/handlers/shares/share.py:337
-msgid ""
-"A name beginning with the character + will be exclusively considered as a "
-"UNIX group, a name beginning with the character & will be exclusively "
-"considered as a NIS net-group."
-msgstr ""
-"Ein Name, der mit dem Zeichen + beginnt, wird ausschließlich als eine UNIX-"
-"Gruppe, ein Name, der mit dem Zeichen & beginnt, wird ausschließlich als "
-"NIS-Netzgruppe betrachtet."
-
-#: modules/univention/admin/handlers/shares/share.py:338
-msgid ""
-"A name beginning with the characters +&, will first be interpreted as a UNIX"
-" group. Should no UNIX group of this name be found, the name will be "
-"considered as a NIS net-group. The characters &+ as the beginning of a name "
-"correspond to the character @."
-msgstr ""
-"Ein Name, der mit den Zeichen +& beginnt, wird zunächst als UNIX-Gruppe "
-"interpretiert. Gruppe interpretiert. Sollte keine UNIX-Gruppe dieses Namens "
-"gefunden werden, wird der Name als NIS-Netzgruppe interpretiert. Die Zeichen"
-" &+ am Anfang eines Namensentsprechen dem Zeichen @."
-
-#: modules/univention/admin/handlers/shares/share.py:345
-msgid "Invalid users or groups"
-msgstr "Nicht erlaubte Benutzer oder Gruppen"
-
-#: modules/univention/admin/handlers/shares/share.py:346
-msgid ""
-"The users or groups listed here cannot access the Samba share. The syntax is"
-" identical to the one for valid users. If a user or group is included in the"
-" list of valid users and unauthorized users, access is denied."
-msgstr ""
-"Die hier aufgeführten Benutzer oder Gruppen können nicht auf die Samba-"
-"Freigabe zugreifen. Die Syntax ist identisch mit derjenigen für gültige "
-"Benutzer. Wenn ein Benutzer oder eine Gruppe in der Liste der gültigen "
-"Benutzer und nicht autorisierten Benutzer enthalten ist, wird der Zugriff "
-"verweigert."
-
-#: modules/univention/admin/handlers/shares/share.py:352
-msgid "Force user"
-msgstr "Erzwungener Benutzer"
-
-#: modules/univention/admin/handlers/shares/share.py:353
-msgid ""
-"This specifies a UNIX user name that will be assigned as the default user "
-"for all users connecting to this service. This is useful for sharing files. "
-"You should also use it carefully as using it incorrectly can cause security "
-"problems."
-msgstr ""
-"Dies gibt einen Unix Benutzernamen an, der als Standard-Benutzer verwendet "
-"wird für alle Benutzer, die sich mit diesem Dienst verbinden. Die Option ist"
-" nützlich für Dateien, die von mehreren Benutzern verwendet werden sollen. "
-"Diese Option sollte vorsichtig verwendet werden, da eine unsachgemäße "
-"Handhabung Sicherheitsprobleme verursachen kann."
-
-#: modules/univention/admin/handlers/shares/share.py:358
-msgid "Force group"
-msgstr "Erzwungene Gruppe"
-
-#: modules/univention/admin/handlers/shares/share.py:359
-msgid ""
-"This specifies a UNIX group name that will be assigned as the default "
-"primary group for all users connecting to this service. This is useful for "
-"sharing files by ensuring that all access to files on the service will use "
-"the named group for their permissions checking. Thus, by assigning "
-"permissions for this group to the files and directories within this service "
-"the Samba administrator can restrict or allow sharing of these files."
-msgstr ""
-"Dies gibt den Namen einer Unix-Gruppe an, die als Standard-Primärgruppe für "
-"alle Benutzer verwendet wird, die sich mit diesem Dienst verbinden. Dies ist"
-" nützlich, für gemeinsamen Dateizugriff nützlich, da sichergestellt wird, "
-"dass jeder Zugriff auf Dateien in diesem Dienst diese Gruppe zum Prüfen der "
-"Zugriffsrechte benutzt. Also kann der Samba-Administrator durch Zuweisen von"
-" Rechten an den Dateien und Verzeichnissen dieses Dienstes für diese Gruppe,"
-" deren gemeinsame Nutzung einschränken, oder erlauben."
-
-#: modules/univention/admin/handlers/shares/share.py:364
-msgid "Hidden files"
-msgstr "Verstecke Dateien"
-
-#: modules/univention/admin/handlers/shares/share.py:365
-msgid ""
-"List of files or directories that are not visible but are accessible. "
-"Entries must be separated by \"/\" (e.g. "
-"/.*/DesktopFolderDB/TrashFor%m/resource.frk/)."
-msgstr ""
-"Liste von Dateien oder Verzeichnissen, die nicht sichtbar aber zugänglich "
-"sind. Einträe müssen mit \"/\" separiert werden (z.B. "
-"/.*/DesktopFolderDB/TrashFor%m/resource.frk/)."
-
-#: modules/univention/admin/handlers/shares/share.py:370
-msgid "NT ACL support"
-msgstr "NT ACL Support"
-
-#: modules/univention/admin/handlers/shares/share.py:371
-msgid ""
-"This boolean parameter controls whether Samba will attempt to map UNIX "
-"permissions into Windows NT access control lists."
-msgstr ""
-"Kontrolliert, ob Samba die UNIX-Dateirechte in Windows NT-Zugriffsrechte "
-"(access control lists) umsetzt."
-
-#: modules/univention/admin/handlers/shares/share.py:378
-msgid "Inherit ACLs"
-msgstr "Ererbte ACLs"
-
-#: modules/univention/admin/handlers/shares/share.py:379
-msgid ""
-"This parameter can be used to ensure that if default ACLs exist on parent "
-"directories, they are always honored when creating a subdirectory. The "
-"default behavior is to use the mode specified when creating the directory. "
-"Enabling this option sets the mode to 0777, thus guaranteeing that default "
-"directory ACLs are propagated."
-msgstr ""
-"Dieser Parameter kann benutzt werden, um sicherzustellen, dass wenn "
-"Standard-ACLs auf übergeordneten Ordern bestehen, diese immer berücksichtigt"
-" werden, wenn ein Unterverzeichnis erzeugt wird. Das Standardverhalten ist, "
-"die Rechte zu verwenden, die beim Erzeugen des Verzeichnisses angegeben "
-"wurden. Das Aktivieren dieser Option setzt die Rechte auf 0777, garantiert "
-"also, dass die Standard-ACLs des Verzeichnisses weitergegeben werden."
-
-#: modules/univention/admin/handlers/shares/share.py:386
-msgid "Postexec script"
-msgstr "Postexec-Skript"
-
-#: modules/univention/admin/handlers/shares/share.py:387
-msgid ""
-"This option specifies a command to be run whenever the service is "
-"disconnected. It takes the usual substitutions."
-msgstr ""
-"Das angegebene Skript wird nach jedem Verbindungsende zu dieser Freigabe "
-"ausgeführt. Die üblichen Platzhalter werden ersetzt."
-
-#: modules/univention/admin/handlers/shares/share.py:392
-msgid "Preexec script"
-msgstr "Preexec-Skript"
-
-#: modules/univention/admin/handlers/shares/share.py:393
-msgid ""
-"This option specifies a command to be run whenever the service is connected "
-"to. It takes the usual substitutions."
-msgstr ""
-"Das angegebene Skript wird bei jedem Verbindungsaufbau zu dieser Freigabe "
-"ausgeführt. Die üblichen Platzhalter werden ersetzt."
-
-#: modules/univention/admin/handlers/shares/share.py:398
-msgid "Restrict read access to these users/groups"
-msgstr "Leseberechtigung auf diese Benutzer/Gruppen beschränken"
-
-#: modules/univention/admin/handlers/shares/share.py:399
-msgid "List of users or groups that are given read-only access to the share."
-msgstr ""
-"Liste der Benutzer oder Gruppen, die nur Lesezugriff auf die Freigabe haben."
-
-#: modules/univention/admin/handlers/shares/share.py:405
-msgid "Restrict write access to these users/groups"
-msgstr "Schreibberechtigung auf diese Benutzer/Gruppen beschränken"
-
-#: modules/univention/admin/handlers/shares/share.py:406
-msgid ""
-"If (and only if) \"Allow Samba write access\" is deactivated only the users "
-"and groups listed here have write permission for this share. Groups can be "
-"assigned with the same syntax as \"Valid users or groups\". If the "
-"connecting user is in this list then they will be given write access, no "
-"matter what the read only option is set to."
-msgstr ""
-"Wenn (und nur wenn) \"Samba-Schreibzugriff zulassen\" deaktiviert ist, haben"
-" nur die hier aufgeführten Benutzer und Gruppen Schreibrechte für diese "
-"Freigabe. Gruppen können mit der gleichen Syntax wie bei \"Gültige Benutzer "
-"oder Gruppen\" zugewiesen werden. Wenn der Benutzer, der die Verbindung "
-"herstellt, in dieser Liste steht, erhält er Schreibzugriff, unabhängig "
-"davon, wie die Option \"Nur Lesen\" eingestellt ist."
-
-#: modules/univention/admin/handlers/shares/share.py:412
-msgid "VFS objects"
-msgstr "VFS-Objekte"
-
-#: modules/univention/admin/handlers/shares/share.py:413
-msgid "Specifies which VFS Objects to use."
-msgstr "Spezifiziert welche VFS-Objekte benutzt werden sollen"
-
-#: modules/univention/admin/handlers/shares/share.py:419
-msgid "Export share as MSDFS root"
-msgstr "Freigabe als MSDFS-Wurzel freigeben"
-
-#: modules/univention/admin/handlers/shares/share.py:420
 msgid ""
 "Please consult the \"Fileshare management\" chapter in the manual for more "
 "information"
@@ -997,149 +449,494 @@ msgstr ""
 "Bitte beachten Sie das Kapitel \"Freigaben-Verwaltung\" in der Dokumenation "
 "für mehr Informationen"
 
-#: modules/univention/admin/handlers/shares/share.py:427
-msgid "Create files/directories with the owner of the parent directory"
-msgstr ""
-"Neue Dateien und Verzeichnisse erhalten den Besitzer des übergeordneten "
-"Verzeichnisses"
+msgid "Postexec script"
+msgstr "Postexec-Skript"
 
-#: modules/univention/admin/handlers/shares/share.py:428
-msgid ""
-"Ownership for new files and directories is controlled by the ownership of "
-"the parent directory."
-msgstr ""
-"Neue Dateien und Verzeichnisse erhalten den Besitzer des übergeordneten "
-"Verzeichnisses."
+msgid "Preexec script"
+msgstr "Preexec-Skript"
 
-#: modules/univention/admin/handlers/shares/share.py:435
-msgid "Create files/directories with permissions of the parent directory"
-msgstr ""
-"Neue Dateien und Verzeichnisse erhalten die Zugriffsrechte des "
-"übergeordneten Verzeichnisses"
+msgid "Print server"
+msgstr "Druckserver"
 
-#: modules/univention/admin/handlers/shares/share.py:436
-msgid "New files and directories inherit the mode of the parent directory."
-msgstr ""
-"Neue Dateien und Verzeichnisse erhalten die Zugriffsrechte des "
-"übergeordneten Verzeichnisses."
+msgid "Printable name"
+msgstr "Anzeigename"
 
-#: modules/univention/admin/handlers/shares/share.py:443
-msgid "Option name in smb.conf and its value"
-msgstr "Optionsname aus smb.conf und ihr Wert"
+msgid "Printer"
+msgstr "Drucker"
 
-#: modules/univention/admin/handlers/shares/share.py:444
-msgid ""
-"Configure additional smb.conf settings for this share, which are added in "
-"the form key = value"
-msgstr ""
-"Konfigurieren von zusätzlichen smb.conf Einstellungen für diese Freigabe. "
-"Diese werden in der Form Schlüssel = Wert der Freigabendefinition "
-"hinzugefügt."
+msgid "Printer model"
+msgstr "Drucker-Modell"
 
-#: modules/univention/admin/handlers/shares/share.py:450
-msgid "Option name in exports file"
-msgstr "Optionsname aus exports Datei"
+msgid "Printer producer"
+msgstr "Drucker-Hersteller"
 
-#: modules/univention/admin/handlers/shares/share.py:451
-msgid ""
-"Configure additional settings for this share which are added to the "
-"/etc/exports file."
-msgstr ""
-"Konfigurieren von zusätzlichen Einstellungen für diese Freigabe, die der "
-"Datei /etc/exports hinzugefügt werden."
+msgid "Printer share"
+msgstr "Druckerfreigabe"
 
-#: modules/univention/admin/handlers/shares/share.py:457
-msgid "Append NTACLs for Samba file shares"
-msgstr "NTACLs für Samba-Dateifreigaben anfügen"
+msgid "Printer share group"
+msgstr "Druckerfreigabegruppe"
 
-#: modules/univention/admin/handlers/shares/share.py:458
-msgid "Additional NTACL elements for the base directory of Samba file shares."
-msgstr ""
-"Zusätzliche NTACL-Elemente für das Basisverzeichnis von Samba-"
-"Dateifreigaben."
+msgid "Printer share groups"
+msgstr "Druckerfreigabegruppen"
 
-#: modules/univention/admin/handlers/shares/share.py:467
-msgid "General directory share settings"
-msgstr "Grundeinstellungen - Verzeichnisfreigabe"
+msgid "Printer share: Printer"
+msgstr "Druckerfreigabe: Drucker"
 
-#: modules/univention/admin/handlers/shares/share.py:474
-#: modules/univention/admin/handlers/shares/share.py:475
-msgid "NFS"
-msgstr "NFS"
+msgid "Printer share: Printer group"
+msgstr "Druckerfreigabe: Druckergruppe"
 
-#: modules/univention/admin/handlers/shares/share.py:474
-msgid "General NFS settings"
-msgstr "NFS-Grundeinstellungen"
+msgid "Printer shares"
+msgstr "Druckerfreigaben"
 
-#: modules/univention/admin/handlers/shares/share.py:482
-msgid "NFS custom settings"
-msgstr "Erweiterte NFS-Einstellungen"
+msgid "Printers"
+msgstr "Drucker"
 
-#: modules/univention/admin/handlers/shares/share.py:486
-#: modules/univention/admin/handlers/shares/share.py:487
+msgid "Protocol and destination parts can not be parsed."
+msgstr "Protokoll- und Zielteile können nicht analysiert werden."
+
+msgid "Redirect root user access to a non-privileged uid."
+msgstr "Zugriff auf eine nicht privilegierte uid Kennung umlenken."
+
+msgid "Restrict read access to these users/groups"
+msgstr "Leseberechtigung auf diese Benutzer/Gruppen beschränken"
+
+msgid "Restrict write access to these users/groups"
+msgstr "Schreibberechtigung auf diese Benutzer/Gruppen beschränken"
+
 msgid "Samba"
 msgstr "Samba"
 
-#: modules/univention/admin/handlers/shares/share.py:486
-msgid "General Samba settings"
-msgstr "Samba-Grundeinstellungen"
-
-#: modules/univention/admin/handlers/shares/share.py:494
-msgid "Samba permissions"
-msgstr "Samba-Rechte"
-
-#: modules/univention/admin/handlers/shares/share.py:503
-msgid "Samba extended permissions"
-msgstr "Erweiterte Samba-Rechte"
-
-#: modules/univention/admin/handlers/shares/share.py:507
-msgid "Samba options"
-msgstr "Samba-Optionen"
-
-#: modules/univention/admin/handlers/shares/share.py:513
 msgid "Samba custom settings"
 msgstr "Erweiterte Samba-Einstellungen"
 
-#: modules/univention/admin/handlers/shares/share.py:675
-#, python-format
-msgid "It is not valid to set %s as a share."
-msgstr "Es ist nicht erlaubt, %s als Freigabe einzutragen"
+msgid "Samba extended permissions"
+msgstr "Erweiterte Samba-Rechte"
 
-#: modules/univention/admin/handlers/shares/share.py:695
-msgid "uses"
-msgstr "benutzt"
+msgid "Samba options"
+msgstr "Samba-Optionen"
 
-#: modules/univention/admin/handlers/shares/share.py:696
-msgid "user"
-msgstr "Benutzer"
+msgid "Samba permissions"
+msgstr "Samba-Rechte"
 
-#: modules/univention/admin/handlers/shares/share.py:698
-msgid "users"
-msgstr "Benutzer"
+msgid "Security mode"
+msgstr "Sicherheitsmodus"
 
-#: modules/univention/admin/handlers/shares/share.py:699
-msgid "use"
-msgstr "nutzt"
+msgid "Share directories"
+msgstr "Freigabe-Verzeichnisse"
 
-#: modules/univention/admin/handlers/shares/share.py:703
-#, python-format
-msgid " and %s more"
-msgstr "und %s mehr"
+msgid "Share directory"
+msgstr "Freigabe-Verzeichnis"
 
-#: modules/univention/admin/handlers/shares/share.py:714
+msgid ""
+"Share is browseable, i.e. it is listed in the Windows network environment"
+msgstr "Freigabe wird in der Windows-Netzwerkumgebung angezeigt"
+
+msgid "Share: Directory"
+msgstr "Freigabe: Verzeichnis"
+
+msgid "Show share in Windows network environment"
+msgstr "Freigabe in der Windows-Netzwerkumgebung anzeigen"
+
+msgid "Specifies which VFS Objects to use."
+msgstr "Spezifiziert welche VFS-Objekte benutzt werden sollen"
+
+msgid "Strict locking"
+msgstr "Strict Locking"
+
+msgid "Subtree checking"
+msgstr "Subtree-Überprüfung"
+
 #, python-format
 msgid "The %(plural)s %(user)s%(num)s %(use)s this share as home share!"
 msgstr ""
 "Die/Der %(plural)s %(user)s%(num)s %(use)s diese Freigabe als "
 "Heimatverzeichnisfreigabe"
 
-#: modules/univention/admin/handlers/shares/share.py:718
-#, python-format
-msgid "%(name)s (%(path)s on %(host)s)"
-msgstr "%(name)s (%(path)s auf %(host)s)"
+msgid "The computer that exports this share"
+msgstr "Der Rechner, auf dem die Freigabe eingerichtet wird."
 
-#: modules/univention/admin/handlers/shares/share.py:723
-#, python-format
-msgid "Need %(samba)s or %(nfs)s in options to create a share."
+msgid ""
+"The entries are to be separated by spaces. The special characters @, + and & "
+"can be used in connection with the group name for assigning certain "
+"permissions to the users of the stated group for accessing the Samba share:"
 msgstr ""
-"Benötige %(samba)s oder %(nfs)s in Optionen um eine Freigabe anzulegen."
+"Die Einträge sind durch Leerzeichen zu trennen. Die Sonderzeichen @, + und & "
+"können in Verbindung mit dem Gruppennamen verwendet werden, um den Benutzern "
+"der angegebenen Gruppe bestimmte Rechte für den Zugriff auf die Samba-"
+"Freigabe zuzuweisen:"
+
+msgid ""
+"The owner of the exported root directory. If none is given root will be owner."
+msgstr "Besitzer des Wurzelverzeichnisses der Freigabe. Vorgabe ist root."
+
+msgid ""
+"The primary group of the exported root directory, if none is given group 0 "
+"will be used."
+msgstr ""
+"Primäre Besitzergruppe für das Wurzelverzeichnis der Freigabe. Ohne Angabe "
+"wird 0 verwendet."
+
+msgid ""
+"The users or groups listed here cannot access the Samba share. The syntax is "
+"identical to the one for valid users. If a user or group is included in the "
+"list of valid users and unauthorized users, access is denied."
+msgstr ""
+"Die hier aufgeführten Benutzer oder Gruppen können nicht auf die Samba-"
+"Freigabe zugreifen. Die Syntax ist identisch mit derjenigen für gültige "
+"Benutzer. Wenn ein Benutzer oder eine Gruppe in der Liste der gültigen "
+"Benutzer und nicht autorisierten Benutzer enthalten ist, wird der Zugriff "
+"verweigert."
+
+msgid ""
+"The way clients capable of offline caching will cache the files in the share."
+msgstr ""
+"Bestimmt das Verfahren, mit dem Clients Dateiinhalte lokal zwischenspeichern."
+
+#, python-format
+msgid ""
+"This boolean option tells Samba whether to issue oplocks (opportunistic "
+"locks) to file open requests on this share. The oplock code can dramatically "
+"(approx. 30% or more) improve the speed of access to files on Samba servers. "
+"It allows the clients to aggressively cache files locally and you may want to "
+"disable this option for unreliable network environments (it is turned on by "
+"default in Windows Servers)."
+msgstr ""
+"Dieser Schalter sagt Samba, ob Oplocks (opportunistic locks) gegen Datei-"
+"Öffnungsanfragen für diese Freigabe ausgestellt werden sollen. Der Oplock-"
+"Code kann den Zugriff auf Dateien auf Samba-Servern dramatisch (etwa 30% oder "
+"mehr) beschleunigen. Dies erlaubt den Clients Dateien massiv lokal zwischen "
+"zu speichern und es ist ratsam diese Option in unzuverlässigen Netzen zu "
+"deaktivieren. (Sie ist auf Windows Servern standardmäßig aktiviert)"
+
+msgid ""
+"This boolean parameter controls whether Samba will attempt to map UNIX "
+"permissions into Windows NT access control lists."
+msgstr ""
+"Kontrolliert, ob Samba die UNIX-Dateirechte in Windows NT-Zugriffsrechte "
+"(access control lists) umsetzt."
+
+msgid ""
+"This controls whether or not locking will be performed by the server in "
+"response to lock requests from the client. Be careful about disabling "
+"locking, as lack of locking may result in data corruption."
+msgstr ""
+"Kontrolliert, ob der Server Datei-Locking betreiben soll, wenn Clients "
+"Locking-Requests senden. Deaktivieren von Datei-Locking wird nicht empfohlen, "
+"da es zu Datenverlusten führen kann. "
+
+msgid ""
+"This is the NetBIOS name. Among other places, it appears in the Windows "
+"Network Neighborhood."
+msgstr ""
+"Der NetBIOS-Name. Er erscheint unter anderem in der Windows-Netzwerkumgebung."
+
+msgid ""
+"This option specifies a command to be run whenever the service is connected "
+"to. It takes the usual substitutions."
+msgstr ""
+"Das angegebene Skript wird bei jedem Verbindungsaufbau zu dieser Freigabe "
+"ausgeführt. Die üblichen Platzhalter werden ersetzt."
+
+msgid ""
+"This option specifies a command to be run whenever the service is "
+"disconnected. It takes the usual substitutions."
+msgstr ""
+"Das angegebene Skript wird nach jedem Verbindungsende zu dieser Freigabe "
+"ausgeführt. Die üblichen Platzhalter werden ersetzt."
+
+msgid ""
+"This parameter can be used to ensure that if default ACLs exist on parent "
+"directories, they are always honored when creating a subdirectory. The "
+"default behavior is to use the mode specified when creating the directory. "
+"Enabling this option sets the mode to 0777, thus guaranteeing that default "
+"directory ACLs are propagated."
+msgstr ""
+"Dieser Parameter kann benutzt werden, um sicherzustellen, dass wenn Standard-"
+"ACLs auf übergeordneten Ordern bestehen, diese immer berücksichtigt werden, "
+"wenn ein Unterverzeichnis erzeugt wird. Das Standardverhalten ist, die Rechte "
+"zu verwenden, die beim Erzeugen des Verzeichnisses angegeben wurden. Das "
+"Aktivieren dieser Option setzt die Rechte auf 0777, garantiert also, dass die "
+"Standard-ACLs des Verzeichnisses weitergegeben werden."
+
+msgid ""
+"This parameter controls the behavior of Samba when given a request by a "
+"client to obtain a byte range lock on a region of an open file, and the "
+"request has a time limit associated with it. If this parameter is set and the "
+"lock range requested cannot be immediately satisfied, samba will internally "
+"queue the lock request, and periodically attempt to obtain the lock until the "
+"timeout period expires."
+msgstr ""
+"Bestimmt das Verhalten des Servers bei Locking-Anfragen auf Dateibereiche, "
+"die von anderen Locks blockiert werden. Ist dieser Parameter aktiviert und "
+"die Lock-Anfrage kann nicht sofort erfüllt werden, kommt die Anfrage in eine "
+"Warteschlage, und es wird regelmäßig versucht, das Lock zu bekommen, bis ein "
+"Timeout auftritt."
+
+msgid ""
+"This parameter controls what UNIX permission bits can be modified when an SMB "
+"client is manipulating the UNIX permission on a directory using the native "
+"Windows security dialog box. This parameter is applied as a mask (AND'ed "
+"with) to the changed permission bits, thus preventing any bits not in this "
+"mask from being modified. Essentially, zero bits in this mask may be treated "
+"as a set of bits the user is not allowed to change."
+msgstr ""
+"Die hier definierten Verzeichnisrechte werden bei Änderungen mit den durch "
+"Windows übermittelten Rechten durch Bit-weises UND abgeglichen. Es können von "
+"Windows-Clients daher Zugriffsrechte, die nicht in dieser Maske sind, nicht "
+"geändert werden. Im Prinzip können Nullbits in dieser Maske betrachtet werden "
+"als Bits, die der Benutzer nicht ändern darf."
+
+msgid ""
+"This parameter controls what UNIX permission bits can be modified when an SMB "
+"client is manipulating the UNIX permission on a directory using the native "
+"Windows security dialog box. This parameter is applied as a mask (OR'ed with) "
+"to the changed permission bits, thus forcing any bits in this mask that the "
+"user may have modified to be on. Essentially, one bits in this mask may be "
+"treated as a set of bits that, when modifying security on a directory, the "
+"user has always set to be 'on'."
+msgstr ""
+"Dieser Parameter kontrolliert, welche Unix-Rechte-Bits geändert werden "
+"dürfen, wenn ein SMB-Client die Unix-rechte eines Verzeichnisses mittels des "
+"Windows Sicherheits Dialogs anpasst. Dieser Parameter wird als Maske ( Oder-"
+"Maske ) auf die geänderten Rechte-Bits angewendet, schaltet also alle Bits in "
+"der Maske, die der Benutzer geändert haben könnte an. Im Prinzip bedeuten "
+"eingeschaltete Bits in dieser Maske, wenn die Sicherheit eines Verzeichnisses "
+"geändert wird, dass diese Bits immer 'an' bleiben."
+
+msgid ""
+"This parameter controls what UNIX permission bits can be modified when an SMB "
+"client is manipulating the UNIX permission on a file using the native Windows "
+"security dialog box. This parameter is applied as a mask (AND'ed with) to the "
+"changed permission bits, thus preventing any bits not in this mask from being "
+"modified. Essentially, zero bits in this mask may be treated as a set of bits "
+"the user is not allowed to change."
+msgstr ""
+"Die hier definierten Dateirechte werden bei Änderungen mit den durch Windows "
+"übermittelten Rechten durch Bit-weises UND abgeglichen. Es können von Windows-"
+"Clients daher Zugriffsrechte, die nicht in dieser Maske sind, nicht geändert "
+"werden. Im Prinzip können Nullbits in dieser Maske betrachtet werden als "
+"Bits, die der Benutzer nicht ändern darf."
+
+msgid ""
+"This parameter controls what UNIX permission bits can be modified when an SMB "
+"client is manipulating the UNIX permission on a file using the native Windows "
+"security dialog box. This parameter is applied as a mask (OR'ed with) to the "
+"changed permission bits, thus forcing any bits in this mask that the user may "
+"have modified to be on. Essentially, one bits in this mask may be treated as "
+"a set of bits that, when modifying security on a file, the user has always "
+"set to be 'on'."
+msgstr ""
+"Dieser Parameter kontrolliert, welche Unix-Rechte-Bits geändert werden "
+"dürfen, wenn ein SMB-Client die Unix-rechte einer Datei mittels des Windows "
+"Sicherheits Dialogs anpasst. Dieser Parameter wird als Maske ( Oder-Maske ) "
+"auf die geänderten Rechte-Bits angewendet, schaltet also alle Bits in der "
+"Maske, die der Benutzer geändert haben könnte an. Im Prinzip bedeuten "
+"eingeschaltete Bits in dieser Maske, wenn die Sicherheit einer Datei geändert "
+"wird, dass diese Bits immer 'an' bleiben."
+
+msgid ""
+"This parameter controls whether Samba supports level2 (read-only) oplocks on "
+"a share. Level2, or read-only oplocks allow SMB clients that have an oplock "
+"on a file to downgrade from a read-write oplock to a read-only oplock once a "
+"second client opens the file (instead of releasing all oplocks on a second "
+"open, as in traditional, exclusive oplocks). This allows all openers of the "
+"file that support level2 oplocks to cache the file for read-ahead only (ie. "
+"they may not cache writes or lock requests) and increases performance for "
+"many accesses of files that are not commonly written (such as "
+"application .EXE files). Once one of the clients which have a read-only "
+"oplock writes to the file all clients are notified (no  reply  is  needed or "
+"waited for) and told to break their oplocks to \"none\" and delete any read-"
+"ahead caches. It is recommended that this parameter be turned on to speed "
+"access to shared executables."
+msgstr ""
+"Erlaubt die Verwendung von Level 2 oplocks (read-only oplocks). Level 2, oder "
+"nur-lese Opplocks erlauben SMB-Clients die ein Oplock auf eine Datei haben "
+"dieses von einem schreib-lese Oplock in ein nur-lese Oplock zu verringern, "
+"wenn ein zweiter Client diese Datei öffnet (anstatt alle Oplocks bei einem "
+"zweiten Öffnen freizugeben, wie bei den traditionellen exclusiven Oplocks). "
+"Dies erlaubt allen Clients, die eine Datei öffnen und Level 2 Oplocks "
+"unterstützen, diese Datei lokal zwischenzuspeichern für read-ahead (also "
+"nicht für Schreib-, oder Lockingzugriffe) und verbessert die Performance bei "
+"vielen Zugriffen auf Dateien auf die normalerweise kein Schreibzugriff "
+"stattfindet (wie .EXE Dateien von Anwendungen). Wenn einer der Clients, die "
+"ein nur-lese Oplock haben, in die Datei schreibt, werden alle anderen "
+"benachrichtigt (es wird keine Antwort benötigt oder erwartet) und angewiesen "
+"ihr Oplock abzugeben und alle Lese-Zwischenspeicher zu löschen. Es ist ratsam "
+"diese Option zu Aktivieren um den Zugriff auf gemeinsame Programme zu "
+"beschleunigen."
+
+msgid ""
+"This parameter specifies a set of UNIX mode bit permissions that will always "
+"be set on a directory created by Samba. This is done by bitwise 'OR'ing these "
+"bits onto the mode bits of a directory that is being created or having its "
+"permissions changed. The modes in this parameter are bitwise 'OR'ed onto the "
+"directory mode after the mask set in the create mask parameter is applied."
+msgstr ""
+"Die hier definierten Verzeichnisrechte werden mit den übermittelten DOS-"
+"Rechten durch Bit-weises ODER abgeglichen, so dass Verzeichnisse immer "
+"mindestens diese Zugriffsrechte bekommen. Dies wird nach der "
+"'Verzeichnismodus' Maske ausgewertet."
+
+msgid ""
+"This parameter specifies a set of UNIX mode bit permissions that will always "
+"be set on a file created by Samba. This is done by bitwise 'OR'ing these bits "
+"onto the mode bits of a file that is being created or having its permissions "
+"changed. The modes in this parameter are bitwise 'OR'ed onto the file mode "
+"after the mask set in the create mask parameter is applied."
+msgstr ""
+"Die hier definierten Dateirechte werden mit den übermittelten DOS-Rechten "
+"durch Bit-weises ODER abgeglichen, so dass Dateien immer mindestens diese "
+"Zugriffsrechte bekommen. Dies wird nach der 'Dateimodus' Maske ausgewertet."
+
+msgid ""
+"This specifies a UNIX group name that will be assigned as the default primary "
+"group for all users connecting to this service. This is useful for sharing "
+"files by ensuring that all access to files on the service will use the named "
+"group for their permissions checking. Thus, by assigning permissions for this "
+"group to the files and directories within this service the Samba "
+"administrator can restrict or allow sharing of these files."
+msgstr ""
+"Dies gibt den Namen einer Unix-Gruppe an, die als Standard-Primärgruppe für "
+"alle Benutzer verwendet wird, die sich mit diesem Dienst verbinden. Dies ist "
+"nützlich, für gemeinsamen Dateizugriff nützlich, da sichergestellt wird, dass "
+"jeder Zugriff auf Dateien in diesem Dienst diese Gruppe zum Prüfen der "
+"Zugriffsrechte benutzt. Also kann der Samba-Administrator durch Zuweisen von "
+"Rechten an den Dateien und Verzeichnissen dieses Dienstes für diese Gruppe, "
+"deren gemeinsame Nutzung einschränken, oder erlauben."
+
+msgid ""
+"This specifies a UNIX user name that will be assigned as the default user for "
+"all users connecting to this service. This is useful for sharing files. You "
+"should also use it carefully as using it incorrectly can cause security "
+"problems."
+msgstr ""
+"Dies gibt einen Unix Benutzernamen an, der als Standard-Benutzer verwendet "
+"wird für alle Benutzer, die sich mit diesem Dienst verbinden. Die Option ist "
+"nützlich für Dateien, die von mehreren Benutzern verwendet werden sollen. "
+"Diese Option sollte vorsichtig verwendet werden, da eine unsachgemäße "
+"Handhabung Sicherheitsprobleme verursachen kann."
+
+msgid ""
+"This value controls the handling of file locking in the server. If strict "
+"locking is set to Auto (the default), the server performs file lock checks "
+"only on non-oplocked files. As most Windows redirectors perform file locking "
+"checks locally on oplocked files this is a good trade-off for improved "
+"performance. If set to yes, the server will check every read and write access "
+"for file locks, and deny access if locks exist. This can be slow on some "
+"systems. If strict locking is disabled, the server performs file lock checks "
+"only if the client explicitly asks for them."
+msgstr ""
+"Dieser Schalter bestimmt die Überprüfung von Datei-Locking bei "
+"Schreibzugriffen. Wenn Strict Locking auf 'Auto' (Standardwert) gesetzt ist, "
+"führt der Server Datei-Locking überprüfungen nur für Dateien durch, die "
+"keinen Oplock besitzen. Da die meisten Windows Redirectoren für Dateizugriff "
+"Locking-Überprüfungen lokal bei Dateien mit Oplock durchführen, ist 'Auto' "
+"ein guter Kompromiss zur Verbesserung der Performance. Ist Strict Locking "
+"aktiv, werden bei allen Zugriffen die existierenden Locks überprüft, und der "
+"Zugriff unterbunden, wenn Locks existieren. Dies kann auf einigen Systemen "
+"langsam sein. Wenn Strict Locking deaktiviert ist, findet die Überprüfung nur "
+"auf Anfrage des Clients statt."
+
+msgid ""
+"UNIX Access rights to the exported root directory. If the setgid option is "
+"set for a directory, files saved there inherit the directories owner group. "
+"If further directories are created, they also inherit the option. If the "
+"sticky bit option is enabled for a directory, files in this directory can "
+"only be deleted by the owner of the file or the root user."
+msgstr ""
+"UNIX Zugriffsrechte auf das exportierte Stammverzeichnis. Wenn die Option "
+"setgid für ein Verzeichnis gesetzt ist, erben die dort gespeicherten Dateien "
+"die Eigentümergruppe des Verzeichnisses. Wenn weitere Verzeichnisse angelegt "
+"werden, erben diese ebenfalls die Option. Wenn die Option sticky bit für ein "
+"Verzeichnis aktiviert ist, können Dateien in diesem Verzeichnis nur vom "
+"Eigentümer der Datei oder dem Root-Benutzer gelöscht werden."
+
+msgid "Use synchronous or asynchronous mode for the NFS share."
+msgstr "Verwende synchronen oder asynchronen Modus für die NFS-Freigabe."
+
+msgid ""
+"Users who have write access to a file or directory are able to change the "
+"permissions "
+msgstr ""
+"Benutzer, die Schreibrechte an Dateien und/oder Verzeichnissen haben, dürfen "
+"die Zugriffsrechte verändern"
+
+msgid "Users with write access may modify permissions"
+msgstr "Benutzer mit Schreibrechten dürfen die Berechtigungen verändern"
+
+msgid "VFS objects"
+msgstr "VFS-Objekte"
+
+msgid "Valid users or groups"
+msgstr "Gültige Benutzer oder Gruppen"
+
+msgid ""
+"When a directory is created, the necessary permissions are calculated  "
+"according to the mapping from DOS modes to UNIX permissions, and the "
+"resulting UNIX mode is then bit-wise 'AND'ed with this parameter. This "
+"parameter may be thought of as a bit-wise MASK for the UNIX modes of a "
+"directory. Any bit not set here will be removed from the modes set on a "
+"directory when it is created."
+msgstr ""
+"Wird ein Verzeichnis erstellt, erfolgt die Vergabe von Unix-Dateirechten "
+"anhand der gegebenen DOS-Dateirechte und anschließendem Bit-weisem UND mit "
+"den hier angegebenen Rechten. Dieser Parameter kann als Bitmaske für die Unix-"
+"Rechte eines Verzeichnisses betrachtet werden. Ein Bit, das hier nicht "
+"gesetzt ist, wird aus den Rechten entfernt, wenn das Verzeichnis angelegt "
+"wird."
+
+msgid ""
+"When a file is created, the necessary permissions are calculated according to "
+"the mapping from DOS modes to UNIX permissions, and the resulting UNIX mode "
+"is then bit-wise 'AND'ed with this parameter. This parameter may be thought "
+"of as a bit-wise MASK for the UNIX modes of a file. Any bit not set here will "
+"be removed from the modes set on a file when it is created."
+msgstr ""
+"Wird eine Datei erstellt, erfolgt die Vergabe von Unix-Dateirechten anhand "
+"der gegebenen DOS-Dateirechte und anschließendem Bit-weisem UND mit den hier "
+"angegebenen Rechten. Dieser Parameter kann als Bitmaske für die Unix-Rechte "
+"einer Datei betrachtet werden. Ein Bit, das hier nicht gesetzt ist, wird aus "
+"den Rechten entfernt, wenn die Datei angelegt wird."
+
+msgid ""
+"When only a subtree of a mounted filesystem is exported this option ensures "
+"that an accessed file really is in that subtree. (May cause complications "
+"with renamed files.)"
+msgstr ""
+"Wird nur ein Unterverzeichnis eines eingebundenen Dateisystems exportiert, so "
+"stellt diese Option sicher, dass eine Datei auf die zugegriffen wird wirklich "
+"innerhalb dieses Unterverzeichnisses liegt. (Kann Probleme mit umbenannten "
+"Dateien verursachen.)"
+
+msgid "Windows name"
+msgstr "Windows-Name"
+
+msgid "disable"
+msgstr "deaktivieren"
+
+msgid "documents"
+msgstr "Dokumente"
+
+msgid "https://docs.software-univention.de/manual-5.2.html#print::shares"
+msgstr "https://docs.software-univention.de/handbuch-5.2.html#print::shares"
+
+msgid "https://docs.software-univention.de/manual-5.3.html#print::shares"
+msgstr "https://docs.software-univention.de/handbuch-5.3.html#print::shares"
+
+msgid "manual"
+msgstr "manuell"
+
+msgid "programs"
+msgstr "Programme"
+
+msgid "use"
+msgstr "nutzt"
+
+msgid "user"
+msgstr "Benutzer"
+
+msgid "users"
+msgstr "Benutzer"
+
+msgid "uses"
+msgstr "benutzt"
