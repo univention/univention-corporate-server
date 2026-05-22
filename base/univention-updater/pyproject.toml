@@ -36,6 +36,7 @@ dependencies = [
     "univention-config-registry",
     "univention-directory-manager-modules",
     "univention-lib",
+    "sqv",
 ]
 authors = [
     { name = "Univention GmbH", email = "packages@univention.de" },
