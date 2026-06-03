@@ -33,7 +33,7 @@ from univention.config_registry import handler_set
 from univention.dn import DN
 from univention.lib.i18n import Translation
 from univention.management.console.config import ucr
-from univention.management.console.error import Forbidden
+from univention.management.console.error import AuthorizationServiceUnavailable, Forbidden
 from univention.management.console.ldap import get_admin_connection as get_ldap_admin_connection, get_user_connection
 from univention.management.console.log import MODULE
 from univention.management.console.message import Request as UMCRequest
@@ -213,6 +213,8 @@ class Instance(Base, ProgressMixin, metaclass=UDMModuleMeta):
             raise LDAP_AuthenticationFailed()
         if isinstance(exc, udm_errors.permissionDenied) or isinstance(exc, UDM_Error) and isinstance(exc.exc, udm_errors.permissionDenied):
             raise Forbidden(str(exc))
+        if isinstance(exc, udm_errors.authorizationUnavailable) or isinstance(exc, UDM_Error) and isinstance(exc.exc, udm_errors.authorizationUnavailable):
+            raise AuthorizationServiceUnavailable(str(exc))
         if isinstance(exc, udm_errors.base | LDAPError):
             MODULE.error('Error:', exc_info=(etype, exc, etraceback))
 

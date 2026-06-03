@@ -1,3 +1,9 @@
+univention-authorization (1.6.1) unstable; urgency=medium
+
+  * Bug #60218: introduce Cerbos-based delegated administration
+
+ -- Florian Best <best@univention.de>  Wed, 09 Dec 2026 12:55:46 +0100
+
 univention-authorization (1.6.0) unstable; urgency=medium
 
   [ Ivan Barbecho Delgado ]

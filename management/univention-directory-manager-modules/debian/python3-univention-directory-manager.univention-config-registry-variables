@@ -212,3 +212,17 @@ Description[en]=Log output target for the license cache update script.
 Type=str
 Default=/var/log/univention/directory-manager-cmd.log
 Categories=management-udm
+
+[directory/manager/delegative-administration/cerbos/url]
+Description[de]=URL des Cerbos-Servers, bei dem UDM die delegierte Administration prüft.
+Description[en]=URL of the Cerbos server that UDM asks to check delegated administration.
+Type=url_http
+Default=http://localhost:3592
+Categories=management-udm
+
+[directory/manager/delegative-administration/guardian]
+Description[de]=Legt fest, ob UDM für die delegierte Administration den Cerbos-basierten Guardian anstelle des Local Guardian verwendet.
+Description[en]=Specifies whether UDM uses the Cerbos-based Guardian instead of the Local Guardian for delegated administration.
+Type=bool
+Default=false
+Categories=management-udm

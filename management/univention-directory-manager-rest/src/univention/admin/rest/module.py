@@ -73,8 +73,8 @@ from univention.dn import DN
 from univention.lib.i18n import Translation
 from univention.management.console.config import ucr
 from univention.management.console.error import (
-    LDAP_ConnectionFailed, LDAP_ServerDown, ServerError, ServiceNotImplemented, TooManyRequests, UMC_Error,
-    UnprocessableEntity,
+    AuthorizationServiceUnavailable, LDAP_ConnectionFailed, LDAP_ServerDown, ServerError, ServiceNotImplemented,
+    TooManyRequests, UMC_Error, UnprocessableEntity,
 )
 from univention.management.console.modules.udm.tools import LicenseError, check_license, dump_license
 from univention.management.console.modules.udm.udm_ldap import (
@@ -430,6 +430,9 @@ class ResourceBase(SanitizerBase, HAL, HTML):
             exc = LDAP_ServerDown()
         if isinstance(exc, ldap.CONNECT_ERROR):
             exc = LDAP_ConnectionFailed(exc)
+        if isinstance(exc, udm_errors.authorizationUnavailable) or (isinstance(exc, UDM_Error) and isinstance(exc.exc, udm_errors.authorizationUnavailable)):
+            exc = AuthorizationServiceUnavailable(str(exc))
+
         message = str(exc)
         title = ''
         error = {}
@@ -610,6 +613,8 @@ class Resource(ResourceBase, RequestHandler):
             self.raise_sanitization_error('dn', str(exc))
         except udm_errors.permissionDenied as exc:
             raise HTTPError(403, str(exc))
+        except udm_errors.authorizationUnavailable as exc:
+            raise HTTPError(503, str(exc))
         except udm_errors.ldapError as exc:
             if isinstance(exc.original_exception, ldap.TYPE_OR_VALUE_EXISTS | ldap.NO_SUCH_ATTRIBUTE):
                 raise ServerError(_('The object was modified by another request at the same time. Please retry the request.'))

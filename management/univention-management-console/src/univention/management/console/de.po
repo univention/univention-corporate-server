@@ -639,3 +639,24 @@ msgstr "Wert muss aus %(choices)r stammen"
 #, python-format
 msgid "%s can only be used as UPLOAD"
 msgstr "%s kann nur als UPLOAD genutzt werden"
+
+msgid "Cannot connect to the authorization service (Cerbos)."
+msgstr "Konnte keine Verbindung zum Autorisierungsdienst (Cerbos) herstellen."
+
+msgid "Check if enough hard disk space and free RAM is available on the Cerbos server or free some resources."
+msgstr "Überprüfen Sie, ob auf dem Cerbos-Server genügend Festplattenspeicher und freier Arbeitsspeicher (RAM) verfügbar sind, oder geben Sie Ressourcen frei."
+
+msgid "Check the configuration of the authorization service."
+msgstr "Überprüfen Sie die Konfiguration des Autorisierungsdienstes."
+
+msgid "If the problem persists, additional hints about the cause can be found in the log files of the authorization service."
+msgstr "Falls das Problem weiterhin besteht, finden Sie möglicherweise weitere Hinweise zur Ursache in den Protokolldateien des Autorisierungsdienstes."
+
+msgid "Make sure the Cerbos server is running and reachable."
+msgstr "Stellen Sie sicher, dass der Cerbos-Server läuft und erreichbar ist."
+
+msgid "Restart the Cerbos service via \"systemctl restart univention-guardian-server\"."
+msgstr "Starten Sie den Cerbos-Dienst mit \"systemctl restart univention-guardian-server\" neu."
+
+msgid "The requested operation cannot be performed because the permissions could not be verified."
+msgstr "Die angeforderte Operation kann nicht durchgeführt werden, da die Berechtigungen nicht überprüft werden konnten."

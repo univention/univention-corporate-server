@@ -1,3 +1,9 @@
+univention-directory-manager-modules (17.8.4) unstable; urgency=medium
+
+  * Bug #60218: introduce Cerbos-based delegated administration
+
+ -- Florian Best <best@univention.de>  Wed, 09 Dec 2026 12:55:55 +0100
+
 univention-directory-manager-modules (17.8.3) unstable; urgency=medium
 
   * Bug #60222: only decode JPEG, PNG and WebP images in the jpegPhoto

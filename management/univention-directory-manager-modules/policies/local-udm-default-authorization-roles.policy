@@ -160,8 +160,8 @@ access by role="udm:default-roles:organizational-unit-admin"
     grant actions="search,read,create,modify,rename,remove,move"
     grant properties="firstname,lastname,username" permission="write"
     grant properties="password,serviceSpecificPassword" permission="writeonly"
-    grant properties="guardianRoles" permission="none"
-    grant properties="guardianInheritedRoles" permission="none"
+    grant properties="guardianRoles" permission="readonly"
+    grant properties="guardianInheritedRoles" permission="readonly"
     grant properties="*" permission="write"
 
   # group permissions in OU
@@ -170,16 +170,8 @@ access by role="udm:default-roles:organizational-unit-admin"
 
     grant actions="search,read,create,modify,rename,remove,move"
     grant properties="name" permission="write"
-    grant properties="guardianMemberRoles" permission="none"
+    grant properties="guardianMemberRoles" permission="readonly"
     grant properties="*" permission="write"
-
-  # example to allow only write to certain property values (must remove the above rule=none):
-  # to objecttype="groups/group" position.subtree="context=udm:contexts:position"
-  #   grant properties="guardianMemberRoles" permission="write"
-  # to objecttype="groups/group" position.subtree="context=udm:contexts:position"
-  #   grant properties="guardianMemberRoles" values.not-equals=["udm:default-roles:domain-user"] permission="none"
-  # to objecttype="groups/group" position.subtree="context=udm:contexts:position"
-  #   grant properties="guardianMemberRoles" values.equals=["udm:default-roles:domain-administrator"] permission="none"
 
 access by role="udm:default-roles:helpdesk-operator"
   description="Helpdesk Operators are only allowed to set passwords of users underneath of a certain OU specified in the context udm:contexts:position"

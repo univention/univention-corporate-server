@@ -65,6 +65,10 @@ class permissionDenied(base):
     message = _('Permission denied.')
 
 
+class authorizationUnavailable(base):
+    message = _('Authorization Service unavailable.')
+
+
 class ldapError(base):
     message = _('LDAP Error')
 

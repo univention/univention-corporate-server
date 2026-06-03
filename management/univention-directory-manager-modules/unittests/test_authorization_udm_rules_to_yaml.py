@@ -27,6 +27,7 @@ _MOCKED_MODULES = [
     'univention.admin.handlers',
     'univention.dn',
     'univention.lib.i18n',
+    'univention.admin.authorization.authorization_client',
 ]
 
 

@@ -32,7 +32,7 @@ class UMC_Error(HTTPError):
         super().__init__(self.status, message, reason=reason)
 
     def __str__(self):
-        return self.msg
+        return self.msg or ''
 
     def __repr__(self):
         return HTTPError.__str__(self)
@@ -144,6 +144,28 @@ class LDAP_ConnectionFailed(LDAP_ServerDown):
         yield ' * ' + _('Restart the LDAP service on the Primary Directory Node either via "service slapd restart" on command line or with the UMC module "System services"')
         if self._updates_available:
             yield ' * ' + _('Install the latest software updates')
+
+
+class AuthorizationServiceUnavailable(UMC_Error):
+
+    def __init__(self, exc):
+        self.exc = exc
+        message = '\n'.join(self._error_msg())
+        super().__init__(message, status=503, reason='Authorization Service Unavailable')
+
+    def _error_msg(self):
+        yield _('Cannot connect to the authorization service (Cerbos).')
+        yield _('Error message: %s') % (self.exc,)
+        yield ''
+        yield _('The requested operation cannot be performed because the permissions could not be verified.')
+        yield ''
+        yield _('The following steps can help to solve this problem:')
+        yield ' * ' + _('Make sure the Cerbos server is running and reachable.')
+        yield ' * ' + _('Check the configuration of the authorization service.')
+        yield ' * ' + _('Check if enough hard disk space and free RAM is available on the Cerbos server or free some resources.')
+        yield ' * ' + _('Restart the Cerbos service via "systemctl restart univention-guardian-server".')
+        yield ''
+        yield _('If the problem persists, additional hints about the cause can be found in the log files of the authorization service.')
 
 
 class OpenIDProvideUnavailable(ServiceUnavailable):
