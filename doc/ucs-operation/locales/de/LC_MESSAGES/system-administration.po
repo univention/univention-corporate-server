@@ -79,6 +79,9 @@ msgstr "$ systemctl restart ssh"
 msgid "$ systemctl show --property=MainPID dovecot.service"
 msgstr "$ systemctl show --property=MainPID dovecot.service"
 
+msgid "$ systemctl start univention-firewall-flush.service"
+msgstr "$ systemctl start univention-firewall-flush.service"
+
 msgid "$ ucr commit /etc/postfix/main.cf"
 msgstr "$ ucr commit /etc/postfix/main.cf"
 
