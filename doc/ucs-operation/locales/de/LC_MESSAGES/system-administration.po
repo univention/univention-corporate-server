@@ -46,6 +46,9 @@ msgstr "$ systemctl restart squid"
 msgid "$ systemctl restart ssh"
 msgstr "$ systemctl restart ssh"
 
+msgid "$ systemctl start univention-firewall-flush.service"
+msgstr "$ systemctl start univention-firewall-flush.service"
+
 msgid "$ ucr search --brief mail/postfix/smtpd/restrictions/recipient"
 msgstr "$ ucr search --brief mail/postfix/smtpd/restrictions/recipient"
 
