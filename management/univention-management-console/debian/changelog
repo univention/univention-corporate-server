@@ -4,6 +4,9 @@ univention-management-console (14.8.2) unstable; urgency=medium
     re-running the join script 92univention-management-console-web-server;
     write them atomically and remove stale ones only after a successful
     download, so that UMC does not fail to start with FileNotFoundError
+  * Bug #58755: fix OIDC backchannel logout failing with HTTP 500 and a
+    KeyError when the session was removed in the meantime by another UMC
+    process (backport from UCS 5.3)
 
  -- Enock kipsang <enock.kipsang@univention.de>  Fri, 04 Dec 2026 11:55:08 +0000
 

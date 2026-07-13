@@ -5,7 +5,7 @@ scope: ucs_5.2-0-errata5.2-8
 src: univention-management-console
 fix: 14.8.2
 desc: |
- This update addresses the following issue:
+ This update addresses the following issues:
  * When the join script `92univention-management-console-web-server` was run
    again, for example after changing the FQDN of Keycloak, it removed the
    SAML identity provider metadata and the OpenID Connect keys before
@@ -13,4 +13,8 @@ desc: |
    example after a previous run of the join script shortly before, failed with
    a `FileNotFoundError`. The files are now replaced in one step and stale
    ones are only removed after a successful download.
-bug: [60217]
+ * OpenID Connect backchannel logout requests could fail with an HTTP 500
+   error and a `KeyError` when the UMC session had been removed in the
+   meantime by another UMC process, for example when the same user logged out
+   of several sessions at once.
+bug: [60217, 58755]
