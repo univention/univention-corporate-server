@@ -5,9 +5,11 @@ scope: ucs_5.2-0-errata5.2-8
 src: univention-management-console
 fix: 14.8.2
 desc: |
- This update addresses the following issue:
+ This update addresses the following issues:
  * Re-running the join script `92univention-management-console-web-server`,
    for example after changing the FQDN of Keycloak, no longer lets UMC fail
    with a `FileNotFoundError` while the SAML and OpenID Connect metadata are
    being downloaded again.
-bug: [60217]
+ * OpenID Connect backchannel logout no longer fails with an HTTP 500 error
+   when the UMC session has already been removed.
+bug: [60217, 58755]
