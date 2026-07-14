@@ -7,7 +7,7 @@
 
 import os
 import subprocess
-from datetime import datetime
+from datetime import UTC, datetime
 
 
 ACL_TEMPLATE = '''
@@ -42,7 +42,7 @@ def handler(configRegistry, changes):
     acl_was_enabled = configRegistry.is_true(value=old_profiledata_enabled or '') and bool(old_ldap_attributes)
 
     # increment version with each change
-    version_by_date = datetime.utcnow().strftime('%Y%m%d%H%M%S')
+    version_by_date = datetime.now(UTC).strftime('%Y%m%d%H%M%S')
 
     if profiledata_enabled and params['ldap_attributes']:
         # remove whitespace (split at ',', map str.strip to list, join list with ','
