@@ -79,6 +79,7 @@ sleep 20
 
 def activate_autorization_in_umc_and_udm_rest(api_access_dn):
     handler_set([
+        'guardian/cerbos/audit-logging/enabled=true',
         'directory/manager/delegative-administration/guardian=true',
         'directory/manager/web/delegative-administration/enabled=true',
         'directory/manager/rest/delegative-administration/enabled=true',
