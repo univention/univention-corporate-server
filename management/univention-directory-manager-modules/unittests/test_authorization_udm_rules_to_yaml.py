@@ -35,7 +35,7 @@ def load_config():
     # globals and parent attributes even after sys.modules has been restored.
     for name in _MOCKED_MODULES:
         sys.modules[name] = MagicMock()
-    from univention.admin.authorization.config import UDMAuthorizationConfig
+    from univention.admin.authorization.local_config import UDMAuthorizationConfig
     return UDMAuthorizationConfig
 
 
