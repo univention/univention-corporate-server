@@ -1,6 +1,9 @@
+#!/usr/bin/dh-exec
 18python-univention-directory-manager.inst	usr/lib/univention-install/
 etc/bash_completion.d/univention-directory-manager	etc/bash_completion.d/
 listener/*.py	usr/lib/univention-directory-listener/system/
+policies/local-udm-default-authorization-roles.policy => usr/share/univention-directory-manager-modules/udm-default-authorization-roles.policy
+policies/udm-default-authorization-roles.policy usr/share/univention-directory-manager-modules/policies/
 scripts/change_srv_priority.py	usr/share/univention-directory-manager-tools/
 scripts/check_group_recursion	usr/share/univention-directory-manager-tools/
 scripts/convert-user-base64-photos	usr/share/univention-directory-manager-tools/
@@ -21,10 +24,10 @@ scripts/remove_sambalmpassword	usr/share/univention-directory-manager-tools/
 scripts/remove_sambantpassword	usr/share/univention-directory-manager-tools/
 scripts/remove_sambapwdmustchange	usr/share/univention-directory-manager-tools/
 scripts/univention-blocklist-clean-expired-entries	usr/share/univention-directory-manager-tools/
-scripts/univention-configure-udm-authorization	usr/share/univention-directory-manager-tools/
+scripts/univention-configure-udm-authorization usr/share/univention-directory-manager-tools/
 scripts/univention-delayed-account-activation	usr/share/univention-directory-manager-tools/
+scripts/univention-udm-authorization-policies	usr/share/univention-directory-manager-tools/
 scripts/univention-update-license-cache	usr/share/univention-directory-manager-tools/
-udm-default-authorization-roles.policy usr/share/univention-directory-manager-modules/
 univention-cli-client	usr/share/univention-directory-manager-tools/
 univention-cli-server	usr/share/univention-directory-manager-tools/
 univention-dnsedit	usr/share/univention-directory-manager-tools/

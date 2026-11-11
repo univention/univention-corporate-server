@@ -348,7 +348,6 @@ class access:
         self.allow_modify = True
 
         from univention.admin.authorization import Authorization
-
         self.authz = Authorization()
 
     @property
