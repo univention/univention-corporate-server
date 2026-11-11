@@ -2334,14 +2334,14 @@ class simpleComputer(simpleLdap):
     def add_univention_object_identifier(self, ml):
         if configRegistry.is_true('directory/manager/object-identifier/autogeneration'):
             uoid = str(uuid.uuid4())
-            # TODO: maybe without lock, we have the slapo-unique
             try:
                 univention.admin.allocators.acquireUnique(self.lo, univention.admin.uldap.position(configRegistry['ldap/base']), 'univentionObjectIdentifier', uoid, 'univentionObjectIdentifier', scope='base')
                 # "False" ==> do not update univentionLastUsedValue in LDAP if a specific value has been specified
                 self.alloc.append(('univentionObjectIdentifier', uoid, False))
-                ml.append(('univentionObjectIdentifier', [uoid.encode()]))
             except univention.admin.uexceptions.permissionDenied:
                 self.log.info('acquireUnique univentionObjectIdentifier got permissionDenied, continuing without lock, relying on slapo-unique')
+            # ignore failed permissions - a collision is nearly impossible and we have slapo-unique
+            ml.append(('univentionObjectIdentifier', [uoid.encode()]))
         return ml
 
     def getMachineSid(self, lo: univention.admin.uldap.access, position: univention.admin.uldap.position, uidNum: str, rid: str | None = None) -> str:

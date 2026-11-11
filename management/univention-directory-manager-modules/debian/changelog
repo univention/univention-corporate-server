@@ -1,8 +1,13 @@
-univention-directory-manager-modules (17.8.0) UNRELEASED; urgency=medium
+univention-directory-manager-modules (17.8.0) unstable; urgency=medium
 
+  [ Ivan Barbecho Delgado ]
   * Bug #60226: UCS 5.2-8 version bump
 
- -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:53 +0100
+  [ Florian Best ]
+  * Bug #60153: ignore failed lock permissions to add
+    univentionObjectIdentifier
+
+ -- Florian Best <best@univention.de>  Thu, 03 Dec 2026 12:28:02 +0100
 
 univention-directory-manager-modules (17.7.7) unstable; urgency=medium
 
