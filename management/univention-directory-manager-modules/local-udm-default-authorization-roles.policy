@@ -1,11 +1,15 @@
 # SPDX-FileCopyrightText: 2025-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
+# WARNING: this is the configuration file for the local guardian!
+# Local Guardian is deprecated:
+# -> migrate to cerbos based guardian.
+
 # Default configuration file for granting access to roles in UDM.
 # Realized with a DSL (domain specific language) using extended BNF grammar and a LALR (Look-Ahead Left <- Right) parser.
 # Comments (#) are everywhere allowed.
 # This rule file must be converted into Guardian rules
-# via the script "/usr/share/univention-directory-manager-tools/univention-configure-udm-authorization".
+# via the script "/usr/share/univention-directory-manager-tools/univention-configure-local-udm-authorization".
 #
 # access by <who> [to <what> [grant <access>]+ ]+
 #     Access by one or more roles (specified by <who>)
