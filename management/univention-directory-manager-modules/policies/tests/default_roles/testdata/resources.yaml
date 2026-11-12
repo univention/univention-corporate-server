@@ -1,0 +1,960 @@
+# yaml-language-server: $schema=https://api.cerbos.dev/latest/cerbos/policy/v1/TestFixture/Resources.schema.json
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+resources:
+  ldap_base:
+    kind: udm:module:container/dc
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: container/dc
+      position: dc=ucs,dc=test
+      properties:
+        name: ucs
+      options: {}
+  ou_bremen:
+    kind: udm:module:container/ou
+    id: ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=bremen,dc=ucs,dc=test
+      objectType: container/ou
+      position: dc=ucs,dc=test
+      properties:
+        name: bremen
+      options: {}
+  cn_users_base:
+    kind: udm:module:container/cn
+    id: cn=users,dc=ucs,dc=test
+    attr:
+      dn: cn=users,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: users
+      options: {}
+  user_bremen:
+    kind: udm:module:users/user
+    id: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: alice
+        uidNumber: 2001
+      options: {}
+  user_base:
+    kind: udm:module:users/user
+    id: uid=dave,cn=users,dc=ucs,dc=test
+    attr:
+      dn: uid=dave,cn=users,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,dc=ucs,dc=test
+      properties:
+        username: dave
+        uidNumber: 2002
+      options: {}
+  user_uid_number_zero:
+    kind: udm:module:users/user
+    id: uid=root,cn=users,dc=ucs,dc=test
+    attr:
+      dn: uid=root,cn=users,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,dc=ucs,dc=test
+      properties:
+        username: root
+        uidNumber: 0
+      options: {}
+  group_domain_admins:
+    kind: udm:module:groups/group
+    id: cn=Domain Admins,cn=groups,dc=ucs,dc=test
+    attr:
+      dn: cn=Domain Admins,cn=groups,dc=ucs,dc=test
+      objectType: groups/group
+      position: cn=groups,dc=ucs,dc=test
+      properties:
+        name: Domain Admins
+      options: {}
+  group_bremen:
+    kind: udm:module:groups/group
+    id: cn=staff,cn=groups,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=staff,cn=groups,ou=bremen,dc=ucs,dc=test
+      objectType: groups/group
+      position: cn=groups,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: staff
+      options: {}
+  windows_computer_bremen:
+    kind: udm:module:computers/windows
+    id: cn=pc1,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=pc1,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: computers/windows
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: pc1
+      options: {}
+  dns_host_record:
+    kind: udm:module:dns/host_record
+    id: relativeDomainName=client1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+    attr:
+      dn: relativeDomainName=client1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+      objectType: dns/host_record
+      position: zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+      properties:
+        name: client1
+      options: {}
+  policy_desktop:
+    kind: udm:module:policies/desktop
+    id: cn=default,cn=desktop,cn=policies,dc=ucs,dc=test
+    attr:
+      dn: cn=default,cn=desktop,cn=policies,dc=ucs,dc=test
+      objectType: policies/desktop
+      position: cn=desktop,cn=policies,dc=ucs,dc=test
+      properties:
+        name: default
+      options: {}
+  mail_domain:
+    kind: udm:module:mail/domain
+    id: cn=example.org,cn=domain,cn=mail,dc=ucs,dc=test
+    attr:
+      dn: cn=example.org,cn=domain,cn=mail,dc=ucs,dc=test
+      objectType: mail/domain
+      position: cn=domain,cn=mail,dc=ucs,dc=test
+      properties:
+        name: example.org
+      options: {}
+  extended_attribute:
+    kind: udm:module:settings/extended_attribute
+    id: cn=myattr,cn=custom attributes,cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=myattr,cn=custom attributes,cn=univention,dc=ucs,dc=test
+      objectType: settings/extended_attribute
+      position: cn=custom attributes,cn=univention,dc=ucs,dc=test
+      properties:
+        name: myattr
+      options: {}
+  search_users_from_ldap_base:
+    kind: udm:module:users/user
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: users/user
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  search_groups_from_ldap_base:
+    kind: udm:module:groups/group
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: groups/group
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  cn_users_bremen:
+    kind: udm:module:container/cn
+    id: cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: container/cn
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: users
+      options: {}
+  user_alice:
+    kind: udm:module:users/user
+    id: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: alice
+      options: {}
+  user_alice_other_spelling:
+    kind: udm:module:users/user
+    id: UID=alice, CN=users, OU=bremen, DC=ucs, DC=test
+    attr:
+      dn: UID=alice, CN=users, OU=bremen, DC=ucs, DC=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: alice
+      options: {}
+  user_bob:
+    kind: udm:module:users/user
+    id: uid=bob,cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=bob,cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: bob
+      options: {}
+  user_alice_lookalike:
+    kind: udm:module:users/user
+    id: uid=alice,cn=users,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: uid=alice,cn=users,ou=berlin,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=berlin,dc=ucs,dc=test
+      properties:
+        username: alice
+      options: {}
+  search_users_from_own_dn:
+    kind: udm:module:users/user
+    id: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties: {}
+      options: {}
+      roles: []
+      policies: null
+      uuid: null
+      search:
+        base: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+        scope: sub
+  search_users_from_ou_bremen:
+    kind: udm:module:users/user
+    id: ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: dc=ucs,dc=test
+      properties: {}
+      options: {}
+      roles: []
+      policies: null
+      uuid: null
+      search:
+        base: ou=bremen,dc=ucs,dc=test
+        scope: sub
+  search_users_from_ou_berlin:
+    kind: udm:module:users/user
+    id: ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: ou=berlin,dc=ucs,dc=test
+      objectType: users/user
+      position: dc=ucs,dc=test
+      properties: {}
+      options: {}
+      roles: []
+      policies: null
+      uuid: null
+      search:
+        base: ou=berlin,dc=ucs,dc=test
+        scope: sub
+  search_users_from_cn_users_base:
+    kind: udm:module:users/user
+    id: cn=users,dc=ucs,dc=test
+    attr:
+      dn: cn=users,dc=ucs,dc=test
+      objectType: users/user
+      position: dc=ucs,dc=test
+      properties: {}
+      options: {}
+      roles: []
+      policies: null
+      uuid: null
+      search:
+        base: cn=users,dc=ucs,dc=test
+        scope: sub
+  ou_team_bremen:
+    kind: udm:module:container/ou
+    id: ou=team,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=team,ou=bremen,dc=ucs,dc=test
+      objectType: container/ou
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: team
+      options: {}
+  ou_other_bremen:
+    kind: udm:module:container/ou
+    id: ou=other,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=other,ou=bremen,dc=ucs,dc=test
+      objectType: container/ou
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: other
+      options: {}
+  ou_berlin:
+    kind: udm:module:container/ou
+    id: ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: ou=berlin,dc=ucs,dc=test
+      objectType: container/ou
+      position: dc=ucs,dc=test
+      properties:
+        name: berlin
+      options: {}
+  user_bremen_without_uid_number:
+    kind: udm:module:users/user
+    id: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=alice,cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: alice
+      options: {}
+  user_team_bremen:
+    kind: udm:module:users/user
+    id: uid=bob,cn=users,ou=team,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=bob,cn=users,ou=team,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=team,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: bob
+      options: {}
+  user_berlin:
+    kind: udm:module:users/user
+    id: uid=carol,cn=users,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: uid=carol,cn=users,ou=berlin,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=berlin,dc=ucs,dc=test
+      properties:
+        username: carol
+      options: {}
+  user_base_without_uid_number:
+    kind: udm:module:users/user
+    id: uid=dave,cn=users,dc=ucs,dc=test
+    attr:
+      dn: uid=dave,cn=users,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,dc=ucs,dc=test
+      properties:
+        username: dave
+      options: {}
+  user_bremen_lookalike:
+    kind: udm:module:users/user
+    id: uid=eve,cn=users,ou=bremen2,dc=ucs,dc=test
+    attr:
+      dn: uid=eve,cn=users,ou=bremen2,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=bremen2,dc=ucs,dc=test
+      properties:
+        username: eve
+      options: {}
+  group_berlin:
+    kind: udm:module:groups/group
+    id: cn=staff,cn=groups,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: cn=staff,cn=groups,ou=berlin,dc=ucs,dc=test
+      objectType: groups/group
+      position: cn=groups,ou=berlin,dc=ucs,dc=test
+      properties:
+        name: staff
+      options: {}
+  policy_pwhistory:
+    kind: udm:module:policies/pwhistory
+    id: cn=default,cn=pwhistory,cn=policies,dc=ucs,dc=test
+    attr:
+      dn: cn=default,cn=pwhistory,cn=policies,dc=ucs,dc=test
+      objectType: policies/pwhistory
+      position: cn=pwhistory,cn=policies,dc=ucs,dc=test
+      properties:
+        name: default
+      options: {}
+  policy_umc:
+    kind: udm:module:policies/umc
+    id: cn=default,cn=umc,cn=policies,dc=ucs,dc=test
+    attr:
+      dn: cn=default,cn=umc,cn=policies,dc=ucs,dc=test
+      objectType: policies/umc
+      position: cn=umc,cn=policies,dc=ucs,dc=test
+      properties:
+        name: default
+      options: {}
+  policy_registry:
+    kind: udm:module:policies/registry
+    id: cn=default,cn=registry,cn=policies,dc=ucs,dc=test
+    attr:
+      dn: cn=default,cn=registry,cn=policies,dc=ucs,dc=test
+      objectType: policies/registry
+      position: cn=registry,cn=policies,dc=ucs,dc=test
+      properties:
+        name: default
+      options: {}
+  mail_domain_global:
+    kind: udm:module:mail/domain
+    id: cn=example.org,cn=domain,cn=mail,dc=ucs,dc=test
+    attr:
+      dn: cn=example.org,cn=domain,cn=mail,dc=ucs,dc=test
+      objectType: mail/domain
+      position: cn=domain,cn=mail,dc=ucs,dc=test
+      properties:
+        name: example.org
+      options: {}
+  search_users_from_cn_users_bremen:
+    kind: udm:module:users/user
+    id: cn=users,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=users,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: ou=bremen,dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: cn=users,ou=bremen,dc=ucs,dc=test
+        scope: sub
+  search_windows_computers_from_ldap_base:
+    kind: udm:module:computers/windows
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: computers/windows
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  search_desktop_policies_from_ldap_base:
+    kind: udm:module:policies/desktop
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: policies/desktop
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  mail_domain_in_bremen:
+    kind: udm:module:mail/domain
+    id: cn=example.org,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=example.org,ou=bremen,dc=ucs,dc=test
+      objectType: mail/domain
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: example.org
+      options: {}
+  ou_de_bremen:
+    kind: udm:module:container/ou
+    id: ou=de,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=de,ou=bremen,dc=ucs,dc=test
+      objectType: container/ou
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: de
+      options: {}
+  ou_de_berlin:
+    kind: udm:module:container/ou
+    id: ou=de,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: ou=de,ou=berlin,dc=ucs,dc=test
+      objectType: container/ou
+      position: ou=berlin,dc=ucs,dc=test
+      properties:
+        name: de
+      options: {}
+  user_de_bremen:
+    kind: udm:module:users/user
+    id: uid=frank,cn=users,ou=de,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: uid=frank,cn=users,ou=de,ou=bremen,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=de,ou=bremen,dc=ucs,dc=test
+      properties:
+        username: frank
+      options: {}
+  user_de_berlin:
+    kind: udm:module:users/user
+    id: uid=grace,cn=users,ou=de,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: uid=grace,cn=users,ou=de,ou=berlin,dc=ucs,dc=test
+      objectType: users/user
+      position: cn=users,ou=de,ou=berlin,dc=ucs,dc=test
+      properties:
+        username: grace
+      options: {}
+  search_mail_domains_from_ldap_base:
+    kind: udm:module:mail/domain
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: mail/domain
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  search_mail_domains_from_cn_mail:
+    kind: udm:module:mail/domain
+    id: cn=mail,dc=ucs,dc=test
+    attr:
+      dn: cn=mail,dc=ucs,dc=test
+      objectType: mail/domain
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: cn=mail,dc=ucs,dc=test
+        scope: sub
+  search_mail_domains_from_cn_domain_mail:
+    kind: udm:module:mail/domain
+    id: cn=domain,cn=mail,dc=ucs,dc=test
+    attr:
+      dn: cn=domain,cn=mail,dc=ucs,dc=test
+      objectType: mail/domain
+      position: cn=mail,dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: cn=domain,cn=mail,dc=ucs,dc=test
+        scope: sub
+  search_mail_domains_from_ou_bremen:
+    kind: udm:module:mail/domain
+    id: ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=bremen,dc=ucs,dc=test
+      objectType: mail/domain
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: ou=bremen,dc=ucs,dc=test
+        scope: sub
+  usertemplate_global:
+    kind: udm:module:settings/usertemplate
+    id: cn=staff,cn=templates,cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=staff,cn=templates,cn=univention,dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: cn=templates,cn=univention,dc=ucs,dc=test
+      properties:
+        name: staff
+      options: {}
+  usertemplate_in_bremen:
+    kind: udm:module:settings/usertemplate
+    id: cn=staff,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=staff,ou=bremen,dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: staff
+      options: {}
+  search_usertemplates_from_ldap_base:
+    kind: udm:module:settings/usertemplate
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  search_usertemplates_from_cn_univention:
+    kind: udm:module:settings/usertemplate
+    id: cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=univention,dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: cn=univention,dc=ucs,dc=test
+        scope: sub
+  search_usertemplates_from_cn_templates:
+    kind: udm:module:settings/usertemplate
+    id: cn=templates,cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=templates,cn=univention,dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: cn=univention,dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: cn=templates,cn=univention,dc=ucs,dc=test
+        scope: sub
+  search_usertemplates_from_ou_bremen:
+    kind: udm:module:settings/usertemplate
+    id: ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: ou=bremen,dc=ucs,dc=test
+      objectType: settings/usertemplate
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: ou=bremen,dc=ucs,dc=test
+        scope: sub
+  settings_cn_univention:
+    kind: udm:module:settings/cn
+    id: cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=univention,dc=ucs,dc=test
+      objectType: settings/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: univention
+      options: {}
+  settings_cn_templates:
+    kind: udm:module:settings/cn
+    id: cn=templates,cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=templates,cn=univention,dc=ucs,dc=test
+      objectType: settings/cn
+      position: cn=univention,dc=ucs,dc=test
+      properties:
+        name: templates
+      options: {}
+  settings_cn_other:
+    kind: udm:module:settings/cn
+    id: cn=other,cn=univention,dc=ucs,dc=test
+    attr:
+      dn: cn=other,cn=univention,dc=ucs,dc=test
+      objectType: settings/cn
+      position: cn=univention,dc=ucs,dc=test
+      properties:
+        name: other
+      options: {}
+  linux_bremen:
+    kind: udm:module:computers/linux
+    id: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: client1
+      options: {}
+  linux_team_bremen:
+    kind: udm:module:computers/linux
+    id: cn=client2,cn=computers,ou=team,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=client2,cn=computers,ou=team,ou=bremen,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,ou=team,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: client2
+      options: {}
+  linux_berlin:
+    kind: udm:module:computers/linux
+    id: cn=client3,cn=computers,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: cn=client3,cn=computers,ou=berlin,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,ou=berlin,dc=ucs,dc=test
+      properties:
+        name: client3
+      options: {}
+  linux_base:
+    kind: udm:module:computers/linux
+    id: cn=client4,cn=computers,dc=ucs,dc=test
+    attr:
+      dn: cn=client4,cn=computers,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,dc=ucs,dc=test
+      properties:
+        name: client4
+      options: {}
+  windows_bremen:
+    kind: udm:module:computers/windows
+    id: cn=pc1,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=pc1,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: computers/windows
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: pc1
+      options: {}
+  group_bremen_clients:
+    kind: udm:module:groups/group
+    id: cn=clients,cn=groups,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=clients,cn=groups,ou=bremen,dc=ucs,dc=test
+      objectType: groups/group
+      position: cn=groups,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: clients
+      options: {}
+  group_berlin_clients:
+    kind: udm:module:groups/group
+    id: cn=clients,cn=groups,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: cn=clients,cn=groups,ou=berlin,dc=ucs,dc=test
+      objectType: groups/group
+      position: cn=groups,ou=berlin,dc=ucs,dc=test
+      properties:
+        name: clients
+      options: {}
+  network_default:
+    kind: udm:module:networks/network
+    id: cn=default,cn=networks,dc=ucs,dc=test
+    attr:
+      dn: cn=default,cn=networks,dc=ucs,dc=test
+      objectType: networks/network
+      position: cn=networks,dc=ucs,dc=test
+      properties:
+        name: default
+      options: {}
+  dns_host_record_primary:
+    kind: udm:module:dns/host_record
+    id: relativeDomainName=primary,zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+    attr:
+      dn: relativeDomainName=primary,zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+      objectType: dns/host_record
+      position: zoneName=ucs.test,cn=dns,dc=ucs,dc=test
+      properties:
+        name: primary
+      options: {}
+  dns_ptr_record:
+    kind: udm:module:dns/ptr_record
+    id: relativeDomainName=10,zoneName=12.150.10.in-addr.arpa,cn=dns,dc=ucs,dc=test
+    attr:
+      dn: relativeDomainName=10,zoneName=12.150.10.in-addr.arpa,cn=dns,dc=ucs,dc=test
+      objectType: dns/ptr_record
+      position: zoneName=12.150.10.in-addr.arpa,cn=dns,dc=ucs,dc=test
+      properties:
+        address: '10'
+      options: {}
+  dhcp_service:
+    kind: udm:module:dhcp/service
+    id: cn=ucs.test,cn=dhcp,dc=ucs,dc=test
+    attr:
+      dn: cn=ucs.test,cn=dhcp,dc=ucs,dc=test
+      objectType: dhcp/service
+      position: cn=dhcp,dc=ucs,dc=test
+      properties:
+        service: ucs.test
+      options: {}
+  dhcp_subnet:
+    kind: udm:module:dhcp/subnet
+    id: cn=10.150.12.0,cn=ucs.test,cn=dhcp,dc=ucs,dc=test
+    attr:
+      dn: cn=10.150.12.0,cn=ucs.test,cn=dhcp,dc=ucs,dc=test
+      objectType: dhcp/subnet
+      position: cn=ucs.test,cn=dhcp,dc=ucs,dc=test
+      properties:
+        subnet: 10.150.12.0
+      options: {}
+  search_linux_from_ldap_base:
+    kind: udm:module:computers/linux
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: computers/linux
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  search_dns_host_records_from_ldap_base:
+    kind: udm:module:dns/host_record
+    id: dc=ucs,dc=test
+    attr:
+      dn: dc=ucs,dc=test
+      objectType: dns/host_record
+      position: dc=ucs,dc=test
+      roles: []
+      properties: {}
+      options: {}
+      policies: null
+      uuid: null
+      search:
+        base: dc=ucs,dc=test
+        scope: sub
+  linux_bremen_primary_group_ou_computers:
+    kind: udm:module:computers/linux
+    id: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties: {}
+      options: {}
+      roles: []
+      new:
+        dn: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+        objectType: computers/linux
+        position: cn=computers,ou=bremen,dc=ucs,dc=test
+        properties:
+          name: client1
+          primaryGroup: cn=bremen-computers,cn=computers,ou=bremen,dc=ucs,dc=test
+        options: {}
+  linux_bremen_primary_group_domain_admins:
+    kind: udm:module:computers/linux
+    id: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: computers/linux
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: client1
+        primaryGroup: cn=bremen-computers,cn=computers,ou=bremen,dc=ucs,dc=test
+      options: {}
+      roles: []
+      new:
+        dn: cn=client1,cn=computers,ou=bremen,dc=ucs,dc=test
+        objectType: computers/linux
+        position: cn=computers,ou=bremen,dc=ucs,dc=test
+        properties:
+          name: client1
+          primaryGroup: cn=Domain Admins,cn=groups,dc=ucs,dc=test
+        options: {}
+  cn_networks:
+    kind: udm:module:container/cn
+    id: cn=networks,dc=ucs,dc=test
+    attr:
+      dn: cn=networks,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: networks
+      options: {}
+  cn_networks_child:
+    kind: udm:module:container/cn
+    id: cn=sub,cn=networks,dc=ucs,dc=test
+    attr:
+      dn: cn=sub,cn=networks,dc=ucs,dc=test
+      objectType: container/cn
+      position: cn=networks,dc=ucs,dc=test
+      properties:
+        name: sub
+      options: {}
+  cn_networks_other_spelling:
+    kind: udm:module:container/cn
+    id: CN=Networks,dc=ucs,dc=test
+    attr:
+      dn: CN=Networks,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: Networks
+      options: {}
+  cn_networks_lookalike:
+    kind: udm:module:container/cn
+    id: cn=networks2,dc=ucs,dc=test
+    attr:
+      dn: cn=networks2,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: networks2
+      options: {}
+  cn_dns:
+    kind: udm:module:container/cn
+    id: cn=dns,dc=ucs,dc=test
+    attr:
+      dn: cn=dns,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: dns
+      options: {}
+  cn_dhcp:
+    kind: udm:module:container/cn
+    id: cn=dhcp,dc=ucs,dc=test
+    attr:
+      dn: cn=dhcp,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: dhcp
+      options: {}
+  cn_in_bremen:
+    kind: udm:module:container/cn
+    id: cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: container/cn
+      position: ou=bremen,dc=ucs,dc=test
+      properties:
+        name: computers
+      options: {}
+  cn_deep_in_bremen:
+    kind: udm:module:container/cn
+    id: cn=sub,cn=computers,ou=bremen,dc=ucs,dc=test
+    attr:
+      dn: cn=sub,cn=computers,ou=bremen,dc=ucs,dc=test
+      objectType: container/cn
+      position: cn=computers,ou=bremen,dc=ucs,dc=test
+      properties:
+        name: sub
+      options: {}
+  cn_in_berlin:
+    kind: udm:module:container/cn
+    id: cn=computers,ou=berlin,dc=ucs,dc=test
+    attr:
+      dn: cn=computers,ou=berlin,dc=ucs,dc=test
+      objectType: container/cn
+      position: ou=berlin,dc=ucs,dc=test
+      properties:
+        name: computers
+      options: {}
+  cn_users:
+    kind: udm:module:container/cn
+    id: cn=users,dc=ucs,dc=test
+    attr:
+      dn: cn=users,dc=ucs,dc=test
+      objectType: container/cn
+      position: dc=ucs,dc=test
+      properties:
+        name: users
+      options: {}
