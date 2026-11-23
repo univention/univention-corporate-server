@@ -28,6 +28,7 @@ scripts/univention-blocklist-clean-expired-entries	usr/share/univention-director
 scripts/univention-configure-local-udm-authorization	usr/share/univention-directory-manager-tools/
 scripts/univention-configure-udm-authorization	usr/share/univention-directory-manager-tools/
 scripts/univention-delayed-account-activation	usr/share/univention-directory-manager-tools/
+scripts/univention-generate-cerbos-ldap-schema	usr/share/univention-directory-manager-tools/
 scripts/univention-update-license-cache	usr/share/univention-directory-manager-tools/
 univention-cli-client	usr/share/univention-directory-manager-tools/
 univention-cli-server	usr/share/univention-directory-manager-tools/
