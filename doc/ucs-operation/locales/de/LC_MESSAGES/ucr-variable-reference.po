@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Univention Corporate Server - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 13:28+0000\n"
+"POT-Creation-Date: 2026-11-30 15:35+0000\n"
 "PO-Revision-Date: 2026-11-13 14:30+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
@@ -81,21 +81,21 @@ msgstr "Standardwert"
 #: ../../ucr-variable-reference.rst:1644 ../../ucr-variable-reference.rst:1705
 #: ../../ucr-variable-reference.rst:1718 ../../ucr-variable-reference.rst:1789
 #: ../../ucr-variable-reference.rst:1882 ../../ucr-variable-reference.rst:1895
-#: ../../ucr-variable-reference.rst:2020 ../../ucr-variable-reference.rst:2035
-#: ../../ucr-variable-reference.rst:2051 ../../ucr-variable-reference.rst:2066
-#: ../../ucr-variable-reference.rst:2082 ../../ucr-variable-reference.rst:2114
-#: ../../ucr-variable-reference.rst:2141 ../../ucr-variable-reference.rst:2156
-#: ../../ucr-variable-reference.rst:2197 ../../ucr-variable-reference.rst:2257
-#: ../../ucr-variable-reference.rst:2281 ../../ucr-variable-reference.rst:2297
-#: ../../ucr-variable-reference.rst:2338 ../../ucr-variable-reference.rst:2373
-#: ../../ucr-variable-reference.rst:2424 ../../ucr-variable-reference.rst:2471
-#: ../../ucr-variable-reference.rst:2495 ../../ucr-variable-reference.rst:2515
-#: ../../ucr-variable-reference.rst:2527 ../../ucr-variable-reference.rst:2568
-#: ../../ucr-variable-reference.rst:2581 ../../ucr-variable-reference.rst:2632
-#: ../../ucr-variable-reference.rst:2651 ../../ucr-variable-reference.rst:2712
-#: ../../ucr-variable-reference.rst:2724 ../../ucr-variable-reference.rst:2736
-#: ../../ucr-variable-reference.rst:2777 ../../ucr-variable-reference.rst:2787
-#: ../../ucr-variable-reference.rst:2807
+#: ../../ucr-variable-reference.rst:2032 ../../ucr-variable-reference.rst:2047
+#: ../../ucr-variable-reference.rst:2063 ../../ucr-variable-reference.rst:2078
+#: ../../ucr-variable-reference.rst:2094 ../../ucr-variable-reference.rst:2126
+#: ../../ucr-variable-reference.rst:2153 ../../ucr-variable-reference.rst:2168
+#: ../../ucr-variable-reference.rst:2209 ../../ucr-variable-reference.rst:2269
+#: ../../ucr-variable-reference.rst:2293 ../../ucr-variable-reference.rst:2309
+#: ../../ucr-variable-reference.rst:2350 ../../ucr-variable-reference.rst:2385
+#: ../../ucr-variable-reference.rst:2436 ../../ucr-variable-reference.rst:2483
+#: ../../ucr-variable-reference.rst:2507 ../../ucr-variable-reference.rst:2527
+#: ../../ucr-variable-reference.rst:2539 ../../ucr-variable-reference.rst:2580
+#: ../../ucr-variable-reference.rst:2593 ../../ucr-variable-reference.rst:2644
+#: ../../ucr-variable-reference.rst:2663 ../../ucr-variable-reference.rst:2724
+#: ../../ucr-variable-reference.rst:2736 ../../ucr-variable-reference.rst:2748
+#: ../../ucr-variable-reference.rst:2789 ../../ucr-variable-reference.rst:2799
+#: ../../ucr-variable-reference.rst:2819
 msgid "not set"
 msgstr "nicht gesetzt"
 
@@ -112,11 +112,11 @@ msgstr "Mögliche Werte"
 #: ../../ucr-variable-reference.rst:1482 ../../ucr-variable-reference.rst:1561
 #: ../../ucr-variable-reference.rst:1586 ../../ucr-variable-reference.rst:1624
 #: ../../ucr-variable-reference.rst:1843 ../../ucr-variable-reference.rst:1883
-#: ../../ucr-variable-reference.rst:1909 ../../ucr-variable-reference.rst:2198
-#: ../../ucr-variable-reference.rst:2339 ../../ucr-variable-reference.rst:2374
-#: ../../ucr-variable-reference.rst:2425 ../../ucr-variable-reference.rst:2528
-#: ../../ucr-variable-reference.rst:2541 ../../ucr-variable-reference.rst:2569
-#: ../../ucr-variable-reference.rst:2582 ../../ucr-variable-reference.rst:2598
+#: ../../ucr-variable-reference.rst:1909 ../../ucr-variable-reference.rst:2210
+#: ../../ucr-variable-reference.rst:2351 ../../ucr-variable-reference.rst:2386
+#: ../../ucr-variable-reference.rst:2437 ../../ucr-variable-reference.rst:2540
+#: ../../ucr-variable-reference.rst:2553 ../../ucr-variable-reference.rst:2581
+#: ../../ucr-variable-reference.rst:2594 ../../ucr-variable-reference.rst:2610
 msgid "``yes``, ``no``, not set"
 msgstr "``yes``, ``no``, nicht gesetzt"
 
@@ -142,15 +142,16 @@ msgstr "Typ"
 #: ../../ucr-variable-reference.rst:1587 ../../ucr-variable-reference.rst:1625
 #: ../../ucr-variable-reference.rst:1680 ../../ucr-variable-reference.rst:1844
 #: ../../ucr-variable-reference.rst:1857 ../../ucr-variable-reference.rst:1884
-#: ../../ucr-variable-reference.rst:1910 ../../ucr-variable-reference.rst:1930
-#: ../../ucr-variable-reference.rst:2179 ../../ucr-variable-reference.rst:2199
-#: ../../ucr-variable-reference.rst:2236 ../../ucr-variable-reference.rst:2340
-#: ../../ucr-variable-reference.rst:2375 ../../ucr-variable-reference.rst:2426
-#: ../../ucr-variable-reference.rst:2458 ../../ucr-variable-reference.rst:2473
-#: ../../ucr-variable-reference.rst:2529 ../../ucr-variable-reference.rst:2542
-#: ../../ucr-variable-reference.rst:2570 ../../ucr-variable-reference.rst:2583
-#: ../../ucr-variable-reference.rst:2599 ../../ucr-variable-reference.rst:2684
-#: ../../ucr-variable-reference.rst:2798 ../../ucr-variable-reference.rst:2808
+#: ../../ucr-variable-reference.rst:1910 ../../ucr-variable-reference.rst:1921
+#: ../../ucr-variable-reference.rst:1942 ../../ucr-variable-reference.rst:2191
+#: ../../ucr-variable-reference.rst:2211 ../../ucr-variable-reference.rst:2248
+#: ../../ucr-variable-reference.rst:2352 ../../ucr-variable-reference.rst:2387
+#: ../../ucr-variable-reference.rst:2438 ../../ucr-variable-reference.rst:2470
+#: ../../ucr-variable-reference.rst:2485 ../../ucr-variable-reference.rst:2541
+#: ../../ucr-variable-reference.rst:2554 ../../ucr-variable-reference.rst:2582
+#: ../../ucr-variable-reference.rst:2595 ../../ucr-variable-reference.rst:2611
+#: ../../ucr-variable-reference.rst:2696 ../../ucr-variable-reference.rst:2810
+#: ../../ucr-variable-reference.rst:2820
 msgid "boolean"
 msgstr "Boolesche Variable"
 
@@ -175,9 +176,9 @@ msgstr "``5``"
 #: ../../ucr-variable-reference.rst:719 ../../ucr-variable-reference.rst:1216
 #: ../../ucr-variable-reference.rst:1315 ../../ucr-variable-reference.rst:1423
 #: ../../ucr-variable-reference.rst:1765 ../../ucr-variable-reference.rst:1777
-#: ../../ucr-variable-reference.rst:1802 ../../ucr-variable-reference.rst:2021
-#: ../../ucr-variable-reference.rst:2036 ../../ucr-variable-reference.rst:2052
-#: ../../ucr-variable-reference.rst:2067 ../../ucr-variable-reference.rst:2666
+#: ../../ucr-variable-reference.rst:1802 ../../ucr-variable-reference.rst:2033
+#: ../../ucr-variable-reference.rst:2048 ../../ucr-variable-reference.rst:2064
+#: ../../ucr-variable-reference.rst:2079 ../../ucr-variable-reference.rst:2678
 msgid "integer"
 msgstr "Ganzzahl"
 
@@ -339,18 +340,18 @@ msgstr "nicht gesetzt; ``localhost`` bei Druckserver-Installationen"
 #: ../../ucr-variable-reference.rst:1645 ../../ucr-variable-reference.rst:1664
 #: ../../ucr-variable-reference.rst:1719 ../../ucr-variable-reference.rst:1728
 #: ../../ucr-variable-reference.rst:1737 ../../ucr-variable-reference.rst:1746
-#: ../../ucr-variable-reference.rst:1897 ../../ucr-variable-reference.rst:1973
-#: ../../ucr-variable-reference.rst:2005 ../../ucr-variable-reference.rst:2083
-#: ../../ucr-variable-reference.rst:2115 ../../ucr-variable-reference.rst:2142
-#: ../../ucr-variable-reference.rst:2157 ../../ucr-variable-reference.rst:2212
-#: ../../ucr-variable-reference.rst:2224 ../../ucr-variable-reference.rst:2258
-#: ../../ucr-variable-reference.rst:2282 ../../ucr-variable-reference.rst:2312
-#: ../../ucr-variable-reference.rst:2325 ../../ucr-variable-reference.rst:2350
-#: ../../ucr-variable-reference.rst:2363 ../../ucr-variable-reference.rst:2438
-#: ../../ucr-variable-reference.rst:2483 ../../ucr-variable-reference.rst:2713
-#: ../../ucr-variable-reference.rst:2725 ../../ucr-variable-reference.rst:2737
-#: ../../ucr-variable-reference.rst:2750 ../../ucr-variable-reference.rst:2778
-#: ../../ucr-variable-reference.rst:2788
+#: ../../ucr-variable-reference.rst:1897 ../../ucr-variable-reference.rst:1985
+#: ../../ucr-variable-reference.rst:2017 ../../ucr-variable-reference.rst:2095
+#: ../../ucr-variable-reference.rst:2127 ../../ucr-variable-reference.rst:2154
+#: ../../ucr-variable-reference.rst:2169 ../../ucr-variable-reference.rst:2224
+#: ../../ucr-variable-reference.rst:2236 ../../ucr-variable-reference.rst:2270
+#: ../../ucr-variable-reference.rst:2294 ../../ucr-variable-reference.rst:2324
+#: ../../ucr-variable-reference.rst:2337 ../../ucr-variable-reference.rst:2362
+#: ../../ucr-variable-reference.rst:2375 ../../ucr-variable-reference.rst:2450
+#: ../../ucr-variable-reference.rst:2495 ../../ucr-variable-reference.rst:2725
+#: ../../ucr-variable-reference.rst:2737 ../../ucr-variable-reference.rst:2749
+#: ../../ucr-variable-reference.rst:2762 ../../ucr-variable-reference.rst:2790
+#: ../../ucr-variable-reference.rst:2800
 msgid "string"
 msgstr "Zeichenkette"
 
@@ -390,7 +391,7 @@ msgstr "``0 8 * * *``"
 
 #: ../../ucr-variable-reference.rst:167 ../../ucr-variable-reference.rst:433
 #: ../../ucr-variable-reference.rst:1331 ../../ucr-variable-reference.rst:1869
-#: ../../ucr-variable-reference.rst:2696
+#: ../../ucr-variable-reference.rst:2708
 msgid "cron"
 msgstr "Cron"
 
@@ -414,15 +415,15 @@ msgstr ""
 ":envvar:`directory/manager/blocklist/cleanup/cron`."
 
 #: ../../ucr-variable-reference.rst:185 ../../ucr-variable-reference.rst:199
-#: ../../ucr-variable-reference.rst:741 ../../ucr-variable-reference.rst:2235
-#: ../../ucr-variable-reference.rst:2457
+#: ../../ucr-variable-reference.rst:741 ../../ucr-variable-reference.rst:2247
+#: ../../ucr-variable-reference.rst:2469
 msgid "``false``"
 msgstr "``false``"
 
 #: ../../ucr-variable-reference.rst:186 ../../ucr-variable-reference.rst:200
 #: ../../ucr-variable-reference.rst:742 ../../ucr-variable-reference.rst:1368
-#: ../../ucr-variable-reference.rst:1442 ../../ucr-variable-reference.rst:1929
-#: ../../ucr-variable-reference.rst:2178
+#: ../../ucr-variable-reference.rst:1442 ../../ucr-variable-reference.rst:1920
+#: ../../ucr-variable-reference.rst:1941 ../../ucr-variable-reference.rst:2190
 msgid "``true``, ``false``"
 msgstr "``true``, ``false``"
 
@@ -1190,10 +1191,11 @@ msgid ""
 "system also uses the hostname in configuration files, including "
 ":file:`/etc/hostname` and :file:`/etc/hosts`."
 msgstr ""
-"Das System kombiniert diesen Wert mit :envvar:`domainname` zum vollständig "
-"qualifizierten Domänennamen, beispielsweise ``server.example.com``. Das "
-"System verwendet den Rechnernamen auch in Konfigurationsdateien, darunter "
-":file:`/etc/hostname` und :file:`/etc/hosts`."
+"Das System kombiniert diesen Wert mit :envvar:`domainname` zum "
+"vollständig qualifizierten Domänennamen, beispielsweise "
+"``server.example.com``. Das System verwendet den Rechnernamen auch in "
+"Konfigurationsdateien, darunter :file:`/etc/hostname` und "
+":file:`/etc/hosts`."
 
 #: ../../ucr-variable-reference.rst:776
 msgid ""
@@ -1202,8 +1204,8 @@ msgid ""
 "read-only in the UCR module of the management interface."
 msgstr ""
 "Die Systemeinrichtung setzt diese Variable während der Einrichtung. Der "
-"Rechnername kann nach dem Domänenbeitritt des Systems nicht mehr geändert "
-"werden. Im UCR Verwaltungsmodul der *Management UI* kann die Variable "
+"Rechnername kann nach dem Domänenbeitritt des Systems nicht mehr geändert"
+" werden. Im UCR Verwaltungsmodul der *Management UI* kann die Variable "
 "nur gelesen werden."
 
 #: ../../ucr-variable-reference.rst:780
@@ -1608,8 +1610,8 @@ msgstr "Semikolon-getrennte Liste von Modulnamen"
 #: ../../ucr-variable-reference.rst:1072 ../../ucr-variable-reference.rst:1095
 #: ../../ucr-variable-reference.rst:1118 ../../ucr-variable-reference.rst:1169
 #: ../../ucr-variable-reference.rst:1181 ../../ucr-variable-reference.rst:1190
-#: ../../ucr-variable-reference.rst:1706 ../../ucr-variable-reference.rst:2497
-#: ../../ucr-variable-reference.rst:2516 ../../ucr-variable-reference.rst:2615
+#: ../../ucr-variable-reference.rst:1706 ../../ucr-variable-reference.rst:2509
+#: ../../ucr-variable-reference.rst:2528 ../../ucr-variable-reference.rst:2627
 msgid "list"
 msgstr "Liste"
 
@@ -1775,7 +1777,7 @@ msgstr "``31536000`` (365 Tage)"
 #: ../../ucr-variable-reference.rst:1132 ../../ucr-variable-reference.rst:1146
 #: ../../ucr-variable-reference.rst:1509 ../../ucr-variable-reference.rst:1790
 #: ../../ucr-variable-reference.rst:1815 ../../ucr-variable-reference.rst:1829
-#: ../../ucr-variable-reference.rst:1952
+#: ../../ucr-variable-reference.rst:1964
 msgid "positive integer"
 msgstr "Positive Ganzzahl"
 
@@ -2105,7 +2107,7 @@ msgstr ""
 "Weitere Informationen zum Aktivieren der bcrypt Passwort-Hashes finden "
 "Sie unter :ref:`password-management-hashes-bcrypt`."
 
-#: ../../ucr-variable-reference.rst:1367 ../../ucr-variable-reference.rst:1928
+#: ../../ucr-variable-reference.rst:1367 ../../ucr-variable-reference.rst:1940
 msgid "false"
 msgstr "``false``"
 
@@ -2162,7 +2164,7 @@ msgstr "Debug-Ebenen für Listener und Notifier"
 msgid "Error messages only."
 msgstr "Nur Fehlermeldungen."
 
-#: ../../ucr-variable-reference.rst ../../ucr-variable-reference.rst:2759
+#: ../../ucr-variable-reference.rst ../../ucr-variable-reference.rst:2771
 msgid "``1``"
 msgstr "``1``"
 
@@ -2239,14 +2241,15 @@ msgstr ""
 
 #: ../../ucr-variable-reference.rst:1438
 msgid ""
-"For information about activating the *Recycle Bin*, see :ref:`udm-"
-"recyclebin-activate`."
+"For information about activating the *Recycle Bin*, see "
+":external+uv-ucs-manual:ref:`udm-recyclebin-activate`."
 msgstr ""
-"Informationen zum Aktivieren des *Recycle Bin* finden Sie unter :ref"
-":`udm-recyclebin-activate`."
+"Informationen zum Aktivieren des *Recycle Bin* finden Sie unter "
+":external+uv-ucs-manual:ref:`udm-recyclebin-activate`."
 
 #: ../../ucr-variable-reference.rst:1441 ../../ucr-variable-reference.rst:1678
-#: ../../ucr-variable-reference.rst:2177 ../../ucr-variable-reference.rst:2797
+#: ../../ucr-variable-reference.rst:1919 ../../ucr-variable-reference.rst:2189
+#: ../../ucr-variable-reference.rst:2809
 msgid "``true``"
 msgstr "``true``"
 
@@ -2300,8 +2303,8 @@ msgstr ""
 "administration-logging`."
 
 #: ../../ucr-variable-reference.rst:1481 ../../ucr-variable-reference.rst:1842
-#: ../../ucr-variable-reference.rst:1908 ../../ucr-variable-reference.rst:2540
-#: ../../ucr-variable-reference.rst:2682
+#: ../../ucr-variable-reference.rst:1908 ../../ucr-variable-reference.rst:2552
+#: ../../ucr-variable-reference.rst:2694
 msgid "``yes``"
 msgstr "``yes``"
 
@@ -2328,7 +2331,7 @@ msgstr ""
 "Legt fest, wie viele rotierte Log-Dateien das System behält, bevor es "
 "ältere Archive entfernt."
 
-#: ../../ucr-variable-reference.rst:1508 ../../ucr-variable-reference.rst:1950
+#: ../../ucr-variable-reference.rst:1508 ../../ucr-variable-reference.rst:1962
 msgid "``12``"
 msgstr "``12``"
 
@@ -2781,7 +2784,7 @@ msgstr ""
 "Steuert, ob Samba NTP-Antworten signiert. Windows-Clients, die in eine "
 "Samba-Domäne aufgenommen wurden, benötigen signierte NTP-Antworten."
 
-#: ../../ucr-variable-reference.rst:1905 ../../ucr-variable-reference.rst:2709
+#: ../../ucr-variable-reference.rst:1905 ../../ucr-variable-reference.rst:2721
 msgid ""
 "For information about time synchronization, see :ref:`system-"
 "administration-time-zone-synchronization`."
@@ -2790,6 +2793,18 @@ msgstr ""
 "administration-time-zone-synchronization`."
 
 #: ../../ucr-variable-reference.rst:1914
+msgid ""
+"Enables the PAM module ``pam_loginuid`` for the services ``cron``, "
+"``login`` and ``sshd``. It sets the process attribute ``loginuid`` when "
+"opening the session, so audit events (``auditd``) contain the user ID "
+"(``auid``) and session ID (``ses``) of the login."
+msgstr ""
+"Aktiviert das PAM-Modul ``pam_loginuid`` für die Dienste ``cron``, "
+"``login`` und ``sshd``. Es setzt beim Öffnen der Sitzung das "
+"Prozessattribut ``loginuid``, sodass Audit-Ereignisse (``auditd``) die "
+"Benutzer-ID (``auid``) und Sitzungs-ID (``ses``) der Anmeldung enthalten."
+
+#: ../../ucr-variable-reference.rst:1926
 msgid ""
 "Controls whether Nubus for UCS uses bcrypt for hashing user passwords in "
 "the directory service. When you set this variable to ``true``, Nubus "
@@ -2804,7 +2819,7 @@ msgstr ""
 "ursprünglichen Hash-Algorithmus. Nur neue Passwörter verwenden den neuen "
 "Algorithmus."
 
-#: ../../ucr-variable-reference.rst:1920
+#: ../../ucr-variable-reference.rst:1932
 msgid ""
 "You must set :envvar:`ldap/pw-bcrypt` to ``true`` on all LDAP servers "
 "before you activate this variable."
@@ -2812,11 +2827,11 @@ msgstr ""
 "Sie müssen :envvar:`ldap/pw-bcrypt` auf ``true`` auf allen LDAP-Servern "
 "setzen, bevor Sie diese Variable aktivieren."
 
-#: ../../ucr-variable-reference.rst:1923
+#: ../../ucr-variable-reference.rst:1935
 msgid "Nubus for UCS limits bcrypt passwords to a maximum of 72 characters."
 msgstr "Nubus for UCS begrenzt bcrypt Passwörter auf maximal 72 Zeichen."
 
-#: ../../ucr-variable-reference.rst:1925
+#: ../../ucr-variable-reference.rst:1937
 msgid ""
 "For information about activating bcrypt password hashing, see :ref"
 ":`password-management-hashes-bcrypt`."
@@ -2824,7 +2839,7 @@ msgstr ""
 "Weitere Informationen zum Aktivieren von bcrypt Passwort-Hashes finden "
 "Sie unter :ref:`password-management-hashes-bcrypt`."
 
-#: ../../ucr-variable-reference.rst:1935
+#: ../../ucr-variable-reference.rst:1947
 msgid ""
 "Sets the bcrypt cost factor, which increases password security by slowing"
 " down the hashing computation. Higher values require more time to hash a "
@@ -2838,7 +2853,7 @@ msgstr ""
 "verlangsamen höhere Werte auch legitime Passwortänderungen und "
 "Authentifizierung."
 
-#: ../../ucr-variable-reference.rst:1941
+#: ../../ucr-variable-reference.rst:1953
 msgid ""
 "The cost factor must be an integer between 4 and 31. Each increment "
 "approximately doubles the hashing time."
@@ -2846,7 +2861,7 @@ msgstr ""
 "Der Kostenfaktor muss eine Ganzzahl zwischen 4 und 31 sein. Jede Erhöhung"
 " verdoppelt ungefähr die Zeit zum Erstellen eines Hashes."
 
-#: ../../ucr-variable-reference.rst:1944
+#: ../../ucr-variable-reference.rst:1956
 msgid ""
 "This setting only affects newly created or changed user passwords. "
 "Existing bcrypt hashes with a different cost factor remain unchanged."
@@ -2855,7 +2870,7 @@ msgstr ""
 "Benutzerpasswörter aus. Vorhandene bcrypt Hashes mit einem anderen "
 "Kostenfaktor bleiben unverändert."
 
-#: ../../ucr-variable-reference.rst:1947 ../../ucr-variable-reference.rst:1968
+#: ../../ucr-variable-reference.rst:1959 ../../ucr-variable-reference.rst:1980
 msgid ""
 "For information about configuring bcrypt settings, see :ref:`password-"
 "management-hashes-bcrypt-settings`."
@@ -2863,11 +2878,11 @@ msgstr ""
 "Informationen zur Konfiguration von bcrypt Einstellungen finden Sie unter"
 " :ref:`password-management-hashes-bcrypt-settings`."
 
-#: ../../ucr-variable-reference.rst:1951
+#: ../../ucr-variable-reference.rst:1963
 msgid "Integer between ``4`` and ``31``"
 msgstr "Ganzzahl zwischen ``4`` und ``31``"
 
-#: ../../ucr-variable-reference.rst:1957
+#: ../../ucr-variable-reference.rst:1969
 msgid ""
 "Specifies the bcrypt variant identifier to use when hashing passwords. "
 "Different bcrypt variants have different properties and compatibility "
@@ -2876,7 +2891,7 @@ msgstr ""
 "Gibt die zu verwendende ID der bcrypt Variante an. Verschiedene bcrypt "
 "Varianten haben unterschiedliche Eigenschaften und Kompatibilitätsstufen."
 
-#: ../../ucr-variable-reference.rst:1960
+#: ../../ucr-variable-reference.rst:1972
 msgid ""
 "The recommended value is ``2b``, which is the patched bcrypt variant and "
 "the current standard for most systems. The value ``2a`` represents the "
@@ -2889,7 +2904,7 @@ msgstr ""
 "empfohlen. Die Werte ``2x`` und ``2y`` sind veraltete Varianten, die Sie "
 "selten verwenden."
 
-#: ../../ucr-variable-reference.rst:1965
+#: ../../ucr-variable-reference.rst:1977
 msgid ""
 "This setting only affects newly created or changed user passwords. "
 "Existing bcrypt hashes with a different prefix remain unchanged."
@@ -2898,15 +2913,15 @@ msgstr ""
 "Benutzerpasswörter aus. Vorhandene bcrypt Hashes mit einem anderen Präfix"
 " bleiben unverändert."
 
-#: ../../ucr-variable-reference.rst:1971
+#: ../../ucr-variable-reference.rst:1983
 msgid "``2b``"
 msgstr "``2b``"
 
-#: ../../ucr-variable-reference.rst:1972
+#: ../../ucr-variable-reference.rst:1984
 msgid "``2a``, ``2b``, ``2x``, ``2y``"
 msgstr "``2a``, ``2b``, ``2x``, ``2y``"
 
-#: ../../ucr-variable-reference.rst:1978
+#: ../../ucr-variable-reference.rst:1990
 msgid ""
 "Specifies the password hashing algorithm to use when storing user "
 "passwords in the directory service. You can choose between MD5, SHA-256, "
@@ -2918,11 +2933,11 @@ msgstr ""
 "zwischen MD5, SHA-256 oder SHA-512 wählen. Jeder Algorithmus bietet ein "
 "anderes Gleichgewicht zwischen Kompatibilität und Sicherheit."
 
-#: ../../ucr-variable-reference.rst:1982
+#: ../../ucr-variable-reference.rst:1994
 msgid "MD5"
 msgstr "MD5"
 
-#: ../../ucr-variable-reference.rst:1983
+#: ../../ucr-variable-reference.rst:1995
 msgid ""
 "Deprecated and less secure than the SHA algorithms. Do not use MD5 for "
 "new installations."
@@ -2930,19 +2945,19 @@ msgstr ""
 "Veraltet und weniger sicher als die SHA Algorithmen. Verwenden Sie MD5 "
 "nicht für neue Installationen."
 
-#: ../../ucr-variable-reference.rst:1986
+#: ../../ucr-variable-reference.rst:1998
 msgid "SHA-256"
 msgstr "SHA-256"
 
-#: ../../ucr-variable-reference.rst:1987
+#: ../../ucr-variable-reference.rst:1999
 msgid "More secure than MD5. Suitable for most deployments."
 msgstr "Sicherer als MD5. Geeignet für die meisten Bereitstellungen."
 
-#: ../../ucr-variable-reference.rst:1990
+#: ../../ucr-variable-reference.rst:2002
 msgid "SHA-512"
 msgstr "SHA-512"
 
-#: ../../ucr-variable-reference.rst:1991
+#: ../../ucr-variable-reference.rst:2003
 msgid ""
 "More secure than SHA-256. Recommended for new installations and systems "
 "with high-security requirements."
@@ -2950,7 +2965,7 @@ msgstr ""
 "Sicherer als SHA-256. Empfohlen für neue Installationen und Systeme mit "
 "hohen Sicherheitsanforderungen."
 
-#: ../../ucr-variable-reference.rst:1994
+#: ../../ucr-variable-reference.rst:2006
 msgid ""
 "The hashing algorithm only affects newly created or changed user "
 "passwords. Existing passwords keep their original hashing algorithm."
@@ -2959,7 +2974,7 @@ msgstr ""
 "Benutzerpasswörter aus. Vorhandene Passwörter behalten ihren "
 "ursprünglichen Hash-Algorithmus."
 
-#: ../../ucr-variable-reference.rst:1997
+#: ../../ucr-variable-reference.rst:2009
 msgid ""
 "To use bcrypt as the hashing method instead, see "
 ":envvar:`password/hashing/bcrypt`."
@@ -2967,7 +2982,7 @@ msgstr ""
 "Um bcrypt als Hash-Methode zu verwenden, siehe "
 ":envvar:`password/hashing/bcrypt`."
 
-#: ../../ucr-variable-reference.rst:2000
+#: ../../ucr-variable-reference.rst:2012
 msgid ""
 "For information about password hashing, see :ref:`password-management-"
 "hashes`."
@@ -2975,15 +2990,15 @@ msgstr ""
 "Weitere Informationen zu Passwort-Hashes finden Sie unter :ref:`password-"
 "management-hashes`."
 
-#: ../../ucr-variable-reference.rst:2003
+#: ../../ucr-variable-reference.rst:2015
 msgid "``SHA-512``"
 msgstr "``SHA-512``"
 
-#: ../../ucr-variable-reference.rst:2004
+#: ../../ucr-variable-reference.rst:2016
 msgid "``MD5``, ``SHA-256``, ``SHA-512`` (case-insensitive)"
 msgstr "``MD5``, ``SHA-256``, ``SHA-512`` (Groß-/Kleinschreibung ignoriert)"
 
-#: ../../ucr-variable-reference.rst:2010
+#: ../../ucr-variable-reference.rst:2022
 msgid ""
 "Defines the minimum required number of digits for passwords. A newly "
 "defined password must include at least this many digits."
@@ -2991,9 +3006,9 @@ msgstr ""
 "Legt die Mindestanzahl an Ziffern für Passwörter fest. Ein neu "
 "definiertes Passwort muss mindestens diese Anzahl an Ziffern enthalten."
 
-#: ../../ucr-variable-reference.rst:2013 ../../ucr-variable-reference.rst:2044
-#: ../../ucr-variable-reference.rst:2059 ../../ucr-variable-reference.rst:2075
-#: ../../ucr-variable-reference.rst:2149
+#: ../../ucr-variable-reference.rst:2025 ../../ucr-variable-reference.rst:2056
+#: ../../ucr-variable-reference.rst:2071 ../../ucr-variable-reference.rst:2087
+#: ../../ucr-variable-reference.rst:2161
 msgid ""
 "If the password policy has the option *Password quality check* activated,"
 " Nubus runs additional checks including dictionary checks, for password "
@@ -3004,16 +3019,16 @@ msgstr ""
 "Wörterbuchprüfungen, für Passwortänderungen in der *Management UI* (UMC),"
 " Samba und Kerberos."
 
-#: ../../ucr-variable-reference.rst:2017 ../../ucr-variable-reference.rst:2032
-#: ../../ucr-variable-reference.rst:2048 ../../ucr-variable-reference.rst:2063
-#: ../../ucr-variable-reference.rst:2079 ../../ucr-variable-reference.rst:2138
-#: ../../ucr-variable-reference.rst:2153
+#: ../../ucr-variable-reference.rst:2029 ../../ucr-variable-reference.rst:2044
+#: ../../ucr-variable-reference.rst:2060 ../../ucr-variable-reference.rst:2075
+#: ../../ucr-variable-reference.rst:2091 ../../ucr-variable-reference.rst:2150
+#: ../../ucr-variable-reference.rst:2165
 msgid "For more information, see :ref:`password-management-policies`."
 msgstr ""
 "Weitere Informationen finden Sie unter :ref:`password-management-"
 "policies`."
 
-#: ../../ucr-variable-reference.rst:2025
+#: ../../ucr-variable-reference.rst:2037
 msgid ""
 "Defines the minimum required number of lowercase letters for passwords. A"
 " newly defined password must include at least this many lowercase "
@@ -3023,7 +3038,7 @@ msgstr ""
 "definiertes Passwort muss mindestens diese Anzahl an Kleinbuchstaben "
 "enthalten."
 
-#: ../../ucr-variable-reference.rst:2028
+#: ../../ucr-variable-reference.rst:2040
 msgid ""
 "If the password policy has the option *Password quality check* activated,"
 " Nubus runs additional checks, including dictionary checks, for password "
@@ -3034,7 +3049,7 @@ msgstr ""
 "Wörterbuchprüfungen, für Passwortänderungen in der *Management UI* (UMC),"
 " Samba und Kerberos."
 
-#: ../../ucr-variable-reference.rst:2040
+#: ../../ucr-variable-reference.rst:2052
 msgid ""
 "Defines the minimum required number of characters in the user password "
 "that are neither letters nor digits. A newly defined password must "
@@ -3044,7 +3059,7 @@ msgstr ""
 "Buchstaben noch Ziffern sind. Ein neu definiertes Passwort muss "
 "mindestens diese Anzahl an Zeichen enthalten."
 
-#: ../../ucr-variable-reference.rst:2056
+#: ../../ucr-variable-reference.rst:2068
 msgid ""
 "Defines the minimum required number of uppercase letters for passwords. A"
 " newly defined password must include at least this many uppercase "
@@ -3054,7 +3069,7 @@ msgstr ""
 "definiertes Passwort muss mindestens diese Anzahl an Großbuchstaben "
 "enthalten."
 
-#: ../../ucr-variable-reference.rst:2071
+#: ../../ucr-variable-reference.rst:2083
 msgid ""
 "Defines the characters and digits that aren't allowed in passwords. A "
 "newly defined password must not contain these characters."
@@ -3062,7 +3077,7 @@ msgstr ""
 "Definiert die Zeichen und Ziffern, die in Passwörtern nicht zulässig "
 "sind. Ein neu definiertes Passwort darf diese Zeichen nicht enthalten."
 
-#: ../../ucr-variable-reference.rst:2088
+#: ../../ucr-variable-reference.rst:2100
 msgid ""
 "When changing passwords through *Univention Portal*, *Management UI*, "
 "*Directory Manager* or Kerberos without Samba, UCS checks whether the new"
@@ -3072,11 +3087,11 @@ msgstr ""
 "*Directory Manager* oder Kerberos ohne Samba überprüft UCS, ob das neue "
 "Passwort die Mindestlänge erfüllt."
 
-#: ../../ucr-variable-reference.rst:2092
+#: ../../ucr-variable-reference.rst:2104
 msgid "You can define the minimum length through the following approaches:"
 msgstr "Sie können die Mindestlänge anhand der folgenden Ansätze definieren:"
 
-#: ../../ucr-variable-reference.rst:2094
+#: ../../ucr-variable-reference.rst:2106
 msgid ""
 "Use this UCR variable to define the minimum password length locally per "
 "Nubus for UCS node. The value applies to all user accounts."
@@ -3085,7 +3100,7 @@ msgstr ""
 "lokal pro Nubus für UCS Knoten festzulegen. Der Wert gilt für alle "
 "Benutzerkonten."
 
-#: ../../ucr-variable-reference.rst:2097
+#: ../../ucr-variable-reference.rst:2109
 msgid ""
 "You can use *Policy: Passwords*, type ``policies/pwhistory``, to override"
 " the value defined in this UCR variable. The values of the policy apply "
@@ -3098,7 +3113,7 @@ msgstr ""
 "der Richtlinie unterliegen. Die Richtlinie hat Vorrang vor der UCR-"
 "Variable."
 
-#: ../../ucr-variable-reference.rst:2103
+#: ../../ucr-variable-reference.rst:2115
 msgid ""
 "If the policy has *Password quality check* activated, :program:`python-"
 "cracklib` demands a minimum password length of 4 characters."
@@ -3106,21 +3121,21 @@ msgstr ""
 "Wenn die Richtlinie *Passwortqualitätsprüfung* aktiviert ist, verlangt "
 ":program:`python-cracklib` eine Mindestpasswortlänge von 4 Zeichen."
 
-#: ../../ucr-variable-reference.rst:2106
+#: ../../ucr-variable-reference.rst:2118
 msgid "The UCR variable can have the following values:"
 msgstr "Die UCR-Variable kann folgende Werte annehmen:"
 
-#: ../../ucr-variable-reference.rst:2108
+#: ../../ucr-variable-reference.rst:2120
 msgid "Integer to define the minimum password length as number of characters."
 msgstr ""
 "Ganzzahl zur Festlegung der Mindestlänge des Passworts als Anzahl der "
 "Zeichen."
 
-#: ../../ucr-variable-reference.rst:2110
+#: ../../ucr-variable-reference.rst:2122
 msgid "The value ``yes`` applies checks from :program:`python-cracklib`."
 msgstr "Der Wert ``yes`` wendet Prüfungen aus :program:`python-cracklib` an."
 
-#: ../../ucr-variable-reference.rst:2112
+#: ../../ucr-variable-reference.rst:2124
 msgid ""
 "The value ``sufficient`` doesn't include :program:`python-cracklib` "
 "checks."
@@ -3128,19 +3143,19 @@ msgstr ""
 "Der Wert ``sufficient`` (ausreichend) umfasst keine Prüfungen mit "
 ":program:`python-cracklib`."
 
-#: ../../ucr-variable-reference.rst:2119
+#: ../../ucr-variable-reference.rst:2131
 msgid ":ref:`password-management-policies`"
 msgstr ":ref:`password-management-policies`"
 
-#: ../../ucr-variable-reference.rst:2120
+#: ../../ucr-variable-reference.rst:2132
 msgid "for context information about password policies in Nubus for UCS."
 msgstr "für Kontextinformationen zu Passwort-Richtlinien in Nubus für UCS."
 
-#: ../../ucr-variable-reference.rst:2122
+#: ../../ucr-variable-reference.rst:2134
 msgid ":external+uv-nubus-manual:ref:`nubus-user-password-management-module`"
 msgstr ":external+uv-nubus-manual:ref:`nubus-user-password-management-module`"
 
-#: ../../ucr-variable-reference.rst:2123
+#: ../../ucr-variable-reference.rst:2135
 msgid ""
 "in :cite:t:`uv-nubus-manual` for information about *Policy: Passwords* in"
 " the *Policies module* in the *Management UI*."
@@ -3148,13 +3163,13 @@ msgstr ""
 "im :cite:t:`uv-nubus-manual` für Informationen zu *Richtlinien: "
 "Passwörter* im *Richtlinien*-Modul in der *Management UI*."
 
-#: ../../ucr-variable-reference.rst:2129
+#: ../../ucr-variable-reference.rst:2141
 msgid "Defines the standard Microsoft password complexity criteria."
 msgstr ""
 "Definiert die Standardkriterien für die Komplexität von Microsoft-"
 "Passwörtern."
 
-#: ../../ucr-variable-reference.rst:2131
+#: ../../ucr-variable-reference.rst:2143
 msgid ""
 "The values ``yes``, ``1``, or ``true`` activate the standard Microsoft "
 "password complexity criteria in addition to the other criteria validated "
@@ -3170,7 +3185,7 @@ msgstr ""
 "Passwortkomplexität ohne :program:`python-cracklib` an. Der Standardwert "
 "ist nicht gesetzt und entspricht dem Wert ``false``."
 
-#: ../../ucr-variable-reference.rst:2146
+#: ../../ucr-variable-reference.rst:2158
 msgid ""
 "Defines individual characters as required for passwords. A newly defined "
 "password must include the specified characters."
@@ -3178,7 +3193,7 @@ msgstr ""
 "Definiert einzelne Zeichen, die für Passwörter erforderlich sind. Ein neu"
 " definiertes Passwort muss die angegebenen Zeichen enthalten."
 
-#: ../../ucr-variable-reference.rst:2161
+#: ../../ucr-variable-reference.rst:2173
 msgid ""
 "Controls whether Univention Directory Manager (UDM) generates the "
 "``sambaNTPassword`` attribute when a password changes. When set to "
@@ -3192,7 +3207,7 @@ msgstr ""
 "keinen NT-Hash und entfernt einen vorhandenen Wert bei der nächsten "
 "Passwortänderung."
 
-#: ../../ucr-variable-reference.rst:2169
+#: ../../ucr-variable-reference.rst:2181
 msgid ""
 "Deactivating this variable can disrupt services that require NT hashes, "
 "including Active Directory Connection password synchronization, Squid "
@@ -3203,7 +3218,7 @@ msgstr ""
 "Directory Verbindung, der :spelling:word:`Squid-NTLM` Authentifizierung "
 "und der RADIUS-MS-CHAP- oder NTLM-Authentifizierung."
 
-#: ../../ucr-variable-reference.rst:2174
+#: ../../ucr-variable-reference.rst:2186
 msgid ""
 "For information about removing existing NT hashes, see :ref:`security-"
 "hardening-kerberos-remove-nt-hashes`."
@@ -3211,7 +3226,7 @@ msgstr ""
 "Informationen zum Entfernen vorhandener NT-Hashes finden Sie unter :ref"
 ":`security-hardening-kerberos-remove-nt-hashes`."
 
-#: ../../ucr-variable-reference.rst:2183
+#: ../../ucr-variable-reference.rst:2195
 msgid ""
 "Controls whether Nubus for UCS systems report software installations to "
 "the software monitor. When activated with the value ``yes`` or the "
@@ -3227,7 +3242,7 @@ msgstr ""
 "Einstellung auf ``no`` speichert das System keine Softwareänderungen in "
 "dem Software-Monitor."
 
-#: ../../ucr-variable-reference.rst:2192
+#: ../../ucr-variable-reference.rst:2204
 msgid ""
 "For information about temporarily deactivating monitoring, see :ref"
 ":`lifecycle-software-monitor-configuration`. For information about the "
@@ -3238,7 +3253,7 @@ msgstr ""
 " Informationen zum Software-Monitor finden Sie unter :ref:`lifecycle-"
 "software-monitor`."
 
-#: ../../ucr-variable-reference.rst:2204
+#: ../../ucr-variable-reference.rst:2216
 msgid ""
 "Specifies the mechanism that the *Portal* uses to authenticate a user "
 "when clicking the :guilabel:`Login` in the *Portal* sidebar. For the "
@@ -3251,15 +3266,15 @@ msgstr ""
 "müssen die Clients den Namen des Single Sign-On Servers auflösen und ein "
 "vertrauenswürdiges und gültiges Zertifikat abrufen."
 
-#: ../../ucr-variable-reference.rst:2211
+#: ../../ucr-variable-reference.rst:2223
 msgid "``ucs``"
 msgstr "``ucs``"
 
-#: ../../ucr-variable-reference.rst:2213
+#: ../../ucr-variable-reference.rst:2225
 msgid "``saml``, ``oidc``, ``ucs``"
 msgstr "``saml``, ``oidc``, ``ucs``"
 
-#: ../../ucr-variable-reference.rst:2218
+#: ../../ucr-variable-reference.rst:2230
 msgid ""
 "Specifies the LDAP distinguished name of the portal object that holds the"
 " configuration for the *Portal*. After you change this variable, run "
@@ -3270,12 +3285,12 @@ msgstr ""
 " Variable :command:`univention-portal update` aus, um die Änderung "
 "anzuwenden."
 
-#: ../../ucr-variable-reference.rst:2223
+#: ../../ucr-variable-reference.rst:2235
 #, python-brace-format
 msgid ":samp:`cn=domain,cn=portal,cn=portals,cn=univention,{ldap/base}`"
 msgstr ":samp:`cn=domain,cn=portal,cn=portals,cn=univention,{ldap/base}`"
 
-#: ../../ucr-variable-reference.rst:2229
+#: ../../ucr-variable-reference.rst:2241
 msgid ""
 "If activated, the *Management UI* sets up a persistent connection to the "
 "user's web browser. It notifies all Univention Portal browser tabs of a "
@@ -3286,7 +3301,7 @@ msgstr ""
 " Univention Portals über eine Abmeldung und veranlasst sie, sich neu zu "
 "laden."
 
-#: ../../ucr-variable-reference.rst:2241
+#: ../../ucr-variable-reference.rst:2253
 msgid ""
 "The system uses this HTTP proxy server for HTTP connections. Enter the "
 "proxy URL, including the port and authentication credentials when needed."
@@ -3295,15 +3310,15 @@ msgstr ""
 "Geben Sie die Proxy-URL ein, einschließlich des Ports und der "
 "Authentifizierungsdaten, wenn erforderlich."
 
-#: ../../ucr-variable-reference.rst:2244 ../../ucr-variable-reference.rst:2266
+#: ../../ucr-variable-reference.rst:2256 ../../ucr-variable-reference.rst:2278
 msgid "Examples:"
 msgstr "Beispiele:"
 
-#: ../../ucr-variable-reference.rst:2246
+#: ../../ucr-variable-reference.rst:2258
 msgid "Without authentication: :samp:`http://192.168.1.100:3128`"
 msgstr "Ohne Authentifizierung: :samp:`http://192.168.1.100:3128`"
 
-#: ../../ucr-variable-reference.rst:2247
+#: ../../ucr-variable-reference.rst:2259
 #, python-brace-format
 msgid ""
 "With authentication: "
@@ -3312,7 +3327,7 @@ msgstr ""
 "Mit Authentifizierung: "
 ":samp:`http://{<Username>}:{<Password>}@192.168.1.100:3128`"
 
-#: ../../ucr-variable-reference.rst:2249
+#: ../../ucr-variable-reference.rst:2261
 msgid ""
 "When you set this variable, the system creates an ``http_proxy`` "
 "environment variable in :file:`/etc/profile` for use by command line "
@@ -3322,7 +3337,7 @@ msgstr ""
 "Umgebungsvariable in :file:`/etc/profile` zur Verwendung durch "
 "Befehlszeilenwerkzeuge und Systemdienstprogramme."
 
-#: ../../ucr-variable-reference.rst:2254 ../../ucr-variable-reference.rst:2278
+#: ../../ucr-variable-reference.rst:2266 ../../ucr-variable-reference.rst:2290
 msgid ""
 "For information about proxy configuration, see :ref:`system-"
 "administration-proxy-configuration`."
@@ -3330,7 +3345,7 @@ msgstr ""
 "Informationen zur Proxy-Konfiguration finden Sie unter :ref:`system-"
 "administration-proxy-configuration`."
 
-#: ../../ucr-variable-reference.rst:2262
+#: ../../ucr-variable-reference.rst:2274
 msgid ""
 "The system uses this proxy server for HTTPS connections. Provide a proxy "
 "URL, optionally including port and authentication credentials."
@@ -3339,11 +3354,11 @@ msgstr ""
 "Sie eine Proxy-URL an, optional einschließlich Port und "
 "Authentifizierungsdaten."
 
-#: ../../ucr-variable-reference.rst:2268
+#: ../../ucr-variable-reference.rst:2280
 msgid "Without authentication: :samp:`https://192.168.1.100:3128`"
 msgstr "Ohne Authentifizierung: :samp:`https://192.168.1.100:3128`"
 
-#: ../../ucr-variable-reference.rst:2269
+#: ../../ucr-variable-reference.rst:2281
 #, python-brace-format
 msgid ""
 "With authentication: "
@@ -3352,7 +3367,7 @@ msgstr ""
 "Mit Authentifizierung: "
 ":samp:`https://{<Username>}:{<Password>}@192.168.1.100:3128`"
 
-#: ../../ucr-variable-reference.rst:2271
+#: ../../ucr-variable-reference.rst:2283
 msgid ""
 "When you set this variable, the system creates an ``https_proxy`` "
 "environment variable in :file:`/etc/profile` for use by command line "
@@ -3365,15 +3380,15 @@ msgstr ""
 ":envvar:`proxy/https` nicht setzen, verwendet das System "
 ":envvar:`proxy/http` für HTTPS-Verbindungen."
 
-#: ../../ucr-variable-reference.rst:2286
+#: ../../ucr-variable-reference.rst:2298
 msgid "A comma-separated list of domain names that bypass the proxy."
 msgstr "Eine durch Kommas getrennte Liste von Domänennamen, die den Proxy umgehen."
 
-#: ../../ucr-variable-reference.rst:2288
+#: ../../ucr-variable-reference.rst:2300
 msgid "Example: :samp:`localhost,127.0.0.1,internal.example.com`"
 msgstr "Beispiel: :samp:`localhost,127.0.0.1,internal.example.com`"
 
-#: ../../ucr-variable-reference.rst:2290
+#: ../../ucr-variable-reference.rst:2302
 msgid ""
 "Subdomains inherit proxy exclusions from parent domains. For example, if "
 "you exclude ``example.com``, the system also excludes "
@@ -3383,7 +3398,7 @@ msgstr ""
 "beispielsweise ``example.com`` ausschließen, schließt das System auch "
 "``mail.example.com`` und ``www.example.com`` aus."
 
-#: ../../ucr-variable-reference.rst:2294
+#: ../../ucr-variable-reference.rst:2306
 msgid ""
 "For information about excluding domains from proxy access, see :ref"
 ":`system-administration-proxy-exclusions`."
@@ -3391,11 +3406,11 @@ msgstr ""
 "Informationen zum Ausschließen von Domänen vom Proxy-Zugriff finden Sie "
 "unter :ref:`system-administration-proxy-exclusions`."
 
-#: ../../ucr-variable-reference.rst:2298
+#: ../../ucr-variable-reference.rst:2310
 msgid "comma-separated list of strings"
 msgstr "durch Kommas getrennte Liste von Zeichenketten"
 
-#: ../../ucr-variable-reference.rst:2303
+#: ../../ucr-variable-reference.rst:2315
 msgid ""
 "Specifies the base directory where the local repository mirror is stored."
 " The directory is used by the :command:`univention-repository-create` and"
@@ -3407,7 +3422,7 @@ msgstr ""
 ":command:`univention-repository-update` verwenden das Verzeichnis, um "
 "gespiegelte Pakete und Metadaten für das Repository zu speichern."
 
-#: ../../ucr-variable-reference.rst:2308 ../../ucr-variable-reference.rst:2335
+#: ../../ucr-variable-reference.rst:2320 ../../ucr-variable-reference.rst:2347
 msgid ""
 "For information about managing disk space in local repositories, see :ref"
 ":`lifecycle-local-repository-maintenance-disk-space`."
@@ -3416,11 +3431,11 @@ msgstr ""
 "finden Sie unter :ref:`lifecycle-local-repository-maintenance-disk-"
 "space`."
 
-#: ../../ucr-variable-reference.rst:2311
+#: ../../ucr-variable-reference.rst:2323
 msgid "``/var/lib/univention-repository``"
 msgstr "``/var/lib/univention-repository``"
 
-#: ../../ucr-variable-reference.rst:2317
+#: ../../ucr-variable-reference.rst:2329
 msgid ""
 "Specifies the upstream repository server from which the local mirror "
 "retrieves packages and updates. The value must be a fully qualified "
@@ -3430,7 +3445,7 @@ msgstr ""
 "Pakete und Updates abruft. Der Wert muss ein vollständig qualifizierter "
 "Domänenname oder eine IP-Adresse sein."
 
-#: ../../ucr-variable-reference.rst:2321
+#: ../../ucr-variable-reference.rst:2333
 msgid ""
 "For information about configuring a local repository to use a different "
 "upstream server, see :ref:`lifecycle-local-repository-create-multiple-"
@@ -3440,11 +3455,11 @@ msgstr ""
 " eines anderen Upstream-Servers finden Sie unter :ref:`lifecycle-local-"
 "repository-create-multiple-locations`."
 
-#: ../../ucr-variable-reference.rst:2324 ../../ucr-variable-reference.rst:2437
+#: ../../ucr-variable-reference.rst:2336 ../../ucr-variable-reference.rst:2449
 msgid "``https://updates.software-univention.de``"
 msgstr "``https://updates.software-univention.de``"
 
-#: ../../ucr-variable-reference.rst:2330
+#: ../../ucr-variable-reference.rst:2342
 msgid ""
 "Controls whether the local repository mirror includes source packages. "
 "When activated with the value ``yes``, the mirror downloads and stores "
@@ -3456,7 +3471,7 @@ msgstr ""
 "Binärpaketen herunter und speichert sie. Das Deaktivieren dieser Variable"
 " reduziert den für den Mirror erforderlichen Speicherplatz."
 
-#: ../../ucr-variable-reference.rst:2344
+#: ../../ucr-variable-reference.rst:2356
 msgid ""
 "If the mirroring of the repository is active, see "
 ":envvar:`local/repository`, this variable is set each time to the UCS "
@@ -3466,11 +3481,11 @@ msgstr ""
 ":envvar:`local/repository`, wird diese Variable jedes Mal auf die UCS-"
 "Version gesetzt, die zuletzt vom Mirror abgerufen wurde."
 
-#: ../../ucr-variable-reference.rst:2349
+#: ../../ucr-variable-reference.rst:2361
 msgid "not set, uses current system version"
 msgstr "nicht gesetzt, verwendet aktuelle Systemversion"
 
-#: ../../ucr-variable-reference.rst:2354
+#: ../../ucr-variable-reference.rst:2366
 msgid ""
 "If the mirroring of the repository is active, see "
 ":envvar:`local/repository`, this variable configures the lowest UCS "
@@ -3480,7 +3495,7 @@ msgstr ""
 ":envvar:`local/repository`, konfiguriert diese Variable die niedrigste "
 "UCS-Version, die vom Mirror abgerufen wird."
 
-#: ../../ucr-variable-reference.rst:2359
+#: ../../ucr-variable-reference.rst:2371
 msgid ""
 "For information about major versions, see :ref:`lifecycle-versioning-"
 "release-types-major`."
@@ -3488,11 +3503,11 @@ msgstr ""
 "Informationen zu Major Versions finden Sie unter :ref:`lifecycle-"
 "versioning-release-types-major`."
 
-#: ../../ucr-variable-reference.rst:2362
+#: ../../ucr-variable-reference.rst:2374
 msgid "not set, uses current major version"
 msgstr "nicht gesetzt, verwendet aktuelle Major Version"
 
-#: ../../ucr-variable-reference.rst:2368
+#: ../../ucr-variable-reference.rst:2380
 msgid ""
 "Controls whether to allow installation of unmaintained packages from "
 "additional repositories. When activated with the value ``yes``, the "
@@ -3504,11 +3519,11 @@ msgstr ""
 "das System die Installation von Paketen, die als nicht gewartet "
 "gekennzeichnet sind, aus nicht offiziellen Repository-Komponenten."
 
-#: ../../ucr-variable-reference.rst:2377
+#: ../../ucr-variable-reference.rst:2389
 msgid "5.0-3"
 msgstr "5.0-3"
 
-#: ../../ucr-variable-reference.rst:2379
+#: ../../ucr-variable-reference.rst:2391
 msgid ""
 "This variable is **deprecated since UCS 5.0-3**. The *Univention "
 "Configuration Registry* management module in the *Management UI*. Don't "
@@ -3518,11 +3533,11 @@ msgstr ""
 " das Verwaltungsmodul *Univention Configuration Registry* in der "
 "*Management UI*. Verwenden Sie sie nicht in neuen Konfigurationen."
 
-#: ../../ucr-variable-reference.rst:2384
+#: ../../ucr-variable-reference.rst:2396
 msgid "Impact on existing configurations"
 msgstr "Auswirkungen auf bestehende Konfigurationen"
 
-#: ../../ucr-variable-reference.rst:2385
+#: ../../ucr-variable-reference.rst:2397
 msgid ""
 "If you have this variable set in your UCR configuration, the system "
 "silently ignores it. The system only uses the *maintained* branch for all"
@@ -3532,11 +3547,11 @@ msgstr ""
 " System sie stillschweigend. Das System verwendet nur den *maintained* "
 "Zweig für alle Repository-Komponenten."
 
-#: ../../ucr-variable-reference.rst:2390
+#: ../../ucr-variable-reference.rst:2402
 msgid "Primary alternative"
 msgstr "Primäre Alternative"
 
-#: ../../ucr-variable-reference.rst:2391
+#: ../../ucr-variable-reference.rst:2403
 msgid ""
 "Use component-specific configuration through "
 ":envvar:`repository/online/component/COMPONENTNAME` to enable or disable "
@@ -3547,7 +3562,7 @@ msgstr ""
 " zu aktivieren oder zu deaktivieren. Dies ist der empfohlene und "
 "einfachste Migrationspfad."
 
-#: ../../ucr-variable-reference.rst:2396
+#: ../../ucr-variable-reference.rst:2408
 #, python-brace-format
 msgid ""
 "**Example:** To deactivate the optional component :samp:`{MYCOMPONENT}`, "
@@ -3557,11 +3572,11 @@ msgstr ""
 "deaktivieren, setzen Sie "
 ":samp:`repository/online/component/{MYCOMPONENT}` auf ``no``."
 
-#: ../../ucr-variable-reference.rst:2399
+#: ../../ucr-variable-reference.rst:2411
 msgid "Advanced alternative"
 msgstr "Erweiterte Alternative"
 
-#: ../../ucr-variable-reference.rst:2400
+#: ../../ucr-variable-reference.rst:2412
 #, python-brace-format
 msgid ""
 "For more granular control, you can use "
@@ -3573,7 +3588,7 @@ msgstr ""
 "auf ein benutzerdefiniertes Repository zu verweisen, das nur die "
 "benötigten Pakete bereitstellt."
 
-#: ../../ucr-variable-reference.rst:2408
+#: ../../ucr-variable-reference.rst:2420
 msgid ""
 "Enables or disables a specific repository component. Set the variable to "
 "``no`` to exclude the component from synchronization. Leave the variable "
@@ -3584,7 +3599,7 @@ msgstr ""
 "auszuschließen. Lassen Sie die Variable nicht gesetzt, um das "
 "Standardverhalten zu verwenden."
 
-#: ../../ucr-variable-reference.rst:2412
+#: ../../ucr-variable-reference.rst:2424
 #, python-brace-format
 msgid ""
 ":samp:`{COMPONENTNAME}` is a placeholder for the actual component name. "
@@ -3595,7 +3610,7 @@ msgstr ""
 "der Komponente. Mehrere Komponenten können konfiguriert werden, indem "
 "verschiedene :samp:`{COMPONENTNAME}` Werte verwendet werden."
 
-#: ../../ucr-variable-reference.rst:2417
+#: ../../ucr-variable-reference.rst:2429
 msgid ""
 "This variable is the recommended replacement for the deprecated "
 ":envvar:`repository/online/component/.*/unmaintained` variable, which is "
@@ -3605,7 +3620,7 @@ msgstr ""
 ":envvar:`repository/online/component/.*/unmaintained`, die seit UCS 5.0-3"
 " nicht mehr verfügbar ist."
 
-#: ../../ucr-variable-reference.rst:2421
+#: ../../ucr-variable-reference.rst:2433
 msgid ""
 "For information about excluding optional components, see :ref:`lifecycle-"
 "local-repository-maintenance-disk-space`."
@@ -3613,7 +3628,7 @@ msgstr ""
 "Informationen zum Ausschließen optionaler Komponenten finden Sie unter "
 ":ref:`lifecycle-local-repository-maintenance-disk-space`."
 
-#: ../../ucr-variable-reference.rst:2431
+#: ../../ucr-variable-reference.rst:2443
 msgid ""
 "Specifies the repository server URL used for online package updates and "
 "installations. The value must be a fully qualified URL pointing to a "
@@ -3623,7 +3638,7 @@ msgstr ""
 "Updates und Installationen verwendet. Der Wert muss eine vollständig "
 "qualifizierte URL sein, die auf ein gültiges APT Repository verweist."
 
-#: ../../ucr-variable-reference.rst:2434
+#: ../../ucr-variable-reference.rst:2446
 msgid ""
 "For information about configuring the repository server, see :ref"
 ":`lifecycle-local-repository-configuration`."
@@ -3631,7 +3646,7 @@ msgstr ""
 "Informationen zur Konfiguration des Repository-Servers finden Sie unter "
 ":ref:`lifecycle-local-repository-configuration`."
 
-#: ../../ucr-variable-reference.rst:2442
+#: ../../ucr-variable-reference.rst:2454
 msgid ""
 "If activated, users that have registered themselves through the "
 ":program:`Self Service` app need to verify their email address first "
@@ -3641,7 +3656,7 @@ msgstr ""
 ":program:`Self Service` App registriert haben, zunächst ihre E-Mail-"
 "Adresse bestätigen, bevor sie sich anmelden können."
 
-#: ../../ucr-variable-reference.rst:2448
+#: ../../ucr-variable-reference.rst:2460
 msgid ""
 "You must set this UCR variable on the :term:`UCS Primary Directory Node` "
 "and all :term:`UCS Backup Directory Node`\\s. The variable has no effect "
@@ -3652,7 +3667,7 @@ msgstr ""
 "hat keine Auswirkungen auf Konten, die von Benutzerkonten aus der Gruppe "
 "``Domain Admins`` erstellt wurden."
 
-#: ../../ucr-variable-reference.rst:2454
+#: ../../ucr-variable-reference.rst:2466
 msgid ""
 "For more information, see :ref:`end-user-self-service-registration-"
 "account-activation`."
@@ -3660,7 +3675,7 @@ msgstr ""
 "Weitere Informationen finden Sie unter :ref:`end-user-self-service-"
 "registration-account-activation`."
 
-#: ../../ucr-variable-reference.rst:2462
+#: ../../ucr-variable-reference.rst:2474
 msgid ""
 "Controls whether Nubus for UCS uses the Univention Firewall. When set to "
 "``true`` or ``on``, UCS deactivates the firewall. When unset or set to "
@@ -3671,7 +3686,7 @@ msgstr ""
 "Wenn der Wert nicht gesetzt ist oder einen anderen Wert hat, verwendet "
 "UCS die Firewall."
 
-#: ../../ucr-variable-reference.rst:2468
+#: ../../ucr-variable-reference.rst:2480
 msgid ""
 "To remove existing firewall rules after deactivating the firewall, run "
 ":command:`service univention-firewall flush`."
@@ -3679,11 +3694,11 @@ msgstr ""
 "Um vorhandene Firewall-Regeln nach dem Deaktivieren der Firewall zu "
 "entfernen, führen Sie :command:`service univention-firewall flush` aus."
 
-#: ../../ucr-variable-reference.rst:2472
+#: ../../ucr-variable-reference.rst:2484
 msgid "``true``, ``on``, ``false``, ``off``, not set"
 msgstr "``true``, ``on``, ``false``, ``off``, nicht gesetzt"
 
-#: ../../ucr-variable-reference.rst:2477
+#: ../../ucr-variable-reference.rst:2489
 msgid ""
 "Contains the system role of the system. You can't change this setting "
 "after a domain join."
@@ -3691,7 +3706,7 @@ msgstr ""
 "Enthält die Systemrolle des Systems. Sie können diese Einstellung nach "
 "einem Domänenbeitritt nicht ändern."
 
-#: ../../ucr-variable-reference.rst:2480
+#: ../../ucr-variable-reference.rst:2492
 msgid ""
 "For information about system roles, see :ref:`domain-infrastructure-"
 "system-roles`."
@@ -3699,7 +3714,7 @@ msgstr ""
 "Informationen zu Systemrollen finden Sie unter :ref:`domain-"
 "infrastructure-system-roles`."
 
-#: ../../ucr-variable-reference.rst:2487
+#: ../../ucr-variable-reference.rst:2499
 msgid ""
 "Specifies additional networks from which clients can access the proxy "
 "when Squid controls access by network address. Use CIDR notation and "
@@ -3712,7 +3727,7 @@ msgstr ""
 "Netzwerke durch Leerzeichen. Setzen Sie die Variable auf ``all``, um den "
 "Zugriff aus allen Netzwerken zu erlauben."
 
-#: ../../ucr-variable-reference.rst:2492
+#: ../../ucr-variable-reference.rst:2504
 msgid ""
 "For information about restricting access by network, see :ref:`system-"
 "administration-web-proxy-restrict-to-permitted-networks`."
@@ -3721,11 +3736,11 @@ msgstr ""
 "unter :ref:`system-administration-web-proxy-restrict-to-permitted-"
 "networks`."
 
-#: ../../ucr-variable-reference.rst:2496
+#: ../../ucr-variable-reference.rst:2508
 msgid "space-separated networks in CIDR notation, or ``all``"
 msgstr "Durch Leerzeichen getrennte Netzwerke in CIDR-Notation oder ``all``"
 
-#: ../../ucr-variable-reference.rst:2502
+#: ../../ucr-variable-reference.rst:2514
 msgid ""
 "Restricts authenticated proxy access to members of the specified LDAP "
 "groups. Enter the groups' ``cn`` values and separate multiple names with "
@@ -3738,15 +3753,15 @@ msgstr ""
 "Semikolons keine Leerzeichen ein. Wenn die Variable nicht gesetzt oder "
 "leer ist, schränkt Squid den Zugriff nicht auf Gruppen ein."
 
-#: ../../ucr-variable-reference.rst:2509
+#: ../../ucr-variable-reference.rst:2521
 msgid "To use the group restriction, enable a proxy authentication mechanism."
 msgstr ""
 "Aktivieren Sie einen Proxy-Authentifizierungsmechanismus, um die "
 "Gruppenbeschränkung zu verwenden."
 
-#: ../../ucr-variable-reference.rst:2512 ../../ucr-variable-reference.rst:2524
-#: ../../ucr-variable-reference.rst:2565 ../../ucr-variable-reference.rst:2578
-#: ../../ucr-variable-reference.rst:2594
+#: ../../ucr-variable-reference.rst:2524 ../../ucr-variable-reference.rst:2536
+#: ../../ucr-variable-reference.rst:2577 ../../ucr-variable-reference.rst:2590
+#: ../../ucr-variable-reference.rst:2606
 msgid ""
 "For information about proxy authentication, see :ref:`system-"
 "administration-web-proxy-authentication`."
@@ -3754,7 +3769,7 @@ msgstr ""
 "Informationen zur Proxy-Authentifizierung finden Sie unter :ref:`system-"
 "administration-web-proxy-authentication`."
 
-#: ../../ucr-variable-reference.rst:2521
+#: ../../ucr-variable-reference.rst:2533
 msgid ""
 "Controls whether Squid offers LDAP-based Basic authentication. Set the "
 "variable to ``yes`` to enable this authentication mechanism."
@@ -3763,7 +3778,7 @@ msgstr ""
 "Sie die Variable auf ``yes``, um diesen Authentifizierungsmechanismus zu "
 "aktivieren."
 
-#: ../../ucr-variable-reference.rst:2534
+#: ../../ucr-variable-reference.rst:2546
 msgid ""
 "Controls whether Squid caches web content. Set the variable to ``no`` to "
 "deactivate caching."
@@ -3771,7 +3786,7 @@ msgstr ""
 "Steuert, ob Squid Webinhalte zwischenspeichert. Setzen Sie die Variable "
 "auf ``no``, um die Zwischenspeicherung zu deaktivieren."
 
-#: ../../ucr-variable-reference.rst:2537
+#: ../../ucr-variable-reference.rst:2549
 msgid ""
 "For information about configuring the cache, see :ref:`system-"
 "administration-web-proxy-caching-web`."
@@ -3779,7 +3794,7 @@ msgstr ""
 "Informationen zur Konfiguration des Caches finden Sie unter :ref:`system-"
 "administration-web-proxy-caching-web`."
 
-#: ../../ucr-variable-reference.rst:2547
+#: ../../ucr-variable-reference.rst:2559
 msgid ""
 "Specifies the TCP port on which Squid accepts proxy connections. If you "
 "leave the variable unset, Squid uses port ``3128``."
@@ -3787,7 +3802,7 @@ msgstr ""
 "Legt den TCP-Port fest, an dem Squid Proxy-Verbindungen entgegennimmt. "
 "Wenn die Variable nicht gesetzt ist, verwendet Squid Port ``3128``."
 
-#: ../../ucr-variable-reference.rst:2551
+#: ../../ucr-variable-reference.rst:2563
 msgid ""
 "For information about changing the port and configuring the firewall, see"
 " :ref:`system-administration-web-proxy-ports-proxy`."
@@ -3795,15 +3810,15 @@ msgstr ""
 "Informationen zum Ändern des Ports und zur Konfiguration der Firewall "
 "finden Sie unter :ref:`system-administration-web-proxy-ports-proxy`."
 
-#: ../../ucr-variable-reference.rst:2554
+#: ../../ucr-variable-reference.rst:2566
 msgid "not set, equivalent to ``3128``"
 msgstr "nicht gesetzt, entspricht ``3128``"
 
-#: ../../ucr-variable-reference.rst:2555
+#: ../../ucr-variable-reference.rst:2567
 msgid "port number"
 msgstr "Portnummer"
 
-#: ../../ucr-variable-reference.rst:2560
+#: ../../ucr-variable-reference.rst:2572
 msgid ""
 "Controls whether Squid offers Kerberos authentication. Set the variable "
 "to ``yes`` to enable this authentication mechanism. You must also install"
@@ -3814,7 +3829,7 @@ msgstr ""
 "aktivieren. Sie müssen außerdem das Paket :program:`univention-squid-"
 "kerberos` auf dem Proxy-Server installieren."
 
-#: ../../ucr-variable-reference.rst:2575
+#: ../../ucr-variable-reference.rst:2587
 msgid ""
 "Controls whether Squid offers NTLM authentication. Set the variable to "
 "``yes`` to enable this authentication mechanism."
@@ -3823,7 +3838,7 @@ msgstr ""
 "Variable auf ``yes``, um diesen Authentifizierungsmechanismus zu "
 "aktivieren."
 
-#: ../../ucr-variable-reference.rst:2588
+#: ../../ucr-variable-reference.rst:2600
 msgid ""
 "Controls Squid's NTLM ``keep_alive`` setting. If you set the variable to "
 "``yes``, Squid configures the setting as ``on``. If you leave the "
@@ -3835,11 +3850,11 @@ msgstr ""
 "``on``. Wenn die Variable nicht gesetzt ist oder Sie sie auf ``no`` "
 "setzen, konfiguriert Squid die Einstellung als ``off``."
 
-#: ../../ucr-variable-reference.rst:2597
+#: ../../ucr-variable-reference.rst:2609
 msgid "not set, equivalent to ``no``"
 msgstr "nicht gesetzt, entspricht ``no``"
 
-#: ../../ucr-variable-reference.rst:2604
+#: ../../ucr-variable-reference.rst:2616
 msgid ""
 "Specifies the destination ports to which Squid may forward client "
 "requests. Separate multiple port numbers with a single space. Don't add "
@@ -3849,7 +3864,7 @@ msgstr ""
 "Trennen Sie mehrere Portnummern durch jeweils ein Leerzeichen. Fügen Sie "
 "vor dem ersten oder nach dem letzten Eintrag keine Leerzeichen ein."
 
-#: ../../ucr-variable-reference.rst:2608
+#: ../../ucr-variable-reference.rst:2620
 msgid ""
 "If you leave the variable unset, Squid permits destination ports ``80``, "
 "``443``, and ``21``."
@@ -3857,7 +3872,7 @@ msgstr ""
 "Wenn die Variable nicht gesetzt ist, erlaubt Squid die Zielports ``80``, "
 "``443`` und ``21``."
 
-#: ../../ucr-variable-reference.rst:2611
+#: ../../ucr-variable-reference.rst:2623
 msgid ""
 "For information about configuring permitted ports, see :ref:`system-"
 "administration-web-proxy-ports-permitted`."
@@ -3865,11 +3880,11 @@ msgstr ""
 "Informationen zur Konfiguration der erlaubten Ports finden Sie unter :ref"
 ":`system-administration-web-proxy-ports-permitted`."
 
-#: ../../ucr-variable-reference.rst:2614
+#: ../../ucr-variable-reference.rst:2626
 msgid "not set, equivalent to ``80 443 21``"
 msgstr "nicht gesetzt, entspricht ``80 443 21``"
 
-#: ../../ucr-variable-reference.rst:2619
+#: ../../ucr-variable-reference.rst:2631
 msgid ""
 "Stores the expiry date of the local host certificate. A daily cron job on"
 " each Nubus for UCS system updates this value after checking the host "
@@ -3880,14 +3895,14 @@ msgstr ""
 " das Rechnerzertifikat überprüft wurde. Der Wert ist die Anzahl der Tage "
 "seit 1970-01-01."
 
-#: ../../ucr-variable-reference.rst:2626 ../../ucr-variable-reference.rst:2645
+#: ../../ucr-variable-reference.rst:2638 ../../ucr-variable-reference.rst:2657
 msgid "Nubus for UCS sets this variable automatically. Don't change it manually."
 msgstr ""
 "Nubus for UCS setzt diese Variable automatisch. Ändern Sie sie nicht "
 "manuell."
 
-#: ../../ucr-variable-reference.rst:2629 ../../ucr-variable-reference.rst:2648
-#: ../../ucr-variable-reference.rst:2662
+#: ../../ucr-variable-reference.rst:2641 ../../ucr-variable-reference.rst:2660
+#: ../../ucr-variable-reference.rst:2674
 msgid ""
 "For information about monitoring certificate expiry, see :ref:`domain-"
 "infrastructure-tls-monitoring`."
@@ -3895,11 +3910,11 @@ msgstr ""
 "Informationen zur Überwachung des Ablaufdatums des Zertifikats finden Sie"
 " unter :ref:`domain-infrastructure-tls-monitoring`."
 
-#: ../../ucr-variable-reference.rst:2633 ../../ucr-variable-reference.rst:2652
+#: ../../ucr-variable-reference.rst:2645 ../../ucr-variable-reference.rst:2664
 msgid "integer (days since 1970-01-01)"
 msgstr "Ganzzahl (Tage seit 1970-01-01)"
 
-#: ../../ucr-variable-reference.rst:2638
+#: ../../ucr-variable-reference.rst:2650
 msgid ""
 "Stores the expiry date of the root certificate. A daily cron job on each "
 "Nubus for UCS system updates this value after checking the root "
@@ -3910,7 +3925,7 @@ msgstr ""
 "Root-Zertifikat überprüft wurde. Der Wert ist die Anzahl der Tage seit "
 "1970-01-01."
 
-#: ../../ucr-variable-reference.rst:2657
+#: ../../ucr-variable-reference.rst:2669
 msgid ""
 "Sets the warning threshold in days for root certificate expiry. When the "
 "root certificate expires within the configured number of days, the "
@@ -3923,11 +3938,11 @@ msgstr ""
 "Plugin verwendet diesen Schwellenwert auch für seine "
 "Zertifikatsgültigkeitsprüfung."
 
-#: ../../ucr-variable-reference.rst:2665
+#: ../../ucr-variable-reference.rst:2677
 msgid "``30``"
 msgstr "``30``"
 
-#: ../../ucr-variable-reference.rst:2671
+#: ../../ucr-variable-reference.rst:2683
 msgid ""
 "Controls whether the system regularly logs system statistics to "
 ":file:`/var/log/univention/system-stats.log`. The logged data includes "
@@ -3940,11 +3955,11 @@ msgstr ""
 "Festplattenspeicher, freien Arbeitsspeicher, die Betriebszeit und aktive "
 "Samba-Verbindungen."
 
-#: ../../ucr-variable-reference.rst:2676
+#: ../../ucr-variable-reference.rst:2688
 msgid "Configure the interval with :envvar:`system/stats/cron`."
 msgstr "Konfigurieren Sie das Intervall mit :envvar:`system/stats/cron`."
 
-#: ../../ucr-variable-reference.rst:2679 ../../ucr-variable-reference.rst:2692
+#: ../../ucr-variable-reference.rst:2691 ../../ucr-variable-reference.rst:2704
 msgid ""
 "For information about system status logging, see :ref:`system-"
 "administration-diagnostics-cli`."
@@ -3952,21 +3967,21 @@ msgstr ""
 "Informationen zur Protokollierung des Systemstatus finden Sie unter :ref"
 ":`system-administration-diagnostics-cli`."
 
-#: ../../ucr-variable-reference.rst:2683
+#: ../../ucr-variable-reference.rst:2695
 msgid "``yes``, ``no``"
 msgstr "``yes``, ``no``"
 
-#: ../../ucr-variable-reference.rst:2689
+#: ../../ucr-variable-reference.rst:2701
 msgid "Specifies the interval for collecting system statistics in cron syntax."
 msgstr ""
 "Legt das Intervall für das Erfassen von Systemstatistiken in Cron-Syntax "
 "fest."
 
-#: ../../ucr-variable-reference.rst:2695
+#: ../../ucr-variable-reference.rst:2707
 msgid "``0,30 * * * *``"
 msgstr "``0,30 * * * *``"
 
-#: ../../ucr-variable-reference.rst:2701
+#: ../../ucr-variable-reference.rst:2713
 msgid ""
 "Specifies an external NTP server that the system uses as a time source. "
 "In a Nubus for UCS domain, the Primary Directory Node usually acts as the"
@@ -3976,7 +3991,7 @@ msgstr ""
 "verwendet. In einer Nubus für UCS-Domäne fungiert der Primary Directory "
 "Node in der Regel als Standard-Zeitserver."
 
-#: ../../ucr-variable-reference.rst:2706
+#: ../../ucr-variable-reference.rst:2718
 msgid ""
 "Additional external time sources can be configured with "
 ":envvar:`timeserver2` and :envvar:`timeserver3`."
@@ -3984,7 +3999,7 @@ msgstr ""
 "Zusätzliche externe Zeitquellen können mit :envvar:`timeserver2` und "
 ":envvar:`timeserver3` konfiguriert werden."
 
-#: ../../ucr-variable-reference.rst:2718
+#: ../../ucr-variable-reference.rst:2730
 msgid ""
 "Specifies a second external NTP server that the system uses as a time "
 "source."
@@ -3992,11 +4007,11 @@ msgstr ""
 "Legt einen zweiten externen NTP-Server fest, den das System als "
 "Zeitquelle verwendet."
 
-#: ../../ucr-variable-reference.rst:2721 ../../ucr-variable-reference.rst:2733
+#: ../../ucr-variable-reference.rst:2733 ../../ucr-variable-reference.rst:2745
 msgid "For details about external time sources, see :envvar:`timeserver`."
 msgstr "Details zu externen Zeitquellen finden Sie unter :envvar:`timeserver`."
 
-#: ../../ucr-variable-reference.rst:2730
+#: ../../ucr-variable-reference.rst:2742
 msgid ""
 "Specifies a third external NTP server that the system uses as a time "
 "source."
@@ -4004,7 +4019,7 @@ msgstr ""
 "Legt einen dritten externen NTP-Server fest, den das System als "
 "Zeitquelle verwendet."
 
-#: ../../ucr-variable-reference.rst:2741
+#: ../../ucr-variable-reference.rst:2753
 msgid ""
 "Specifies the name of the theme to apply to all web interfaces such as "
 "the login page, the portal, and the *Management UI*. The value "
@@ -4016,7 +4031,7 @@ msgstr ""
 "soll. Der Wert entspricht einer CSS-Datei mit demselben Namen im Ordner "
 ":file:`/usr/share/univention-web/themes/`."
 
-#: ../../ucr-variable-reference.rst:2746
+#: ../../ucr-variable-reference.rst:2758
 msgid ""
 "For information about switching between themes, creating custom themes, "
 "and applying changes, see :ref:`management-interface-theming`."
@@ -4025,15 +4040,15 @@ msgstr ""
 "Designs und zum Anwenden von Änderungen finden Sie unter :ref"
 ":`management-interface-theming`."
 
-#: ../../ucr-variable-reference.rst:2749
+#: ../../ucr-variable-reference.rst:2761
 msgid "``dark``"
 msgstr "``dark``"
 
-#: ../../ucr-variable-reference.rst:2751
+#: ../../ucr-variable-reference.rst:2763
 msgid "``light``, ``dark``, or custom theme names"
 msgstr "``light``, ``dark`` oder benutzerdefinierte Design-Namen"
 
-#: ../../ucr-variable-reference.rst:2756
+#: ../../ucr-variable-reference.rst:2768
 msgid ""
 "Defines the number of *UMC Server* processes that Nubus for UCS starts in"
 " parallel."
@@ -4041,11 +4056,11 @@ msgstr ""
 "Legt die Anzahl der *UMC Server* Prozesse fest, die Nubus für UCS "
 "parallel startet."
 
-#: ../../ucr-variable-reference.rst:2760 ../../ucr-variable-reference.rst:2770
+#: ../../ucr-variable-reference.rst:2772 ../../ucr-variable-reference.rst:2782
 msgid "Unsigned integer"
 msgstr "Vorzeichenlose Ganzzahl"
 
-#: ../../ucr-variable-reference.rst:2765
+#: ../../ucr-variable-reference.rst:2777
 msgid ""
 "The web browser automatically closes the browser session after the "
 "defined time period in seconds. A new session requires a new sign-in"
@@ -4054,17 +4069,17 @@ msgstr ""
 "der festgelegten Zeit in Sekunden. Für eine neue Sitzung ist eine erneute"
 " Anmeldung erforderlich."
 
-#: ../../ucr-variable-reference.rst:2769
+#: ../../ucr-variable-reference.rst:2781
 msgid "``300``"
 msgstr "``300``"
 
-#: ../../ucr-variable-reference.rst:2775
+#: ../../ucr-variable-reference.rst:2787
 msgid "Defines the OpenID provider issuer of this relying party entry."
 msgstr ""
 "Definiert den OpenID-Anbieter-Aussteller dieses Eintrags für vertrauende "
 "Parteien."
 
-#: ../../ucr-variable-reference.rst:2783
+#: ../../ucr-variable-reference.rst:2795
 msgid ""
 "Defines the fully qualified domain name of the relying party for the *UMC"
 " Server*. If the variable is unset, Nubus for UCS uses the fully "
@@ -4075,7 +4090,7 @@ msgstr ""
 "Nubus für UCS den voll qualifizierten Domänennamen des UCS-Systems und "
 "alle IP-Adressen."
 
-#: ../../ucr-variable-reference.rst:2793
+#: ../../ucr-variable-reference.rst:2805
 msgid ""
 "If activated, the *UMC Server* tries the sign-in through OpenID Connect "
 "single sign-on before using a regular sign-in."
@@ -4083,10 +4098,11 @@ msgstr ""
 "Wenn aktiviert, versucht der *UMC-Server* die Anmeldung über OpenID "
 "Connect Single Sign-On, bevor er eine reguläre Anmeldung verwendet."
 
-#: ../../ucr-variable-reference.rst:2803
+#: ../../ucr-variable-reference.rst:2815
 msgid ""
 "If activated, the *UMC Server* tries the sign-in through SAML single "
 "sign-on before using a regular sign-in."
 msgstr ""
 "Wenn aktiviert, versucht der *UMC-Server* die Anmeldung über SAML Single "
 "Sign-On, bevor er eine reguläre Anmeldung verwendet."
+

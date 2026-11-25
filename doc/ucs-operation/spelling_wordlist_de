@@ -10,6 +10,7 @@ App-Konfiguration
 App-Upgrades
 Attributwerte
 Attributwerten
+Audit-Ereignisse
 Audit-Log
 Audit-Logs
 Audit-Protokolle
@@ -104,6 +105,7 @@ NTP-Antworten
 Names
 Notifier-Dienste
 PAM-Dienst
+PAM-Modul
 PEM-Datei
 Partitionierungsschemata
 Partitionierungsstrategien
@@ -141,6 +143,7 @@ Scripting
 Shell-Scripting
 Skriptnamen
 Skriptversion
+Sitzungs-ID
 Stummschaltungen
 TLS-Zertifikate
 Treiberanforderungen

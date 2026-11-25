@@ -1,3 +1,10 @@
+univention-pam (15.7.1) unstable; urgency=medium
+
+  * Bug #59763: add pam_loginuid to the session stacks of cron, login and
+    sshd; new UCR variable pam/session/loginuid (default: true)
+
+ -- Dirk Wiesenthal <wiesenthal@univention.de>  Wed, 25 Nov 2026 12:00:00 +0100
+
 univention-pam (15.7.0) unstable; urgency=medium
 
   [ Rehema Owino ]

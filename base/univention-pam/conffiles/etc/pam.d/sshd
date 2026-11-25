@@ -19,6 +19,11 @@ if configRegistry.is_true(accessfileFlag, False):
     print(' '.join(line))
 @!@
 @include common-account
+@!@
+if configRegistry.is_true('pam/session/loginuid', True):
+    print('# Sets the loginuid process attribute (auditd: auid/ses)')
+    print('session    required   pam_loginuid.so')
+@!@
 @include common-session
 session    optional   pam_mail.so standard noenv
 @!@

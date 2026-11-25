@@ -1436,7 +1436,7 @@ This section provides a reference for UCR variables.
    before the listener moves it to the *Recycle Bin*.
 
    For information about activating the *Recycle Bin*,
-   see :ref:`udm-recyclebin-activate`.
+   see :external+uv-ucs-manual:ref:`udm-recyclebin-activate`.
 
    :Default value: ``true``
    :Possible values: ``true``, ``false``
@@ -1908,6 +1908,18 @@ This section provides a reference for UCR variables.
    :Default value: ``yes``
    :Possible values: ``yes``, ``no``, not set
    :Type: boolean
+
+.. envvar:: pam/session/loginuid
+
+   Enables the PAM module ``pam_loginuid`` for the services ``cron``, ``login``
+   and ``sshd``. It sets the process attribute ``loginuid`` when opening the
+   session, so audit events (``auditd``) contain the user ID (``auid``) and
+   session ID (``ses``) of the login.
+
+   :Default value: ``true``
+   :Possible values: ``true``, ``false``
+   :Type: boolean
+
 
 .. envvar:: password/hashing/bcrypt
 

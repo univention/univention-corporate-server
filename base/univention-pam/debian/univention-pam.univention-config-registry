@@ -148,6 +148,7 @@ Variables: groups/default/.*
 Type: file
 File: etc/pam.d/cron
 Variables: auth/cron/accessfile
+Variables: pam/session/loginuid
 Variables: auth/cron/restrict
 Variables: pamaccess/maxent
 
@@ -161,6 +162,7 @@ Variables: groups/default/.*
 Type: file
 File: etc/pam.d/login
 Variables: auth/login/accessfile
+Variables: pam/session/loginuid
 Variables: auth/login/restrict
 Variables: pamaccess/maxent
 
@@ -252,6 +254,7 @@ Variables: groups/default/.*
 Type: file
 File: etc/pam.d/sshd
 Variables: auth/sshd/accessfile
+Variables: pam/session/loginuid
 Variables: auth/sshd/restrict
 Variables: pamaccess/maxent
 Variables: system/setup/showloginmessage

@@ -166,6 +166,13 @@ Description[en]=Enables using the PAM module 'systemd'. Disabled by default.
 Type=bool
 Categories=system-base
 
+[pam/session/loginuid]
+Description[de]=Aktiviert das PAM-Modul 'pam_loginuid' für die Dienste 'cron', 'login' und 'sshd'. Es setzt beim Öffnen der Sitzung das Prozessattribut 'loginuid', sodass Audit-Ereignisse (auditd) die Benutzer-ID ('auid') und Sitzungs-ID ('ses') der Anmeldung enthalten. Standardmäßig aktiviert.
+Description[en]=Enables the PAM module 'pam_loginuid' for the services 'cron', 'login' and 'sshd'. It sets the process attribute 'loginuid' when opening the session, so audit events (auditd) contain the user ID ('auid') and session ID ('ses') of the login. Enabled by default.
+Type=bool
+Default=true
+Categories=system-base
+
 [security/limits/user/.*/hard/.*]
 Description[de]=Erlaubt die Konfiguration von Systemlimits für Benutzer (z.B. die maximale Anzahl offener Dateien). Der erste Platzhalter ist ein Benutzername, der zweite der Name des Systemlimits. Eine Übersicht der konfigurierbaren Limits kann mit 'man limits.conf' abgerufen werden. Das Hard-Limit definiert die Obergrenze, die ein Benutzer maximal einem Prozess zuweisen kann.
 Description[en]=Allow the configuration of system limits for users (e.g. the maximum number of open files). The first placeholder is a user name, the second the name of a system limit. An overview of configurable limits can be retrieved with 'man limits.conf'. The hard limit defines the upper limit a user can assign to a process.
