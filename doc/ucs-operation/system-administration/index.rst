@@ -40,6 +40,12 @@ Service management and system integration
    print server settings, and the name service cache daemon.
    See :ref:`system-administration-system-services`.
 
+Mail services
+   Install and configure mail services for domain users.
+   Set mailbox quotas and configure warning emails
+   for users whose mailboxes are approaching their limits.
+   See :ref:`system-administration-mail`.
+
 Run recurring actions with cron
    Schedule recurring tasks on Nubus for UCS systems.
    This includes predefined cron directories, local cron jobs in
@@ -102,6 +108,7 @@ Rate limiting
    access-and-authentication
    regional-settings
    system-services
+   mail/index
    cron
    logging
    diagnostics
