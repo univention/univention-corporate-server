@@ -1,3 +1,9 @@
+ucs-test (12.8.10) unstable; urgency=medium
+
+  * Bug #60195: add 25_directory-notifier/02_ldap_reconnect.sh
+
+ -- Felix Botner <botner@univention.de>  Tue, 15 Dec 2026 14:11:04 +0100
+
 ucs-test (12.8.9) unstable; urgency=medium
 
   * Bug #53332: ignore traceback
