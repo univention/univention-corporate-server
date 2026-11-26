@@ -16,7 +16,7 @@ Build-Depends:
  pybuild-plugin-pyproject,
  python3-all,
  python3-all-dev,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  univention-config-dev (>= 17.3.0),
 

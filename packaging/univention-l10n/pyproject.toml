@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -13,7 +13,8 @@ name = "univention-l10n"
 dynamic = ["version"]
 description = "Univention Corporate Server localization tools"
 readme = "README.md"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">= 3.7"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -51,7 +52,6 @@ univention-l10n-build = "univention.l10n.cmd:main_build"
 univention-l10n-install = "univention.l10n.cmd:main_install"
 
 [tool.setuptools]
-license-files = ["debian/copyright"]
 platforms = ["any"]
 packages = ["univention.l10n"]
 package-data = { "univention.l10n" = ["*.tmpl"] }

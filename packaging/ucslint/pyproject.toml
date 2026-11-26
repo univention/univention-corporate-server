@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -12,7 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "ucslint"
 dynamic = ["version"]
 description = "Check packaging for UCS"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">= 3.7"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -50,7 +51,6 @@ ucslint = "univention.ucslint.main:main"
 ucslint-pre-commit = "univention.ucslint.main:run"
 
 [tool.setuptools]
-license-files = ["debian/copyright"]
 platforms = ["Univention Corporate Server"]
 packages = ["univention.ucslint"]
 

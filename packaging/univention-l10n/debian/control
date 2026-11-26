@@ -7,7 +7,7 @@ Build-Depends:
  dh-python,
  pybuild-plugin-pyproject,
  python3-all,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
 Standards-Version: 3.8.2
 

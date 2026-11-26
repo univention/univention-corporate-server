@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -12,7 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "univention-config-registry"
 dynamic = ["version"]
 description = "Univention Corporate Server Configuration management tool"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">= 3.7"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -49,7 +50,6 @@ ldapsearch-decode64 = "univention.ldif:ldif_decode"
 ldapsearch-wrapper = "univention.ldif:ldif_unwrap"
 
 [tool.setuptools]
-license-files = ["debian/copyright"]
 platforms = ["Univention Corporate Server"]
 package-dir = { "" = "python" }
 

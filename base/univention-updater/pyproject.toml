@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -12,7 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "univention-updater"
 dynamic = ["version"]
 description = "UCS - system upgrading tool"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">= 3.11"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -64,7 +65,6 @@ univention-upgrade = "univention.updater.scripts.upgrade:main"
 univention-list-installed-unmaintained-packages = "univention.updater.scripts.list_installed_unmaintained_packages:main"
 
 [tool.setuptools]
-license-files = ["debian/copyright"]
 platforms = ["Univention Corporate Server"]
 packages = ["univention", "univention.updater", "univention.updater.scripts"]
 package-dir = { "" = "modules" }
