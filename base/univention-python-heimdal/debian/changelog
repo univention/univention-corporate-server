@@ -1,6 +1,10 @@
-univention-python-heimdal (12.8.0) UNRELEASED; urgency=medium
+univention-python-heimdal (12.8.0) unstable; urgency=medium
 
+  [ Ivan Barbecho Delgado ]
   * Bug #60226: UCS 5.2-8 version bump
+
+  [ Florian Best ]
+  * Bug #60194: migrate package metadata to pyproject.toml
 
  -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:59 +0100
 
