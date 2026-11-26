@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -13,7 +13,8 @@ name = "univention-ipcalc"
 dynamic = ["version"]
 description = "Univention Corporate Server IP calculation helper"
 readme = "README.md"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">= 3"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -45,7 +46,6 @@ Issues = "https://forge.univention.org/bugzilla/"
 univention-ipcalc6 = "univention.ipcalc.__main__:main"
 
 [tool.setuptools]
-license-files = ["debian/copyright"]
 platforms = ["Univention Corporate Server"]
 packages = ["univention", "univention.ipcalc"]
 

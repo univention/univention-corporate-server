@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -12,7 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "univention-portal"
 dynamic = ["version"]
 description = "Univention Portal"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
@@ -39,7 +40,6 @@ Issues = "https://forge.univention.org/bugzilla/"
 
 [tool.setuptools]
 platforms = ["Univention Corporate Server"]
-license-files = ["debian/copyright"]
 packages = [
     "univention.portal",
     "univention.portal.extensions",

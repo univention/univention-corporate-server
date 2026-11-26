@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -11,7 +11,8 @@ build-backend = "setuptools.build_meta"
 name = "univention-directory-manager-module-example"
 dynamic = ["version"]
 description = "UDM example module for managing IP phones"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 requires-python = ">=3.11"
 dependencies = ["univention-directory-manager-modules"]
 authors = [{ name = "Univention GmbH", email = "packages@univention.de" }]
@@ -26,4 +27,3 @@ Issues = "https://forge.univention.org/bugzilla/"
 packages = ["univention.admin.handlers.test"]
 package-dir = { "" = "modules" }
 include-package-data = false
-license-files = ["debian/copyright"]

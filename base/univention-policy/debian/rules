@@ -12,7 +12,6 @@ include /usr/share/dpkg/pkg-info.mk
 include /usr/share/rustc/architecture.mk
 
 export CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
-export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
 export PYBUILD_TEST_PYTEST := 1
 export PYBUILD_DISABLE := test
 export DEB_HOST_RUST_TYPE DEB_HOST_GNU_TYPE

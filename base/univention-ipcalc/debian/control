@@ -10,7 +10,7 @@ Build-Depends:
  python3-all,
  python3-pytest <!nocheck>,
  python3-pytest-cov,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
 
 Package: univention-ipcalc

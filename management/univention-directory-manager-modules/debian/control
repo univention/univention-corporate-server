@@ -18,7 +18,7 @@ Build-Depends:
  python3-passlib,
  python3-pytest <!nocheck>,
  python3-pytest-cov,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  python3-tzlocal,
  python3-unidecode,

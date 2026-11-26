@@ -12,7 +12,7 @@ Build-Depends:
  python3-ldap,
  python3-pytest <!nocheck>,
  python3-samba,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  python3-univention-config-registry (>= 15.0.7-16),
  python3-univention-debug,

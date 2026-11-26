@@ -11,7 +11,7 @@ Build-Depends:
  python3-ldap,
  python3-psutil,
  python3-retrying,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  python3-univention-appcenter,
  python3-univention-directory-manager,

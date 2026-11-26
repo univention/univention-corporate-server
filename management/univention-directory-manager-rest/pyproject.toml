@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 [build-system]
-requires = ["setuptools >= 64", "setuptools-scm"]
+requires = ["setuptools >= 77.0.0", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
@@ -13,7 +13,8 @@ name = "univention-directory-manager-rest"
 dynamic = ["version"]
 description = "REST service for UCS Directory Manager"
 readme = "README.md"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
+license-files = ["debian/copyright"]
 classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
@@ -61,7 +62,6 @@ dev = [
 [tool.setuptools]
 platforms = ["Univention Corporate Server"]
 include-package-data = false
-license-files = ["debian/copyright"]
 packages = [
     "univention.admin.rest",
     "univention.admin.rest.server",

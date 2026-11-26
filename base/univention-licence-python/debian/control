@@ -10,7 +10,7 @@ Build-Depends:
  python3-cryptography,
  python3-ldap,
  python3-pytest <!nocheck>,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  python3-univention,
  python3-univention-debug,

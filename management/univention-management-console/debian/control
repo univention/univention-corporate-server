@@ -11,7 +11,7 @@ Build-Depends:
  python3-polib,
  python3-pytest <!nocheck>,
  python3-sdnotify,
- python3-setuptools,
+ python3-setuptools (>= 77.0.0),
  python3-setuptools-scm,
  python3-univention-lib,
  univention-config-dev (>= 15.0.3),
