@@ -1,0 +1,6 @@
+usr/lib/python3*/dist-packages/univention/config_registry	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/univention/config_registry_info.py	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/univention/info_tools.py	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/univention/ldif.py	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/univention/service_info.py	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/univention_config_registry-*.dist-info	usr/lib/python3/dist-packages/
