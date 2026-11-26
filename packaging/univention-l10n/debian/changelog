@@ -1,3 +1,9 @@
+univention-l10n (9.8.1) unstable; urgency=medium
+
+  * Bug #60194: migrate package metadata to pyproject.toml
+
+ -- Florian Best <best@univention.de>  Thu, 03 Dec 2026 16:14:09 +0100
+
 univention-l10n (9.8.0) unstable; urgency=medium
 
   [ Ivan Barbecho Delgado ]
