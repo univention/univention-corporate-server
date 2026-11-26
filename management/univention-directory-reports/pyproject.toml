@@ -12,7 +12,7 @@ build-backend = "setuptools.build_meta"
 name = "univention-directory-reports"
 dynamic = ["version"]
 description = "UCS - directory manager report generation"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
 classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
