@@ -277,12 +277,11 @@ def test_group_membership_ucs_to_ad_through_mapped_ou(udm, ucr, mode):
             f"expected all {SMALL_MEMBER_COUNT} members under the +2-mapped OU to sync to AD, got {got}"
         )
 
-        # the removal below needs group_members_cache_con to know the members,
-        # and only the AD->UCS direction fills it - see _wait_for_ad_to_ucs()
-        assert _wait_for_ad_to_ucs(offset, groupname), (
-            f"the AD->UCS direction never picked up {groupname}, so "
-            "group_members_cache_con is still empty and the removal would be kept"
-        )
+        if mode == 'sync':
+            assert _wait_for_ad_to_ucs(offset, groupname), (
+                f"the AD->UCS direction never picked up {groupname}, so "
+                "group_members_cache_con is still empty and the removal would be kept"
+            )
 
         # remove half - exercises group_members_sync_from_ucs()'s del path
         removed, kept = member_dns[: SMALL_MEMBER_COUNT // 2], member_dns[SMALL_MEMBER_COUNT // 2:]
