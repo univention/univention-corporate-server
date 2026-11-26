@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build-system]
+requires = ["setuptools >= 64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# Empty, but its presence turns on setuptools-scm.
+
+[project]
+name = "univention-portal"
+dynamic = ["version"]
+description = "Univention Portal"
+license = { text = "AGPL-3.0-only" }
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+]
+requires-python = ">= 3.11"
+dependencies = [
+    "filetype",
+    "python-ldap",
+    "requests",
+    "tornado",
+    "univention-directory-manager-modules",
+]
+authors = [
+    { name = "Univention GmbH", email = "packages@univention.de" },
+]
+maintainers = [
+    { name = "Univention GmbH", email = "packages@univention.de" },
+]
+
+[project.urls]
+Homepage = "https://www.univention.de/"
+Repository = "https://github.com/univention/univention-corporate-server/"
+Issues = "https://forge.univention.org/bugzilla/"
+
+[tool.setuptools]
+platforms = ["Univention Corporate Server"]
+license-files = ["debian/copyright"]
+packages = [
+    "univention.portal",
+    "univention.portal.extensions",
+    "univention.portal.handlers",
+]
+
+[tool.setuptools.package-dir]
+"univention.portal" = "python/univention/portal"
