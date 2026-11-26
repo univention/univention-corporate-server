@@ -195,6 +195,33 @@ def _wait_for_ad_to_ucs(offset, groupname, timeout=180, interval=3):
     return False
 
 
+def _wait_for_quiet(*needles, quiet=15, timeout=240, interval=3):
+    """
+    Wait until the connector has not logged any of `needles` for `quiet` seconds.
+
+    In sync mode every AD->UCS write bounces back: the UCS change queues a
+    listener entry, and the connector writes the group to AD again. Changing
+    the group in AD while that is still in flight can get lost - the connector
+    takes the new state for its own write and never polls it back, so the
+    change sits in AD with nothing left to trigger it. Letting the group settle
+    first is what makes the change below actually arrive.
+    """
+    deadline = time.monotonic() + timeout
+    offset = _log_offset()
+    last_seen = time.monotonic()
+    while time.monotonic() < deadline:
+        time.sleep(interval)
+        with open(CONNECTOR_LOG, 'rb') as fd:
+            fd.seek(offset)
+            chunk = fd.read()
+        offset += len(chunk)
+        if any(needle in chunk.decode('UTF-8', 'replace') for needle in needles):
+            last_seen = time.monotonic()
+        elif time.monotonic() - last_seen >= quiet:
+            return True
+    return False
+
+
 @pytest.mark.parametrize("mode", ["read", "sync"])
 def test_large_group_membership_through_mapped_ou(udm, ucr, mode, mapped_ad_ou):
     """A large group under the custom-mapped OU must sync fully to UCS."""
@@ -221,6 +248,7 @@ def test_large_group_membership_through_mapped_ou(udm, ucr, mode, mapped_ad_ou):
 
             # remove half - exercises del_members + the group_members_cache_ucs eviction
             removed, kept = member_dns[: MEMBER_COUNT // 2], member_dns[MEMBER_COUNT // 2:]
+            assert _wait_for_quiet(groupname, name), "the connector never settled after the add"
             for member_dn in removed:
                 AD.remove_from_group(group_dn, member_dn.encode('UTF-8'))
 
@@ -229,6 +257,7 @@ def test_large_group_membership_through_mapped_ou(udm, ucr, mode, mapped_ad_ou):
 
             # re-add a removed member - checks the persisted-DN fast path doesn't
             # stay stuck thinking they're still a member
+            assert _wait_for_quiet(groupname, name), "the connector never settled after the removal"
             AD.add_to_group(group_dn, removed[0].encode('UTF-8'))
 
             got = _wait_for_count(lambda: _ucs_member_count(udm, ucs_group_dn), len(kept) + 1)
@@ -285,12 +314,14 @@ def test_group_membership_ucs_to_ad_through_mapped_ou(udm, ucr, mode):
 
         # remove half - exercises group_members_sync_from_ucs()'s del path
         removed, kept = member_dns[: SMALL_MEMBER_COUNT // 2], member_dns[SMALL_MEMBER_COUNT // 2:]
+        assert _wait_for_quiet(groupname, name2[mode]), "the connector never settled after the add"
         udm.modify_object('groups/group', dn=group_dn, remove={'users': removed})
 
         got = _wait_for_count(lambda: _ad_member_count(ad_group_dn), len(kept))
         assert got == len(kept), f"expected {len(kept)} AD members left after removal, got {got}"
 
         # re-add a removed member - checks group_members_cache_con isn't stale
+        assert _wait_for_quiet(groupname, name2[mode]), "the connector never settled after the removal"
         udm.modify_object('groups/group', dn=group_dn, append={'users': [removed[0]]})
 
         got = _wait_for_count(lambda: _ad_member_count(ad_group_dn), len(kept) + 1)
