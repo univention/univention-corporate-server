@@ -1,3 +1,12 @@
+univention-management-console (14.8.2) unstable; urgency=medium
+
+  * Bug #60217: keep the SAML IdP metadata and the OIDC keys in place when
+    re-running the join script 92univention-management-console-web-server;
+    write them atomically and remove stale ones only after a successful
+    download, so that UMC does not fail to start with FileNotFoundError
+
+ -- Enock kipsang <enock.kipsang@univention.de>  Fri, 04 Dec 2026 11:55:08 +0000
+
 univention-management-console (14.8.1) unstable; urgency=medium
 
   * Bug #60194: migrate package metadata to pyproject.toml
