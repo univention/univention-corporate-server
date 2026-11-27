@@ -57,14 +57,6 @@ you need to know the following definitions for some of the used terms in this do
             --dn "$LDAP_DN" \
             --append guardianRoles="udm:default-roles:domain-administrator"
 
-.. seealso::
-
-   :external+guardian-doc:ref:`guardian-terminology`
-      in :cite:t:`guardian-doc`
-      for more background information about concepts and ideas behind this concept.
-
-.. _da-concepts-context:
-
 Basic idea
 ==========
 
@@ -82,12 +74,14 @@ If this actor has roles and if there are UDM policies in place
 that allow certain operations in the *Directory Service* for this role,
 the actor will be able to perform these operations despite the LDAP ACLs.
 
+.. _da-concepts-context:
+
 Roles and context
 =================
 
 A string defines a role.
 It consists of the following parts,
-separated by colons, for example ``udm:default-roles:domain-admin``.
+separated by colons, for example ``udm:default-roles:domain-administrator``.
 
 * The name of the service for whom this role applies to.
 * A namespace to separate default and custom roles.
@@ -113,7 +107,7 @@ A role context definition has the following elements:
    to which the role applies.
    The value ``ou=bremen,${ldap_base}`` is an example.
    When setting a role context you have to replace ``${ldap_base}`` with the
-   actual LDAP base of you domain.
+   actual LDAP base of your domain.
 
 One example is the role ``udm:default-roles:organizational-unit-admin``.
 This role has one definition for what it can do.
@@ -205,6 +199,16 @@ The following list explains the elements from
 
    :``one``: Permissions apply for this position and immediate subordinates.
 
+
+   :``children``: Permissions apply for everything below this position,
+      but not for the position itself.
+
+   :``ancestors``: Permissions apply for the parents of this position,
+      but not for the position itself.
+
+   :``hierarchy``: Permissions apply for this position,
+      everything below it, and its parents.
+
    Position can have to following values:
 
    :``LDAP_DN``: Any position the *Directory Service* in format of a distinguished name (DN).
@@ -268,7 +272,7 @@ This role has permission to:
 
 * Modify the password of user objects in the position defined by the role's context.
 
-* Read some UDM settings objects, necessary for UMC to provide meaning defaults values.
+* Read some UDM settings objects, necessary for UMC to provide meaningful default values.
 
 .. code-block::
    :caption: Default definition for ``udm:default-roles:domain-administrator`` role
@@ -300,7 +304,7 @@ This role has permission to:
    access by role="udm:default-roles:helpdesk-operator" context="udm:contexts:position"
 
      # LDAP Base
-     to objecttype="container/dc" position.base="{ldap_base}"
+     to objecttype="container/dc" position.base="{ldap/base}"
        grant actions="search,read"
        grant properties="*" permission="read"
 
@@ -341,23 +345,25 @@ The evaluation of permissions doesn't follow a particular order.
 Permissions can't be revoked after they're granted.
 The following exceptions to this rule exist:
 
-``Wildcards``
-  Wildcards have a lower priority than a more specific rule or configuration.
-  :numref:`da-concepts-priorities-wildcards-listing` shows an example.
-  It defines ``write`` permission for everything, except for ``foobar``.
-
-  .. code-block::
-     :name: da-concepts-priorities-wildcards-listing
-     :caption: Example for wildcards
-
-     grant properties="*" permission="write"
-     grant properties="foobar" permission="read"
-
 ``Permissions``
-  Permissions that deny something with the value ``none`` have a higher priority
-  than permissions that allow things.
+  The permissions ``none``, ``readonly``, and ``writeonly`` restrict access to a property.
+  They have a higher priority than the permissions ``write`` and ``read``:
+
+  * ``none`` prevents reading and writing the property.
+  * ``readonly`` prevents writing the property.
+  * ``writeonly`` prevents reading the property.
+
+  A restriction applies to all roles of a user
+  and to all rules that match the target object.
+  For example, if one role of a user grants ``write`` for a property
+  and another role grants ``readonly`` for the same property,
+  the user can only read the property.
+  With Guardian, restrictions have no effect
+  on the role ``udm:default-roles:domain-administrator``.
+
   :numref:`da-concepts-priorities-permissions-listing` shows an example.
   It grants ``write`` permission for every property, except for ``foobar``.
+  Users with this role can neither read nor write ``foobar``.
 
   .. code-block::
      :name: da-concepts-priorities-permissions-listing
@@ -365,3 +371,30 @@ The following exceptions to this rule exist:
 
      grant properties="*" permission="write"
      grant properties="foobar" permission="none"
+
+``Wildcards``
+  Wildcards have the same priority as specific rules,
+  and the permissions add up.
+  A specific rule with the permission ``read``
+  doesn't restrict a wildcard with the permission ``write``.
+  To exclude a property from a wildcard,
+  use one of the restricting permissions ``readonly``, ``writeonly``, or ``none``
+  for the property:
+  ``readonly`` blocks writing the property,
+  ``writeonly`` blocks reading the property,
+  and ``none`` blocks reading and writing the property.
+
+  :numref:`da-concepts-priorities-wildcards-listing` shows an example.
+  It defines ``write`` permission for everything,
+  and only ``read`` permission for ``foobar``.
+
+  .. code-block::
+     :name: da-concepts-priorities-wildcards-listing
+     :caption: Example for wildcards
+
+     grant properties="*" permission="write"
+     grant properties="foobar" permission="readonly"
+
+  With Guardian, restrictions also apply with the wildcard ``*``,
+  for example ``grant properties="*" permission="readonly"``.
+  The local guardian ignores restrictions with the wildcard.

@@ -32,6 +32,36 @@ for example ``ou=bremen,dc=example,dc=org``.
 However, depending on the exact configuration,
 users with such a role can't manage or even see objects from other positions.
 
+.. _da-intro-engines:
+
+Authorization engines
+=====================
+
+UDM can evaluate the permissions of delegative administration
+with one of the following authorization engines:
+
+Guardian
+   A central policy decision point based on Cerbos.
+   UCS 5.2-8 provides Guardian as an experimental feature.
+   Other services can use Guardian with the same roles.
+   For information about installing, configuring,
+   and operating Guardian,
+   see :external+uv-ucs-operation:ref:`iam-authorization-engine`
+   in :cite:t:`uv-ucs-operation`.
+
+Local guardian (deprecated)
+   A component inside UDM.
+   UDM uses the local guardian by default.
+   The local guardian is deprecated.
+   UCS 5.3-0 no longer supports it.
+
+Both engines use the same roles
+and the same format for role definitions.
+Where the setup, configuration, or behavior differs,
+this document describes both engines.
+To switch from the local guardian to Guardian,
+see :ref:`da-migration-guardian`.
+
 ..
   TODO: After the section introduction, we need some more short sections:
 
@@ -58,8 +88,16 @@ Technical requirements
 
 The current implementation has the following technical requirements:
 
-* You need a UCS system with version 5.2-2 and the latest errata updates.
 * Delegative administration only supports the UCS system roles |UCSPRIMARYDN| and |UCSBACKUPDN|.
+
+* With Guardian,
+  you need UCS 5.2-8 or later with the latest errata updates.
+  The package :program:`univention-guardian-server` must be installed
+  on the |UCSPRIMARYDN| and on every |UCSBACKUPDN|.
+
+* With the deprecated local guardian,
+  you need UCS 5.2-2 or later with the latest errata updates.
+  UCS 5.3-0 and later versions don't support the local guardian.
 
 .. _da-limits:
 
@@ -68,7 +106,7 @@ Limits and known issues
 
 .. important::
 
-   Nubus supports delegated administration for the *Management UI* (*UMC*) and *UDM HTTP REST API* services.
+   Nubus supports delegative administration for the *Management UI* (*UMC*) and *UDM HTTP REST API* services.
    However, it isn't available for the UDM command-line interface.
 
 
@@ -84,6 +122,20 @@ Beware the following limitations:
 * Use it only in UCS environments with up to 2,000 directory objects.
 
 * The configuration and customization may break any time.
+
+* Future releases will add more restrictions for searches,
+  for example for the properties that users can use in search filters.
+
+* The format of role definitions and role assignments may change,
+  including the format of role contexts,
+  such as ``udm:contexts:position``.
+
+* For some searches,
+  UDM doesn't pass the objects to the authorization engine
+  in the representation of the *UDM HTTP REST API*,
+  but in the internal representation of UDM.
+  Therefore, role definitions with conditions on property values
+  don't work reliably for all searches.
 
 * Delegative administration only supports authorization between the *UMC*,
   the *UDM HTTP REST API*, and the LDAP directory.
@@ -136,6 +188,9 @@ UCS provides the following default roles for delegative administration:
 
 ``udm:default-roles:domain-administrator``
   Can perform CRUD operations for every object on every position in the directory.
+  With Guardian,
+  the permissions of this role are built in
+  and you can't change them in role definition files.
 
 .. _da-roles-organization-unit-admin:
 
@@ -163,4 +218,4 @@ UCS provides the following default roles for delegative administration:
 .. _da-roles-self-service-profile:
 
 ``udm:default-roles:self-service-profile``
-  Can modify with own profile information.
+  Can modify their own profile information.
