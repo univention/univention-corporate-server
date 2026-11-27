@@ -1,3 +1,9 @@
+univention-ldap (18.8.1) unstable; urgency=medium
+
+  * Bug #60198: install univention-update-memberof
+
+ -- Felix Botner <botner@univention.de>  Thu, 03 Dec 2026 11:36:44 +0100
+
 univention-ldap (18.8.0) UNRELEASED; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump
