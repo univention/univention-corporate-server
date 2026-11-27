@@ -1,0 +1,97 @@
+#!/usr/bin/python3
+#
+# Univention update uniqueMember
+#
+# SPDX-FileCopyrightText: 2008-2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+"""
+Fix missing memberOf values: for each group member whose memberOf lacks the group,
+delete and re-add the member in uniqueMember of the group, so that the memberOf overlay adds memberOf to it.
+
+With --check, only report these group members.
+"""
+
+from argparse import ArgumentParser
+from sys import exit, stderr
+
+from ldap import MOD_ADD, MOD_DELETE, NO_SUCH_ATTRIBUTE, NO_SUCH_OBJECT
+
+import univention.config_registry
+import univention.uldap
+
+
+GROUP_FILTER = '(&(objectClass=posixGroup)(uniqueMember=*))'
+
+
+def find_missing(lo: univention.uldap.access) -> dict[str, list[str]]:
+    memberof = {
+        dn.lower(): {value.decode('utf-8').lower() for value in attrs.get('memberOf', [])}
+        for dn, attrs in lo.search(attr=['memberOf'])
+    }
+    missing: dict[str, list[str]] = {}
+    for group, attrs in lo.search(filter=GROUP_FILTER, attr=['uniqueMember']):
+        for member in attrs['uniqueMember']:
+            groups = memberof.get(member.decode('utf-8').lower())
+            if groups is not None and group.lower() not in groups:
+                missing.setdefault(group, []).append(member.decode('utf-8'))
+    return missing
+
+
+def check(lo: univention.uldap.access) -> int:
+    missing = find_missing(lo)
+    for group, members in missing.items():
+        for member in members:
+            print(f'{member}: memberOf {group} is missing')
+
+    if missing:
+        print(f'{sum(map(len, missing.values()))} memberOf values are missing, run {__file__} without --check to update them', file=stderr)
+        return 1
+    return 0
+
+
+def update(lo: univention.uldap.access) -> int:
+    for dn, members in find_missing(lo).items():
+        # re-read to skip members removed since find_missing()
+        missing = {member.lower() for member in members}
+        uniqueMember = [value for value in lo.get(dn, ['uniqueMember']).get('uniqueMember', []) if value.decode('utf-8').lower() in missing]
+        if uniqueMember:
+            try:
+                ml = [
+                    (MOD_DELETE, 'uniqueMember', uniqueMember),
+                    (MOD_ADD, 'uniqueMember', uniqueMember),
+                ]
+                print(f'modify {dn}')
+                lo.modify_s(dn, ml)
+            except (NO_SUCH_ATTRIBUTE, NO_SUCH_OBJECT):
+                pass  # group or member removed concurrently, e.g. by replication
+            except Exception as e:
+                print("E: modifying %s failed error with %s" % (dn, e), file=stderr)
+                print("   please check the membership of this group", file=stderr)
+                return 1
+
+    return 0
+
+
+def main() -> int:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='only report missing memberOf values, exit with 1 if there are any')
+    args = parser.parse_args()
+
+    ucr = univention.config_registry.ConfigRegistry()
+    ucr.load()
+
+    if ucr.get("server/role", "dummy") not in {"domaincontroller_master", "domaincontroller_backup", "domaincontroller_slave"}:
+        return 0
+
+    try:
+        lo = univention.uldap.getRootDnConnection()
+    except Exception as ex:
+        print("failed to get ldap connection: %s" % (ex,), file=stderr)
+        return 1
+
+    return check(lo) if args.check else update(lo)
+
+
+if __name__ == '__main__':
+    exit(main())

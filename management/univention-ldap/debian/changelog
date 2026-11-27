@@ -1,3 +1,11 @@
+univention-ldap (18.8.2) unstable; urgency=medium
+
+  * Bug #60198: install univention-update-memberof
+  * Bug #60198: add option --check to univention-update-memberof to report
+    missing memberOf values
+
+ -- Felix Botner <botner@univention.de>  Tue, 08 Dec 2026 16:49:19 +0100
+
 univention-ldap (18.8.1) unstable; urgency=medium
 
   * Bug #60184: add univentionObjectIdentifier to equality index for
