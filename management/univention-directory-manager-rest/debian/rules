@@ -6,5 +6,30 @@
 # SPDX-FileCopyrightText: 2019-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
+export PYBUILD_SYSTEM=pyproject
+export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
+export PYBUILD_TEST_PYTEST = 1
+export PYBUILD_DISABLE = test
+
+override_dh_auto_configure:
+	python3 build_clients.py --prepare-only
+	dh_auto_configure
+	pybuild --configure --dir=build/client --name=univention-directory-manager-rest-client
+	pybuild --configure --dir=build/async-client --name=univention-directory-manager-rest-async-client
+
+override_dh_auto_build:
+	dh_auto_build
+	pybuild --build --dir=build/client --name=univention-directory-manager-rest-client
+	pybuild --build --dir=build/async-client --name=univention-directory-manager-rest-async-client
+
+override_dh_auto_install:
+	dh_auto_install
+	pybuild --install --dir=build/client --name=univention-directory-manager-rest-client --dest-dir=debian/python3-univention-directory-manager-rest-client
+	pybuild --install --dir=build/async-client --name=univention-directory-manager-rest-async-client --dest-dir=debian/python3-univention-directory-manager-rest-async-client
+
+override_dh_auto_clean:
+	dh_auto_clean
+	$(RM) -r build/client build/async-client
+
 %:
-	dh $@ --with python3,univention-l10n,ucr
+	dh $@ --with python3,univention-l10n,ucr --buildsystem=pybuild

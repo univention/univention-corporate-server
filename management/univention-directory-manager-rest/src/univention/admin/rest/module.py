@@ -48,6 +48,7 @@ import univention.admin.types as udm_types
 import univention.admin.uexceptions as udm_errors
 import univention.directory.reports as udr
 from univention.admin.license_import import LicenseImport as LicenseImporter, LicenseImportError
+from univention.admin.rest.data import ROOT_PATH, WWW_DIR
 from univention.admin.rest.hal import HAL
 from univention.admin.rest.html_ui import HTML
 from univention.admin.rest.http_conditional import ConditionalResource, last_modified
@@ -3337,9 +3338,7 @@ class Application(tornado.web.Application):
         if ucr.is_true('directory/manager/rest/delegative-administration/enabled'):
             udm_auth.Authorization.enable(lambda: get_admin_ldap_write_connection()[0])
 
-        root_path = os.environ.get('UDM_REST_API_ROOT_PATH', '').strip().strip('/')
-        root_path = f'/{root_path}' if root_path else ''
-        self.root_path = root_path
+        self.root_path = root_path = ROOT_PATH
 
         # FIXME: with that dn regex, it is not possible to have urls like (/udm/$dn/foo/$dn/) because ldap-base at the end matches the last dn
         # Note: the ldap base is part of the url to support "/" as part of the DN. otherwise we can use: '([^/]+(?:=|%3d|%3D)[^/]+)'
@@ -3389,7 +3388,7 @@ class Application(tornado.web.Application):
             (f"{root_path}/udm/(networks/network)/{dn}/next-free-ip-address", NextFreeIpAddress),
             (f"{root_path}/udm/(users/user)/{dn}/service-specific-password", ServiceSpecificPassword),
             (f"{root_path}/udm/progress/([a-z0-9]{{8}}-[a-z0-9]{{4}}-[a-z0-9]{{4}}-[a-z0-9]{{4}}-[a-z0-9]{{12}})", Operations),
-            (rf"{root_path}/udm/((?:css|js|img|schema|swaggerui)/.*)", tornado.web.StaticFileHandler, {"path": "/var/www/univention/udm", "default_filename": "index.html"}),
+            (rf"{root_path}/udm/((?:css|js|img|schema|swaggerui)/.*)", tornado.web.StaticFileHandler, {"path": WWW_DIR, "default_filename": "index.html"}),
             (rf"{root_path}/udm/-/metrics", Metrics),
             (rf"{root_path}/udm/-/reload", ReloadAPI),
             # TODO: decorator for dn argument, which makes sure no invalid dn syntax is used

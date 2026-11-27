@@ -1,0 +1,5 @@
+prune src/univention/admin/rest/client
+exclude src/univention/admin/rest/async_client.py
+prune python-client
+prune python-async-client
+exclude build_clients.py

@@ -14,6 +14,7 @@ import defusedxml.minidom
 from genshi import XML
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from univention.admin.rest.data import TEMPLATES_DIR
 from univention.lib.i18n import Translation
 
 
@@ -363,7 +364,7 @@ class HTML:
         return ('udm:object-modules', 'udm:object-module', 'type', 'up', 'self')
 
     def render_template(self, template_path, data):
-        env = Environment(loader=FileSystemLoader('/usr/share/univention-directory-manager-rest/templates/'), autoescape=True, undefined=StrictUndefined)
+        env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=True, undefined=StrictUndefined)
         template = env.get_template(template_path)
         env.filters['translate'] = self.locale.translate
         env.globals['self'] = self
