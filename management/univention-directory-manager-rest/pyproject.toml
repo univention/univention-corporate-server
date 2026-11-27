@@ -13,7 +13,7 @@ name = "univention-directory-manager-rest"
 dynamic = ["version"]
 description = "REST service for UCS Directory Manager"
 readme = "README.md"
-license = { text = "AGPL-3.0-only" }
+license = "AGPL-3.0-only"
 classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3 :: Only",
