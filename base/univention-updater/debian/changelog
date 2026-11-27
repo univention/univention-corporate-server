@@ -1,3 +1,10 @@
+univention-updater (17.8.3) unstable; urgency=medium
+
+  * Bug #60198: Add missing memberOf values of LDAP objects in postup on
+    Directory Nodes, unless update52/skip/update_memberof is set
+
+ -- Felix Botner <botner@univention.de>  Wed, 09 Dec 2026 10:03:24 +0100
+
 univention-updater (17.8.2) unstable; urgency=medium
 
   * Bug #59959: Remove obsolete libpam-univentionmailcyrus

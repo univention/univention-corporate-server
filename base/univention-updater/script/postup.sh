@@ -98,6 +98,17 @@ is_joined &&
 		--set operatingSystem="Univention Corporate Server" \
 		--set operatingSystemVersion="$UPDATE_NEXT_VERSION" >&3 2>&3
 
+# Bug #60198: memberOf was optional before UCS 5.2-0, existing entries were never updated
+if [ "$UPDATE_NEXT_VERSION" != "5.2-8" ]; then
+	:
+elif is_ucr_true update52/skip/update_memberof; then
+	echo "Skipping the memberOf update as requested by update52/skip/update_memberof" >&3
+elif is_joined && [ -x /usr/share/univention-ldap-overlay-memberof/univention-update-memberof ]; then
+	echo "Updating missing memberOf values" >&3
+	/usr/share/univention-ldap-overlay-memberof/univention-update-memberof >&3 2>&3 ||
+		echo "Warning: univention-update-memberof failed. Please check $UPDATER_LOG."
+fi
+
 # Bug #44188: recreate and reload packetfilter rules to make sure the system is accessible
 service univention-firewall restart >&3 2>&3
 
