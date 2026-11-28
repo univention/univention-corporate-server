@@ -6,42 +6,64 @@
 Mail quota
 ==========
 
-The size of the users' mailboxes can be restricted via the mail quota. When
-this is attained, no further emails can be accepted for the mailbox by the mail
-server until the user deletes old mails from their account.
+You can limit the size of users' mailboxes with a mail quota.
+When a mailbox reaches its quota,
+the mail server stops accepting emails for it
+until the user deletes messages from their account.
 
-The limit is specified in megabytes in the *Mail quota* field under
-:menuselection:`Advanced settings --> Mail`. The default value is ``0`` and
-means that no limit is set. The multi edit mode of UMC modules can be used to
-assign a quota to multiple users at one time, see
-:ref:`central-user-interface-edit`.
+To set the quota for a user, follow these steps:
 
-The user can be warned once a specified portion of the mailbox is attained and
-then receives a message that their available storage space is almost full. The
-administrator can enter the threshold in percent and the messages subject and
-text:
+#. In the *Management UI*, open the *Users* module.
 
-* The threshold for when the warning message should be issued can be configured
-  in the |UCSUCRV| :envvar:`mail/dovecot/quota/warning/text`, for example
-  :samp:`mail/dovecot/quota/warning/text/{PERCENT}={TEXT}`
+#. Select the user account and choose :guilabel:`Edit`.
 
-  ``PERCENT`` must be a number between 0 and 100 without the percent sign.
+#. Open :menuselection:`Advanced settings --> Mail`.
 
-  ``TEXT`` will be the content of the email. If the value ``TEXT`` contains the
-  string ``$PERCENT``, it will be replaced in the email with the value of the
-  limit that has been exceeded.
+#. In the *Advanced settings* group,
+   enter the limit in megabytes in the :guilabel:`Mail quota (MB)` field.
+   The default value is ``0``,
+   which means that the mailbox has no limit.
 
-  The value of the |UCSUCRV| :envvar:`mail/dovecot/quota/warning/subject` will
-  be used for the subject of the email.
+#. Click :guilabel:`Save`.
 
-* When the mail server package is installed, a subject and two warning messages
-  are automatically configured:
+You can use the multi-edit mode of management modules
+to assign a quota to multiple users at one time.
+For information about multi-edit mode,
+see :external+uv-nubus-manual:ref:`nubus-ui-management-modules-operations-edit`
+in :cite:t:`uv-nubus-manual`.
 
-  * :envvar:`mail/dovecot/quota/warning/subject` is set to ``Quota-Warning``
+You can configure a warning email
+for when a mailbox reaches a specified percentage of its quota.
+The warning informs the user that their mailbox is almost full.
+You can configure the threshold, subject, and message text.
 
-  * :envvar:`mail/dovecot/quota/warning/text/80` is set to ``Your mailbox has
-    filled up to over $PERCENT%.``
+To configure a warning threshold and its message text,
+set a :term:`UCR variable` using the following pattern:
+:samp:`mail/dovecot/quota/warning/text/{PERCENT}={TEXT}`.
 
-  * :envvar:`mail/dovecot/quota/warning/text/95` is set to ``Attention: Your
-    mailbox has already filled up to over $PERCENT%. Please delete some messages
-    or contact the administrator.``
+``PERCENT``
+   is the threshold as a number from ``0`` to ``100``
+   without the percent sign.
+
+``TEXT``
+   is the content of the warning email.
+   If the text contains ``$PERCENT``,
+   the warning script replaces its first occurrence
+   with the configured threshold.
+
+The UCR variable :envvar:`mail/dovecot/quota/warning/subject`
+specifies the email subject.
+For information about setting UCR variables,
+see :ref:`system-administration-ucr-command-line-set`.
+
+During installation, the mail server package configures a subject
+and two warning message texts:
+
+:envvar:`mail/dovecot/quota/warning/subject`:
+   ``Quota-Warning``
+
+:envvar:`mail/dovecot/quota/warning/text/80`:
+   ``Your mailbox is filled to over $PERCENT%.``
+
+:envvar:`mail/dovecot/quota/warning/text/95`:
+   ``Attention: Your mailbox is already filled to over $PERCENT%. Please delete some messages or contact your administrator.``
