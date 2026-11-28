@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Manual for users and "
 "administrators\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 17:06+0000\n"
-"PO-Revision-Date: 2026-11-25 18:07+0100\n"
+"POT-Creation-Date: 2026-11-28 21:10+0000\n"
+"PO-Revision-Date: 2026-11-28 22:11+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -1571,8 +1571,9 @@ msgid ""
 "The content of this section moved to :external+uv-ucs-operation:ref"
 ":`system-administration-mail-install` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Der Inhalt dieses Abschnitts ist umgezogen nach :external+uv-ucs-operation"
-":ref:`system-administration-mail-install` in :cite:t:`uv-ucs-operation`."
+"Der Inhalt dieses Abschnitts ist umgezogen nach :external+uv-ucs-"
+"operation:ref:`system-administration-mail-install` in :cite:t:`uv-ucs-"
+"operation`."
 
 #: ../../mail/management.rst:7
 msgid "Management of the mail server data"
@@ -1673,110 +1674,12 @@ msgstr "Mail-Quota"
 
 #: ../../mail/management.rst:77
 msgid ""
-"The size of the users' mailboxes can be restricted via the mail quota. "
-"When this is attained, no further emails can be accepted for the mailbox "
-"by the mail server until the user deletes old mails from their account."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-mail-quota` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"Die Größe der Benutzerpostfächer kann über Mail-Quotas eingeschränkt "
-"werden, bei deren Erreichen vom Mailserver keine weiteren E-Mails für das"
-" Postfach angenommen werden, bis der Benutzer alte Mails aus seinem Konto"
-" entfernt hat."
-
-#: ../../mail/management.rst:81
-msgid ""
-"The limit is specified in megabytes in the *Mail quota* field under "
-":menuselection:`Advanced settings --> Mail`. The default value is ``0`` "
-"and means that no limit is set. The multi edit mode of UMC modules can be"
-" used to assign a quota to multiple users at one time, see :ref:`central-"
-"user-interface-edit`."
-msgstr ""
-"Die Grenze wird in Megabytes im Feld *Mail-Quota* festgelegt, die unter "
-":menuselection:`Erweiterte Einstellungen --> Mail` verwaltet wird. Der "
-"Standardwert ist ``0`` und bedeutet, dass keine Beschränkung aktiv ist. "
-"Für das Zuweisen einer Quota an mehrere Benutzer auf einmal, kann der "
-"Mehrfachbearbeitungsmodus von UMC-Modulen verwendet werden, siehe :ref"
-":`central-user-interface-edit`."
-
-#: ../../mail/management.rst:87
-msgid ""
-"The user can be warned once a specified portion of the mailbox is "
-"attained and then receives a message that their available storage space "
-"is almost full. The administrator can enter the threshold in percent and "
-"the messages subject and text:"
-msgstr ""
-"Der Benutzer kann ab einer bestimmten erreichten Postfachgröße gewarnt "
-"werden und erhält dann eine Mail mit dem Hinweis, dass seine "
-"Speicherressourcen nahezu ausgeschöpft sind. Der Administrator kann den "
-"Schwellwert in Prozent, den Betreff der Nachricht und ihren Inhalt "
-"angeben:"
-
-#: ../../mail/management.rst:92
-#, python-brace-format
-msgid ""
-"The threshold for when the warning message should be issued can be "
-"configured in the |UCSUCRV| :envvar:`mail/dovecot/quota/warning/text`, "
-"for example :samp:`mail/dovecot/quota/warning/text/{PERCENT}={TEXT}`"
-msgstr ""
-"In der |UCSUCRV| :envvar:`mail/dovecot/quota/warning/text` kann der "
-"Schwellwert konfiguriert werden, ab dem eine Warnmeldung ausgegeben "
-"werden soll, zum Beispiel: "
-":samp:`mail/dovecot/quota/warning/text/{PROZENT}={TEXT}`"
-
-#: ../../mail/management.rst:96
-msgid "``PERCENT`` must be a number between 0 and 100 without the percent sign."
-msgstr ""
-"``PROZENT`` muss als Zahl zwischen 0 und 100 ohne Prozentzeichen "
-"angegeben werden."
-
-#: ../../mail/management.rst:98
-msgid ""
-"``TEXT`` will be the content of the email. If the value ``TEXT`` contains"
-" the string ``$PERCENT``, it will be replaced in the email with the value"
-" of the limit that has been exceeded."
-msgstr ""
-"``TEXT`` ist der Inhalt der E-Mail. Wenn ``TEXT`` die Zeichenkette "
-"``$PERCENT`` enthält, wird diese in der E-Mail mit dem überschrittenen "
-"Wert ersetzt."
-
-#: ../../mail/management.rst:102
-msgid ""
-"The value of the |UCSUCRV| :envvar:`mail/dovecot/quota/warning/subject` "
-"will be used for the subject of the email."
-msgstr ""
-"Der Wert der |UCSUCRV| :envvar:`mail/dovecot/quota/warning/subject` wird "
-"als Betreff der E-Mails verwendet."
-
-#: ../../mail/management.rst:105
-msgid ""
-"When the mail server package is installed, a subject and two warning "
-"messages are automatically configured:"
-msgstr ""
-"Bei der Installation des Mail-Server-Paketes werden Betreff und zwei "
-"Warn-Nachrichten automatisch konfiguriert:"
-
-#: ../../mail/management.rst:108
-msgid ":envvar:`mail/dovecot/quota/warning/subject` is set to ``Quota-Warning``"
-msgstr ""
-":envvar:`mail/dovecot/quota/warning/subject` wird gesetzt auf ``Quota-"
-"Warning``"
-
-#: ../../mail/management.rst:110
-msgid ""
-":envvar:`mail/dovecot/quota/warning/text/80` is set to ``Your mailbox has"
-" filled up to over $PERCENT%.``"
-msgstr ""
-":envvar:`mail/dovecot/quota/warning/text/80` wird gesetzt auf ``Your "
-"mailbox has filled up to over $PERCENT%.``"
-
-#: ../../mail/management.rst:113
-msgid ""
-":envvar:`mail/dovecot/quota/warning/text/95` is set to ``Attention: Your "
-"mailbox has already filled up to over $PERCENT%. Please delete some "
-"messages or contact the administrator.``"
-msgstr ""
-":envvar:`mail/dovecot/quota/warning/text/95` wird gesetzt auf "
-"``Attention: Your mailbox has already filled up to over $PERCENT%. Please"
-" delete some messages or contact the administrator.``"
+"Der Inhalt dieses Abschnitts ist umgezogen nach :external+uv-ucs-"
+"operation:ref:`system-administration-mail-quota` in :cite:t:`uv-ucs-"
+"operation`."
 
 #: ../../mail/ox-connector.rst:7
 msgid "OX Connector"
