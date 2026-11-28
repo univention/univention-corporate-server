@@ -53,6 +53,7 @@ Docker-basierten
 Domänenbeitritte
 Domänendatenbank
 Domänenmodi
+Dovecot-Paket
 End-of-Life
 Engine
 Engines
@@ -91,6 +92,7 @@ Logeinträgen
 Logging
 Logs
 Loopback-Schnittstelle
+Meldungstexte
 Mirror
 Mirror-Server
 Mirrors
