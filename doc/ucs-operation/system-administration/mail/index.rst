@@ -26,3 +26,4 @@ see :external+uv-nubus-manual:ref:`nubus-domain-mail`.
 .. toctree::
 
    install
+   quota
