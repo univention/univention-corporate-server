@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 10:32+0000\n"
-"PO-Revision-Date: 2026-11-26 11:33+0100\n"
+"POT-Creation-Date: 2026-11-29 20:30+0000\n"
+"PO-Revision-Date: 2026-11-29 21:30+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -400,7 +400,7 @@ msgstr ""
 "$ ucr set \"auth/sshd/restrict=yes\""
 
 #: ../../system-administration/boot-manager.rst:7
-#: ../../system-administration/index.rst:68
+#: ../../system-administration/index.rst:74
 msgid "Boot manager"
 msgstr "Boot-Manager"
 
@@ -580,7 +580,7 @@ msgstr ""
 ":envvar:`grub/bootsplash` auf ``nosplash`` setzen."
 
 #: ../../system-administration/cron.rst:7
-#: ../../system-administration/index.rst:43
+#: ../../system-administration/index.rst:49
 msgid "Run recurring actions with cron"
 msgstr "Wiederkehrende Aktionen mit Cron ausführen"
 
@@ -771,7 +771,7 @@ msgstr ""
 "hinzuzufügen."
 
 #: ../../system-administration/diagnostics.rst:7
-#: ../../system-administration/index.rst:55
+#: ../../system-administration/index.rst:61
 msgid "System diagnostics"
 msgstr "Systemdiagnose"
 
@@ -980,7 +980,8 @@ msgstr ""
 "Schaltfläche an. Es verlinkt außerdem auf zugehörige Artikel und passende"
 " Verwaltungsmodule."
 
-#: ../../system-administration/index.rst:98
+#: ../../system-administration/index.rst:104
+#: ../../system-administration/mail/index.rst:32
 #: ../../system-administration/network/index.rst:62
 msgid "Contents"
 msgstr "Inhalt"
@@ -1073,7 +1074,23 @@ msgstr ""
 "Name Service Cache Daemon. Siehe :ref:`system-administration-system-"
 "services`."
 
+#: ../../system-administration/index.rst:43
+#: ../../system-administration/mail/index.rst:7
+msgid "Mail services"
+msgstr "Mail-Dienste"
+
 #: ../../system-administration/index.rst:44
+msgid ""
+"Install and configure mail services for domain users. Set mailbox quotas "
+"and configure warning emails for users whose mailboxes are approaching "
+"their limits. See :ref:`system-administration-mail`."
+msgstr ""
+"Installieren und konfigurieren Sie Mail-Dienste für Benutzer der Domäne. "
+"Legen Sie Mail-Quotas für Postfächer fest und konfigurieren Sie E-Mails "
+"zur Warnung von Benutzern, deren Postfächer sich ihrer Grenze nähern. "
+"Siehe :ref:`system-administration-mail`."
+
+#: ../../system-administration/index.rst:50
 msgid ""
 "Schedule recurring tasks on Nubus for UCS systems. This includes "
 "predefined cron directories, local cron jobs in :file:`/etc/cron.d/`, and"
@@ -1085,12 +1102,12 @@ msgstr ""
 ":file:`/etc/cron.d/` und Cron-Jobs über die Univention Configuration "
 "Registry. Siehe :ref:`system-administration-cron`."
 
-#: ../../system-administration/index.rst:49
+#: ../../system-administration/index.rst:55
 #: ../../system-administration/logging.rst:7
 msgid "Log files and log rotation"
 msgstr "Log-Dateien und Log-Rotation"
 
-#: ../../system-administration/index.rst:50
+#: ../../system-administration/index.rst:56
 msgid ""
 "Find log file locations and configure log rotation on Nubus for UCS "
 "systems. This includes listener module log files and their dedicated log "
@@ -1101,7 +1118,7 @@ msgstr ""
 "Listener-Modulen und deren eigene Einstellungen für die Log-Rotation. "
 "Siehe :ref:`system-administration-logging`."
 
-#: ../../system-administration/index.rst:56
+#: ../../system-administration/index.rst:62
 msgid ""
 "Inspect the current state of a Nubus for UCS system and diagnose common "
 "problems. This includes command-line system status logging and diagnostic"
@@ -1113,12 +1130,12 @@ msgstr ""
 "des Systemstatus über die Befehlszeile und Diagnosefunktionen in der "
 "*Management UI*. Siehe :ref:`system-administration-diagnostics`."
 
-#: ../../system-administration/index.rst:62
+#: ../../system-administration/index.rst:68
 #: ../../system-administration/kernel.rst:7
 msgid "Kernel"
 msgstr "Kernel"
 
-#: ../../system-administration/index.rst:63
+#: ../../system-administration/index.rst:69
 msgid ""
 "Manage kernel packages, kernel versions, and kernel modules. This "
 "includes loading additional drivers, blacklisting unwanted modules, and "
@@ -1130,7 +1147,7 @@ msgstr ""
 "und die Integration externer Treiber über Dynamic Kernel Module Support "
 "(DKMS). Siehe :ref:`system-administration-kernel`."
 
-#: ../../system-administration/index.rst:69
+#: ../../system-administration/index.rst:75
 msgid ""
 "Configure GRUB, the boot manager in Nubus for UCS. Control the boot "
 "timeout, screen resolution, kernel options, and which kernel the system "
@@ -1141,12 +1158,12 @@ msgstr ""
 " und welchen Kernel das System standardmäßig startet. Siehe :ref:`system-"
 "administration-boot-manager`."
 
-#: ../../system-administration/index.rst:74
+#: ../../system-administration/index.rst:80
 #: ../../system-administration/network/index.rst:7
 msgid "Network configuration"
 msgstr "Netzwerkkonfiguration"
 
-#: ../../system-administration/index.rst:75
+#: ../../system-administration/index.rst:81
 msgid ""
 "Configure network interfaces and advanced network setups such as bridging"
 " for virtual machines, bonding for failover redundancy, and VLANs for "
@@ -1157,11 +1174,11 @@ msgstr ""
 "VLANs zur logischen Trennung des Datenverkehrs. Siehe :ref:`system-"
 "administration-network`."
 
-#: ../../system-administration/index.rst:80
+#: ../../system-administration/index.rst:86
 msgid "Proxy settings"
 msgstr "Proxy-Einstellungen"
 
-#: ../../system-administration/index.rst:81
+#: ../../system-administration/index.rst:87
 msgid ""
 "Route outbound traffic from command-line tools and Nubus for UCS update "
 "utilities through a proxy server using UCR variables. See :ref:`system-"
@@ -1171,11 +1188,11 @@ msgstr ""
 " für UCS Update-Dienstprogrammen über einen Proxy-Server mithilfe von "
 "UCR-Variablen weiter. Siehe :ref:`system-administration-proxy`."
 
-#: ../../system-administration/index.rst:85
+#: ../../system-administration/index.rst:91
 msgid "Web proxy service"
 msgstr "Web-Proxy-Dienst"
 
-#: ../../system-administration/index.rst:86
+#: ../../system-administration/index.rst:92
 msgid ""
 "Provide a web proxy service with Squid to cache web content and control "
 "access. Configure permitted networks and ports, user authentication, and "
@@ -1187,11 +1204,11 @@ msgstr ""
 "Protokollierung der Proxy-Zugriffe. Siehe :ref:`system-administration-"
 "web-proxy`."
 
-#: ../../system-administration/index.rst:92
+#: ../../system-administration/index.rst:98
 msgid "Rate limiting"
 msgstr "Rate Limiting"
 
-#: ../../system-administration/index.rst:93
+#: ../../system-administration/index.rst:99
 msgid ""
 "Protect externally exposed HTTP services from excessive traffic. Consider"
 " rate limiting with a reverse proxy or load balancer, or extend the "
@@ -1641,10 +1658,6 @@ msgstr ""
 "konfigurieren, verwenden Sie :samp:`logrotate/listener-"
 "modules/example/rotate`."
 
-#: ../../system-administration/mail/index.rst:7
-msgid "Mail services"
-msgstr "Mail-Dienste"
-
 #: ../../system-administration/mail/index.rst:9
 msgid ""
 "Nubus for UCS provides mail services that users can access through "
@@ -1679,12 +1692,26 @@ msgid ""
 "You can manage mail domains, user email addresses, mailing lists, mail "
 "groups, and shared IMAP folders through the *Management UI*. For "
 "information about managing these mail objects, see :external+uv-nubus-"
-"manual:ref:`nubus-domain-mail`."
+"manual:ref:`nubus-domain-mail` in :cite:t:`uv-nubus-manual`."
 msgstr ""
-"Sie können Mail-Domänen, E-Mail-Adressen von Benutzern, Mailinglisten, "
+"Sie können Mail-Domänen, E-Mailadressen von Benutzern, Mailinglisten, "
 "Mail-Gruppen und gemeinsame IMAP-Ordner über die *Management UI* "
 "verwalten. Informationen zur Verwaltung dieser Mail-Objekte finden Sie "
-"unter :external+uv-nubus-manual:ref:`nubus-domain-mail`."
+"unter :external+uv-nubus-manual:ref:`nubus-domain-mail` im :cite:t:`uv-"
+"nubus-manual`."
+
+#: ../../system-administration/mail/index.rst:27
+msgid ""
+"You can limit the size of users' mailboxes with mail quotas and configure"
+" warning emails for users whose mailboxes are approaching their limits. "
+"For information about setting quotas and configuring warnings, see :ref"
+":`system-administration-mail-quota`."
+msgstr ""
+"Sie können die Größe der Postfächer von Benutzern mit Mail-Quotas "
+"begrenzen und E-Mails zur Warnung von Benutzern konfigurieren, deren "
+"Postfächer sich ihrer Grenze nähern. Informationen zum Festlegen von "
+"Quotas und zum Konfigurieren von Warnungen finden Sie unter :ref:`system-"
+"administration-mail-quota`."
 
 #: ../../system-administration/mail/install.rst:7
 msgid "Install the mail server"
@@ -1705,8 +1732,9 @@ msgid ""
 "Install the :program:`Mail server` app through Univention App Center. For"
 " instructions, see :ref:`lifecycle-app-center-installation`."
 msgstr ""
-"Installieren Sie die :program:`Mail Server` App über das Univention App Center. "
-"Eine Anleitung finden Sie unter :ref:`lifecycle-app-center-installation`."
+"Installieren Sie die :program:`Mail Server` App über das Univention App "
+"Center. Eine Anleitung finden Sie unter :ref:`lifecycle-app-center-"
+"installation`."
 
 #: ../../system-administration/mail/install.rst:16
 msgid ""
@@ -1727,6 +1755,162 @@ msgstr ""
 "Dovecot speichert seine Laufzeitdaten in :file:`/var/spool/dovecot/`. "
 "Wenn Sie für dieses Verzeichnis eine NFS-Freigabe verwenden, siehe "
 ":external+uv-ucs-manual:ref:`mail-serverconfig-nfs`."
+
+#: ../../system-administration/mail/quota.rst:7
+msgid "Mail quota"
+msgstr "Mail-Quota"
+
+#: ../../system-administration/mail/quota.rst:9
+msgid ""
+"You can limit the size of users' mailboxes with a mail quota. When a "
+"mailbox reaches its quota, the mail server stops accepting emails for it "
+"until the user deletes messages from their account."
+msgstr ""
+"Sie können die Größe der Postfächer von Benutzern mit einer Mail-Quota "
+"begrenzen. Wenn ein Postfach seine Quota erreicht, nimmt der Mailserver "
+"keine weiteren E-Mails für dieses Postfach an, bis der Benutzer "
+"Nachrichten aus seinem Konto löscht."
+
+#: ../../system-administration/mail/quota.rst:14
+msgid "To set the quota for a user, follow these steps:"
+msgstr ""
+"Um die Quota für einen Benutzer festzulegen, führen Sie diese Schritte "
+"aus:"
+
+#: ../../system-administration/mail/quota.rst:16
+msgid "In the *Management UI*, open the *Users* module."
+msgstr "Öffnen Sie in der *Management UI* das Verwaltungsmodul *Benutzer*."
+
+#: ../../system-administration/mail/quota.rst:18
+msgid "Select the user account and choose :guilabel:`Edit`."
+msgstr "Wählen Sie das Benutzerkonto und dann :guilabel:`Bearbeiten`."
+
+#: ../../system-administration/mail/quota.rst:20
+msgid "Open :menuselection:`Advanced settings --> Mail`."
+msgstr "Öffnen Sie :menuselection:`Erweiterte Einstellungen --> Mail`."
+
+#: ../../system-administration/mail/quota.rst:22
+msgid ""
+"In the *Advanced settings* group, enter the limit in megabytes in the "
+":guilabel:`Mail quota (MB)` field. The default value is ``0``, which "
+"means that the mailbox has no limit."
+msgstr ""
+"Geben Sie in der Gruppe *Erweiterte Einstellungen* im Feld :guilabel:`E"
+"-Mail-Quota (MB)` die Begrenzung in Megabyte ein. Der Standardwert ist "
+"``0``. Das bedeutet, dass die Größe des Postfachs nicht begrenzt ist."
+
+#: ../../system-administration/mail/quota.rst:27
+#: ../../system-administration/ucr.rst:116
+msgid "Click :guilabel:`Save`."
+msgstr "Klicken Sie auf :guilabel:`Speichern`."
+
+#: ../../system-administration/mail/quota.rst:29
+msgid ""
+"You can use the multi-edit mode of management modules to assign a quota "
+"to multiple users at one time. For information about multi-edit mode, see"
+" :external+uv-nubus-manual:ref:`nubus-ui-management-modules-operations-"
+"edit` in :cite:t:`uv-nubus-manual`."
+msgstr ""
+"Sie können den Mehrfachbearbeitungsmodus der Verwaltungsmodule verwenden,"
+" um mehreren Benutzern gleichzeitig eine Quota zuzuweisen. Informationen "
+"zum Mehrfachbearbeitungsmodus finden Sie unter :external+uv-nubus-"
+"manual:ref:`nubus-ui-management-modules-operations-edit` in :cite:t:`uv-"
+"nubus-manual`."
+
+#: ../../system-administration/mail/quota.rst:35
+msgid ""
+"You can configure a warning email for when a mailbox reaches a specified "
+"percentage of its quota. The warning informs the user that their mailbox "
+"is almost full. You can configure the threshold, subject, and message "
+"text."
+msgstr ""
+"Sie können eine E-Mailwarnung für den Fall konfigurieren, dass ein "
+"Postfach einen bestimmten Prozentsatz seiner Quota erreicht. Die Warnung "
+"informiert den Benutzer darüber, dass sein Postfach fast voll ist. Sie "
+"können den Schwellenwert, den Betreff und den Nachrichtentext "
+"konfigurieren."
+
+#: ../../system-administration/mail/quota.rst:40
+#, python-brace-format
+msgid ""
+"To configure a warning threshold and its message text, set a :term:`UCR "
+"variable` using the following pattern: "
+":samp:`mail/dovecot/quota/warning/text/{PERCENT}={TEXT}`."
+msgstr ""
+"Um einen Warnschwellenwert und den zugehörigen Nachrichtentext zu "
+"konfigurieren, setzen Sie eine :term:`UCR-Variable <UCR variable>` nach "
+"folgendem Muster: "
+":samp:`mail/dovecot/quota/warning/text/{PERCENT}={TEXT}`."
+
+#: ../../system-administration/mail/quota.rst:44
+msgid "``PERCENT``"
+msgstr "``PERCENT``"
+
+#: ../../system-administration/mail/quota.rst:45
+msgid ""
+"is the threshold as a number from ``0`` to ``100`` without the percent "
+"sign."
+msgstr "ist der Schwellenwert als Zahl von ``0`` bis ``100`` ohne Prozentzeichen."
+
+#: ../../system-administration/mail/quota.rst:48
+msgid "``TEXT``"
+msgstr "``TEXT``"
+
+#: ../../system-administration/mail/quota.rst:49
+msgid ""
+"is the content of the warning email. If the text contains ``$PERCENT``, "
+"the warning script replaces its first occurrence with the configured "
+"threshold."
+msgstr ""
+"ist der Inhalt der E-Mailwarnung. Wenn der Text ``$PERCENT`` enthält, "
+"ersetzt das Warnskript dessen erstes Vorkommen durch den konfigurierten "
+"Schwellenwert."
+
+#: ../../system-administration/mail/quota.rst:54
+msgid ""
+"The UCR variable :envvar:`mail/dovecot/quota/warning/subject` specifies "
+"the email subject. For information about setting UCR variables, see :ref"
+":`system-administration-ucr-command-line-set`."
+msgstr ""
+"Die UCR-Variable :envvar:`mail/dovecot/quota/warning/subject` legt den "
+"Betreff der E-Mail fest. Informationen zum Setzen von UCR-Variablen "
+"finden Sie unter :ref:`system-administration-ucr-command-line-set`."
+
+#: ../../system-administration/mail/quota.rst:59
+msgid ""
+"During installation, the mail server package configures a subject and two"
+" warning message texts:"
+msgstr ""
+"Bei der Installation konfiguriert das Mailserver-Paket einen Betreff und "
+"zwei Texte für Warnmeldungen:"
+
+#: ../../system-administration/mail/quota.rst:62
+msgid ":envvar:`mail/dovecot/quota/warning/subject`:"
+msgstr ":envvar:`mail/dovecot/quota/warning/subject`:"
+
+#: ../../system-administration/mail/quota.rst:63
+msgid "``Quota-Warning``"
+msgstr "``Quota-Warning``"
+
+#: ../../system-administration/mail/quota.rst:65
+msgid ":envvar:`mail/dovecot/quota/warning/text/80`:"
+msgstr ":envvar:`mail/dovecot/quota/warning/text/80`:"
+
+#: ../../system-administration/mail/quota.rst:66
+msgid "``Your mailbox is filled to over $PERCENT%.``"
+msgstr "``Your mailbox is filled to over $PERCENT%.``"
+
+#: ../../system-administration/mail/quota.rst:68
+msgid ":envvar:`mail/dovecot/quota/warning/text/95`:"
+msgstr ":envvar:`mail/dovecot/quota/warning/text/95`:"
+
+#: ../../system-administration/mail/quota.rst:69
+msgid ""
+"``Attention: Your mailbox is already filled to over $PERCENT%. Please "
+"delete some messages or contact your administrator.``"
+msgstr ""
+"``Attention: Your mailbox is already filled to over $PERCENT%. Please "
+"delete some messages or contact your administrator.``"
 
 #: ../../system-administration/network/advanced.rst:7
 msgid "Advanced network configurations"
@@ -3762,10 +3946,6 @@ msgstr ""
 "Geben Sie im Feld :guilabel:`Variable` einen Namen und im Feld "
 ":guilabel:`Wert` einen Wert ein."
 
-#: ../../system-administration/ucr.rst:116
-msgid "Click :guilabel:`Save`."
-msgstr "Klicken Sie auf :guilabel:`Speichern`."
-
 #: ../../system-administration/ucr.rst:121
 msgid "Manage UCR variables on the command line"
 msgstr "UCR-Variablen auf der Befehlszeile verwalten"
@@ -5022,4 +5202,3 @@ msgstr ""
 " Sie vor oder nach den Semikolons keine Leerzeichen hinzu. :ref:`Starten "
 "Sie Squid neu <system-administration-web-proxy-additional-"
 "configuration>`, nachdem Sie die Einstellung geändert haben."
-
