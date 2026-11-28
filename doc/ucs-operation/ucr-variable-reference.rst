@@ -1587,6 +1587,76 @@ This section provides a reference for UCR variables.
    :Type: boolean
 
 
+.. envvar:: mail/dovecot/quota/warning/subject
+
+   Specifies the subject of mailbox quota warning emails.
+
+   The Dovecot package sets this variable during installation
+   if it isn't already set.
+   For the warning message text and thresholds,
+   see :envvar:`mail/dovecot/quota/warning/text`.
+
+   For information about mailbox quotas,
+   see :ref:`system-administration-mail-quota`.
+
+   :Default value: ``Quota-Warning``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/quota/warning/text
+
+   Identifies the family of variables
+   that configure mailbox quota warning thresholds and message texts.
+   The variable name follows the pattern
+   :samp:`mail/dovecot/quota/warning/text/{PERCENT}`,
+   where :samp:`{PERCENT}` is a number from ``0`` to ``100``
+   without a percent sign.
+   The variable value is the warning email text.
+
+   If the text contains ``$PERCENT``,
+   the warning script replaces its first occurrence
+   with the threshold value.
+   If no warning text variables have a nonempty value,
+   Dovecot doesn't configure quota warnings.
+
+   The Dovecot package configures
+   :envvar:`mail/dovecot/quota/warning/text/80` and
+   :envvar:`mail/dovecot/quota/warning/text/95` during installation.
+   Configure the email subject with
+   :envvar:`mail/dovecot/quota/warning/subject`.
+
+   For information about mailbox quotas,
+   see :ref:`system-administration-mail-quota`.
+
+   :Default value: depends on the threshold
+   :Type: string
+
+
+.. envvar:: mail/dovecot/quota/warning/text/80
+
+   Specifies the warning email text for the 80% mailbox quota threshold.
+   The Dovecot package sets this variable during installation
+   if it isn't already set.
+
+   For information about warning text variables and the ``$PERCENT`` placeholder,
+   see :envvar:`mail/dovecot/quota/warning/text`.
+
+   :Default value: ``Your mailbox is filled to over $PERCENT%.``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/quota/warning/text/95
+
+   Specifies the warning email text for the 95% mailbox quota threshold.
+   The Dovecot package sets this variable during installation
+   if it isn't already set.
+
+   For information about warning text variables and the ``$PERCENT`` placeholder,
+   see :envvar:`mail/dovecot/quota/warning/text`.
+
+   :Default value: ``Attention: Your mailbox is already filled to over $PERCENT%. Please delete some messages or contact your administrator.``
+   :Type: string
+
 .. envvar:: mail/hosteddomains
 
    Contains the mail domains configured in the Nubus for UCS domain.
