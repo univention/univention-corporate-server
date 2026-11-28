@@ -28,3 +28,4 @@ in :cite:t:`uv-nubus-manual`.
    :caption: Contents
 
    install
+   quota
