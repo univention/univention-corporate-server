@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 27. Nov 2026
+     - :ref:`system-administration-mail-quota`
+     - Add section about mail quota.
+
    * - 26. Nov 2026
      - :ref:`system-administration-mail-install`
      - Add section about installation of the mail server.
