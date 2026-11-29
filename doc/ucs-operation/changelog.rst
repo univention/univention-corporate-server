@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 30. Nov 2026
+     - :ref:`system-administration-mail-spam`
+     - Add section about spam detection and filtering.
+
    * - 27. Nov 2026
      - :ref:`system-administration-mail-quota`
      - Add section about mail quota.
