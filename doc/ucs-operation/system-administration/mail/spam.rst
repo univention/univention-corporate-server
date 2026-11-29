@@ -6,52 +6,63 @@
 Spam detection and filtering
 ============================
 
-Undesirable and unsolicited emails are designated as spam. The software
-SpamAssassin and Postgrey are integrated in UCS for the automatic identification
-of these emails. SpamAssassin attempts to identify whether an email is
-desirable or not based on heuristics concerning its origin, form and content.
-Postgrey is a policy server for Postfix, which implements gray listing. Grey
-listing is a spam detection method which denies the first delivery attempt of
-external mail servers. Mail servers of spam senders most often do not perform a
-second delivery attempt, while legitimate servers do so. Integration occurs via
-the packages :program:`univention-spamassassin` and
-:program:`univention-postgrey`, which are automatically set up during the
-installation of the mail server package.
+Spam is undesirable and unsolicited email.
+Nubus for UCS uses :program:`SpamAssassin` and :program:`Postgrey` to identify spam automatically.
+:program:`SpamAssassin` uses heuristics based on an email's origin, form, and content
+to determine whether the email is spam.
+:program:`Postgrey` is a policy server for :program:`Postfix` that implements gray listing.
+Gray listing temporarily denies the first delivery attempt from an external mail server.
+Spam senders' mail servers usually don't retry delivery,
+while legitimate servers do.
+The packages :program:`univention-spamassassin`
+and :program:`univention-postgrey` provide this integration.
 
-SpamAssassin operates a point system, which uses an increasing number of points
-to express a high probability of the email being spam. Points are awarded
-according to different criteria, for example, keywords within the email or
-incorrect encodings. In the standard configuration only mails with a size of up
-to 300 kilobytes are scanned, this can be adjusted using the |UCSUCRV|
+:program:`SpamAssassin` uses a point system.
+A higher score indicates a higher probability that an email is spam.
+:program:`SpamAssassin` awards points based on criteria such as keywords
+and incorrect encodings.
+By default, :program:`SpamAssassin` scans only emails up to 300 kilobytes in size.
+You can change this limit with the :term:`UCR variable`
 :envvar:`mail/antispam/bodysizelimit`.
 
-E-mails which are classified as spam - because they exceed a certain number of
-points - are not delivered to the recipient's inbox by Dovecot, but rather in
-the *Spam* folder below it. The name of the folder for spam can be configured
-with the |UCSUCRV| :envvar:`mail/dovecot/folder/Spam`. The filtering is
-performed by a Sieve script, which is automatically generated when the user is
-created.
+Dovecot delivers emails that exceed the spam score threshold
+to the *Spam* folder instead of the recipient's inbox.
+You can configure the spam folder name with the UCR variable
+:envvar:`mail/dovecot/folder/spam`.
+A Sieve script performs the filtering.
+When you create an email account,
+the *Dovecot listener* uploads and activates the default Sieve script
+if Sieve spam filtering is active and the spam folder has a name.
 
-The threshold in these scripts as of which emails are declared to be spam can
-be configured with the |UCSUCRV| :envvar:`mail/antispam/requiredhits`. The
-presetting (``5``) generally does not need to be adjusted. However, depending
-on experience in the local environment, this value can also be set lower. This
-will, however, result in more emails being incorrectly designated as spam.
-Changes to the threshold do not apply to existing users.
+The UCR variable :envvar:`mail/antispam/requiredhits`
+sets the spam score threshold in the Sieve scripts.
+The default value of ``5`` generally doesn't need adjustment.
+Based on your experience in the local environment,
+you can set a lower value.
+A lower value can cause the system to classify more legitimate emails as spam.
+Changing the threshold doesn't update the Sieve scripts of existing users.
 
-There is also the possibility of evaluating emails with a Bayes classifier.
-This compares an incoming email with statistical data already gathered from
-processed emails and uses this to adapt it's evaluation to the user's email.
-The Bayes classification is controlled by the user himself, whereby emails not
-identified as spam by the system can be placed in the *Spam* subfolder by the
-user and a selection of legitimate emails copied into the *Ham*
-(:envvar:`mail/dovecot/folder/ham`) subfolder. This folder is evaluated daily
-and data which have not yet been collected or were previously classified
-incorrectly are collected in a shared database. This evaluation is activated by
-default and can be configured with the |UCSUCRV|
+You can also use a Bayes classifier to evaluate emails.
+The classifier compares incoming emails with statistical data
+from previously processed emails
+and uses that data to adapt its evaluation.
+To train the classifier,
+users can move spam emails that the system didn't identify as spam
+to the *Spam* folder
+and copy a selection of legitimate emails to the *Ham* folder
+(:envvar:`mail/dovecot/folder/ham`).
+A daily job processes the spam and ham folders
+and updates a shared database with new or corrected classification data.
+The daily evaluation is active by default.
+You can configure it with the UCR variable
 :envvar:`mail/antispam/learndaily`.
 
-The spam filtering can be deactivated by setting the |UCSUCRV|
-:envvar:`mail/antivir/spam` to ``no``. When modifying Univention Configuration
-Registry variables concerning spam detection, the AMaViS service and Postfix
-must be restarted subsequently.
+To deactivate spam filtering,
+set the UCR variable :envvar:`mail/antivir/spam` to ``no``.
+For information about setting and checking UCR variables on the command line,
+see :ref:`system-administration-ucr-command-line`.
+
+After changing UCR variables for spam detection,
+restart the *AMaViS* and *Postfix* services.
+For information about managing system services,
+see :ref:`system-administration-service-management`.
