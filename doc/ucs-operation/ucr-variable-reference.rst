@@ -1508,6 +1508,68 @@ This section provides a reference for UCR variables.
    :Default value: ``12``
    :Type: positive integer
 
+
+.. envvar:: mail/antispam/bodysizelimit
+
+   Sets the maximum email size for spam checks.
+   *Amavis* doesn't scan larger emails for spam.
+   Specify the size in units of 1024 bytes.
+
+   For information about spam detection,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``300``
+   :Type: positive integer
+
+
+.. envvar:: mail/antispam/learndaily
+
+   Controls whether the daily SpamAssassin learning job processes
+   messages in the spam and ham folders.
+   The job uses the messages to train a shared Bayes database.
+   This variable also controls SpamAssassin automatic Bayes learning.
+
+   For information about spam detection,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``yes``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/antispam/requiredhits
+
+   Sets the spam score threshold.
+   A lower value can cause more legitimate emails to be classified as spam.
+
+   The generated Sieve script rounds the threshold up to an integer.
+   Changes to the threshold don't update the Sieve scripts of existing users.
+
+   For information about spam detection,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``5.0``
+   :Possible values: nonnegative numbers with optional decimal places
+   :Type: string
+
+
+.. envvar:: mail/antivir/spam
+
+   Controls whether *Amavis* performs spam checks.
+   Set the variable to ``no`` to deactivate spam checks.
+   When the variable is unset, *Amavis* bypasses spam checks.
+
+   After changing spam detection variables,
+   restart the *Amavis* and Postfix services.
+
+   For information about spam detection,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``yes``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
 .. envvar:: mail/dovecot/auth/cache_negative_ttl
 
    Sets the time-to-live for negative authentication results in Dovecot,
@@ -1541,6 +1603,37 @@ This section provides a reference for UCR variables.
    in :cite:t:`uv-nubus-manual`.
 
    :Default value: ``5 mins``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/folder/ham
+
+   Specifies the name of the IMAP folder for legitimate emails
+   used to train the spam filter.
+   When the variable is unset or set to ``none``,
+   Dovecot doesn't configure the folder for automatic creation.
+   Avoid changing the folder name after creating user accounts.
+
+   For information about spam filter training,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``Ham``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/folder/spam
+
+   Specifies the name of the IMAP folder for spam.
+   The generated Sieve script moves messages classified as spam
+   to this folder.
+   When the variable is unset or set to ``none``,
+   Dovecot doesn't configure the folder for automatic creation.
+   Avoid changing the folder name after creating user accounts.
+
+   For information about spam detection,
+   see :ref:`system-administration-mail-spam`.
+
+   :Default value: ``Spam``
    :Type: string
 
 
