@@ -34,3 +34,4 @@ see :ref:`system-administration-mail-quota`.
 
    install
    quota
+   spam
