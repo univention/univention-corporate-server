@@ -23,6 +23,11 @@ mail groups, and shared IMAP folders through the *Management UI*.
 For information about managing these mail objects,
 see :external+uv-nubus-manual:ref:`nubus-domain-mail`.
 
+You can limit the size of users' mailboxes with mail quotas
+and configure warning emails for users whose mailboxes are approaching their limits.
+For information about setting quotas and configuring warnings,
+see :ref:`system-administration-mail-quota`.
+
 .. toctree::
 
    install
