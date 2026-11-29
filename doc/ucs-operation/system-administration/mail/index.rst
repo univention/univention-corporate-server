@@ -21,7 +21,8 @@ to check incoming email addresses and manage mailbox information.
 You can manage mail domains, user email addresses, mailing lists,
 mail groups, and shared IMAP folders through the *Management UI*.
 For information about managing these mail objects,
-see :external+uv-nubus-manual:ref:`nubus-domain-mail`.
+see :external+uv-nubus-manual:ref:`nubus-domain-mail`
+in :cite:t:`uv-nubus-manual`.
 
 You can limit the size of users' mailboxes with mail quotas
 and configure warning emails for users whose mailboxes are approaching their limits.
@@ -29,6 +30,7 @@ For information about setting quotas and configuring warnings,
 see :ref:`system-administration-mail-quota`.
 
 .. toctree::
+   :caption: Contents
 
    install
    quota
