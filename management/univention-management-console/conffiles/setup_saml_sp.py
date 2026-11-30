@@ -71,7 +71,8 @@ def remove_saml_logout_soap_binding(config_registry, filename):
     """Remove the saml logout SOAP binding from the IDP metadata file"""
     if not config_registry.is_true("umc/saml/idp-server/remove-soap-logout", True):
         return
-    with open(filename) as xmlfile:
+    # read bytes: lxml refuses str input with an XML encoding declaration
+    with open(filename, 'rb') as xmlfile:
         dom_xml = lxml.fromstring(xmlfile.read())
     slo_endpoints = dom_xml.findall('.//{%s}SingleLogoutService' % NAMESPACE)
     modified = False
