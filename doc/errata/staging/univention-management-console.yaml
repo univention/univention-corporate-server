@@ -12,4 +12,6 @@ desc: |
    being downloaded again.
  * OpenID Connect backchannel logout no longer fails with an HTTP 500 error
    when the UMC session has already been removed.
-bug: [60217, 58755]
+ * SAML identity provider metadata that starts with an XML declaration is
+   now supported in `umc/saml/idp-server`.
+bug: [60217, 58755, 57854]
