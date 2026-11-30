@@ -9,3 +9,6 @@ bin/udm-test-rest	usr/sbin/
 locust/*	usr/share/ucs-test-locust/
 tests/conftest.py	usr/share/ucs-test/
 tests/pytest.ini	usr/share/ucs-test/
+univention/pytest_assert_rewrites.py	usr/lib/python3/dist-packages/univention/
+usr/lib/python3*/dist-packages/ucs_test-*.dist-info
+usr/lib/python3*/dist-packages/univention/testing
