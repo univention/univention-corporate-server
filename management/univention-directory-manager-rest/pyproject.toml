@@ -45,6 +45,9 @@ Homepage = "https://www.univention.de/"
 Repository = "https://github.com/univention/univention-corporate-server/"
 Issues = "https://forge.univention.org/bugzilla/"
 
+[project.scripts]
+__udm = "univention.admin.rest.client.__main__:main"
+
 [dependency-groups]
 dev = [
     "requests",
