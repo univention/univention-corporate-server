@@ -1,0 +1,36 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: gst-plugins-good1.0
+fix: 1.10.4-1+deb9u6
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-18299, CVE-2026-3085, CVE-2026-3083 (CVSS score 8.8 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-18298 (CVSS score 7.8 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-53705 (CVSS score 7.6 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H).
+ * CVE-2026-73433 (CVSS score 6.6 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H).
+ * CVE-2026-73434 (CVSS score 6.1 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H).
+ * CVE-2026-1940 (CVSS score 5.1 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L).
+ * CVE-2026-17072 (CVSS score 3.3 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N).
+ * CVE-2026-39044, CVE-2026-39043 (CVSS score unknown).
+bug: [60200]
+cve:
+- CVE-2026-1940
+- CVE-2026-3083
+- CVE-2026-3085
+- CVE-2026-17072
+- CVE-2026-18298
+- CVE-2026-18299
+- CVE-2026-39043
+- CVE-2026-39044
+- CVE-2026-53705
+- CVE-2026-73433
+- CVE-2026-73434
