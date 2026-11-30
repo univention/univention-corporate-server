@@ -54,6 +54,9 @@ Issues = "https://forge.univention.org/bugzilla/"
 where = ["modules"]
 include = ["univention.admin*", "univention.udm*"]
 
+[tool.setuptools.package-data]
+"univention.admin" = ["hooks.d/*.py", "syntax.d/*.py"]
+
 [tool.pytest.ini_options]
 testpaths = ["unittests"]
 pythonpath = ["modules"]
