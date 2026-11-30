@@ -3,6 +3,7 @@
 etc/network/if-post-down.d/univention-s4-connector	etc/network/if-post-down.d/
 ldap/*.schema	usr/share/univention-s4-connector/ldap/
 s4-connector.py	usr/lib/univention-directory-listener/system/
+scripts/create_well_known_groups.py	usr/share/univention-s4-connector/
 scripts/msgpo.py	usr/share/univention-s4-connector/
 scripts/remove_s4_rejected.py	usr/share/univention-s4-connector/
 scripts/remove_ucs_rejected.py	usr/share/univention-s4-connector/
