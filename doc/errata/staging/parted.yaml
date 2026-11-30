@@ -1,0 +1,16 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: parted
+fix: 3.2-25+deb10u1
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-89085 (CVSS score 6.6 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H).
+ * CVE-2026-89088 (CVSS score 5.5 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H).
+bug: [60204]
+cve:
+- CVE-2026-89085
+- CVE-2026-89088
