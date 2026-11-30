@@ -1,0 +1,31 @@
+product: ucs
+release: "5.2"
+version: [6, 7]
+scope: ucs_5.2-0-errata5.2-7
+src: pymongo
+fix: 3.11.0-1+deb12u2
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-96749 (CVSS score 8.4 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).
+ * CVE-2026-88029 (CVSS score 8.3 -
+   CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:H).
+ * CVE-2026-96748 (CVSS score 6.5 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N).
+ * CVE-2026-129927 (CVSS score 5.5 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N).
+ * CVE-2026-106435 (CVSS score 5.1 -
+   CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-96747 (CVSS score 5.0 -
+   CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N).
+ * CVE-2026-129926 (CVSS score 3.7 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N).
+bug: [60212]
+cve:
+- CVE-2026-88029
+- CVE-2026-96747
+- CVE-2026-96748
+- CVE-2026-96749
+- CVE-2026-106435
+- CVE-2026-129926
+- CVE-2026-129927
