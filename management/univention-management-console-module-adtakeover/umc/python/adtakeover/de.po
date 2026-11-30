@@ -274,11 +274,21 @@ msgstr "Übernahme der NETBIOS-Adresse"
 #: umc/python/adtakeover/takeover.py:689
 #, python-format
 msgid ""
-"The Active Directory domain has a function level of Windows Server 2012 or "
-"newer, Samba currently only supports up to Windows 2008R2: %s"
+"The Active Directory domain has a function level higher than Windows Server "
+"%(max)s, which is not supported by Samba: %(level)s"
 msgstr ""
-"Die Active Directory Domäne hat einen Funktionslevel von Windows Server 2012 "
-"oder neuer, Samba unterstützt momentan nur bis Windows 2008R2: %s"
+"Die Active Directory Domäne hat einen Funktionslevel höher als Windows Server "
+"%(max)s, dies wird von Samba nicht unterstützt: %(level)s"
+
+#: umc/python/adtakeover/takeover.py
+msgid ""
+"Failed to set the UCR variable samba4/function/level=%(level)s for "
+"additional domain controllers via the UCR policy %(policy)s. Please set it "
+"manually before joining further Samba domain controllers."
+msgstr ""
+"Die UCR-Variable samba4/function/level=%(level)s konnte nicht über die UCR-"
+"Richtlinie %(policy)s für weitere Domänencontroller gesetzt werden. Bitte "
+"setzen Sie sie manuell, bevor weitere Samba-Domänencontroller beitreten."
 
 #: umc/python/adtakeover/takeover.py:1485
 #: umc/python/adtakeover/takeover.py:1493
