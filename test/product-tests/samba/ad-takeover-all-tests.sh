@@ -15,6 +15,24 @@
 #  done:      Login an UMC als weiteres Mitglied der AD-Gruppe "Domain Admins" / "Domänen Administratoren".
 #  done:    Anlegen eines neuen Benutzers per UMC, Anmeldung mit dem neuen Benutzer am Windows Client
 #  done:      Joinen eines weiteren Windows Clients in die (UCS-)Domäne, Anmeldung als übernommener Benutzer
+# Bug #57862: the Samba DC must run at the functional level of the AD domain taken over
+check_function_level () {
+	set -e -x
+	local expected="${1:?missing functional level, e.g. 2016}"
+	test "$(ucr get samba4/function/level)" = "$expected"
+	grep -E "^\s*ad dc functional level\s*=\s*${expected}$" /etc/samba/smb.conf
+	samba-tool domain level show | grep -E "^Domain function level: \(Windows\) ${expected//_/ }$"
+	samba-tool domain level show | grep -E "^Lowest function level of a DC: \(Windows\) ${expected//_/ }$"
+	# UCR policy for additional Directory Nodes (Backup/Replica) joining later
+	local ldap_base policy_dn
+	ldap_base="$(ucr get ldap/base)"
+	policy_dn="cn=samba4-function-level,cn=config-registry,cn=policies,$ldap_base"
+	univention-ldapsearch -LLL -o ldif-wrap=no -b "$policy_dn" -s base dn | grep -Fxi "dn: $policy_dn"
+	univention-ldapsearch -LLL -o ldif-wrap=no -b "cn=dc,cn=computers,$ldap_base" -s base univentionPolicyReference | grep -Fxi "univentionPolicyReference: $policy_dn"
+	# applied to this host via the UCR ldap layer
+	grep -Fx "samba4/function/level: $expected" /etc/univention/base-ldap.conf
+}
+
 check_ad_takeover () {
 	set -e -x
 
