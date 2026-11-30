@@ -1,0 +1,16 @@
+product: ucs
+release: "5.2"
+version: [6, 7]
+scope: ucs_5.2-0-errata5.2-7
+src: libde265
+fix: 1.0.11-1+deb12u4
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-88373 (CVSS score 7.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-49337 (CVSS score 4.3 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L).
+bug: [60209]
+cve:
+- CVE-2026-49337
+- CVE-2026-88373
