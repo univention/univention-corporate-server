@@ -1,1 +1,3 @@
 usr/lib/${DEB_HOST_MULTIARCH}/libuniventionconfig.la
+usr/lib/python3*/dist-packages/univention/__init__.py
+usr/lib/python3*/dist-packages/univention/__pycache__/

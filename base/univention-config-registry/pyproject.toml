@@ -54,6 +54,9 @@ package-dir = { "" = "python" }
 [tool.setuptools.packages.find]
 where = ["python"]
 
+[tool.setuptools.package-data]
+"univention.config_registry" = ["py.typed"]
+
 [tool.pytest.ini_options]
 required_plugins = ["pytest-benchmark", "pytest-cov", "pytest-mock"]
 testpaths = ["tests", "python/univention/"]

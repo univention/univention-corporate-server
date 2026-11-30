@@ -6,11 +6,9 @@
 # SPDX-FileCopyrightText: 2004-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
-export PYBUILD_NAME=univention-config-registry
 export PYBUILD_SYSTEM=pyproject
 export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
 export PYBUILD_TEST_PYTEST = 1
-export PYBUILD_AFTER_INSTALL=$(RM) '{destdir}/{install_dir}/univention/__init__.py'
 
 include /usr/share/dpkg/architecture.mk
 include /usr/share/dpkg/buildflags.mk
@@ -171,14 +169,6 @@ override_dh_auto_install-arch:
 			-name 'pytest.xml' \
 		\) -delete
 
-
-override_dh_auto_install-indep:
-	dh_auto_install --buildsystem pybuild
-	install -d debian/univention-config/usr/bin/
-	mv debian/python3-univention-config-registry/usr/bin/ldapsearch-decode64 \
-		debian/python3-univention-config-registry/usr/bin/ldapsearch-wrapper \
-		debian/univention-config/usr/bin/
-	rmdir --ignore-fail-on-non-empty debian/python3-univention-config-registry/usr/bin/
 
 
 override_dh_installinit-indep:

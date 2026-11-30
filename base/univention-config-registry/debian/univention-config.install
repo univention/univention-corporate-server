@@ -4,3 +4,5 @@ scripts/jitter	usr/sbin/
 scripts/ucr.sh	usr/share/univention-lib/
 scripts/univention-check-templates	usr/sbin/
 scripts/univention-ldapsearch	usr/bin/
+usr/bin/ldapsearch-decode64	usr/bin/
+usr/bin/ldapsearch-wrapper	usr/bin/
