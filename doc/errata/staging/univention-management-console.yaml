@@ -17,4 +17,8 @@ desc: |
    error and a `KeyError` when the UMC session had been removed in the
    meantime by another UMC process, for example when the same user logged out
    of several sessions at once.
-bug: [60217, 58755]
+ * Setting `umc/saml/idp-server` to an identity provider whose SAML metadata
+   starts with an XML declaration, for example
+   `<?xml version="1.0" encoding="UTF-8"?>`, failed with a `ValueError`. The
+   metadata is now read in a way that supports such declarations.
+bug: [60217, 58755, 57854]

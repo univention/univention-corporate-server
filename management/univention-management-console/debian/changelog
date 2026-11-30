@@ -7,6 +7,8 @@ univention-management-console (14.8.2) unstable; urgency=medium
   * Bug #58755: fix OIDC backchannel logout failing with HTTP 500 and a
     KeyError when the session was removed in the meantime by another UMC
     process (backport from UCS 5.3)
+  * Bug #57854: read the SAML IdP metadata as bytes, so that metadata with
+    an XML declaration no longer fails with ValueError
 
  -- Enock kipsang <enock.kipsang@univention.de>  Fri, 04 Dec 2026 11:55:08 +0000
 
