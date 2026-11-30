@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-30 15:35+0000\n"
-"PO-Revision-Date: 2026-12-01 10:29+0100\n"
+"PO-Revision-Date: 2026-12-01 10:38+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -166,7 +166,7 @@ msgstr ""
 " :envvar:`auth/faillog` auf ``yes`` gesetzt ist."
 
 #: ../../ucr-variable-reference.rst ../../ucr-variable-reference.rst:42
-#: ../../ucr-variable-reference.rst:717 ../../ucr-variable-reference.rst:1898
+#: ../../ucr-variable-reference.rst:717 ../../ucr-variable-reference.rst:1991
 msgid "``5``"
 msgstr "``5``"
 
@@ -515,8 +515,8 @@ msgstr ""
 #: ../../ucr-variable-reference.rst:324 ../../ucr-variable-reference.rst:340
 #: ../../ucr-variable-reference.rst:356 ../../ucr-variable-reference.rst:372
 #: ../../ucr-variable-reference.rst:388 ../../ucr-variable-reference.rst:404
-#: ../../ucr-variable-reference.rst:971 ../../ucr-variable-reference.rst:1749
-#: ../../ucr-variable-reference.rst:1926
+#: ../../ucr-variable-reference.rst:971 ../../ucr-variable-reference.rst:1842
+#: ../../ucr-variable-reference.rst:2019
 msgid "``true``, ``false``, not set"
 msgstr "``true``, ``false``, nicht gesetzt"
 
@@ -781,7 +781,7 @@ msgid "The CSV template filename relative to ``<directory>``."
 msgstr "Der Dateiname der CSV-Vorlage relativ zu ``<directory>``."
 
 #: ../../ucr-variable-reference.rst:476 ../../ucr-variable-reference.rst:522
-#: ../../ucr-variable-reference.rst:1062 ../../ucr-variable-reference.rst:1766
+#: ../../ucr-variable-reference.rst:1062 ../../ucr-variable-reference.rst:1859
 msgid "Example:"
 msgstr "Beispiel:"
 
@@ -925,7 +925,7 @@ msgstr ""
 "infrastructure-dns-bind-debug`."
 
 #: ../../ucr-variable-reference.rst ../../ucr-variable-reference.rst:576
-#: ../../ucr-variable-reference.rst:591 ../../ucr-variable-reference.rst:1846
+#: ../../ucr-variable-reference.rst:591 ../../ucr-variable-reference.rst:1939
 msgid "``0``"
 msgstr "``0``"
 
@@ -2015,7 +2015,7 @@ msgstr ""
 "Informationen zum Overlay-Modul und dieser Variable finden Sie unter :ref"
 ":`iam-last-bind-activate`."
 
-#: ../../ucr-variable-reference.rst:1314 ../../ucr-variable-reference.rst:1871
+#: ../../ucr-variable-reference.rst:1314 ../../ucr-variable-reference.rst:1964
 msgid "``3600``"
 msgstr "``3600``"
 
@@ -2200,7 +2200,7 @@ msgstr ":spelling:word:`Debug-Nachrichten`."
 msgid "Trace messages (most verbose)."
 msgstr ":spelling:word:`Trace-Nachrichten` (ausführlichste Stufe)."
 
-#: ../../ucr-variable-reference.rst:1418 ../../ucr-variable-reference.rst:1830
+#: ../../ucr-variable-reference.rst:1418 ../../ucr-variable-reference.rst:1923
 msgid ""
 "For information about reading log files and setting the debug level, see "
 ":ref:`listener-notifier-troubleshooting-logfiles`."
@@ -2209,11 +2209,11 @@ msgstr ""
 "Levels finden Sie unter :ref:`listener-notifier-troubleshooting-"
 "logfiles`."
 
-#: ../../ucr-variable-reference.rst:1421 ../../ucr-variable-reference.rst:1833
+#: ../../ucr-variable-reference.rst:1421 ../../ucr-variable-reference.rst:1926
 msgid "not set, equivalent to ``0``"
 msgstr "nicht gesetzt, entspricht ``0``"
 
-#: ../../ucr-variable-reference.rst:1422 ../../ucr-variable-reference.rst:1834
+#: ../../ucr-variable-reference.rst:1422 ../../ucr-variable-reference.rst:1927
 msgid "``0`` to ``5``"
 msgstr "``0`` bis ``5``"
 
@@ -2335,7 +2335,85 @@ msgstr ""
 msgid "``12``"
 msgstr "``12``"
 
-#: ../../ucr-variable-reference.rst:1513
+#: ../../ucr-variable-reference.rst:1514
+msgid ""
+"Sets the maximum email size for spam checks. *Amavis* doesn't scan larger"
+" emails for spam. Specify the size in units of 1024 bytes."
+msgstr ""
+"Legt die maximale Größe von E-Mails für die Spam-Prüfung fest. *Amavis* prüft "
+"größere E-Mails nicht auf Spam. Geben Sie die Größe in Einheiten von 1024"
+" Byte an."
+
+#: ../../ucr-variable-reference.rst:1518 ../../ucr-variable-reference.rst:1532
+#: ../../ucr-variable-reference.rst:1548 ../../ucr-variable-reference.rst:1565
+#: ../../ucr-variable-reference.rst:1633
+msgid ""
+"For information about spam detection, see :ref:`system-administration-"
+"mail-spam`."
+msgstr ""
+"Informationen zur Spam-Erkennung finden Sie unter :ref:`system-"
+"administration-mail-spam`."
+
+#: ../../ucr-variable-reference.rst:1521 ../../ucr-variable-reference.rst:2932
+msgid "``300``"
+msgstr "``300``"
+
+#: ../../ucr-variable-reference.rst:1527
+msgid ""
+"Controls whether the daily SpamAssassin learning job processes messages "
+"in the spam and ham folders. The job uses the messages to train a shared "
+"Bayes database. This variable also controls SpamAssassin automatic Bayes "
+"learning."
+msgstr ""
+"Steuert, ob der tägliche SpamAssassin-Lernprozess Nachrichten in den "
+"Spam- und :spelling:word:`Ham-Ordnern` verarbeitet. Der Prozess verwendet die Nachrichten "
+"zum Trainieren einer gemeinsamen :spelling:word:`Bayes-Datenbank`. Diese Variable steuert "
+"auch das automatische :spelling:word:`Bayes-Lernen` von SpamAssassin."
+
+#: ../../ucr-variable-reference.rst:1542
+msgid ""
+"Sets the spam score threshold. A lower value can cause more legitimate "
+"emails to be classified as spam."
+msgstr ""
+"Legt den Schwellenwert für die Spam-Bewertung fest. Ein niedrigerer Wert "
+"kann dazu führen, dass mehr legitime E-Mails als Spam eingestuft werden."
+
+#: ../../ucr-variable-reference.rst:1545
+msgid ""
+"The generated Sieve script rounds the threshold up to an integer. Changes"
+" to the threshold don't update the Sieve scripts of existing users."
+msgstr ""
+"Das generierte Sieve-Skript rundet den Schwellenwert auf eine Ganzzahl "
+"auf. Änderungen am Schwellenwert aktualisieren die Sieve-Skripte "
+"bestehender Benutzer nicht."
+
+#: ../../ucr-variable-reference.rst:1551
+msgid "``5.0``"
+msgstr "``5.0``"
+
+#: ../../ucr-variable-reference.rst:1552
+msgid "nonnegative numbers with optional decimal places"
+msgstr ":spelling:word:`Nichtnegative` Zahlen mit optionalen Dezimalstellen"
+
+#: ../../ucr-variable-reference.rst:1558
+msgid ""
+"Controls whether *Amavis* performs spam checks. Set the variable to "
+"``no`` to deactivate spam checks. When the variable is unset, *Amavis* "
+"bypasses spam checks."
+msgstr ""
+"Steuert, ob *Amavis* Spam-Prüfungen durchführt. Setzen Sie die Variable auf"
+" ``no``, um die Spam-Prüfungen zu deaktivieren. Wenn die Variable nicht "
+"gesetzt ist, überspringt *Amavis* die Spam-Prüfungen."
+
+#: ../../ucr-variable-reference.rst:1562
+msgid ""
+"After changing spam detection variables, restart the *Amavis* and Postfix"
+" services."
+msgstr ""
+"Starten Sie nach Änderungen an den Variablen zur Spam-Erkennung die "
+"Dienste *Amavis* und Postfix neu."
+
+#: ../../ucr-variable-reference.rst:1575
 msgid ""
 "Sets the time-to-live for negative authentication results in Dovecot, "
 "such as when a user isn't found or a password doesn't match. When set to "
@@ -2347,7 +2425,7 @@ msgstr ""
 "der Wert auf ``0`` gesetzt ist, speichert Dovecot keine negativen "
 "Ergebnisse im Cache."
 
-#: ../../ucr-variable-reference.rst:1518
+#: ../../ucr-variable-reference.rst:1580
 msgid ""
 "For the TTL of successful :spelling:word:`lookups`, see "
 ":envvar:`mail/dovecot/auth/cache_ttl`."
@@ -2355,10 +2433,10 @@ msgstr ""
 "Die TTL für erfolgreiche Abfragen finden Sie unter "
 ":envvar:`mail/dovecot/auth/cache_ttl`."
 
-#: ../../ucr-variable-reference.rst:1521 ../../ucr-variable-reference.rst:1539
-#: ../../ucr-variable-reference.rst:1556 ../../ucr-variable-reference.rst:1581
-#: ../../ucr-variable-reference.rst:1667 ../../ucr-variable-reference.rst:1689
-#: ../../ucr-variable-reference.rst:1710
+#: ../../ucr-variable-reference.rst:1583 ../../ucr-variable-reference.rst:1601
+#: ../../ucr-variable-reference.rst:1649 ../../ucr-variable-reference.rst:1674
+#: ../../ucr-variable-reference.rst:1760 ../../ucr-variable-reference.rst:1782
+#: ../../ucr-variable-reference.rst:1803
 msgid ""
 "For general information about the *Mail* management module, see :external"
 "+uv-nubus-manual:ref:`nubus-domain-mail` in :cite:t:`uv-nubus-manual`."
@@ -2367,11 +2445,11 @@ msgstr ""
 ":external+uv-nubus-manual:ref:`nubus-domain-mail` in :cite:t:`uv-nubus-"
 "manual`."
 
-#: ../../ucr-variable-reference.rst:1525
+#: ../../ucr-variable-reference.rst:1587
 msgid "``1 mins``"
 msgstr "``1 mins``"
 
-#: ../../ucr-variable-reference.rst:1531
+#: ../../ucr-variable-reference.rst:1593
 msgid ""
 "Sets the time-to-live for cached authentication data in Dovecot. After "
 "the TTL expires, Dovecot no longer uses the cached record, except when "
@@ -2382,7 +2460,7 @@ msgstr ""
 "Dovecot den zwischengespeicherten Eintrag nicht mehr, außer wenn die "
 "LDAP-Abfrage mit einem internen Fehler fehlschlägt."
 
-#: ../../ucr-variable-reference.rst:1536
+#: ../../ucr-variable-reference.rst:1598
 msgid ""
 "For the TTL of negative results, see "
 ":envvar:`mail/dovecot/auth/cache_negative_ttl`."
@@ -2390,11 +2468,54 @@ msgstr ""
 "Die TTL für negative Ergebnisse finden Sie unter "
 ":envvar:`mail/dovecot/auth/cache_negative_ttl`."
 
-#: ../../ucr-variable-reference.rst:1543
+#: ../../ucr-variable-reference.rst:1605
 msgid "``5 mins``"
 msgstr "``5 mins``"
 
-#: ../../ucr-variable-reference.rst:1549
+#: ../../ucr-variable-reference.rst:1611
+msgid ""
+"Specifies the name of the IMAP folder for legitimate emails used to train"
+" the spam filter. When the variable is unset or set to ``none``, Dovecot "
+"doesn't configure the folder for automatic creation. Avoid changing the "
+"folder name after creating user accounts."
+msgstr ""
+"Legt den Namen des IMAP-Ordners für legitime E-Mails fest, die zum "
+"Trainieren des Spam-Filters verwendet werden. Wenn die Variable nicht "
+"gesetzt oder auf ``none`` gesetzt ist, konfiguriert Dovecot den Ordner "
+"nicht zur automatischen Erstellung. Vermeiden Sie es, den Ordnernamen "
+"nach dem Erstellen von Benutzerkonten zu ändern."
+
+#: ../../ucr-variable-reference.rst:1617
+msgid ""
+"For information about spam filter training, see :ref:`system-"
+"administration-mail-spam`."
+msgstr ""
+"Informationen zum Training des Spam-Filters finden Sie unter :ref"
+":`system-administration-mail-spam`."
+
+#: ../../ucr-variable-reference.rst:1620
+msgid "``Ham``"
+msgstr "``Ham``"
+
+#: ../../ucr-variable-reference.rst:1626
+msgid ""
+"Specifies the name of the IMAP folder for spam. The generated Sieve "
+"script moves messages classified as spam to this folder. When the "
+"variable is unset or set to ``none``, Dovecot doesn't configure the "
+"folder for automatic creation. Avoid changing the folder name after "
+"creating user accounts."
+msgstr ""
+"Legt den Namen des IMAP-Ordners für Spam fest. Das generierte Sieve-"
+"Skript verschiebt als Spam eingestufte Nachrichten in diesen Ordner. Wenn"
+" die Variable nicht gesetzt oder auf ``none`` gesetzt ist, konfiguriert "
+"Dovecot den Ordner nicht zur automatischen Erstellung. Vermeiden Sie es, "
+"den Ordnernamen nach dem Erstellen von Benutzerkonten zu ändern."
+
+#: ../../ucr-variable-reference.rst:1636
+msgid "``Spam``"
+msgstr "``Spam``"
+
+#: ../../ucr-variable-reference.rst:1642
 msgid ""
 "Controls whether Dovecot deletes a user's IMAP mailbox when the "
 "corresponding user account is deleted. When activated, Dovecot removes "
@@ -2407,7 +2528,7 @@ msgstr ""
 " deaktiviert ist, bleibt das Postfach nach dem Löschen des Kontos "
 "erhalten."
 
-#: ../../ucr-variable-reference.rst:1567
+#: ../../ucr-variable-reference.rst:1660
 msgid ""
 "Controls whether Dovecot renames a user's IMAP mailbox when the user's "
 "primary email address changes. The mailbox name is linked to the primary "
@@ -2420,7 +2541,7 @@ msgstr ""
 "Benutzernamen. Wenn aktiviert, benennt Dovecot das Postfach entsprechend "
 "der neuen primären E-Mail-Adresse um."
 
-#: ../../ucr-variable-reference.rst:1576
+#: ../../ucr-variable-reference.rst:1669
 msgid ""
 "When unset or deactivated, the mailbox retains the old name and the user "
 "can no longer access their previous emails after the primary email "
@@ -2430,21 +2551,22 @@ msgstr ""
 " den alten Namen und der Benutzer kann nach der Änderung der primären E"
 "-Mail-Adresse nicht mehr auf seine früheren E-Mails zugreifen."
 
-#: ../../ucr-variable-reference.rst:1592
+#: ../../ucr-variable-reference.rst:1685
 msgid "Specifies the subject of mailbox quota warning emails."
 msgstr "Legt den Betreff von Warn-E-Mails zum Postfachkontingent fest."
 
-#: ../../ucr-variable-reference.rst:1594
+#: ../../ucr-variable-reference.rst:1687
 msgid ""
 "The Dovecot package sets this variable during installation if it isn't "
 "already set. For the warning message text and thresholds, see "
 ":envvar:`mail/dovecot/quota/warning/text`."
 msgstr ""
-"Das Dovecot-Paket setzt diese Variable während der Installation, falls sie "
-"noch nicht gesetzt ist. Informationen zum Text der Warnmeldung und zu den "
-"Schwellenwerten finden Sie unter :envvar:`mail/dovecot/quota/warning/text`."
+"Das Dovecot-Paket setzt diese Variable während der Installation, falls "
+"sie noch nicht gesetzt ist. Informationen zum Text der Warnmeldung und zu"
+" den Schwellenwerten finden Sie unter "
+":envvar:`mail/dovecot/quota/warning/text`."
 
-#: ../../ucr-variable-reference.rst:1599 ../../ucr-variable-reference.rst:1628
+#: ../../ucr-variable-reference.rst:1692 ../../ucr-variable-reference.rst:1721
 msgid ""
 "For information about mailbox quotas, see :ref:`system-administration-"
 "mail-quota`."
@@ -2452,11 +2574,11 @@ msgstr ""
 "Informationen zu Postfachkontingenten finden Sie unter :ref:`system-"
 "administration-mail-quota`."
 
-#: ../../ucr-variable-reference.rst:1602
+#: ../../ucr-variable-reference.rst:1695
 msgid "``Quota-Warning``"
 msgstr "``Quota-Warning``"
 
-#: ../../ucr-variable-reference.rst:1608
+#: ../../ucr-variable-reference.rst:1701
 #, python-brace-format
 msgid ""
 "Identifies the family of variables that configure mailbox quota warning "
@@ -2465,23 +2587,24 @@ msgid ""
 ":samp:`{PERCENT}` is a number from ``0`` to ``100`` without a percent "
 "sign. The variable value is the warning email text."
 msgstr ""
-"Bezeichnet die Variablenfamilie, die Schwellenwerte und Meldungstexte für "
-"Warnungen zum Postfachkontingent konfiguriert. Der Variablenname folgt dem "
-"Muster :samp:`mail/dovecot/quota/warning/text/{PERCENT}`, wobei "
-":samp:`{PERCENT}` eine Zahl von ``0`` bis ``100`` ohne Prozentzeichen ist. "
-"Der Wert der Variable ist der Text der Warn-E-Mail."
+"Bezeichnet die Variablenfamilie, die Schwellenwerte und Meldungstexte für"
+" Warnungen zum Postfachkontingent konfiguriert. Der Variablenname folgt "
+"dem Muster :samp:`mail/dovecot/quota/warning/text/{PERCENT}`, wobei "
+":samp:`{PERCENT}` eine Zahl von ``0`` bis ``100`` ohne Prozentzeichen "
+"ist. Der Wert der Variable ist der Text der Warn-E-Mail."
 
-#: ../../ucr-variable-reference.rst:1616
+#: ../../ucr-variable-reference.rst:1709
 msgid ""
 "If the text contains ``$PERCENT``, the warning script replaces its first "
 "occurrence with the threshold value. If no warning text variables have a "
 "nonempty value, Dovecot doesn't configure quota warnings."
 msgstr ""
 "Wenn der Text ``$PERCENT`` enthält, ersetzt das Warnskript das erste "
-"Vorkommen durch den Schwellenwert. Wenn keine der Variablen für Warntexte "
-"einen nicht leeren Wert hat, konfiguriert Dovecot keine Kontingentwarnungen."
+"Vorkommen durch den Schwellenwert. Wenn keine der Variablen für Warntexte"
+" einen nicht leeren Wert hat, konfiguriert Dovecot keine "
+"Kontingentwarnungen."
 
-#: ../../ucr-variable-reference.rst:1622
+#: ../../ucr-variable-reference.rst:1715
 msgid ""
 "The Dovecot package configures "
 ":envvar:`mail/dovecot/quota/warning/text/80` and "
@@ -2489,16 +2612,17 @@ msgid ""
 "Configure the email subject with "
 ":envvar:`mail/dovecot/quota/warning/subject`."
 msgstr ""
-"Das Dovecot-Paket konfiguriert :envvar:`mail/dovecot/quota/warning/text/80` "
-"und :envvar:`mail/dovecot/quota/warning/text/95` während der Installation. "
+"Das Dovecot-Paket konfiguriert "
+":envvar:`mail/dovecot/quota/warning/text/80` und "
+":envvar:`mail/dovecot/quota/warning/text/95` während der Installation. "
 "Konfigurieren Sie den Betreff der E-Mail mit "
 ":envvar:`mail/dovecot/quota/warning/subject`."
 
-#: ../../ucr-variable-reference.rst:1631
+#: ../../ucr-variable-reference.rst:1724
 msgid "depends on the threshold"
 msgstr "abhängig vom Schwellenwert"
 
-#: ../../ucr-variable-reference.rst:1637
+#: ../../ucr-variable-reference.rst:1730
 msgid ""
 "Specifies the warning email text for the 80% mailbox quota threshold. The"
 " Dovecot package sets this variable during installation if it isn't "
@@ -2508,7 +2632,7 @@ msgstr ""
 "Postfachkontingents fest. Das Dovecot-Paket setzt diese Variable während "
 "der Installation, falls sie noch nicht gesetzt ist."
 
-#: ../../ucr-variable-reference.rst:1641 ../../ucr-variable-reference.rst:1654
+#: ../../ucr-variable-reference.rst:1734 ../../ucr-variable-reference.rst:1747
 msgid ""
 "For information about warning text variables and the ``$PERCENT`` "
 "placeholder, see :envvar:`mail/dovecot/quota/warning/text`."
@@ -2516,11 +2640,11 @@ msgstr ""
 "Informationen zu den Variablen für Warntexte und zum Platzhalter "
 "``$PERCENT`` finden Sie unter :envvar:`mail/dovecot/quota/warning/text`."
 
-#: ../../ucr-variable-reference.rst:1644
+#: ../../ucr-variable-reference.rst:1737
 msgid "``Your mailbox is filled to over $PERCENT%.``"
 msgstr "``Your mailbox is filled to over $PERCENT%.``"
 
-#: ../../ucr-variable-reference.rst:1650
+#: ../../ucr-variable-reference.rst:1743
 msgid ""
 "Specifies the warning email text for the 95% mailbox quota threshold. The"
 " Dovecot package sets this variable during installation if it isn't "
@@ -2530,7 +2654,7 @@ msgstr ""
 "Postfachkontingents fest. Das Dovecot-Paket setzt diese Variable während "
 "der Installation, falls sie noch nicht gesetzt ist."
 
-#: ../../ucr-variable-reference.rst:1657
+#: ../../ucr-variable-reference.rst:1750
 msgid ""
 "``Attention: Your mailbox is already filled to over $PERCENT%. Please "
 "delete some messages or contact your administrator.``"
@@ -2538,7 +2662,7 @@ msgstr ""
 "``Attention: Your mailbox is already filled to over $PERCENT%. Please "
 "delete some messages or contact your administrator.``"
 
-#: ../../ucr-variable-reference.rst:1662
+#: ../../ucr-variable-reference.rst:1755
 msgid ""
 "Contains the mail domains configured in the Nubus for UCS domain. Nubus "
 "sets this variable automatically when you create or remove mail domains "
@@ -2548,7 +2672,7 @@ msgstr ""
 "Nubus setzt diese Variable automatisch, wenn Sie Mail-Domänen über das "
 "Modul *Mail* in der *Management UI* erstellen oder entfernen."
 
-#: ../../ucr-variable-reference.rst:1673
+#: ../../ucr-variable-reference.rst:1766
 msgid ""
 "Don't set this variable directly. Manage mail domains through the "
 "*Management UI* instead."
@@ -2556,7 +2680,7 @@ msgstr ""
 "Setzen Sie diese Variable nicht direkt. Verwalten Sie Mail-Domänen "
 "stattdessen über die *Management UI*."
 
-#: ../../ucr-variable-reference.rst:1682
+#: ../../ucr-variable-reference.rst:1775
 msgid ""
 "Controls whether Postfix enforces sender restrictions for mail groups and"
 " mailing lists configured in the *Management UI*. When activated, only "
@@ -2569,7 +2693,7 @@ msgstr ""
 "Listen schreiben. Wenn die Variable nicht gesetzt ist, kann jeder "
 "Benutzer an Mailgruppen und Mailinglisten senden."
 
-#: ../../ucr-variable-reference.rst:1700
+#: ../../ucr-variable-reference.rst:1793
 msgid ""
 "Specifies the mail relay server that Postfix uses to forward outgoing "
 "email to non-local addresses. When unset, Postfix resolves the "
@@ -2586,7 +2710,7 @@ msgstr ""
 "weiter, der die weitere Zustellung übernimmt. Geben Sie den Server als "
 "vollständig qualifizierten Domainnamen (FQDN) an."
 
-#: ../../ucr-variable-reference.rst:1719
+#: ../../ucr-variable-reference.rst:1812
 msgid ""
 "Specifies the domain name that the DNS monitoring check uses to test DNS "
 "resolution. The :program:`univention-monitoring-client` package uses this"
@@ -2599,7 +2723,7 @@ msgstr ""
 " die Variable nicht gesetzt ist, verwendet die Prüfung "
 "``www.univention.de``."
 
-#: ../../ucr-variable-reference.rst:1726
+#: ../../ucr-variable-reference.rst:1819
 msgid ""
 "If the UCS domain has no DNS forwarder, you can set this variable to the "
 "fully qualified domain name (FQDN) of the :term:`Primary Directory Node`."
@@ -2608,7 +2732,7 @@ msgstr ""
 "auf den vollständig qualifizierten Domainnamen (FQDN) des :term:`Primary "
 "Directory Node` setzen."
 
-#: ../../ucr-variable-reference.rst:1730
+#: ../../ucr-variable-reference.rst:1823
 msgid ""
 "For information about the DNS monitoring check, see :ref:`monitoring-"
 "preconfigured-checks-dns`."
@@ -2616,11 +2740,11 @@ msgstr ""
 "Informationen über das Monitoring für DNS finden Sie unter :ref"
 ":`monitoring-preconfigured-checks-dns`."
 
-#: ../../ucr-variable-reference.rst:1733
+#: ../../ucr-variable-reference.rst:1826
 msgid "``www.univention.de``"
 msgstr "``www.univention.de``"
 
-#: ../../ucr-variable-reference.rst:1738
+#: ../../ucr-variable-reference.rst:1831
 msgid ""
 "Controls which NFS mounts the NFS monitoring check includes. When set to "
 "``true``, the check includes all NFS mounts from :file:`/etc/fstab`. When"
@@ -2634,7 +2758,7 @@ msgstr ""
 "nur NFS-Einhängepunkte, die nicht mit der Option ``noauto`` markiert "
 "sind."
 
-#: ../../ucr-variable-reference.rst:1745
+#: ../../ucr-variable-reference.rst:1838
 msgid ""
 "The :program:`univention-monitoring-client` package uses this variable "
 "for the NFS status check."
@@ -2642,7 +2766,7 @@ msgstr ""
 "Das Paket :program:`univention-monitoring-client` verwendet diese "
 "Variable für die NFS-Statusprüfung."
 
-#: ../../ucr-variable-reference.rst:1754
+#: ../../ucr-variable-reference.rst:1847
 msgid ""
 "Specifies which host pairs the NMBD monitoring check uses for NetBIOS "
 "name resolution tests. The variable must contain a comma-separated list "
@@ -2653,7 +2777,7 @@ msgstr ""
 "getrennte Liste von Einträgen enthalten. Jeder Eintrag besteht aus zwei "
 "Hostnamen, die durch ein Leerzeichen getrennt sind."
 
-#: ../../ucr-variable-reference.rst:1759
+#: ../../ucr-variable-reference.rst:1852
 msgid ""
 "For each entry, the check sends a unicast query to the second hostname to"
 " resolve the first hostname."
@@ -2661,7 +2785,7 @@ msgstr ""
 "Für jeden Eintrag sendet die Prüfung eine :spelling:word:`Unicast-"
 "Anfrage` an den zweiten Hostnamen, um den ersten Hostnamen aufzulösen."
 
-#: ../../ucr-variable-reference.rst:1763
+#: ../../ucr-variable-reference.rst:1856
 msgid ""
 "If this variable is unset, the check uses the local hostname for both "
 "values."
@@ -2669,11 +2793,11 @@ msgstr ""
 "Wenn diese Variable nicht gesetzt ist, verwendet die Prüfung für beide "
 "Werte den lokalen Hostnamen."
 
-#: ../../ucr-variable-reference.rst:1768
+#: ../../ucr-variable-reference.rst:1861
 msgid "host1 wins1,host2 wins2"
 msgstr "host1 wins1,host2 wins2"
 
-#: ../../ucr-variable-reference.rst:1772
+#: ../../ucr-variable-reference.rst:1865
 msgid ""
 "The :program:`univention-monitoring-client` package uses this variable "
 "for the ``UNIVENTION_NMBD`` check."
@@ -2681,7 +2805,7 @@ msgstr ""
 "Das Paket :program:`univention-monitoring-client` verwendet diese "
 "Variable für die Prüfung ``UNIVENTION_NMBD``."
 
-#: ../../ucr-variable-reference.rst:1780
+#: ../../ucr-variable-reference.rst:1873
 msgid ""
 "Specifies the printers whose queues the printer queue monitoring check "
 "monitors. Set the value to one or more printer names separated by blanks."
@@ -2693,7 +2817,7 @@ msgstr ""
 "Druckername Leerzeichen enthält, setzen Sie ihn entsprechend in "
 "Anführungszeichen."
 
-#: ../../ucr-variable-reference.rst:1785
+#: ../../ucr-variable-reference.rst:1878
 msgid ""
 "The :program:`univention-monitoring-client` package uses this variable "
 "for the printer queue monitoring check."
@@ -2701,13 +2825,13 @@ msgstr ""
 "Das Paket :program:`univention-monitoring-client` verwendet diese "
 "Variable für das Monitoring der Druckerwarteschlangen."
 
-#: ../../ucr-variable-reference.rst:1793
+#: ../../ucr-variable-reference.rst:1886
 msgid "Set the first DNS server the system uses for name resolution."
 msgstr ""
 "Legt den ersten DNS-Server fest, den das System für die Namensauflösung "
 "verwendet."
 
-#: ../../ucr-variable-reference.rst:1795
+#: ../../ucr-variable-reference.rst:1888
 msgid ""
 "For information about configuring name servers, see :ref:`system-"
 "administration-network-name-servers`."
@@ -2715,7 +2839,7 @@ msgstr ""
 "Informationen zur Konfiguration von Nameservern finden Sie unter :ref"
 ":`system-administration-network-name-servers`."
 
-#: ../../ucr-variable-reference.rst:1803
+#: ../../ucr-variable-reference.rst:1896
 msgid ""
 "Set the second DNS server the system uses for name resolution. For "
 "details about the name server, see :envvar:`nameserver1`."
@@ -2723,7 +2847,7 @@ msgstr ""
 "Legt den zweiten DNS-Server fest, den das System für die Namensauflösung "
 "verwendet. Details zum Nameserver finden Sie unter :envvar:`nameserver1`."
 
-#: ../../ucr-variable-reference.rst:1812
+#: ../../ucr-variable-reference.rst:1905
 msgid ""
 "Set the third DNS server the system uses for name resolution. For details"
 " about the name server, see :envvar:`nameserver1`."
@@ -2731,7 +2855,7 @@ msgstr ""
 "Legt den dritten DNS-Server fest, den das System für die Namensauflösung "
 "verwendet. Details zum Nameserver finden Sie unter :envvar:`nameserver1`."
 
-#: ../../ucr-variable-reference.rst:1820
+#: ../../ucr-variable-reference.rst:1913
 msgid ""
 "Sets the verbosity of log messages that the Univention Directory Notifier"
 " writes to :file:`/var/log/univention/notifier.log`. Each level includes "
@@ -2743,7 +2867,7 @@ msgstr ""
 "Jede Ebene umfasst alle Nachrichten der weniger schwerwiegenden Ebenen. "
 "Wenn nicht gesetzt, protokolliert der Notifier nur Fehlermeldungen."
 
-#: ../../ucr-variable-reference.rst:1827
+#: ../../ucr-variable-reference.rst:1920
 msgid ""
 "For the debug levels, see :ref:`ucr-reference-debug-levels-listener-"
 "notifier`."
@@ -2751,7 +2875,7 @@ msgstr ""
 "Die Debug-Ebenen finden Sie unter :ref:`ucr-reference-debug-levels-"
 "listener-notifier`."
 
-#: ../../ucr-variable-reference.rst:1839
+#: ../../ucr-variable-reference.rst:1932
 msgid ""
 "Sets the verbosity of NSCD log messages. When set to a value greater than"
 " ``0``, NSCD writes debug output to :file:`/var/log/nscd.log`."
@@ -2759,9 +2883,9 @@ msgstr ""
 "Legt den Detailgrad der NSCD-Log-Meldungen fest. Wenn der Wert größer als"
 " ``0`` ist, schreibt NSCD Debug-Ausgaben nach :file:`/var/log/nscd.log`."
 
-#: ../../ucr-variable-reference.rst:1843 ../../ucr-variable-reference.rst:1856
-#: ../../ucr-variable-reference.rst:1868 ../../ucr-variable-reference.rst:1881
-#: ../../ucr-variable-reference.rst:1895
+#: ../../ucr-variable-reference.rst:1936 ../../ucr-variable-reference.rst:1949
+#: ../../ucr-variable-reference.rst:1961 ../../ucr-variable-reference.rst:1974
+#: ../../ucr-variable-reference.rst:1988
 msgid ""
 "For information about NSCD configuration, see :ref:`system-"
 "administration-system-services`."
@@ -2769,7 +2893,7 @@ msgstr ""
 "Informationen zur NSCD-Konfiguration finden Sie unter :ref:`system-"
 "administration-system-services`."
 
-#: ../../ucr-variable-reference.rst:1852
+#: ../../ucr-variable-reference.rst:1945
 msgid ""
 "Sets the size in bytes of the NSCD host cache database. Increase this "
 "value when :envvar:`nscd/hosts/size` is set to a high value."
@@ -2778,7 +2902,7 @@ msgstr ""
 "diesen Wert, wenn :envvar:`nscd/hosts/size` auf einen hohen Wert gesetzt "
 "ist."
 
-#: ../../ucr-variable-reference.rst:1865
+#: ../../ucr-variable-reference.rst:1958
 msgid ""
 "Sets how long, in seconds, NSCD keeps successful host lookup results in "
 "the cache."
@@ -2786,7 +2910,7 @@ msgstr ""
 "Legt fest, wie lange NSCD erfolgreiche Ergebnisse der Rechnerauflösung in"
 " Sekunden im Cache behält."
 
-#: ../../ucr-variable-reference.rst:1877
+#: ../../ucr-variable-reference.rst:1970
 msgid ""
 "Sets the size of the NSCD cache for host entries. The value should be at "
 "least as large as the number of hosts registered in DNS."
@@ -2794,11 +2918,11 @@ msgstr ""
 "Legt die Größe des NSCD-Caches für Rechner-Einträge fest. Der Wert sollte"
 " mindestens so groß sein wie die Anzahl der in DNS registrierten Hosts."
 
-#: ../../ucr-variable-reference.rst:1884
+#: ../../ucr-variable-reference.rst:1977
 msgid "``6007``"
 msgstr "``6007``"
 
-#: ../../ucr-variable-reference.rst:1890
+#: ../../ucr-variable-reference.rst:1983
 msgid ""
 "Sets the number of threads that NSCD starts to process requests. When "
 "unset, NSCD uses five threads."
@@ -2806,7 +2930,7 @@ msgstr ""
 "Legt die Anzahl der Threads fest, die NSCD zur Verarbeitung von Anfragen "
 "startet. Wenn der Wert nicht gesetzt ist, verwendet NSCD fünf Threads."
 
-#: ../../ucr-variable-reference.rst:1903
+#: ../../ucr-variable-reference.rst:1996
 msgid ""
 "If activated, Nubus exports all group data to a cache file. The NSS "
 "module *extrausers* includes the exported data. This results to "
@@ -2818,8 +2942,8 @@ msgstr ""
 "erheblichen Leistungsverbesserungen in großen Umgebungen. Wenn die "
 "Variable nicht gesetzt ist, wird die Cache-Datei aktiviert."
 
-#: ../../ucr-variable-reference.rst:1909 ../../ucr-variable-reference.rst:1923
-#: ../../ucr-variable-reference.rst:1936 ../../ucr-variable-reference.rst:1949
+#: ../../ucr-variable-reference.rst:2002 ../../ucr-variable-reference.rst:2016
+#: ../../ucr-variable-reference.rst:2029 ../../ucr-variable-reference.rst:2042
 msgid ""
 "For information about where this variable applies, see :ref:`ucs-"
 "operation-groups-management-cache`."
@@ -2827,7 +2951,7 @@ msgstr ""
 "Informationen darüber, wo diese Variable angewendet wird, finden Sie "
 "unter :ref:`ucs-operation-groups-management-cache`."
 
-#: ../../ucr-variable-reference.rst:1918
+#: ../../ucr-variable-reference.rst:2011
 msgid ""
 "If activated, the group cache export verifies whether the exported group "
 "members are still present in the LDAP directory. If you only use user "
@@ -2840,7 +2964,7 @@ msgstr ""
 "*Gruppen* verwenden, ist diese Überprüfung nicht erforderlich und Sie "
 "können sie deaktivieren."
 
-#: ../../ucr-variable-reference.rst:1931
+#: ../../ucr-variable-reference.rst:2024
 msgid ""
 "If Nubus uses the group cache file, see :envvar:`nss/group/cachefile` UCR"
 " variable, Nubus exports the group data to the cache file in the interval"
@@ -2855,7 +2979,7 @@ msgstr ""
 "oder `crontab(5) <https://manpages.debian.org/bookworm/manpages-"
 "de/crontab.5.de.html>`_."
 
-#: ../../ucr-variable-reference.rst:1943
+#: ../../ucr-variable-reference.rst:2036
 msgid ""
 "If Nubus has this variable activated and the group cache file has been "
 "enabled, see the :envvar:`nss/group/cachefile` UCR variable, the Nubus "
@@ -2869,7 +2993,7 @@ msgstr ""
 "Domänenadministrator eine Gruppe in der *Management UI* bearbeitet. Wenn "
 "diese Variable nicht gesetzt ist, ist die Funktionalität aktiviert."
 
-#: ../../ucr-variable-reference.rst:1958
+#: ../../ucr-variable-reference.rst:2051
 msgid ""
 "Controls how the LDAP NSS module behaves when the LDAP server is "
 "unavailable. By default, the module tries to connect again. If you set "
@@ -2880,11 +3004,11 @@ msgstr ""
 "herzustellen. Wenn Sie diese Variable auf ``soft`` setzen, versucht das "
 "Modul es nicht erneut."
 
-#: ../../ucr-variable-reference.rst:1966
+#: ../../ucr-variable-reference.rst:2059
 msgid "``soft``, not set"
 msgstr "``soft``, nicht gesetzt"
 
-#: ../../ucr-variable-reference.rst:1971
+#: ../../ucr-variable-reference.rst:2064
 msgid ""
 "Controls whether Samba signs NTP replies. Windows clients joined to a "
 "Samba domain require signed NTP time replies."
@@ -2900,7 +3024,7 @@ msgstr ""
 "Informationen zur Zeitsynchronisierung finden Sie unter :ref:`system-"
 "administration-time-zone-synchronization`."
 
-#: ../../ucr-variable-reference.rst:1984
+#: ../../ucr-variable-reference.rst:2077
 msgid ""
 "Enables the PAM module ``pam_loginuid`` for the services ``cron``, "
 "``login`` and ``sshd``. It sets the process attribute ``loginuid`` when "
@@ -4213,3 +4337,4 @@ msgid ""
 msgstr ""
 "Wenn aktiviert, versucht der *UMC-Server* die Anmeldung über SAML Single "
 "Sign-On, bevor er eine reguläre Anmeldung verwendet."
+
