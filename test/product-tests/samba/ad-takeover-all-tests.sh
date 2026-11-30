@@ -33,6 +33,36 @@ check_function_level () {
 	grep -Fx "samba4/function/level: $expected" /etc/univention/base-ldap.conf
 }
 
+# Bug #57862: a Samba DC joining after the takeover must run at the functional level of the domain
+check_replica_function_level () {
+	set -e -x
+	local expected="${1:?missing functional level, e.g. 2016}" admin_password="${2:?missing Administrator password}" level_number
+	case "$expected" in
+	2008_R2) level_number=4 ;;
+	2012) level_number=5 ;;
+	2012_R2) level_number=6 ;;
+	2016) level_number=7 ;;
+	*) echo "unsupported functional level $expected" >&2; return 1 ;;
+	esac
+	# set via the UCR policy samba4-function-level (UCR ldap layer) during the join
+	grep -Fx "samba4/function/level: $expected" /etc/univention/base-ldap.conf
+	test "$(ucr get samba4/function/level)" = "$expected"
+	grep -E "^\s*ad dc functional level\s*=\s*${expected}$" /etc/samba/smb.conf
+	# Samba refuses to start if 'ad dc functional level' is lower than the domain functional level
+	if grep -F "Refusing to start as smb.conf 'ad dc functional level'" /var/log/samba/log.samba; then
+		return 1
+	fi
+	# the running DC answers at the expected level
+	ldbsearch -H ldap://127.0.0.1 -U "Administrator%$admin_password" -s base -b "" domainFunctionality domainControllerFunctionality >/tmp/rootdse.ldif
+	cat /tmp/rootdse.ldif
+	grep -Fx "domainFunctionality: $level_number" /tmp/rootdse.ldif
+	grep -Fx "domainControllerFunctionality: $level_number" /tmp/rootdse.ldif
+	# includes this DC's own NTDS Settings object
+	samba-tool domain level show | grep -E "^Lowest function level of a DC: \(Windows\) ${expected//_/ }$"
+	samba-tool drs showrepl --summary
+}
+
+
 check_ad_takeover () {
 	set -e -x
 
