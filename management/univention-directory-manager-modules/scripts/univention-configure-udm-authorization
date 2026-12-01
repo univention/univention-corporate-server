@@ -14,6 +14,9 @@ The script writes Cerbos policy files below /usr/share/univention-guardian-serve
 """
 
 import argparse
+import gzip
+import json
+import sys
 import subprocess
 import logging
 import shutil
@@ -42,6 +45,9 @@ TEST_FIXTURE_BASE = 'dc=ucs,dc=test'
 CERBOS_IMAGE = 'gitregistry.knut.univention.de/univention/dev/projects/authorization-engine/cerbos/cerbos:branch-fbotner-1-ldap-dn'
 REPORT_MODULES = {'users/user', 'groups/group'}
 DOMAIN_ADMIN_ROLE = 'udm:default-roles:domain-administrator'
+REGISTRATION_PACKAGE = 'univention-directory-manager-tools'
+REGISTRATION_NAME = 'udm-policies'
+REGISTRATION_META = {'app': 'udm', 'version': '1'}
 # '*' would also allow the restricting none/writeonly/readonly permissions, which hide every property
 DOMAIN_ADMIN_ACTIONS = (
     'udm:object:*',
@@ -74,6 +80,8 @@ class UniventionDirectoryManagerPolicies:
     def execute(self):
         if self.args.action == 'test':
             return self.run_tests()
+        if self.args.action == 'register':
+            return self.register_bundle(Path(self.args.bundle))
 
         output_dir = Path(self.args.output_dir)
         POLICY_TMP.mkdir(exist_ok=True)
@@ -92,10 +100,66 @@ class UniventionDirectoryManagerPolicies:
             shutil.move(self.output_root, output_dir)
         if self.args.archive:
             archive = Path(self.args.archive)
-            archive.parent.mkdir(parents=True, exist_ok=True)
-            with tarfile.open(archive, mode='w:gz') as tar:
-                for path in sorted(output_dir.rglob('*')):
-                    tar.add(path, arcname=path.relative_to(output_dir), recursive=False)
+            self._create_archive(output_dir, archive)
+            if self.args.register:
+                self.register_bundle(archive)
+        elif self.args.register:
+            with TemporaryDirectory(prefix='udm-policy-registration-') as tmp:
+                archive = Path(tmp) / 'udm-policies.tar.gz'
+                self._create_archive(output_dir, archive)
+                self.register_bundle(archive)
+
+    @staticmethod
+    def _create_archive(source, archive):
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        # Stable tar headers and gzip timestamp prevent needless LDAP updates
+        # and Cerbos restarts when identical policies are generated again.
+        with archive.open('wb') as output, gzip.GzipFile(fileobj=output, mode='wb', filename='', mtime=0) as compressed:
+            with tarfile.open(fileobj=compressed, mode='w') as tar:
+                for path in sorted(source.rglob('*')):
+                    info = tar.gettarinfo(str(path), arcname=str(path.relative_to(source)))
+                    info.mtime = 0
+                    info.uid = info.gid = 0
+                    info.uname = info.gname = ''
+                    if info.isfile():
+                        with path.open('rb') as stream:
+                            tar.addfile(info, stream)
+                    else:
+                        tar.addfile(info)
+
+    @staticmethod
+    def _installed_package_version():
+        command = ['dpkg-query', '-W', '-f=${Version}', REGISTRATION_PACKAGE]
+        try:
+            version = subprocess.run(command, capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise SystemExit(f'error: cannot determine installed {REGISTRATION_PACKAGE} version: {exc}') from exc
+        if not version:
+            raise SystemExit(f'error: {REGISTRATION_PACKAGE} has no installed version')
+        return version
+
+    def register_bundle(self, archive):
+        """Publish a tar archive to LDAP via the standard UCS data extension mechanism."""
+        if not archive.is_file():
+            raise SystemExit(f'error: policy bundle not found: {archive}')
+
+        version = self._installed_package_version()
+        command = [
+            sys.executable, '-m', 'univention.lib.ldap_extension', 'ucs_registerLDAPExtension',
+            '--packagename', REGISTRATION_PACKAGE,
+            '--packageversion', version,
+            '--name', REGISTRATION_NAME,
+            '--data', str(archive.resolve()),
+            '--data_meta', json.dumps(REGISTRATION_META, separators=(',', ':')),
+            '--data_type', 'guardian/policy-bundle',
+        ]
+        log.info('Registering %s in LDAP as %s (package version %s)', archive, REGISTRATION_NAME, version)
+        try:
+            subprocess.run(command, check=True)
+        except OSError as exc:
+            raise SystemExit(f'error: cannot execute LDAP registration: {exc}') from exc
+        except subprocess.CalledProcessError as exc:
+            raise SystemExit(f'error: LDAP registration failed (exit code {exc.returncode})') from exc
 
     def parse_args(self, args=None):
         parser = argparse.ArgumentParser(description=__doc__)
@@ -116,10 +180,14 @@ class UniventionDirectoryManagerPolicies:
         subparser.add_argument('-v', '--verbose', action='store_true', help='Log every generated policy file')
         subparser.add_argument('--config-dir', default='/usr/share/univention-directory-manager-modules/policies/')
         subparser.add_argument('--archive', help='Also write the generated policy tree as a gzip-compressed tar archive')
+        subparser.add_argument('--register', action='store_true', help='Register the generated bundle in LDAP after generation')
         subparser.add_argument('--strict', dest='strict', action='store_true', default=True)
         subparser.add_argument('--unstrict', dest='strict', action='store_false')
         subparser.add_argument('--exclude-tests', action='store_true', help='Do not include installed-policy test suites in the generated bundle')
         subparser.add_argument('--test-dir', type=Path, default=TEST_ROOT, help='Directory containing packaged Cerbos test suites')
+
+        subparser = subparsers.add_parser('register', help='Register an existing policy bundle archive in LDAP')
+        subparser.add_argument('bundle', help='Path to a generated tar or tar.gz policy bundle')
 
         subparser = subparsers.add_parser('test', help='Generate temporary bundles and execute Cerbos policy tests')
         subparser.set_defaults(func=self.run_tests)
