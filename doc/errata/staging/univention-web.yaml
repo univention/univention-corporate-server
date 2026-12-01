@@ -1,0 +1,12 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-web
+fix: 6.8.1
+desc: |
+ This update addresses the following issue:
+ * In the grid view of the Users module usernames could be partially cut off,
+   making them difficult to read. The layout has been corrected to ensure that
+   usernames are displayed properly.
+bug: [58630]
