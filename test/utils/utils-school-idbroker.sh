@@ -517,7 +517,6 @@ add_ca_to_keycloak () {
     mkdir -p /var/lib/univention-appcenter/apps/keycloak/conf/ca-certificates/
     cp /usr/local/share/ca-certificates/"$name".crt /var/lib/univention-appcenter/apps/keycloak/conf/ca-certificates/"$name".pem
     univention-app configure keycloak
-    univention-app restart keycloak
     wait_for_keycloak
     if [ -d "$hooks" ]; then
         run-parts "$hooks"
