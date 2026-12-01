@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 16:13+0000\n"
-"PO-Revision-Date: 2026-12-01 17:18+0100\n"
+"POT-Creation-Date: 2026-12-01 17:57+0000\n"
+"PO-Revision-Date: 2026-12-01 18:58+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -1658,6 +1658,126 @@ msgstr ""
 "konfigurieren, verwenden Sie :samp:`logrotate/listener-"
 "modules/example/rotate`."
 
+#: ../../system-administration/mail/dnsbl.rst:7
+msgid "DNS-based block lists for spam identification"
+msgstr "DNS-basierte Sperrlisten zur Spam-Erkennung"
+
+#: ../../system-administration/mail/dnsbl.rst:9
+msgid ""
+"You can use a *DNS-based Blackhole List* (DNSBL) or *Real-time Blackhole "
+"List* (RBL) to identify spam. DNSBLs are lists of IP addresses that the "
+"operator believes to be potential sources of spam. Postfix checks the "
+"lists through DNS. If the DNSBL lists the IP address of the sending email"
+" server, Postfix rejects the message. The IP address check is quick. "
+"Postfix performs the check *before* it accepts the message. "
+":program:`SpamAssassin` and antivirus software perform extensive checks "
+"of the message content only after Postfix receives the message. Postfix "
+"has `integrated support for DNSBLs "
+"<http://www.postfix.org/postconf.5.html#reject_rbl_client>`_."
+msgstr ""
+"Sie können eine *DNS-based Blackhole List* (DNSBL) oder *Real-time "
+"Blackhole List* (RBL) zur Erkennung von Spam verwenden. DNSBLs sind "
+"Listen von IP-Adressen, die der Betreiber als mögliche Spam-Quellen "
+"betrachtet. Postfix fragt die Listen über DNS ab. Wenn die DNSBL die IP-"
+"Adresse des sendenden Mailservers enthält, weist Postfix die Nachricht "
+"ab. Die Prüfung der IP-Adresse ist schnell. Postfix führt die Prüfung "
+"*vor* der Annahme der Nachricht durch. :program:`SpamAssassin` und "
+"Antivirensoftware prüfen den Inhalt der Nachricht erst nach dem Empfang "
+"durch Postfix ausführlich. Postfix bietet `integrierte Unterstützung für "
+"DNSBLs <http://www.postfix.org/postconf.5.html#reject_rbl_client>`_."
+
+#: ../../system-administration/mail/dnsbl.rst:23
+msgid ""
+"Projects and companies provide DNSBLs on the internet. For terms and "
+"prices, see their websites."
+msgstr ""
+"Projekte und Unternehmen stellen DNSBLs im Internet bereit. Informationen"
+" zu Bedingungen und Preisen finden Sie auf deren Websites."
+
+#: ../../system-administration/mail/dnsbl.rst:26
+msgid "To use DNSBLs with Postfix, set the following :term:`UCR variable`:"
+msgstr ""
+"Um DNSBLs mit Postfix zu verwenden, setzen Sie die folgende :term:`UCR-"
+"Variable <UCR variable>`:"
+
+#: ../../system-administration/mail/dnsbl.rst:28
+#, python-brace-format
+msgid ":samp:`mail/postfix/smtpd/restrictions/recipient/{SEQUENCE}={RULE}`"
+msgstr ":samp:`mail/postfix/smtpd/restrictions/recipient/{SEQUENCE}={RULE}`"
+
+#: ../../system-administration/mail/dnsbl.rst:30
+msgid "Replace the following:"
+msgstr "Ersetzen Sie Folgendes:"
+
+#: ../../system-administration/mail/dnsbl.rst:32
+msgid "``SEQUENCE`` with the sequence number for the rule."
+msgstr "``SEQUENCE`` durch die Sequenznummer der Regel."
+
+#: ../../system-administration/mail/dnsbl.rst:33
+msgid "``RULE`` with the Postfix recipient restriction rule."
+msgstr ""
+"``RULE`` durch die :spelling:word:`Postfix-Regel` zur "
+"Empfängerbeschränkung."
+
+#: ../../system-administration/mail/dnsbl.rst:35
+msgid ""
+"Use the variable to configure recipient restrictions with the Postfix "
+"option ``smtpd_recipient_restrictions``. For more information, see the "
+"`Postfix setting smtpd_recipient_restrictions "
+"<http://www.postfix.org/postconf.5.html#smtpd_recipient_restrictions>`_. "
+"The sequence numbers determine the alphanumeric order of the rules."
+msgstr ""
+"Verwenden Sie die Variable, um Empfängerbeschränkungen mit der Postfix-"
+"Option ``smtpd_recipient_restrictions`` zu konfigurieren. Weitere "
+"Informationen finden Sie unter `Postfix setting "
+"smtpd_recipient_restrictions "
+"<http://www.postfix.org/postconf.5.html#smtpd_recipient_restrictions>`_. "
+"Die :spelling:word:`Sequenznummern` bestimmen die alphanumerische "
+"Reihenfolge der Regeln."
+
+#: ../../system-administration/mail/dnsbl.rst:43
+msgid ""
+"To list the existing ``smtpd_recipient_restrictions`` rules, run the "
+"command in :numref:`system-administration-mail-dnsbl-list-restrictions-"
+"listing`."
+msgstr ""
+"Um die vorhandenen Regeln für ``smtpd_recipient_restrictions`` "
+"aufzulisten, führen Sie den Befehl in :numref:`system-administration-"
+"mail-dnsbl-list-restrictions-listing` aus."
+
+#: ../../system-administration/mail/dnsbl.rst:47
+msgid "List recipient restriction rules"
+msgstr "Regeln zur Empfängerbeschränkung auflisten"
+
+#: ../../system-administration/mail/dnsbl.rst:47
+msgid "$ ucr search --brief mail/postfix/smtpd/restrictions/recipient"
+msgstr "$ ucr search --brief mail/postfix/smtpd/restrictions/recipient"
+
+#: ../../system-administration/mail/dnsbl.rst:53
+msgid ""
+"In an unmodified Postfix installation in Nubus for UCS, the example in "
+":numref:`system-administration-mail-dnsbl-add-restriction-listing` adds "
+"the DNSBL after the default ``smtpd_recipient_restrictions`` rules."
+msgstr ""
+"In einer unveränderten :spelling:word:`Postfix-Installation` in Nubus für"
+" UCS fügt das Beispiel in :numref:`system-administration-mail-dnsbl-add-"
+"restriction-listing` die DNSBL nach den Standardregeln für "
+"``smtpd_recipient_restrictions`` hinzu."
+
+#: ../../system-administration/mail/dnsbl.rst:57
+msgid "Add a DNSBL restriction"
+msgstr "Eine DNSBL-Beschränkung hinzufügen"
+
+#: ../../system-administration/mail/dnsbl.rst:57
+msgid ""
+"$ ucr set \\\n"
+"   mail/postfix/smtpd/restrictions/recipient/80=\"reject_rbl_client "
+"ix.dnsbl_manitu.net\""
+msgstr ""
+"$ ucr set \\\n"
+"   mail/postfix/smtpd/restrictions/recipient/80=\"reject_rbl_client "
+"ix.dnsbl_manitu.net\""
+
 #: ../../system-administration/mail/index.rst:9
 msgid ""
 "Nubus for UCS provides mail services that users can access through "
@@ -1791,16 +1911,17 @@ msgid ""
 "hours."
 msgstr ""
 "Wenn die Virenprüfung aktiviert ist, prüft der Virenscanner ein- und "
-"ausgehende E-Mails auf Viren. Wenn der Scanner einen Virus erkennt, stellt "
-"Nubus für UCS die E-Mail unter Quarantäne. Standardmäßig speichert Nubus "
-"für UCS die unter Quarantäne gestellte E-Mail auf dem Server, wo der "
-"Empfänger nicht darauf zugreifen kann. Lokale Empfänger erhalten eine "
-"Benachrichtigung per E-Mail über die unter Quarantäne gestellte Nachricht. "
-"Bei Bedarf kann der Administrator die unter Quarantäne gestellte E-Mail "
-"aus dem Verzeichnis :file:`/var/lib/amavis/virusmails/` wiederherstellen "
-"oder löschen. Ein Cronjob löscht Dateien, die älter als 30 Tage sind, aus "
-"dem lokalen Verzeichnis :file:`/var/lib/amavis/virusmails/`. Der Cronjob "
-"wird alle sechs Stunden ausgeführt."
+"ausgehende E-Mails auf Viren. Wenn der Scanner einen Virus erkennt, "
+"stellt Nubus für UCS die E-Mail unter Quarantäne. Standardmäßig speichert"
+" Nubus für UCS die unter Quarantäne gestellte E-Mail auf dem Server, wo "
+"der Empfänger nicht darauf zugreifen kann. Lokale Empfänger erhalten eine"
+" Benachrichtigung per E-Mail über die unter Quarantäne gestellte "
+"Nachricht. Bei Bedarf kann der Administrator die unter Quarantäne "
+"gestellte E-Mail aus dem Verzeichnis :file:`/var/lib/amavis/virusmails/` "
+"wiederherstellen oder löschen. Ein Cronjob löscht Dateien, die älter als "
+"30 Tage sind, aus dem lokalen Verzeichnis "
+":file:`/var/lib/amavis/virusmails/`. Der Cronjob wird alle sechs Stunden "
+"ausgeführt."
 
 #: ../../system-administration/mail/malware.rst:30
 msgid ""
@@ -1823,8 +1944,8 @@ msgid ""
 "configuration, restart Postfix and *Amavis*."
 msgstr ""
 "Sie können andere Virenscanner anstelle von oder zusätzlich zu *ClamAV* "
-"in *Amavis* integrieren. Starten Sie Postfix und *Amavis* neu, nachdem Sie "
-"die Konfiguration von *Amavis* oder *ClamAV* geändert haben."
+"in *Amavis* integrieren. Starten Sie Postfix und *Amavis* neu, nachdem "
+"Sie die Konfiguration von *Amavis* oder *ClamAV* geändert haben."
 
 #: ../../system-administration/mail/quota.rst:7
 msgid "Mail quota"
@@ -5405,14 +5526,3 @@ msgstr ""
 " Sie vor oder nach den Semikolons keine Leerzeichen hinzu. :ref:`Starten "
 "Sie Squid neu <system-administration-web-proxy-additional-"
 "configuration>`, nachdem Sie die Einstellung geändert haben."
-
-#~ msgid ""
-#~ ":program:`amavisd-new` connects the mail "
-#~ "server with virus scanners. The package"
-#~ " includes *ClamAV*, a free software "
-#~ "virus scanner that starts operating "
-#~ "immediately after installation. The Freshclam"
-#~ " service automatically obtains and updates"
-#~ " the signatures needed to identify "
-#~ "viruses, free of charge."
-#~ msgstr ""
