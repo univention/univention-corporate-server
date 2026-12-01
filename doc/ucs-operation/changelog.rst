@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 01. Dec 2026
+     - :ref:`system-administration-mail-malware`
+     - Add section about virus and malware detection.
+
    * - 30. Nov 2026
      - :ref:`system-administration-mail-spam`
      - Add section about spam detection and filtering.
