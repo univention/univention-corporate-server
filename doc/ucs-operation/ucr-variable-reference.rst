@@ -1553,6 +1553,27 @@ This section provides a reference for UCR variables.
    :Type: string
 
 
+.. envvar:: mail/antivir
+
+   Controls whether Postfix routes emails through *Amavis* for content filtering.
+   When set to ``yes``,
+   Postfix forwards emails to *Amavis*,
+   which can scan them for viruses and malware.
+   When unset or set to ``no``,
+   Postfix doesn't forward emails to *Amavis* for content filtering.
+
+   The :program:`univention-antivir-mail` package sets this variable to ``yes``
+   during installation if it isn't already set.
+   The virus scan also requires a configured virus scanner.
+
+   For information about virus and malware detection,
+   see :ref:`system-administration-mail-malware`.
+
+   :Default value: ``no``; ``yes`` when set by the antivirus package
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
 .. envvar:: mail/antivir/spam
 
    Controls whether *Amavis* performs spam checks.
