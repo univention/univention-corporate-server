@@ -508,16 +508,19 @@ wait_for_keycloak () {
     done
 }
 
-add_traeger_ca_to_id_broker () {
-    local traeger="${1:?missing traeger}"
-    local traeger_ip="${2:?missing traeger ip}"
-    curl -k "https://$traeger_ip/ucs-root-ca.crt" > /usr/local/share/ca-certificates/"$traeger".crt
+add_ca_to_keycloak () {
+    local name="${1:?missing name}"
+    local host="${2:?missing host}"
+    local hooks=/var/lib/univention-appcenter/apps/keycloak/local/hooks/post-install.d/
+    curl -k "https://$host/ucs-root-ca.crt" > /usr/local/share/ca-certificates/"$name".crt
     update-ca-certificates
     mkdir -p /var/lib/univention-appcenter/apps/keycloak/conf/ca-certificates/
-    cp /usr/local/share/ca-certificates/"$traeger".crt /var/lib/univention-appcenter/apps/keycloak/conf/ca-certificates/"$traeger".pem
+    cp /usr/local/share/ca-certificates/"$name".crt /var/lib/univention-appcenter/apps/keycloak/conf/ca-certificates/"$name".pem
     univention-app configure keycloak
     wait_for_keycloak
-    run-parts /var/lib/univention-appcenter/apps/keycloak/local/hooks/post-install.d/
+    if [ -d "$hooks" ]; then
+        run-parts "$hooks"
+    fi
 }
 
 wait_for_sddb_provisioning () {
