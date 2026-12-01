@@ -906,7 +906,7 @@ install_ucsschool () {
 		preview)
 			echo "ucsschool" >>/var/cache/appcenter-installed.txt
 			univention-install -y ucs-school-umc-installer || rv=$?
-			install_apps ucsschool='5.3 v1' || rv=$?
+			install_apps 'ucsschool=0.0.0-MR-21528-univention/dev/education/ucsschool!625' || rv=$?
 			;;
 		appcenter.test)
 			install_apps ucsschool || rv=$?
