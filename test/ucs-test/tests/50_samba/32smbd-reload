@@ -1,0 +1,74 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: "smbd stop/reload must not fail if samba-dcerpcd/samba-bgqd are not running"
+## exposure: dangerous
+## roles-not: [domaincontroller_master, domaincontroller_backup, domaincontroller_slave]
+## bugs: [59199]
+## packages:
+##  - univention-samba
+
+# shellcheck source=../../lib/base.sh
+. "$TESTLIBPATH/base.sh" || exit 137
+
+INIT=/etc/init.d/smbd
+
+[ -x "$INIT" ] || exit 137
+# On a Samba AD DC smbd is controlled by samba-ad-dc
+/usr/share/samba/is-configured smbd || exit 137
+pgrep -x smbd >/dev/null || exit 137
+
+tmpdir="$(mktemp -d)"
+cleanup () {
+	rm -rf "$tmpdir"
+	if ! pgrep -x smbd >/dev/null; then
+		systemctl reset-failed smbd.service 2>/dev/null
+		systemctl start smbd.service || /etc/init.d/smbd start
+	fi
+}
+trap cleanup EXIT
+
+## Part 1: exit code handling of the init script itself (independent of systemd).
+## start-stop-daemon and pkill are replaced by stubs: pkill always fails, as it does
+## when samba-dcerpcd/samba-bgqd are not running; start-stop-daemon returns $SSD_RC.
+mkdir "$tmpdir/bin"
+printf '#!/bin/sh\nexit "${SSD_RC:-0}"\n' >"$tmpdir/bin/start-stop-daemon"
+printf '#!/bin/sh\nexit 1\n' >"$tmpdir/bin/pkill"
+chmod +x "$tmpdir/bin/start-stop-daemon" "$tmpdir/bin/pkill"
+# Different name -> no systemctl redirect via /lib/lsb/init-functions.d/40-systemd
+cp "$INIT" "$tmpdir/smbd-ucs-test"
+
+run_init () {  # <ssd_rc> <action>
+	SSD_RC="$1" SYSTEMCTL_SKIP_REDIRECT=1 PATH="$tmpdir/bin:$PATH" sh "$tmpdir/smbd-ucs-test" "$2"
+}
+
+for action in reload stop; do
+	run_init 0 "$action"
+	rc=$?
+	[ "$rc" -eq 0 ] || fail_fast 110 "init script '$action' returned $rc although start-stop-daemon succeeded and only pkill failed"
+	run_init 1 "$action"
+	rc=$?
+	[ "$rc" -ne 0 ] || fail_fast 110 "init script '$action' returned 0 although start-stop-daemon failed"
+done
+
+## Part 2: via systemd, as used by logrotate/UMC/admins
+state="$(systemctl show -p LoadState --value smbd.service)"
+if [ "$state" = "masked" ] || ! systemctl -q is-active smbd.service; then
+	info "smbd.service is not managed by systemd ($state); skipping systemctl checks"
+	exit "$RETVAL"
+fi
+
+pid="$(pgrep -xo smbd)"
+systemctl reload smbd.service || fail_fast 110 "systemctl reload smbd failed"
+systemctl -q is-active smbd.service || fail_fast 110 "smbd.service not active after reload"
+[ -n "$pid" ] && [ "$pid" = "$(pgrep -xo smbd)" ] || fail_fast 110 "smbd was restarted instead of reloaded"
+
+systemctl stop smbd.service || fail_fast 110 "systemctl stop smbd failed"
+result="$(systemctl show -p Result --value smbd.service)"
+[ "$result" = "success" ] || fail_fast 110 "smbd.service stop result is '$result'"
+sleep 1
+pgrep -x smbd >/dev/null && fail_fast 110 "smbd still running after stop"
+
+systemctl start smbd.service || fail_fast 110 "systemctl start smbd failed"
+systemctl -q is-active smbd.service || fail_fast 110 "smbd.service not active after start"
+
+exit "$RETVAL"
