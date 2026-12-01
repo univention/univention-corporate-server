@@ -1,8 +1,12 @@
 univention-web (6.7.0) UNRELEASED; urgency=medium
 
+  [ Rehema Owino ]
   * Bug #59722: UCS 5.2-7 version bump
 
- -- Rehema Owino <rehema.owino@univention.de>  Thu, 10 Sep 2026 16:45:45 +0300
+  [ Ingo Steuwer ]
+  * Bug #58630: fix the username being cut off in the grid view of the users module
+
+ -- Ingo Steuwer <steuwer@univention.de>  Tue, 01 Dec 2026 13:50:20 +0000
 
 univention-web (6.6.2) unstable; urgency=medium
 
