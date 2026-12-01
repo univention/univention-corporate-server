@@ -3,23 +3,23 @@
 
 .. _da-migration-guardian:
 
-******************************************************
-Migrate from the local guardian to univention-guardian
-******************************************************
+*******************************************
+Migrate from the local guardian to Guardian
+*******************************************
 
 So far, UDM has evaluated the permissions of delegative administration
 with the *local guardian*, a component inside UDM.
-With UCS 5.2-8, UDM can use *univention-guardian* instead,
+With UCS 5.2-8, UDM can use *Guardian* instead,
 which is a central policy decision point based on Cerbos.
-Other services can use univention-guardian with the same roles
+Other services can use Guardian with the same roles
 and get the same authorization decisions.
-For information about univention-guardian,
+For information about Guardian,
 see :external+uv-ucs-operation:ref:`iam-authorization-engine`
 in :cite:t:`uv-ucs-operation`.
 
 .. important::
 
-   With UCS 5.2-8, univention-guardian is available as an experimental feature.
+   With UCS 5.2-8, Guardian is available as an experimental feature.
    Its behavior, the role definition format, and the configuration
    may still change.
 
@@ -30,13 +30,13 @@ in :cite:t:`uv-ucs-operation`.
    After the update to UCS 5.3-0,
    delegative administration with the local guardian stops working.
 
-   Use UCS 5.2-8 to test univention-guardian and to migrate your environment.
+   Use UCS 5.2-8 to test Guardian and to migrate your environment.
    If you encounter problems during or after the migration,
    give feedback as described in :ref:`da-feedback`.
    Your feedback helps Univention to resolve the problems before UCS 5.3-0.
 
 This section describes how to switch an existing environment
-from the local guardian to univention-guardian:
+from the local guardian to Guardian:
 
 #. :ref:`da-migration-guardian-before`
 #. :ref:`da-migration-guardian-install`
@@ -58,7 +58,7 @@ for example ``udm:default-roles:organizational-unit-admin&udm:contexts:position=
 You don't need to modify user or group objects.
 
 The role assignments only stay unchanged
-for the migration to univention-guardian with UCS 5.2-8.
+for the migration to Guardian with UCS 5.2-8.
 The way you assign roles to users and groups
 will change with or after UCS 5.3-0.
 The documentation of that release will describe the necessary changes.
@@ -77,29 +77,26 @@ Make sure that your environment meets the following requirements:
 
    Test the migration in a test environment first.
    The evaluation of some rules differs
-   between the local guardian and univention-guardian.
+   between the local guardian and Guardian.
    For details, see :ref:`da-migration-guardian-differences`.
 
 .. _da-migration-guardian-install:
 
-Install univention-guardian
-===========================
+Install Guardian
+================
 
 Install the package :program:`univention-guardian-server` on the |UCSPRIMARYDN|
 and on every |UCSBACKUPDN|,
 as shown in :numref:`da-migration-guardian-install-listing`.
 
 .. code-block:: console
-   :caption: Install univention-guardian
+   :caption: Install Guardian
    :name: da-migration-guardian-install-listing
 
    $ univention-install univention-guardian-server
 
 On each of these systems,
-UDM sends its authorization requests to univention-guardian on the same system.
-The UCR variable ``directory/manager/delegative-administration/cerbos/url``
-already points to it with its default value ``http://localhost:3592``,
-so you don't need to change the variable.
+UDM sends its authorization requests to Guardian on the same system.
 
 .. _da-migration-guardian-custom-roles:
 
@@ -114,15 +111,15 @@ You only need to migrate your own role definition files.
 
 To migrate your role definition files,
 copy them to the directory :file:`/usr/share/univention-directory-manager-modules/policies/`
-on the |UCSPRIMARYDN| and on every |UCSBACKUPDN|.
+on the |UCSPRIMARYDN|.
 The command :command:`univention-configure-udm-authorization` reads every file
 with the extension :file:`.policy` from this directory,
-see :ref:`da-migration-guardian-generate`.
+see :ref:`da-config-guardian-policies`.
 
 .. important::
 
    For the role ``udm:default-roles:domain-administrator``,
-   univention-guardian grants all permissions on all UDM objects.
+   Guardian grants all permissions on all UDM objects.
    Rules for this role in role definition files have no effect,
    so you can't restrict or extend the role.
 
@@ -131,54 +128,24 @@ see :ref:`da-migration-guardian-generate`.
 Generate the policies
 =====================
 
-Instead of the role definition files,
-univention-guardian evaluates its own policies.
-You need to generate these policies from the role definition files
-with the command :command:`univention-configure-udm-authorization`.
-The command does the following:
-
-* It reads every role definition file with the extension :file:`.policy`
-  from :file:`/usr/share/univention-directory-manager-modules/policies/`.
-
-* It reads the installed UDM modules
-  to know which object types exist
-  and which operations each of them supports.
-
-* It writes the univention-guardian policies
-  to :file:`/usr/share/univention-guardian-server/policies/udm/`
-  and replaces the previous policies.
-
-Afterwards, you can test the generated policies
-with the test suites that come with UDM.
-Because univention-guardian loads policies only when it starts,
-restart it to use the new policies.
-
-Run the commands in :numref:`da-migration-guardian-generate-listing`
-on the |UCSPRIMARYDN| and on every |UCSBACKUPDN|.
-
-.. code-block:: console
-   :caption: Generate, test, and load the policies
-   :name: da-migration-guardian-generate-listing
-
-   $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization generate
-   $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization test
-   $ systemctl restart univention-guardian-server
-
-Run these commands again every time you change a role definition file
-or install additional UDM modules.
-You don't need to run them again for new extended attributes.
+Test your role definition files,
+generate the policies of Guardian from them,
+and register the policies in the LDAP directory.
+Run the commands only on the |UCSPRIMARYDN|.
+For the commands and details,
+see :ref:`da-config-guardian-policies`.
 
 .. _da-migration-guardian-switch:
 
-Switch UDM to univention-guardian
-=================================
+Switch UDM to Guardian
+======================
 
-To let UDM use univention-guardian instead of the local guardian,
+To let UDM use Guardian instead of the local guardian,
 run the commands in :numref:`da-migration-guardian-switch-listing`
 on the |UCSPRIMARYDN| and on every |UCSBACKUPDN|.
 
 .. code-block:: console
-   :caption: Switch UDM to univention-guardian
+   :caption: Switch UDM to Guardian
    :name: da-migration-guardian-switch-listing
 
    $ ucr set directory/manager/delegative-administration/guardian=true
@@ -197,13 +164,13 @@ Verify the migration
    and check that the user can manage the objects in their subtree
    and no objects outside of it.
 
-#. Optionally, check the decisions of univention-guardian in its log.
-   To log its decisions, univention-guardian needs the audit log.
+#. Optionally, check the decisions of Guardian in its log.
+   To log its decisions, Guardian needs the audit log.
    Enable the audit log
    as shown in :numref:`da-migration-guardian-verify-enable-listing`.
 
    .. code-block:: console
-      :caption: Enable the audit log of univention-guardian
+      :caption: Enable the audit log of Guardian
       :name: da-migration-guardian-verify-enable-listing
 
       $ ucr set guardian/cerbos/audit-logging/enabled=true
@@ -216,10 +183,10 @@ Verify the migration
    the requested actions, and the decision.
 
    .. code-block:: console
-      :caption: Show the decisions of univention-guardian
+      :caption: Show the decisions of Guardian
       :name: da-migration-guardian-verify-listing
 
-      $ docker logs --since 10m cerbos
+      $ journalctl -u univention-guardian-server.service --since "10 min ago"
 
 #. If you enabled the audit log in the previous step,
    disable it again,
@@ -227,7 +194,7 @@ Verify the migration
    The audit log contains the properties of every object that UDM checks.
 
    .. code-block:: console
-      :caption: Disable the audit log of univention-guardian
+      :caption: Disable the audit log of Guardian
       :name: da-migration-guardian-verify-disable-listing
 
       $ ucr set guardian/cerbos/audit-logging/enabled=false
@@ -243,6 +210,6 @@ Differences from the local guardian
   searches start from the LDAP base.
   The search returns only objects within the scope of the role.
 
-* For every role, univention-guardian denies actions
+* For every role, Guardian denies actions
   that a UDM module doesn't support,
   for example removing the LDAP base.

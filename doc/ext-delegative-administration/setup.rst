@@ -8,6 +8,9 @@ Set up a test environment
 *************************
 
 Univention released the preview for the delegative administration as an errata update for UCS 5.2-2.
+With UCS 5.2-8, you can use Guardian instead of the local guardian
+as the authorization engine,
+see :ref:`da-intro-engines`.
 To test its functionality,
 you as an administrator need to explicitly activate the feature
 and run some additional steps:
@@ -23,11 +26,13 @@ and run some additional steps:
 Preparation
 ===========
 
-To prepare a UCS 5.2-2 test environment for using delegative administration,
+To prepare a test environment for using delegative administration,
 use the following steps:
 
-#. Set up a dedicated UCS 5.2-2 |UCSPRIMARYDN| test system
+#. Set up a dedicated |UCSPRIMARYDN| test system
    and upgrade to the latest errata level.
+   For the required UCS version of each authorization engine,
+   see :ref:`da-technical-requirements`.
 
 #. To allow the ``Administrator`` user access to the directory,
    you need to assign the default role ``udm:default-roles:domain-administrator`` as ``guardianMemberRoles``
@@ -43,19 +48,84 @@ use the following steps:
          --dn "cn=Domain Admins,cn=groups,$(ucr get ldap/base)" \
          --append guardianMemberRoles="udm:default-roles:domain-administrator"
 
-#. Create default roles and permissions for the authorization engine.
+#. Prepare the authorization engine that you want to test,
+   either :ref:`da-setup-test-env-preparation-guardian`
+   or the deprecated :ref:`da-setup-test-env-preparation-local`.
+
+.. _da-setup-test-env-preparation-guardian:
+
+Guardian
+--------
+
+#. Install Guardian on the |UCSPRIMARYDN|
+   and on every |UCSBACKUPDN|,
+   as shown in :numref:`da-setup-test-env-preparation-guardian-install`.
+
+   .. code-block:: console
+      :caption: Install Guardian
+      :name: da-setup-test-env-preparation-guardian-install
+
+      $ univention-install univention-guardian-server
+
+#. Test the role definition files,
+   generate the policies of Guardian,
+   and register them in the LDAP directory.
+   Run the commands in :numref:`da-setup-test-env-preparation-guardian-generate`
+   only on the |UCSPRIMARYDN|.
+   The |UCSBACKUPDN| systems receive the policies through the LDAP directory.
+   For details, see :ref:`da-config-guardian-policies`.
+
+   .. code-block:: console
+      :caption: Test, generate, and register the policies
+      :name: da-setup-test-env-preparation-guardian-generate
+
+      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization test
+      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization generate --register
+
+#. Let UDM use Guardian instead of the local guardian.
+   Run the commands in :numref:`da-setup-test-env-preparation-guardian-switch`
+   on the |UCSPRIMARYDN| and on every |UCSBACKUPDN|.
+
+   .. code-block:: console
+      :caption: Switch UDM to Guardian
+      :name: da-setup-test-env-preparation-guardian-switch
+
+      $ ucr set directory/manager/delegative-administration/guardian=true
+      $ systemctl restart univention-management-console-server univention-directory-manager-rest
+
+.. _da-setup-test-env-preparation-local:
+
+Local guardian (deprecated)
+---------------------------
+
+.. warning::
+
+   The local guardian is deprecated.
+   UCS 5.3-0 no longer supports it.
+   For new test environments, use Guardian,
+   see :ref:`da-setup-test-env-preparation-guardian`.
+   To switch an existing environment,
+   see :ref:`da-migration-guardian`.
+
+#. Create the default roles and permissions for the local guardian.
    Run the commands in :numref:`da-setup-test-env-preparation-default-roles` on the |UCSPRIMARYDN|.
 
    .. code-block:: console
       :caption: Create default roles and permissions
       :name: da-setup-test-env-preparation-default-roles
 
-      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization \
+      $ /usr/share/univention-directory-manager-tools/univention-configure-local-udm-authorization \
           --store-local prune
-      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization \
+      $ /usr/share/univention-directory-manager-tools/univention-configure-local-udm-authorization \
           --store-local create-permissions
-      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization \
+      $ /usr/share/univention-directory-manager-tools/univention-configure-local-udm-authorization \
           --store-local create-default-roles
+
+   .. note::
+
+      Up to UCS 5.2-7,
+      the command is :command:`univention-configure-udm-authorization`
+      with the same arguments.
 
 #. If you add extended attributes or UDM modules,
    after the initial setup you need to update the internal permissions.
@@ -65,7 +135,7 @@ use the following steps:
       :caption: Update permissions
       :name: da-setup-test-env-preparation-update-permissions
 
-      $ /usr/share/univention-directory-manager-tools/univention-configure-udm-authorization \
+      $ /usr/share/univention-directory-manager-tools/univention-configure-local-udm-authorization \
           --store-local create-permissions
 
 .. _da-setup-test-env-activate:
@@ -85,9 +155,10 @@ This section covers the necessary steps:
 UMC
 ---
 
-To activate delegative administration for the *UMC* service on every UCS system in your test environment,
+To activate delegative administration for the *UMC* service
+on the |UCSPRIMARYDN| and on every |UCSBACKUPDN| in your test environment,
 you need to run the commands in :numref:`da-setup-test-env-activate-listing-umc`
-on every system.
+on each of these systems.
 
 .. code-block:: console
    :caption: Activate delegative administration on a UCS system
@@ -118,9 +189,10 @@ Run the command in :numref:`da-setup-test-env-preparation-assign-rights-listing`
 UDM HTTP REST API
 -----------------
 
-To activate delegative administration for the *UDM HTTP REST API* service on every UCS system in your test environment,
+To activate delegative administration for the *UDM HTTP REST API* service
+on the |UCSPRIMARYDN| and on every |UCSBACKUPDN| in your test environment,
 you need to run the commands in :numref:`da-setup-test-env-activate-listing-udm-rest`
-on every system.
+on each of these systems.
 
 .. code-block:: console
    :caption: Activate delegative administration on a UCS system
@@ -143,7 +215,7 @@ Then, add every user object to this group that needs access to the *UDM HTTP RES
    $ udm groups/group create \
        --set name="test-rest-api-access" \
        --position="cn=groups,$(ucr get ldap/base)"
-   $ ucr set directory/manager/rest/authorized-groups/test-rest-api-access="cn=test-rest_api-access,cn=groups,$(ucr get ldap/base)"
+   $ ucr set directory/manager/rest/authorized-groups/test-rest-api-access="cn=test-rest-api-access,cn=groups,$(ucr get ldap/base)"
 
 
 .. _da-setup-test-env-test:
@@ -159,8 +231,8 @@ To test delegative administration, use the following steps:
    because the user ``Administrator`` has the role ``udm:default-roles:domain-administrator``.
    This role allows users to perform every operation to every object in the *Directory Service*.
    The user group ``Domain Admins`` has the role assigned and
-   the user object ``Administrator`` is member in the user group ``Domain Admins``.
-   Remember step two in :ref:`da-setup-test-env-preparation`.
+   the user object ``Administrator`` is a member of the user group ``Domain Admins``.
+   See step 2 in :ref:`da-setup-test-env-preparation`.
 
 #. Create a test user account without a role.
    Use the command in :numref:`da-setup-test-env-test-listing`.
@@ -197,7 +269,7 @@ User objects with this role have the following permissions:
 
 * They can read the LDAP base object ``container/dc``.
 
-* They can read ``mail/domain`` objects in the container :samp:`cn=domain,cn=mail,{LDAP_BASE}`.
+* They can read ``mail/domain`` objects in the container ``cn=domain,cn=mail,${ldap_base}``.
 
 * They can read ``policies/desktop``, ``policies/pwhistory``, and ``policies/umc`` objects in any other position.
 
@@ -222,7 +294,7 @@ The following steps show how you can test this role.
 
       umc_policy="cn=test-policy,cn=UMC,cn=policies,$(ucr get ldap/base)"
       for i in $(seq 1 10); do
-        # create some structure and a organizational-unit-admin user
+        # create some structure and an organizational-unit-admin user
         ou="ou${i}"
         udm container/ou create \
           --set name="$ou"
@@ -270,7 +342,7 @@ The following steps show how you can test this role.
    You can also manually add the role
    ``udm:default-roles:organizational-unit-admin&udm:contexts:position=ou=ou2,${ldap_base}``
    to the ``guardianRoles`` property of the user ``ou1-admin``.
-   The user then has ``organizational-unit-admin`` permissions for two the organizational units ``ou=ou1`` and ``ou=ou2``.
+   The user then has ``organizational-unit-admin`` permissions for the two organizational units ``ou=ou1`` and ``ou=ou2``.
 
 .. _da-setup-test-env-deactivate:
 
@@ -279,7 +351,7 @@ Deactivate delegative administration
 
 To deactivate delegative administration,
 you need to run the commands in :numref:`da-setup-test-env-deactivate-listing`
-on every UCS system in your test environment.
+on the |UCSPRIMARYDN| and on every |UCSBACKUPDN| in your test environment.
 
 .. code-block:: console
    :caption: Deactivate delegative administration on one UCS system
