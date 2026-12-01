@@ -22,6 +22,10 @@ Year 2026
      - Change
 
    * - 01. Dec 2026
+     - :ref:`system-administration-mail-dnsbl`
+     - Add section about DNS-based block lists for spam identification.
+
+   * - 01. Dec 2026
      - :ref:`system-administration-mail-malware`
      - Add section about virus and malware detection.
 
