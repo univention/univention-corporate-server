@@ -543,7 +543,8 @@ static isc_result_t ldapdb_collect(const char *zone, const char *name, ldapdb_da
 			break;
 		}
 		if (rc == LDAP_SERVER_DOWN || rc == LDAP_TIMEOUT) {
-			ldapdb_bind(data, ldp);
+			if (!ldapdb_bind(data, ldp) || *ldp == NULL)
+				break;
 			continue;
 		}
 		ldapdb_log(ISC_LOG_ERROR, "ldapdb_dlz: ldap_search_ext_s zone=%s name=%s filter=%s failed: %s", zone, name != NULL ? name : "<allnodes>", fltr, ldap_err2string(rc));
