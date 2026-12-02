@@ -86,7 +86,7 @@ univention-config-registry set \
 	samba/debug/level?1 \
 	samba4/sysvol/sync/jitter?60 \
 	samba4/service/smb?'s3fs' \
-	samba4/service/nmb?'nmbd' \
+	samba4/service/nmb?'s4' \
 	samba4/ntacl/backend?'native' \
 	samba4/sysvol/sync/setfacl/AU?'false' \
 	samba4/backup/cron?'0 3 * * *'
@@ -196,6 +196,7 @@ if [ "$1" = "configure" ]; then
 		if dpkg --compare-versions "$2" lt-nl "12.0.2"; then
 			[ -x /etc/init.d/nmbd ] && /etc/init.d/nmbd stop 2>/dev/null || true
 			start-stop-daemon --stop --quiet --oknodo --exec /usr/sbin/nmbd 2>/dev/null || true
+			rm -f /run/samba/nmbd.pid
 		fi
 		### The samba restart should always be done on updates
 		/etc/init.d/samba restart

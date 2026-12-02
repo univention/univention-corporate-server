@@ -30,21 +30,15 @@ samba_serverstring = configRegistry.get('samba/serverstring', 'Univention Corpor
 print('\tserver string\t= %s' % (samba_serverstring,))
 
 # build up and set server services option list if non-empty
-server_services = ['-dns']
+server_services = ['-dns', '+nbt']
 if configRegistry.get('samba4/service/smb', 'smbd') == 'smbd':
     server_services.append('-smb')
 elif configRegistry.get('samba4/service/smb', 's3fs') == 's3fs':
     server_services.extend(['-smb', '+s3fs'])
-if configRegistry.get('samba4/service/nmb', 'nmbd') == 'nmbd':
-    server_services.append('-nbt')
 if configRegistry.is_false('samba4/service/drepl'):
     server_services.append('-drepl')
 if server_services:
     print('\tserver services\t= %s' % (' '.join(server_services),))
-if configRegistry.get('samba4/service/nmb', 'nmbd') == 'nmbd':
-    print('\tserver role check:inhibit = yes')
-    print('\t# use nmbd; to disable set samba4/service/nmb to s4')
-    print('\tnmbd_proxy_logon:cldap_server=127.0.0.1')
 
 print('\tworkgroup\t= %s' % configRegistry['windows/domain'])
 print('\trealm\t\t= %s' % configRegistry['kerberos/realm'])
