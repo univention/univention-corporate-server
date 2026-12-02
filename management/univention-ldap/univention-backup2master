@@ -306,6 +306,9 @@ objectClass: univentionObject
 -
 add: univentionObjectType
 univentionObjectType: computers/domaincontroller_master
+-
+add: univentionObjectIdentifier
+univentionObjectIdentifier: $(</proc/sys/kernel/random/uuid)
 __LDIF__
 fi
 
