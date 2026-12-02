@@ -16,3 +16,6 @@ desc: |
    Active Directory, e.g. due to missing permissions of the AD Connector
    account. A password history length of 0 is assumed in that case.
 bug: [60165, 59219]
+erratum: 723
+announced: 2026-12-02
+support: core
