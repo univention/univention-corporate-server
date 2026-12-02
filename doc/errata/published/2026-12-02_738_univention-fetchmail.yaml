@@ -12,3 +12,6 @@ desc: |
    activated by manually re-running the `92univention-fetchmail-schema` join
    script.
 bug: [60001]
+erratum: 738
+announced: 2026-12-02
+support: core
