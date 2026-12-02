@@ -19,3 +19,6 @@ desc: |
    use to install an older version of a Docker app. It is not intended for
    production use.
 bug: [60001, 60188, 60142]
+erratum: 735
+announced: 2026-12-02
+support: core
