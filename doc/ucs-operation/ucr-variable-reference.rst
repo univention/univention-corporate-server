@@ -644,6 +644,21 @@ This section provides a reference for UCR variables.
    :Type: string
 
 
+.. envvar:: fetchmail/autostart
+
+   Controls the start mode of the Fetchmail service.
+   When set to ``no`` or ``disabled``,
+   the service can't be started.
+   When set to ``manually``,
+   the service doesn't start automatically during system boot,
+   but you can start it manually later.
+
+   For information about fetching emails from external mailboxes,
+   see :ref:`system-administration-mail-retrieval`.
+
+   :Type: boolean
+
+
 .. envvar:: gateway
 
    You need a gateway to send traffic to networks outside your local subnet.
