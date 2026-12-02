@@ -92,6 +92,10 @@ intersphinx_mapping = {
         'https://docs.python.org/3.12/',
         None,
     ),
+    'uv-ox-connector': (
+        'https://docs.software-univention.de/ox-connector/4.x/en/',
+        None,
+    ),
 }
 
 # TODO: When using a kernel different from 6.1, update the reference to the Kernel docs in the intersphinx mapping.
@@ -241,6 +245,10 @@ def adapt_settings_to_translation(app, config):
             ),  # UCS 5.2 Kernel is 6.1
             'python-docs': (
                 'https://docs.python.org/3.12/',
+                None,
+            ),
+            'uv-ox-connector': (
+                'https://docs.software-univention.de/ox-connector/4.x/en/',
                 None,
             ),
         }
