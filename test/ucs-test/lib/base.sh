@@ -194,7 +194,7 @@ assert () {
 	if [ -z "$2" ]; then
 		fail_fast $E_ASSERT_FAILED "not enough parameters passed to assert() - $*"
 	fi
-	if [ ! "$1" ]; then
+	if [ ! $1 ]; then
 		fail_fast $E_ASSERT_FAILED "Assertion \"$1\" failed, line $2"
 	fi
 }
