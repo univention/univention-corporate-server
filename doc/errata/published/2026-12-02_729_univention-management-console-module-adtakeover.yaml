@@ -16,3 +16,6 @@ desc: |
    `cn=dc,cn=computers`, so that additional Samba domain controllers can join
    the domain after the takeover.
 bug: [57862]
+erratum: 729
+announced: 2026-12-02
+support: core
