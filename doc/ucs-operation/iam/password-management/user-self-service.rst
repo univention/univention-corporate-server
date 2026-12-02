@@ -287,7 +287,7 @@ as described in :ref:`restart-umc-server`.
    Some *ICAP* services only scan specific file types.
    For :program:`c-icap`, make sure that the setting ``virus_scan.ScanFileTypes``
    includes the file types that users can upload,
-   for example ``JPEG`` and ``PNG`` for profile pictures.
+   for example ``JPEG``, ``PNG`` and ``WEBP`` for profile pictures.
 
 .. _end-user-self-service-registration:
 

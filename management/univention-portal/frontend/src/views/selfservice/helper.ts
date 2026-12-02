@@ -47,8 +47,8 @@ export function sanitizeBackendWidget(widget: BackendWidgetDefinition): WidgetDe
 
   // syntax specific adjustments
   if (widget.syntax === 'jpegPhoto') {
-    // it says the syntax is 'jpegPhoto' but pngs will be converted in the backend so they can still be uploaded
-    w.accept = 'image/png,image/jpeg';
+    // it says the syntax is 'jpegPhoto' but pngs and webps will be converted in the backend so they can still be uploaded
+    w.accept = 'image/png,image/jpeg,image/webp';
   }
   return w;
 }
