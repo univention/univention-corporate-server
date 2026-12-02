@@ -4,6 +4,7 @@ Administratorrechte
 Administratorrolle
 Anfrageinhalte
 Anfrageinhalts
+App-Anbieter
 App-ID
 App-IDs
 App-Konfiguration
@@ -19,6 +20,7 @@ Autorisierungs-Engine
 Autorisierungsanfragen
 Autorisierungsmodell
 Autorisierungsprozess
+Back-Channel
 Balancer
 Berichtsvorlagen
 Bootloader-Menü
@@ -45,6 +47,7 @@ Debug-Protokollierung
 Debug-Stufe
 Debug-Stufen
 Debug-Variablen
+Dez
 Docker-Anwendung
 Docker-Anwendungen
 Docker-Netzwerk
@@ -107,6 +110,7 @@ NT-Hashes
 NTP-Antworten
 Names
 Notifier-Dienste
+Online-Repositories
 PAM-Dienst
 PAM-Modul
 PEM-Datei
@@ -143,6 +147,8 @@ SSH-Sitzung
 SSO-Servers
 Schemadefinitionen
 Scripting
+Secret
+Sep
 Shell-Scripting
 Sitzungs-ID
 Skriptnamen
