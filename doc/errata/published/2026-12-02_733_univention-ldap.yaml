@@ -12,3 +12,6 @@ desc: |
    `univentionObjectIdentifier`, allowing it to be identified consistently as
    a raw LDAP object.
 bug: [60001, 60153]
+erratum: 733
+announced: 2026-12-02
+support: core
