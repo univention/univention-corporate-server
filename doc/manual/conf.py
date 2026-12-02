@@ -56,6 +56,7 @@ extensions = [
     'sphinx.ext.intersphinx',
     'sphinx_inline_tabs',
     'sphinx_design',
+    'sphinx_llms_txt',
 ]
 
 # Warnings may come up by sphinx-last-updated-by-git. Suppress such warnings for all jobs.
