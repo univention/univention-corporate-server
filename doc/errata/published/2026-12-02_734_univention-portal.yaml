@@ -11,3 +11,6 @@ desc: |
    existing installations, the updated LDAP access control rules can be
    activated by manually re-running the `33univention-portal` join script.
 bug: [60001]
+erratum: 734
+announced: 2026-12-02
+support: core
