@@ -10,7 +10,9 @@
 import os
 import re
 import shlex
-from configparser import ConfigParser
+import subprocess
+import sys
+from configparser import ConfigParser, Error as ConfigParserError
 from urllib.parse import quote
 
 from univention.config_registry import ConfigRegistry
@@ -104,6 +106,25 @@ class Printer(Restrictions):
         self['smbname'] = name
 
 
+def read_samba_config(filename):
+    """
+    Parse a Samba share/printer configuration file.
+
+    Samba options may contain colons (VFS module parameters like
+    `recycle:repository`), may contain `%` substitution variables and may be
+    repeated (the last one wins), so only `=` is used as delimiter, interpolation
+    is disabled and duplicates are tolerated.
+    Returns `None` if the file cannot be parsed.
+    """
+    cfg = ConfigParser(delimiters=('=',), interpolation=None, strict=False)
+    try:
+        cfg.read(filename)
+    except ConfigParserError as exc:
+        print('Ignoring unparsable Samba configuration %s: %s' % (filename, exc), file=sys.stderr)
+        return None
+    return cfg
+
+
 class ShareConfiguration:
     SHARES_DIR = '/etc/samba/local.config.d'
     SHARES_UDM_DIR = '/etc/samba/shares.conf.d'
@@ -113,6 +134,7 @@ class ShareConfiguration:
     INCLUDE_CONF = '/etc/samba/local.config.conf'
     GLOBAL_CONF = '/etc/samba/local.config.d/global.local.config.conf'
     CUPS_CONF = '/etc/cups/printers.conf'
+    LPSTAT = '/usr/bin/lpstat'
 
     def __init__(self):
         self._shares = {}
@@ -140,8 +162,9 @@ class ShareConfiguration:
 
         for filename in os.listdir(ShareConfiguration.SHARES_UDM_DIR):
             filename = os.path.join(ShareConfiguration.SHARES_UDM_DIR, filename)
-            cfg = ConfigParser()
-            cfg.read(filename)
+            cfg = read_samba_config(filename)
+            if cfg is None:
+                continue
             try:
                 share = Share(cfg.sections()[0])
             except IndexError:
@@ -154,27 +177,64 @@ class ShareConfiguration:
 
             self._shares[share.name] = share
 
-    def read_printers(self):
-        """get invalid/valid users from cups and samba config"""
-        # read CUPS configuration
+    def _get_cups_printers(self):
+        """
+        Ask the local CUPS scheduler for its printers.
+
+        `/etc/cups/printers.conf` is written by cupsd only delayed
+        (`DirtyCleanInterval`), so right after a printer has been added or removed
+        via `lpadmin` it still contains the old state.
+        Returns `None` if the scheduler cannot be queried.
+        """
+        try:
+            proc = subprocess.run(
+                [ShareConfiguration.LPSTAT, '-h', 'localhost', '-p'],
+                env=dict(os.environ, LC_ALL='C'),
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return None
+
+        if proc.returncode != 0:
+            if 'No destinations added' in proc.stderr:
+                return []
+            return None
+
+        return [line.split()[1] for line in proc.stdout.splitlines() if line.startswith('printer ') and len(line.split()) > 1]
+
+    def _read_cups_printers_conf(self):
+        printers = []
         if os.path.isfile(ShareConfiguration.CUPS_CONF):
             reg_cups = re.compile(r'\s*<Printer\s+([^>]+)>')
 
-            with open("/etc/cups/printers.conf") as fd:
+            with open(ShareConfiguration.CUPS_CONF) as fd:
                 for line in fd.readlines():
                     m_cups = reg_cups.match(line)
-
                     if m_cups:
-                        prt = Printer(m_cups.group(1).strip())
-                        self._printers[prt.name] = prt
+                        printers.append(m_cups.group(1).strip())
+        return printers
+
+    def read_printers(self):
+        """get invalid/valid users from cups and samba config"""
+        # read CUPS configuration
+        cups_printers = self._get_cups_printers()
+        if cups_printers is None:
+            cups_printers = self._read_cups_printers_conf()
+
+        for name in cups_printers:
+            prt = Printer(name)
+            self._printers[prt.name] = prt
 
         # samba
         if not os.path.exists(ShareConfiguration.PRINTERS_UDM_DIR):
             return
 
         for filename in os.listdir(ShareConfiguration.PRINTERS_UDM_DIR):
-            cfg = ConfigParser()
-            cfg.read(os.path.join(ShareConfiguration.PRINTERS_UDM_DIR, filename))
+            cfg = read_samba_config(os.path.join(ShareConfiguration.PRINTERS_UDM_DIR, filename))
+            if cfg is None:
+                continue
             try:
                 prt_name = cfg.sections()[0]
             except IndexError:
