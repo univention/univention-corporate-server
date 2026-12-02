@@ -96,7 +96,7 @@ Directory Nodes as the ``root`` user and running
 
 .. code-block::
 
-   $ /etc/init.d/samba4 stop
+   $ systemctl stop samba.service
 
 
 After ensuring that only the Univention S4 Connector host runs Samba/AD, the

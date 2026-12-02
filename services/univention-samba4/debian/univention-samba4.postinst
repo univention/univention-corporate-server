@@ -143,39 +143,6 @@ divert_univention_heimdal_service_cfg() {
 		--add "$univention_heimdal_service_cfg" || true
 }
 
-run_dbcheck() {
-	backup_name="samba4_update_to_errata4.2-1"
-
-	## run dbcheck on update but backup first.
-	if ! [ -d /var/lib/samba/private ]; then  # Hmm, well
-		return 0
-	fi
-
-	if samba-tool dbcheck --cross-ncs --quiet > /dev/null; then
-		return 0
-	fi
-
-	required_space=$(du -s -B 1024 /var/lib/samba/private | awk '{print $1}')
-	free_space=$(df -P -B 1024 /var/backups | tail -n1 | awk '{print $4}')
-	safety_margin=102400
-	if [ "$free_space" -lt $((required_space + safety_margin)) ]; then
-		echo "ERROR: Not enough space for backup, skipping samba-tool dbcheck --cross-ncs --fix --yes"
-		return 1
-	fi
-
-	backup_id=$(date +%Y%m%d-%H%M%S)
-	backup_dir="/var/backups/$backup_name.$backup_id"
-	if [ -d "$backup_dir" ]; then
-		rm -rf "$backup_dir"
-	fi
-	/etc/init.d/samba stop
-	mkdir "$backup_dir" && \
-	cp -a /var/lib/samba/private "$backup_dir" && \
-	samba-tool dbcheck --cross-ncs --fix --yes \
-	> "/var/backups/$backup_name.log" 2>&1
-	/etc/init.d/samba start
-}
-
 if [ "$1" = "configure" ]; then
 	if [ -z "$2" ]; then
 		univention-config-registry set samba4/autostart="no"
@@ -189,17 +156,27 @@ if [ "$1" = "configure" ]; then
 		update-rc.d -f samba remove > /dev/null
 
 		divert_univention_heimdal_service_cfg
+	fi
 
-	elif [ -n "$2" ]; then
+	systemctl daemon-reload
+
+	if [ -n "$2" ]; then
 		# Bug #60052: samba's internal nbt server is always used now
 		univention-config-registry set samba4/service/nmb=s4 nmbd/autostart=no
-		if dpkg --compare-versions "$2" lt-nl "12.0.2"; then
-			[ -x /etc/init.d/nmbd ] && /etc/init.d/nmbd stop 2>/dev/null || true
-			start-stop-daemon --stop --quiet --oknodo --exec /usr/sbin/nmbd 2>/dev/null || true
-			rm -f /run/samba/nmbd.pid
+		if dpkg --compare-versions "$2" lt-nl "12.0.1"; then
+			# We're switching to systemd unit files in this upgrade. Remove old
+			# rc*.d links and kill all processes that are still hanging around.
+			for service in samba heimdal-kdc heimdal-kpasswdd nmbd samba-ad-dc samba-bgqd smbd winbind ; do
+				update-rc.d ${service} disable 2>/dev/null || true
+			done
+			/usr/share/univention-samba4/scripts/kill_samba_related_processes.sh || true
+			# Use ucr set to trigger the autostart handler that enables/disables
+			# the unit so it's guaranteed to be in the right state.
+			ucr set samba4/autostart=$(ucr get samba4/autostart)
 		fi
+
 		### The samba restart should always be done on updates
-		/etc/init.d/samba restart
+		systemctl restart samba.service || true
 
 		## Is the password in secrets.ldb the valid password? In some cases
 		## the password from machine.secret is the correct password.
@@ -224,7 +201,7 @@ replace: secret
 secret: $machine_secret
 -
 %EOF
-					/etc/init.d/samba restart
+					systemctl restart samba.service || true
 				fi
 			fi
 		fi
@@ -274,12 +251,7 @@ secret: $machine_secret
 	fi
 
 	if [ "$ntp_needs_restart" = 'true' ]; then
-		if test -x /etc/init.d/ntpsec; then
-			## simulate a crestart
-			if /etc/init.d/ntpsec status >/dev/null 2>&1; then
-				/etc/init.d/ntpsec restart
-			fi
-		fi
+		systemctl try-restart ntpsec.service >/dev/null 2>&1
 	fi
 
 	systemctl try-restart univention-directory-listener

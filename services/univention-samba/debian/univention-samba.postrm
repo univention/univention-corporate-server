@@ -74,4 +74,11 @@ if [ "$1" = "remove" ]; then
 	systemctl try-restart univention-directory-listener
 fi
 
+if [ "$1" = remove -o "$1" = abort-install -o "$1" = disappear ]; then
+	dpkg-divert --package univention-samba --remove --rename \
+		--divert /usr/lib/systemd/system/samba.service \
+		/usr/lib/systemd/system/smbd.service
+	systemctl daemon-reload
+fi
+
 exit 0

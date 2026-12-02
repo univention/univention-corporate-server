@@ -17,6 +17,7 @@ Depends:
  python3-tdb,
  python3-univention-lib,
  rsync,
+ samba (>= 2:4.25),
  samba-common-bin,
  shell-univention-lib (>= 4.0.3-5),
  smbclient,
@@ -30,7 +31,6 @@ Depends:
  winbind,
  ${misc:Depends},
 Conflicts:
- samba (<<2:4.7.3+dfsg-1),
  samba-ad-dc,
 Description: UCS - Samba Member Server
  This package contains the configuration for a Samba member server.
@@ -44,7 +44,7 @@ Description: UCS - Samba Member Server
 Package: univention-samba-local-config
 Architecture: all
 Depends:
- samba (>= 3.0.20) | samba-ad-dc,
+ samba (>= 2:4.25) | samba-ad-dc,
  ${misc:Depends},
 Breaks:
  univention-samba4 (<< 1.0.118-2),

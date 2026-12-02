@@ -1,0 +1,24 @@
+#!/bin/sh
+#
+# Univention Samba4
+#  preinst script
+#
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+case "$1" in
+    install|upgrade)
+        # Divert a (potentially existing) symlink from the Alias= of the
+        # upstream samba-ad-dc.service so it doesn't overrule our own service
+        # file.
+        dpkg-divert --package univention-samba4 --add --rename \
+            --divert /etc/systemd/system/samba.service.debian \
+            /etc/systemd/system/samba.service
+        # Divert the upstream package's samba-ad-dc.service to our
+        # samba.service, so we can use the same unit name in both of our Samba
+        # packages.
+        dpkg-divert --package univention-samba4 --add --rename \
+            --divert /usr/lib/systemd/system/samba.service \
+            /usr/lib/systemd/system/samba-ad-dc.service
+        ;;
+esac

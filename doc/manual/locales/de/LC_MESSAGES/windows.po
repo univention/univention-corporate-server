@@ -2470,8 +2470,8 @@ msgstr ""
 "Directory Node als Benutzer ``root`` folgender Befehl ausgeführt wird"
 
 #: ../../windows/ad-takeover.rst:97
-msgid "$ /etc/init.d/samba4 stop"
-msgstr "$ /etc/init.d/samba4 stop"
+msgid "$ systemctl stop samba.service"
+msgstr "$ systemctl stop samba.service"
 
 #: ../../windows/ad-takeover.rst:102
 msgid ""

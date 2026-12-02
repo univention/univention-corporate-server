@@ -1,0 +1,15 @@
+@%@UCRWARNING=# @%@
+
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[Unit]
+Description=Helper unit killing spurious Samba-related processes before startup and after shutdown
+PartOf=samba.service
+Before=samba.service samba-ad-dc.service samba-bgqd.service samba-dcerpcd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/share/univention-samba4/scripts/kill_samba_related_processes.sh
+ExecStop=/usr/share/univention-samba4/scripts/kill_samba_related_processes.sh

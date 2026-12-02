@@ -15,4 +15,14 @@ fi
 # this will be checked by the samba debian postinst script
 univention-config-registry set samba/generate_smbpasswd?false
 
+case "$1" in
+	install|upgrade)
+		# Divert the upstream package's smbd.service to our samba.service, so we
+		# can use the same unit name in both of our Samba packages.
+		dpkg-divert --package univention-samba --add --rename \
+			--divert /usr/lib/systemd/system/samba.service \
+			/usr/lib/systemd/system/smbd.service
+		;;
+esac
+
 exit 0

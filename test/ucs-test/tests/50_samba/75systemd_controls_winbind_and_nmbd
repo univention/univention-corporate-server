@@ -1,0 +1,46 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: winbind.service and nmbd.service should start/stop with samba.service
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$smbd_unit"
+systemctl stop "$winbind_unit"
+systemctl stop "$nmbd_unit"
+
+wait_until ! systemctl is-active --quiet "$winbind_unit" || fail_fast 1 "Expected $winbind_unit to be inactive."
+wait_until ! systemctl is-active --quiet "$nmbd_unit" || fail_fast 1 "Expected $nmbd_unit to be inactive."
+
+# Test
+systemctl start "$smbd_unit"
+wait_until systemctl is-active --quiet "$winbind_unit" || fail_fast 1 "Expected $winbind_unit to be active."
+wait_until systemctl is-active --quiet "$nmbd_unit" || fail_fast 1 "Expected $nmbd_unit to be active."
+
+winbind_before="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+nmbd_before="$(systemctl show --property=InvocationID --value "$nmbd_unit")"
+[[ -n "$winbind_before" ]] || fail "No InvocationID for $winbind_unit before restart."
+[[ -n "$nmbd_before" ]] || fail "No InvocationID for $nmbd_unit before restart."
+
+systemctl restart "$smbd_unit"
+wait_until systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to restart with $smbd_unit."
+wait_until systemctl is-active --quiet "$nmbd_unit" || fail_fast 10 "Expected $nmbd_unit to restart with $smbd_unit."
+
+winbind_after="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+nmbd_after="$(systemctl show --property=InvocationID --value "$nmbd_unit")"
+[[ -n "$winbind_after" && "$winbind_after" != "$winbind_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $winbind_unit to change after restart."
+[[ -n "$nmbd_after" && "$nmbd_after" != "$nmbd_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $nmbd_unit to change after restart."
+
+systemctl stop "$smbd_unit"
+wait_until ! systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to stop with $smbd_unit."
+wait_until ! systemctl is-active --quiet "$nmbd_unit" || fail_fast 10 "Expected $nmbd_unit to stop with $smbd_unit."
+
+exit "$RETVAL"

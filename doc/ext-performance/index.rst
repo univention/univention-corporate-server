@@ -581,7 +581,7 @@ use the following commands:
 
    $ echo -e "\n[global}\n\tldb:nosync = true" >> /etc/samba/local.conf
    $ ucr commit /etc/samba/smb.conf
-   $ /etc/init.d/samba restart
+   $ systemctl restart samba.service
 
 The following is a short reference for the UCR variables mentioned before:
 
