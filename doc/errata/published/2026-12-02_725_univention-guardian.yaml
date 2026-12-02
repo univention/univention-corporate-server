@@ -12,3 +12,6 @@ desc: |
    limits have been increased to support authorization checks involving larger
    numbers of UDM objects and actions.
 bug: [60216]
+erratum: 725
+announced: 2026-12-02
+support: core
