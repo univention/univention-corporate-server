@@ -37,3 +37,4 @@ see :ref:`system-administration-mail-quota`.
    spam
    malware
    dnsbl
+   retrieval
