@@ -11,3 +11,6 @@ desc: |
    `2012_R2` and `2016`. This is required to run a Samba domain controller in
    a domain with a functional level higher than Windows Server 2008 R2.
 bug: [57862]
+erratum: 728
+announced: 2026-12-02
+support: core
