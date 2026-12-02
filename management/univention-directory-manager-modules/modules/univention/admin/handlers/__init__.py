@@ -2319,18 +2319,6 @@ class simpleComputer(simpleLdap):
             self.oldinfo['ip'] += ips
             self.info['ip'] += ips
 
-    def add_univention_object_identifier(self, ml):
-        uoid = str(uuid.uuid4())
-        try:
-            univention.admin.allocators.acquireUnique(self.lo, univention.admin.uldap.position(configRegistry['ldap/base']), 'univentionObjectIdentifier', uoid, 'univentionObjectIdentifier', scope='base')
-            # "False" ==> do not update univentionLastUsedValue in LDAP if a specific value has been specified
-            self.alloc.append(('univentionObjectIdentifier', uoid, False))
-        except univention.admin.uexceptions.permissionDenied:
-            self.log.info('acquireUnique univentionObjectIdentifier got permissionDenied, continuing without lock, relying on slapo-unique')
-        # ignore failed permissions - a collision is nearly impossible and we have slapo-unique
-        ml.append(('univentionObjectIdentifier', [uoid.encode()]))
-        return ml
-
     def getMachineSid(self, lo: univention.admin.uldap.access, position: univention.admin.uldap.position, uidNum: str, rid: str | None = None) -> str:
         # if rid is given, use it regardless of s4 connector
         if rid:
@@ -2562,13 +2550,13 @@ class simpleComputer(simpleLdap):
             dn = 'cn=%s,%s' % (escape_dn_chars(name), position)
             ml = [
                 ('objectClass', [b'top', b'univentionObject', b'univentionDhcpHost']),
+                ('univentionObjectIdentifier', str(uuid.uuid4()).encode('ASCII')),
                 ('univentionObjectType', [b'dhcp/host']),
                 ('cn', [name.encode('UTF-8')]),
                 ('dhcpHWAddress', [ethernet.encode('ASCII')]),
             ]
             if ip:
                 ml.append(('univentionDhcpFixedAddress', [bip]))
-            ml = self.add_univention_object_identifier(ml)
             self.lo.authz_connection.add(dn, ml)
             self.log.debug('Created dhcp/host object', dn=dn)
             self._confirm_locks()
@@ -2817,12 +2805,12 @@ class simpleComputer(simpleLdap):
             ml = [
                 ('objectClass', [b'top', b'dNSZone', b'univentionObject']),
                 ('univentionObjectType', [b'dns/ptr_record']),
+                ('univentionObjectIdentifier', str(uuid.uuid4()).encode('ASCII')),
                 ('zoneName', [explode_rdn(zoneDn, True)[0].encode('UTF-8')]),
                 ('relativeDomainName', [ipPart.encode('ASCII')]),
                 ('PTRRecord', [x.encode('UTF-8') for x in hostname_list]),
 
             ]
-            ml = self.add_univention_object_identifier(ml)
             self.lo.authz_connection.add('relativeDomainName=%s,%s' % (escape_dn_chars(ipPart), zoneDn), ml)
             self._confirm_locks()
 
@@ -2999,11 +2987,11 @@ class simpleComputer(simpleLdap):
                 ml = [
                     ('objectClass', [b'top', b'dNSZone', b'univentionObject']),
                     ('univentionObjectType', [b'dns/host_record']),
+                    ('univentionObjectIdentifier', str(uuid.uuid4()).encode('ASCII')),
                     ('zoneName', explode_rdn(zoneDn, True)[0].encode('UTF-8')),
                     ('aAAARecord', [ip]),
                     ('relativeDomainName', [name.encode('UTF-8')]),
                 ]
-                ml = self.add_univention_object_identifier(ml)
                 self.lo.authz_connection.add('relativeDomainName=%s,%s' % (escape_dn_chars(name), zoneDn), ml)
                 self._confirm_locks()
             except univention.admin.uexceptions.objectExists as ex:
@@ -3032,11 +3020,11 @@ class simpleComputer(simpleLdap):
                 ml = [
                     ('objectClass', [b'top', b'dNSZone', b'univentionObject']),
                     ('univentionObjectType', [b'dns/host_record']),
+                    ('univentionObjectIdentifier', str(uuid.uuid4()).encode('ASCII')),
                     ('zoneName', explode_rdn(zoneDn, True)[0].encode('UTF-8')),
                     ('ARecord', [ip]),
                     ('relativeDomainName', [name.encode('UTF-8')]),
                 ]
-                ml = self.add_univention_object_identifier(ml)
                 self.lo.authz_connection.add('relativeDomainName=%s,%s' % (escape_dn_chars(name), zoneDn), ml)
                 self._confirm_locks()
             except univention.admin.uexceptions.objectExists as ex:
@@ -3066,11 +3054,11 @@ class simpleComputer(simpleLdap):
                 ml = [
                     ('objectClass', [b'top', b'dNSZone', b'univentionObject']),
                     ('univentionObjectType', [b'dns/alias']),
+                    ('univentionObjectIdentifier', str(uuid.uuid4()).encode('ASCII')),
                     ('zoneName', explode_rdn(dnsAliasZoneContainer, True)[0].encode('UTF-8')),
                     ('cNAMERecord', [b'%s.%s.' % (name.encode('UTF-8'), dnsForwardZone.encode('UTF-8'))]),
                     ('relativeDomainName', [alias.encode('UTF-8')]),
                 ]
-                ml = self.add_univention_object_identifier(ml)
                 self.lo.authz_connection.add('relativeDomainName=%s,%s' % (escape_dn_chars(alias), dnsAliasZoneContainer), ml)
                 self._confirm_locks()
 
