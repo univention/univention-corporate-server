@@ -2134,3 +2134,6 @@ msgstr "LDAP-Fehler: %s."
 
 msgid "The LDAP license object contains invalid attributes."
 msgstr "Das LDAP-Lizenzobjekt enthält ungültige Attribute."
+
+msgid "The image must be a JPEG, PNG or WebP file."
+msgstr "Das Bild muss eine JPEG-, PNG- oder WebP-Datei sein."

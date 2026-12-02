@@ -1873,3 +1873,6 @@ msgstr "Échec de l'authentification"
 #: modules/univention/admin/uldap.py:830
 msgid "Moving children is not supported."
 msgstr "Il n'est pas possible de déplacer les enfants."
+
+msgid "The image must be a JPEG, PNG or WebP file."
+msgstr "L'image doit être un fichier JPEG, PNG ou WebP."

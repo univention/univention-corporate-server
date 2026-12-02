@@ -1,0 +1,15 @@
+product: ucs
+release: "5.2"
+version: [7]
+scope: ucs_5.2-0-errata5.2-7
+src: univention-directory-manager-modules
+fix: 17.7.8
+desc: |
+ This update addresses the following issue:
+ * Photos uploaded through the `jpegPhoto` syntax are now only decoded as
+   JPEG, PNG or WebP images. Other image formats, such as GIF, BMP, TIFF,
+   JPEG 2000 and MSP, are rejected with a message that names the supported
+   formats. This removes the decoders affected by
+   CVE-2026-59204, CVE-2026-112395, CVE-2026-112404, CVE-2026-112892,
+   CVE-2026-112897, CVE-2026-12912 and CVE-2026-36849 from the upload path.
+bug: [60222]

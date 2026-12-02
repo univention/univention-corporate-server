@@ -1,3 +1,10 @@
+univention-directory-manager-modules (17.7.8) unstable; urgency=medium
+
+  * Bug #60222: only decode JPEG, PNG and WebP images in the jpegPhoto
+    syntax and explain rejected formats
+
+ -- Jaime Conde <conde-segovia@univention.de>  Wed, 02 Dec 2026 09:51:05 +0100
+
 univention-directory-manager-modules (17.7.7) unstable; urgency=medium
 
   * Bug #59581: migrate object identifiers with object types
