@@ -10,3 +10,6 @@ desc: |
    according to PEP 561. Type checkers now use its type annotations instead
    of treating it as untyped.
 bug: [60196]
+erratum: 724
+announced: 2026-12-02
+support: core
