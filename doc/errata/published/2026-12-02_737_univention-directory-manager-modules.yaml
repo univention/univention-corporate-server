@@ -10,3 +10,6 @@ desc: |
    object type migration also assigns this identifier from the LDAP
    `entryUUID` when it is missing and skips temporary and Kerberos objects.
 bug: [60153]
+erratum: 737
+announced: 2026-12-02
+support: core
