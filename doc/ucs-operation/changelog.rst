@@ -22,6 +22,10 @@ Year 2026
      - Change
 
    * - 02. Dec 2026
+     - :ref:`system-administration-mail-ox-connector`
+     - Add reference to *OX Connector* app.
+
+   * - 02. Dec 2026
      - :ref:`system-administration-mail-client`
      - Add section about mail client configuration to access emails on the email server.
 
