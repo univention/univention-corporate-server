@@ -12,3 +12,6 @@ desc: |
    rules can be activated by manually re-running the
    `80univention-radius.inst` join script.
 bug: [60001]
+erratum: 732
+announced: 2026-12-02
+support: core
