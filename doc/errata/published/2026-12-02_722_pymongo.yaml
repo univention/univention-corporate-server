@@ -29,3 +29,6 @@ cve:
 - CVE-2026-106435
 - CVE-2026-129926
 - CVE-2026-129927
+erratum: 722
+announced: 2026-12-02
+support: core
