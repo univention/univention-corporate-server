@@ -58,6 +58,7 @@ End-of-Life
 Engine
 Engines
 Entscheidungs-Engine
+Envelope-Empfängeradresse
 Events
 Exit
 Forward-Lookup
@@ -143,9 +144,9 @@ SSO-Servers
 Schemadefinitionen
 Scripting
 Shell-Scripting
+Sitzungs-ID
 Skriptnamen
 Skriptversion
-Sitzungs-ID
 Stummschaltungen
 TLS-Zertifikate
 Treiberanforderungen
