@@ -1,0 +1,1 @@
+Profile pictures of users and contacts (``jpegPhoto``) are now only accepted as JPEG, PNG or WebP images. Other formats, such as GIF, BMP or TIFF, are rejected with an error message. This keeps the image decoders of other formats away from uploaded data.

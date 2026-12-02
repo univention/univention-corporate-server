@@ -1413,7 +1413,7 @@ class Base64BaseUpload(Base64Upload):
 
 class jpegPhoto(Upload):
     """
-    Syntax to allow uploading a `JPEG` or `PNG` photo.
+    Syntax to allow uploading a `JPEG`, `PNG` or `WebP` photo.
 
     >>> jpegPhoto.tostring(None)
     ''
@@ -1431,6 +1431,25 @@ class jpegPhoto(Upload):
     Traceback (most recent call last):
     ...
     valueError: Value must be Base64 encoded jpeg.
+    >>> from PIL import Image
+    >>> webp = BytesIO()
+    >>> Image.new('RGB', (1, 1)).save(webp, format='WEBP')
+    >>> jpegPhoto.parse(base64.b64encode(webp.getvalue())) != ''
+    True
+    >>> gif = BytesIO()
+    >>> Image.new('RGB', (1, 1)).save(gif, format='GIF')
+    >>> try:
+    ...     jpegPhoto.parse(base64.b64encode(gif.getvalue()))
+    ... except univention.admin.uexceptions.valueError as exc:
+    ...     print(exc)
+    The image must be a JPEG, PNG or WebP file.
+    >>> tiff = BytesIO()
+    >>> Image.new('RGB', (1, 1)).save(tiff, format='TIFF')
+    >>> try:
+    ...     jpegPhoto.parse(base64.b64encode(tiff.getvalue()))
+    ... except univention.admin.uexceptions.valueError as exc:
+    ...     print(exc)
+    The image must be a JPEG, PNG or WebP file.
     """
 
     type_class = univention.admin.types.Base64Type
@@ -1453,7 +1472,7 @@ class jpegPhoto(Upload):
             try:
                 fp = BytesIO(raw)
                 output = BytesIO()
-                image = PIL.Image.open(fp)
+                image = PIL.Image.open(fp, formats=('JPEG', 'PNG', 'WEBP'))
                 image = image.convert('RGB')
 
                 def _fileno(*a, **k):
@@ -1463,6 +1482,9 @@ class jpegPhoto(Upload):
                 image.save(output, format='JPEG')
                 raw = output.getvalue()
                 text = base64.b64encode(raw).decode('UTF-8')
+            except PIL.UnidentifiedImageError:
+                log.warning('Rejected image in unsupported format')
+                raise univention.admin.uexceptions.valueError(_('The image must be a JPEG, PNG or WebP file.'))
             except (OSError, KeyError, IndexError):
                 log.warning('Failed to convert image to JPEG: %s', exc_info=True)
                 raise univention.admin.uexceptions.valueError(_('Failed to convert file into JPEG format.'))
