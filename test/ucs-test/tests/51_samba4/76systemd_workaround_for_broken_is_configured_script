@@ -1,0 +1,37 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: |
+##     Failed testparm calls should not allow smbd and winbind to start.
+##     On a DC, we don't want smbd.service and winbind.service to start. This is
+##     checked by Samba's is-configured script, but that has a bug where a
+##     failing call to testparm can allow it anyway. Test that we prevent this
+##     even when testparm is broken.
+## exposure: careful
+## roles: [domaincontroller_master, domaincontroller_backup, domaincontroller_slave]
+## packages: [univention-samba4]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+cp /usr/bin/testparm .
+cp /bin/false /usr/bin/testparm
+
+put_back_real_testparm() {
+    cp testparm /usr/bin/
+}
+trap put_back_real_testparm INT TERM EXIT
+
+! systemctl is-active --quiet "$smbd_unit" || fail_fast 1 "Expected $smbd_unit to be inactive."
+! systemctl is-active --quiet "$winbind_unit" || fail_fast 1 "Expected $winbind_unit to be inactive."
+
+# Test
+systemctl start "$smbd_unit"
+# Check for actual "inactive" string to make sure it's not in failed state.
+[ $(systemctl is-active "$smbd_unit") = "inactive" ] || fail_fast 1 "Expected $smbd_unit to be inactive."
+systemctl start "$winbind_unit"
+[ $(systemctl is-active "$winbind_unit") = "inactive" ] || fail_fast 1 "Expected $winbind_unit to be inactive."
+
+exit "$RETVAL"

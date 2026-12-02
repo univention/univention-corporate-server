@@ -84,7 +84,28 @@ if [ "$1" = "configure" ]; then
 		univention-config-registry set samba/autostart="no"
 	fi
 
+	systemctl daemon-reload
+
 	if [ -n "$2" ]; then
+		if dpkg --compare-versions "$2" lt-nl "17.0.1"; then
+			# We're switching to systemd unit files in this upgrade. Stop
+			# everything, remove old rc*.d links and kill all processes that are
+			# still hanging around.
+			samba_was_running=1 ; pgrep -f /usr/sbin/smbd || samba_was_running=0
+			for unit in samba heimdal-kdc heimdal-kpasswdd nmbd samba-ad-dc samba-bgqd smbd winbind ; do
+				systemctl --quiet stop ${unit}.service || true
+				if [ -x /etc/init.d/${unit} ] ; then
+					/etc/init.d/${unit} stop 2>/dev/null || true
+					update-rc.d ${unit} disable 2>/dev/null || true
+				fi
+			done
+			systemctl --quiet stop samba.service || true
+			/usr/share/univention-samba4/scripts/kill_samba_related_processes.sh || true
+			# Start samba via systemd if it was running before.
+			if [ $samba_was_running -eq 1 ] ; then
+				systemctl start samba.service
+			fi
+		fi
 		if dpkg --compare-versions "$2" lt-nl "14.0.5-6"; then
 			if univention-ldapsearch -LLL "(&(univentionShareHost=$hostname.$domainname)(|(&(univentionShareSambaNtAclSupport=1)(univentionShareSambaInheritAcls=1))(univentionShareSambaVFSObjects=*)(univentionShareSambaWriteList=*)(univentionShareSambaHostsAllow=*)(univentionShareSambaHostsDeny=*)))" 1.1 | grep -q "^dn:"; then
 				univention-directory-listener-ctrl resync samba-shares
@@ -97,19 +118,8 @@ if [ "$1" = "configure" ]; then
 			smbpasswd -W </etc/machine.secret
 		fi
 
-		if [ -x /etc/init.d/samba ]; then
-			if [ -n "$(pgrep -f /usr/sbin/smbd)" ]; then
-				/etc/init.d/samba restart
-			fi
-		fi
-		if [ -x /etc/init.d/winbind ]; then
-			if [ -n "$(pgrep -f /usr/sbin/winbindd)" ]; then
-				if [ -n "$(pgrep -f /usr/sbin/smbd)" ]; then
-					sleep 3
-				fi
-				/etc/init.d/winbind restart
-			fi
-		fi
+		systemctl try-restart samba.service
+
 		# Bug 55597 move logfiles to archive directory
 		if dpkg --compare-versions "$2" lt-nl "14.0.8-3"; then
 			mkdir -p /var/log/samba/archive

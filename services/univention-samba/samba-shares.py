@@ -305,4 +305,4 @@ def clean() -> None:
 
 
 def postrun() -> None:
-    run('/etc/init.d/samba', ['samba', 'reload'], uid=0, wait=True)
+    run('/usr/bin/systemctl', ['reload', 'samba.service'], uid=0, wait=True)

@@ -1,0 +1,35 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Start Samba via the samba unit
+## exposure: careful
+## roles: [domaincontroller_master, domaincontroller_backup, domaincontroller_slave]
+## packages: [univention-samba4]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$bgqd_unit"
+systemctl stop "$addc_unit"
+
+! systemctl is-active --quiet "$addc_unit" || fail_fast 1 "Expected $addc_unit to be inactive."
+! pgrep samba >/dev/null || fail_fast 1 "Expected no samba processes."
+! pgrep smbd >/dev/null || fail_fast 1 "Expected no smbd processes."
+! pgrep nmbd >/dev/null || fail_fast 1 "Expected no nmbd processes."
+! pgrep bgqd >/dev/null || fail_fast 1 "Expected no bgqd processes."
+! pgrep winbindd >/dev/null || fail_fast 1 "Expected no winbindd processes."
+
+# Test
+systemctl start "$addc_unit"
+systemctl is-active --quiet "$addc_unit" || fail_fast 10 "Expected $addc_unit to start."
+pgrep samba >/dev/null || fail_fast 1 "Expected a samba process."
+! systemctl is-active --quiet "$bgqd_unit" || fail_fast 10 "Expected $bgqd_unit to not start with $addc_unit."
+! pgrep bgqd >/dev/null || fail_fast 1 "Expected no bgqd processes."
+! systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to not start with $addc_unit."
+pgrep smbd >/dev/null || fail_fast 10 "Expected smbd to start as part of Samba."
+! systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to not start with $addc_unit."
+pgrep winbindd >/dev/null || fail_fast 1 "Expected a winbindd processes."
+
+exit "$RETVAL"

@@ -1,0 +1,32 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Any running Samba-related processes should be stopped before starting the service
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$smbd_unit"
+
+pids=()
+/usr/sbin/smbd --foreground --no-process-group & pids[0]=$!
+/usr/sbin/nmbd --foreground --no-process-group & pids[1]=$!
+/usr/sbin/winbindd --foreground --no-process-group & pids[2]=$!
+/usr/libexec/samba/samba-bgqd --foreground --no-process-group & pids[3]=$!
+
+for pid in ${pids[@]} ; do
+    [ -f /proc/$pid/status ] || fail_fast 1 "Expected process $pid to exist."
+done
+
+# Test
+systemctl start "$smbd_unit"
+for pid in ${pids[@]} ; do
+    ! [ -f /proc/$pid/status ] || fail_fast 1 "Expected process $pid to have been killed."
+done
+
+exit "$RETVAL"

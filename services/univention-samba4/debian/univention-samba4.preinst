@@ -1,0 +1,13 @@
+#!/bin/sh
+#
+# Univention Samba4
+#  preinst script
+#
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Divert the upstream package's samba-ad-dc.service to our samba.service, so we
+# can use the same unit name in both of our Samba packages.
+dpkg-divert --package univention-samba4 --add --rename \
+    --divert /usr/lib/systemd/system/samba.service \
+    /usr/lib/systemd/system/samba-ad-dc.service

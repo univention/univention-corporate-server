@@ -1,0 +1,48 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Restart Samba via the smbd unit
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$bgqd_unit"
+systemctl stop "$winbind_unit"
+systemctl start "$smbd_unit"
+
+systemctl is-active --quiet "$smbd_unit" || fail_fast 1 "Expected $smbd_unit to be active."
+systemctl is-active --quiet "$winbind_unit" || fail_fast 1 "Expected $winbind_unit to be active."
+smbd_before="$(systemctl show --property=InvocationID --value "$smbd_unit")"
+winbind_before="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+nmbd_before="$(systemctl show --property=InvocationID --value "$nmbd_unit")"
+[[ -n "$smbd_before" ]] || fail "No InvocationID for $smbd_unit before restart."
+[[ -n "$winbind_before" ]] || fail "No InvocationID for $winbind_unit before restart."
+[[ -n "$nmbd_before" ]] || fail "No InvocationID for $nmbd_unit before restart."
+/usr/share/samba/is-configured nmbd || fail_fast 1 "Expected the machine to be configured for nmbd."
+
+# Test
+systemctl restart "$smbd_unit"
+systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to restart."
+systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to restart with $smbd_unit."
+systemctl is-active --quiet "$nmbd_unit" || fail_fast 10 "Expected $nmbd_unit to restart with $smbd_unit."
+pgrep smbd >/dev/null || fail_fast 10 "Expected an smbd process."
+pgrep winbindd >/dev/null || fail_fast 10 "Expected a winbindd process."
+pgrep nmbd >/dev/null || fail_fast 10 "Expected an nmbd process."
+! systemctl is-active --quiet "$bgqd_unit" || fail_fast 10 "Expected $bgqd_unit to not start with $smbd_unit."
+
+smbd_after="$(systemctl show --property=InvocationID --value "$smbd_unit")"
+winbind_after="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+nmbd_after="$(systemctl show --property=InvocationID --value "$nmbd_unit")"
+[[ -n "$smbd_after" && "$smbd_after" != "$smbd_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $smbd_unit to change after restart."
+[[ -n "$winbind_after" && "$winbind_after" != "$winbind_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $winbind_unit to change after restart."
+[[ -n "$nmbd_after" && "$nmbd_after" != "$nmbd_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $nmbd_unit to change after restart."
+
+exit "$RETVAL"

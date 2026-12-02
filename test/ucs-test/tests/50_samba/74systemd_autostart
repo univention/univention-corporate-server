@@ -1,0 +1,34 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: samba.service should be enabled/disabled with the UCR autostart config
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl start "$smbd_unit"
+systemctl is-active --quiet "$smbd_unit" || fail_fast 1 "Expected $smbd_unit to be active."
+ucr set samba/autostart=yes >/dev/null
+systemctl is-enabled --quiet "$smbd_unit" || fail_fast 1 "Expected $smbd_unit to be enabled."
+
+# Test
+ucr set samba/autostart=no >/dev/null
+! systemctl is-enabled --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to be disabled."
+systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to remain active."
+
+systemctl stop "$smbd_unit"
+! systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to stop."
+
+ucr set samba/autostart=yes >/dev/null
+systemctl is-enabled --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to be enabled."
+! systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to remain inactive."
+
+systemctl start "$smbd_unit"
+systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to start."
+
+exit "$RETVAL"

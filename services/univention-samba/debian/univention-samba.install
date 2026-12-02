@@ -4,6 +4,12 @@ samba-privileges.py	usr/lib/univention-directory-listener/system/
 samba-shares.py	usr/lib/univention-directory-listener/system/
 scripts/addmachine.sh	usr/share/univention-samba/
 scripts/kerberize_user	usr/share/univention-samba/
+scripts/kill_samba_related_processes.sh	usr/share/univention-samba/
 scripts/mount_extfs_with_user_xattr.py	usr/share/univention-samba/
 scripts/password_check	usr/share/univention-samba/
 server_password_change.d/univention-samba	usr/lib/univention-server/server_password_change.d/
+usr/lib/systemd/system/kill-samba-related-processes.service	usr/lib/systemd/system/
+usr/lib/systemd/system/nmbd.service.d/univention-override.conf	usr/lib/systemd/system/nmbd.service.d/
+usr/lib/systemd/system/samba-bgqd.service.d/univention-override.conf	usr/lib/systemd/system/samba-bgqd.service.d/
+usr/lib/systemd/system/samba.service.d/univention-override.conf	usr/lib/systemd/system/samba.service.d/
+usr/lib/systemd/system/winbind.service.d/univention-override.conf	usr/lib/systemd/system/winbind.service.d/

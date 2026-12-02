@@ -1,0 +1,32 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Any running Samba-related processes should be stopped before starting the service
+## exposure: careful
+## roles: [domaincontroller_master, domaincontroller_backup, domaincontroller_slave]
+## packages: [univention-samba4]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$addc_unit"
+
+pids=()
+/usr/sbin/samba --foreground & pids[0]=$!
+/usr/libexec/samba/samba-bgqd --foreground & pids[1]=$!
+/usr/lib/heimdal-servers/kdc & pids[2]=$!
+/usr/lib/heimdal-servers/kpasswdd & pids[3]=$!
+
+for pid in ${pids[@]} ; do
+    [ -f /proc/$pid/status ] || fail_fast 1 "Expected process $pid to exist."
+done
+
+# Test
+systemctl start "$addc_unit"
+for pid in ${pids[@]} ; do
+    ! [ -f /proc/$pid/status ] || fail_fast 1 "Expected process $pid to have been killed."
+done
+
+exit "$RETVAL"

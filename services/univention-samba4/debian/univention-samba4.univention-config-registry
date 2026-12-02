@@ -106,3 +106,20 @@ Variables: kerberos/realm
 Type: file
 File: etc/init.d/samba
 Mode: 755
+
+Type: file
+File: usr/lib/systemd/system/samba-bgqd.service.d/univention-override.conf
+
+Type: file
+File: usr/lib/systemd/system/samba.service.d/univention-override.conf
+Variables: samba4/coredump/limit
+Variables: samba/max_open_files
+
+Type: file
+File: usr/lib/systemd/system/smbd.service.d/univention-override.conf
+
+Type: file
+File: usr/lib/systemd/system/winbind.service.d/univention-override.conf
+
+Type: file
+File: usr/lib/systemd/system/kill-samba-related-processes.service
