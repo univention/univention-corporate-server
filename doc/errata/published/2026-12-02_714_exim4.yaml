@@ -23,3 +23,6 @@ cve:
 - CVE-2026-94054
 - CVE-2026-94056
 - CVE-2026-94057
+erratum: 714
+announced: 2026-12-02
+support: core
