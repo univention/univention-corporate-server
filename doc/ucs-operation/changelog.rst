@@ -22,6 +22,10 @@ Year 2026
      - Change
 
    * - 02. Dec 2026
+     - :ref:`system-administration-mail-client`
+     - Add section about mail client configuration to access emails on the email server.
+
+   * - 02. Dec 2026
      - :ref:`system-administration-mail-retrieval`
      - Add section about email retrieval from external mailboxes.
 
