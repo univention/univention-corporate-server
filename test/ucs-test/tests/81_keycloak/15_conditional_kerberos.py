@@ -350,6 +350,19 @@ def test_univention_keycloak_legacy_flow_config(keycloak_administrator_connectio
             keycloak_administrator_connection.delete_authentication_flow(flow_id)
 
 
+def get_flow_overrides(connection, client_id: str) -> dict[str, str]:
+    return connection.get_client(connection.get_client_id(client_id)).get('authenticationFlowBindingOverrides', {})
+
+
+def restore_flow_overrides(connection, client_id: str, overrides: dict[str, str]) -> None:
+    # Keycloak merges authenticationFlowBindingOverrides, an empty value removes an override
+    current = get_flow_overrides(connection, client_id)
+    connection.update_client(
+        connection.get_client_id(client_id),
+        {'authenticationFlowBindingOverrides': {binding: overrides.get(binding, '') for binding in current.keys() | overrides.keys()}},
+    )
+
+
 KERBEROS_FLOWS = {
     'allowed': ['univention-keycloak', 'conditional-krb-authentication-flow', 'create', '--name=allowed', '--allowed-ip=0.0.0.0/0'],
     'notallowed': ['univention-keycloak', 'conditional-krb-authentication-flow', 'create', '--name=notallowed', '--allowed-ip=300.0.0.0/24'],
@@ -360,10 +373,11 @@ KERBEROS_FLOWS = {
 @pytest.mark.parametrize('protocol', ['saml', 'oidc'])
 @pytest.mark.parametrize('flow_alias', ['allowed', 'notallowed'])
 def test_kerberos_authentication(keycloak_administrator_connection, portal_login_via_keycloak, ucr, protocol, portal_config, flow_alias):
+    flow_id = None
+    oidc_client = f'https://{portal_config.fqdn}/univention/oidc/'
+    saml_client = f'https://{portal_config.fqdn}/univention/saml/metadata'
+    original_overrides = {client: get_flow_overrides(keycloak_administrator_connection, client) for client in (saml_client, oidc_client)}
     try:
-        flow_id = None
-        oidc_client = f'https://{portal_config.fqdn}/univention/oidc/'
-        saml_client = f'https://{portal_config.fqdn}/univention/saml/metadata'
         run_command(KERBEROS_FLOWS[flow_alias])
         flow_id = next(iter([flow['id'] for flow in keycloak_administrator_connection.get_authentication_flows() if flow['alias'] == flow_alias]))
         run_command(['univention-keycloak', 'client-auth-flow', '--clientid', saml_client, '--auth-flow', flow_alias])
@@ -374,7 +388,9 @@ def test_kerberos_authentication(keycloak_administrator_connection, portal_login
             with pytest.raises((AttributeError, KeyError)):
                 kerberos_auth(portal_login_via_keycloak, ucr, protocol, portal_config)
     finally:
-        run_command(['univention-keycloak', 'client-auth-flow', '--clientid', saml_client, '--auth-flow', 'browser'])
-        run_command(['univention-keycloak', 'client-auth-flow', '--clientid', oidc_client, '--auth-flow', 'browser'])
+        # restore the original overrides, a client with a "browser" override ignores the realm browser flow,
+        # e.g. the 2FA flow of "univention-keycloak 2fa enable" in later tests
+        for client, overrides in original_overrides.items():
+            restore_flow_overrides(keycloak_administrator_connection, client, overrides)
         if flow_id:
             keycloak_administrator_connection.delete_authentication_flow(flow_id)
