@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:57+0000\n"
-"PO-Revision-Date: 2026-12-01 18:58+0100\n"
+"POT-Creation-Date: 2026-12-02 12:45+0000\n"
+"PO-Revision-Date: 2026-12-02 16:44+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -2102,6 +2102,239 @@ msgid ""
 msgstr ""
 "``Attention: Your mailbox is already filled to over $PERCENT%. Please "
 "delete some messages or contact your administrator.``"
+
+#: ../../system-administration/mail/retrieval.rst:7
+msgid "Retrieve emails from external mailboxes"
+msgstr "E-Mails aus externen Postfächern abrufen"
+
+#: ../../system-administration/mail/retrieval.rst:9
+msgid ""
+"Usually, the mail service in Nubus for UCS accepts email for the users of"
+" the UCS domain directly through SMTP. Nubus for UCS also offers optional"
+" integration of the software *Fetchmail* for fetching emails from "
+"external POP3 or IMAP mailboxes."
+msgstr ""
+"Normalerweise nimmt der Mail-Dienst in Nubus für UCS E-Mails für die "
+"Benutzer der UCS-Domäne direkt über SMTP an. Nubus für UCS bietet "
+"außerdem die optionale Integration der Software *Fetchmail* zum Abrufen "
+"von E-Mails aus externen POP3- oder IMAP-Postfächern."
+
+#: ../../system-administration/mail/retrieval.rst:14
+msgid ""
+"To install Fetchmail, select the :program:`Fetchmail` application in the "
+"Univention App Center and click :guilabel:`Install`. For more information"
+" about installations through the App Center, see :ref:`lifecycle-app-"
+"center-installation`."
+msgstr ""
+"Um Fetchmail zu installieren, wählen Sie im Univention App Center die "
+"Anwendung :program:`Fetchmail` und klicken Sie auf "
+":guilabel:`Installieren`. Weitere Informationen zur Installation über das"
+" App Center finden Sie unter :ref:`lifecycle-app-center-installation`."
+
+#: ../../system-administration/mail/retrieval.rst:19
+msgid ""
+"By default, Fetchmail deletes fetched email from the remote server after "
+"the transfer. To keep the emails on the remote server, enable the :ref"
+":`system-administration-retrieval-attribute-keep` option."
+msgstr ""
+"Standardmäßig löscht Fetchmail abgerufene E-Mails nach der Übertragung "
+"vom entfernten Server. Um die E-Mails auf dem entfernten Server zu "
+"behalten, aktivieren Sie die Option :ref:`system-administration-"
+"retrieval-attribute-keep`."
+
+#: ../../system-administration/mail/retrieval.rst:25
+msgid ""
+"Fetchmail delivers emails to the inboxes of the corresponding users. The "
+"user account with the Fetchmail configuration must have a primary email "
+"address. For information about configuring email addresses, see :external"
+"+uv-nubus-manual:ref:`nubus-domain-mail-users` in :cite:t:`uv-nubus-"
+"manual`. Before using multi-drop configurations, read `THE USE AND ABUSE "
+"OF MULTIDROP MAILBOXES <https://www.fetchmail.info/fetchmail-man.html"
+"#the-use-and-abuse-of-multidrop-mailboxes>`_ in the Fetchmail manual."
+msgstr ""
+"Fetchmail stellt E-Mails in den Posteingängen der jeweiligen Benutzer zu."
+" Das Benutzerkonto mit der :spelling:word:`Fetchmail-Konfiguration` muss "
+"eine primäre E-Mailadresse haben. Informationen zur Konfiguration von "
+"E-Mailadressen finden Sie unter :external+uv-nubus-manual:ref:`nubus-"
+"domain-mail-users` im :cite:t:`uv-nubus-manual`. Lesen Sie vor der "
+"Verwendung von :spelling:word:`Multi-Drop` Konfigurationen den Abschnitt "
+"`THE USE AND ABUSE OF MULTIDROP MAILBOXES <https://www.fetchmail.info"
+"/fetchmail-man.html#the-use-and-abuse-of-multidrop-mailboxes>`_ im "
+"Fetchmail Handbuch."
+
+#: ../../system-administration/mail/retrieval.rst:35
+msgid ""
+"After installation, open the user account in the :guilabel:`Users` "
+"management module."
+msgstr ""
+"Öffnen Sie nach der Installation das Benutzerkonto im Verwaltungsmodul "
+":guilabel:`Benutzer`."
+
+#: ../../system-administration/mail/retrieval.rst:38
+msgid ""
+"For a remote mailbox intended for one recipient, configure the fields on "
+"the :menuselection:`Advanced settings --> Remote mail retrieval (single)`"
+" tab."
+msgstr ""
+"Konfigurieren Sie für ein entferntes Postfach für einen Empfänger die "
+"Felder auf dem Reiter :menuselection:`Erweiterte Einstellungen --> "
+"Mailabruf von externen Servern (Single-drop)`."
+
+#: ../../system-administration/mail/retrieval.rst:42
+msgid ""
+"For a remote mailbox intended for multiple recipients, configure the "
+"fields on the :menuselection:`Advanced settings --> Remote mail retrieval"
+" (multi)` tab."
+msgstr ""
+"Konfigurieren Sie für ein entferntes Postfach für mehrere Empfänger die "
+"Felder auf dem Reiter :menuselection:`Erweiterte Einstellungen --> "
+"Mailabruf von externen Servern (Multi-Drop)`."
+
+#: ../../system-administration/mail/retrieval.rst:46
+msgid "To save the user account, click :guilabel:`Save`."
+msgstr "Um das Benutzerkonto zu speichern, klicken Sie :guilabel:`Speichern`."
+
+#: ../../system-administration/mail/retrieval.rst:49
+msgid ""
+"By default, Fetchmail checks the configured remote mailboxes every 20 "
+"minutes while the Fetchmail service is running. After the initial "
+"configuration of a user account, start Fetchmail in the :guilabel:`System"
+" services` management module. To verify retrieval and delivery, send a "
+"test email to the remote mailbox. After the next retrieval, check that "
+"the test email arrived in the intended local mailbox. You can also "
+"deactivate fetching in that module or by setting the :term:`UCR variable`"
+" :envvar:`fetchmail/autostart` to ``false``."
+msgstr ""
+"Standardmäßig prüft Fetchmail die konfigurierten entfernten Postfächer "
+"alle 20 Minuten, solange der :spelling:word:`Fetchmail-Dienst` läuft. "
+"Starten Sie Fetchmail nach der erstmaligen Konfiguration eines "
+"Benutzerkontos im Verwaltungsmodul :guilabel:`Systemdienste`. Um den "
+"Abruf und die Zustellung zu überprüfen, senden Sie eine Test-E-Mail an "
+"das entfernte Postfach. Prüfen Sie nach dem nächsten Abruf, ob die "
+"Test-E-Mail im vorgesehenen lokalen Postfach angekommen ist. Sie können "
+"den Abruf auch in diesem Modul deaktivieren oder indem Sie die :term"
+":`UCR-Variable <UCR variable>` :envvar:`fetchmail/autostart` auf "
+"``false`` setzen."
+
+#: ../../system-administration/mail/retrieval.rst:60
+msgid "These attributes apply to both retrieval modes:"
+msgstr "Diese Attribute gelten für beide Abrufmodi:"
+
+#: ../../system-administration/mail/retrieval.rst:64
+msgid "Username"
+msgstr "Externer Benutzername"
+
+#: ../../system-administration/mail/retrieval.rst:65
+msgid "The username used to connect to the email server."
+msgstr "Der Benutzername für die Verbindung zum Mailserver."
+
+#: ../../system-administration/mail/retrieval.rst:69
+msgid "Password"
+msgstr "Passwort"
+
+#: ../../system-administration/mail/retrieval.rst:70
+msgid "The password used to connect to the email server."
+msgstr "Das Passwort für die Verbindung zum Mailserver."
+
+#: ../../system-administration/mail/retrieval.rst:74
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: ../../system-administration/mail/retrieval.rst:75
+msgid ""
+"The protocol that Fetchmail uses for fetching emails. Choose either "
+"``IMAP`` or ``POP3``."
+msgstr ""
+"Das Protokoll, das Fetchmail zum Abrufen von E-Mails verwendet. Wählen "
+"Sie entweder ``IMAP`` oder ``POP3``."
+
+#: ../../system-administration/mail/retrieval.rst:80
+msgid "Remote mail server"
+msgstr "Externer Server"
+
+#: ../../system-administration/mail/retrieval.rst:81
+msgid "The hostname of the email server that Fetchmail uses to fetch emails."
+msgstr "Der Hostname des Mailservers, von dem Fetchmail E-Mails abruft."
+
+#: ../../system-administration/mail/retrieval.rst:85
+msgid "Use SSL"
+msgstr "SSL verwenden"
+
+#: ../../system-administration/mail/retrieval.rst:86
+msgid ""
+"This option enables encrypted mail fetching. The mail server must support"
+" encrypted connections."
+msgstr ""
+"Diese Option aktiviert den verschlüsselten E-Mail-Abruf. Der Mailserver "
+"muss verschlüsselte Verbindungen unterstützen."
+
+#: ../../system-administration/mail/retrieval.rst:91
+msgid "Keep mail on remote server"
+msgstr "E-Mails auf externem Server behalten"
+
+#: ../../system-administration/mail/retrieval.rst:92
+msgid ""
+"By default, Fetchmail deletes fetched email from the remote server after "
+"the transfer. To keep the emails on the remote server, enable this "
+"option."
+msgstr ""
+"Standardmäßig löscht Fetchmail abgerufene E-Mails nach der Übertragung "
+"vom entfernten Server. Aktivieren Sie diese Option, um die E-Mails auf "
+"dem entfernten Server zu behalten."
+
+#: ../../system-administration/mail/retrieval.rst:96
+msgid "These attributes apply only to multi-drop retrieval:"
+msgstr "Diese Attribute gelten nur für den :spelling:word:`Multi-Drop-Abruf`:"
+
+#: ../../system-administration/mail/retrieval.rst:100
+msgid "Local Domain Names"
+msgstr "Lokale Domänennamen"
+
+#: ../../system-administration/mail/retrieval.rst:101
+msgid ""
+"A space-separated list of local domain names. Leave it empty to use all "
+"local domains."
+msgstr ""
+"Eine durch Leerzeichen getrennte Liste lokaler Domänennamen. Lassen Sie "
+"die Liste leer, um alle lokalen Domänen zu verwenden."
+
+#: ../../system-administration/mail/retrieval.rst:106
+msgid "Virtual *qmail* prefix"
+msgstr "Virtueller *Qmail*-Präfix"
+
+#: ../../system-administration/mail/retrieval.rst:107
+msgid ""
+"Fetchmail removes the defined prefix from the local part of the email "
+"address found in the header specified by the :ref:`system-administration-"
+"retrieval-attribute-envelope` option. For example, if the prefix is "
+"``example-prefix-`` and the header contains ``example-prefix-"
+"info@remotedomain.com``, Fetchmail removes the prefix to obtain "
+"``info@remotedomain.com``."
+msgstr ""
+"Fetchmail entfernt das festgelegte Präfix aus dem lokalen Teil der "
+"E-Mailadresse im Header, der durch die Option :ref:`system-"
+"administration-retrieval-attribute-envelope` angegeben ist. Wenn das "
+"Präfix zum Beispiel ``example-prefix-`` lautet und der Header ``example-"
+"prefix-info@remotedomain.com`` enthält, entfernt Fetchmail das Präfix und"
+" erhält ``info@remotedomain.com``."
+
+#: ../../system-administration/mail/retrieval.rst:116
+msgid "Envelope Header"
+msgstr ":spelling:word:`Envelope-Header`"
+
+#: ../../system-administration/mail/retrieval.rst:117
+msgid ""
+"The name of the header that contains a copy of the envelope recipient "
+"address. Fetchmail uses this address to route the email. Examples of "
+"header names include ``X-Original-To`` and ``Delivered-To``. Ask the "
+"remote mail provider which header contains the envelope recipient "
+"address."
+msgstr ""
+"Der Name des Headers, der eine Kopie der Envelope-Empfängeradresse "
+"enthält. Fetchmail verwendet diese Adresse, um die E-Mail zuzustellen. "
+"Beispiele für Header-Namen sind ``X-Original-To`` und ``Delivered-To``. "
+"Fragen Sie den Anbieter des entfernten Mailservers, welcher Header die "
+"Envelope-Empfängeradresse enthält."
 
 #: ../../system-administration/mail/spam.rst:7
 msgid "Spam detection and filtering"
