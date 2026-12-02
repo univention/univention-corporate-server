@@ -63,16 +63,7 @@ DOMAIN_SID="$(univention-ldapsearch "(&(objectclass=sambadomain)(sambaDomainName
 ## helper function
 stop_conflicting_services() {
 	## stop samba3 services and heimdal-kdc if present
-	if [ -x /etc/init.d/samba ]; then
-		if [ -n "$(pgrep -f '/usr/sbin/(smbd|nmbd)')" ]; then
-			/etc/init.d/samba stop 2>&1 | tee -a "$LOGFILE"
-		fi
-	fi
-	if [ -x /etc/init.d/winbind ]; then
-		if [ -n "$(pgrep -xf /usr/sbin/winbindd)" ]; then
-			/etc/init.d/winbind stop 2>&1 | tee -a "$LOGFILE"
-		fi
-	fi
+	systemctl stop univention-samba.service winbind.service 2>&1 | tee -a "$LOGFILE" || true
 	if [ -x /etc/init.d/heimdal-kdc ]; then
 		if [ -n "$(pgrep -f '/usr/lib/heimdal-servers/(kdc|kpasswdd)')" ]; then
 			/etc/init.d/heimdal-kdc stop 2>&1 | tee -a "$LOGFILE"

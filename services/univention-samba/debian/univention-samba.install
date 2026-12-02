@@ -7,3 +7,6 @@ scripts/kerberize_user	usr/share/univention-samba/
 scripts/mount_extfs_with_user_xattr.py	usr/share/univention-samba/
 scripts/password_check	usr/share/univention-samba/
 server_password_change.d/univention-samba	usr/lib/univention-server/server_password_change.d/
+usr/lib/systemd/system/samba-bgqd.service.d/univention-samba.conf	usr/lib/systemd/system/samba-bgqd.service.d/univention-samba.conf
+usr/lib/systemd/system/smbd.service.d/univention-samba.conf	usr/lib/systemd/system/smbd.service.d/univention-samba.conf
+usr/lib/systemd/system/univention-samba.service	usr/lib/systemd/system/univention-samba.service

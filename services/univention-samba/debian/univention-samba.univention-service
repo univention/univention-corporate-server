@@ -4,7 +4,7 @@ description[en]=Provides SMB/CIFS services for Windows
 icon=service/samba
 programs=/usr/sbin/smbd
 start_type=samba/autostart
-systemd=smbd.service
+systemd=univention-samba.service
 
 [nmbd]
 description[de]=Stellt NetBIOS Dienste für Windows Systeme zur Verfügung

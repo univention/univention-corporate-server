@@ -35,9 +35,7 @@ if [ "$1" = "remove" ]; then
 
 	eval "$(univention-config-registry shell)"
 
-	if [ -x /etc/init.d/samba ]; then
-		/etc/init.d/samba stop
-	fi
+	systemctl stop univention-samba.service || true
 
 	if [ -n "$slapd_port" ]; then
 		is_port_set "$slapd_port" 389 || univention-config-registry set slapd/port="$slapd_port,389"

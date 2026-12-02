@@ -202,14 +202,8 @@ if [ -n "$nfsd_pid" ]; then
 	test -x /etc/init.d/nfs-kernel-server && /etc/init.d/nfs-kernel-server stop
 fi
 
-winbind_was_running=0
-if [ -x /etc/init.d/winbind ]; then
-	if /etc/init.d/winbind status >/dev/null 2>&1; then
-		winbind_was_running=1
-	fi
-
-	/etc/init.d/winbind stop
-fi
+winbind_was_running=1 ; systemctl --quiet is-active winbind.service || winbind_was_running=0
+systemctl stop winbind.service
 
 case "${server_role}" in
 domaincontroller_slave|memberserver)
@@ -223,7 +217,7 @@ domaincontroller_slave|memberserver)
 *)
 	univention-config-registry set	samba/user?"cn=admin,${ldap_base:?}" \
 									samba/user/pwdfile?"/etc/ldap.secret"
-	/etc/init.d/samba restart >/dev/null 2>&1
+	systemctl restart univention-samba.service >/dev/null 2>&1
 
 	smbpasswd -W < /etc/ldap.secret
 
@@ -235,7 +229,7 @@ esac
 eval "$(univention-config-registry shell samba/user/pwdfile samba/user)"
 
 # The samba server should be up and running for local join
-/etc/init.d/samba restart
+systemctl restart univention-samba.service
 sleep 3
 
 security="$(univention-config-registry get samba/domain/security)"
@@ -308,12 +302,8 @@ if [ -n "$samba_account" ] && [ -n "$samba_pwd" ]; then
 	fi
 
 	# restart samba
-	/etc/init.d/samba stop
-	test -x /etc/init.d/winbind && /etc/init.d/winbind stop
-	sleep 1
-	/etc/init.d/samba start
-	sleep 1
-	test -x /etc/init.d/winbind && { /etc/init.d/winbind start; sleep 3; }
+	systemctl restart univention-samba.service
+	systemctl restart winbind.service
 
 	# set default printer permissions
 	net rpc rights -U"$samba_account"%"$samba_pwd" grant Printer-Admins SePrintOperatorPrivilege
@@ -321,12 +311,7 @@ if [ -n "$samba_account" ] && [ -n "$samba_pwd" ]; then
 
 else
 	# stop samba
-	restart=0
-	samba_pid=$(pidof smbd)
-	if [ -n "$samba_pid" ]; then
-		/etc/init.d/samba stop >/dev/null 2>&1
-		killall smbd nmbd >/dev/null 2>&1
-	fi
+	systemctl stop univention-samba.service
 fi
 
 
@@ -354,14 +339,14 @@ if [ "${create_home_share:-}" = "true" ]; then
 fi
 
 
-/etc/init.d/samba restart >/dev/null 2>&1
+systemctl --quiet restart univention-samba.service 2>/dev/null
 
 if [ -n "$nfsd_pid" ]; then
 	test -x /etc/init.d/nfs-kernel-server && /etc/init.d/nfs-kernel-server start
 fi
 
 if [ $winbind_was_running -eq 1 ]; then
-	/etc/init.d/winbind restart >/dev/null 2>&1
+    systemctl --quiet restart winbind.service 2>/dev/null
 fi
 
 ucs_addServiceToLocalhost 'Samba 3' "$@" || die

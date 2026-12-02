@@ -1,0 +1,31 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Start Samba via the Univention control unit
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$bgqd_unit"
+systemctl stop "$winbind_unit"
+systemctl stop "$control_unit"
+
+! systemctl is-active --quiet "$smbd_unit" || fail_fast 1 "Expected $smbd_unit to be inactive."
+! pgrep smbd >/dev/null || fail_fast 1 "Expected no smbd processes."
+! pgrep nmbd >/dev/null || fail_fast 1 "Expected no nmbd processes."
+! pgrep bgqd >/dev/null || fail_fast 1 "Expected no bgqd processes."
+
+# Test
+systemctl start "$control_unit"
+systemctl is-active --quiet "$control_unit" || fail_fast 10 "Expected $control_unit to start."
+systemctl is-active --quiet "$smbd_unit" || fail_fast 10 "Expected $smbd_unit to start with $control_unit."
+pgrep smbd >/dev/null || fail_fast 10 "Expected smbd to start."
+! systemctl is-active --quiet "$bgqd_unit" || fail_fast 10 "Expected $bgqd_unit to not start with $control_unit."
+! systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to not start with $control_unit."
+
+exit "$RETVAL"

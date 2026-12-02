@@ -11,3 +11,6 @@ scripts/*.py	usr/share/univention-samba4/scripts/
 scripts/*.sh	usr/share/univention-samba4/scripts/
 server_password_change.d/univention-samba4	usr/lib/univention-server/server_password_change.d/
 univention-s4search	usr/sbin/
+usr/lib/systemd/system/samba-ad-dc.service.d/univention-samba.conf	usr/lib/systemd/system/samba-ad-dc.service.d/univention-samba.conf
+usr/lib/systemd/system/samba-bgqd.service.d/univention-samba.conf	usr/lib/systemd/system/samba-bgqd.service.d/univention-samba.conf
+usr/lib/systemd/system/univention-samba.service	usr/lib/systemd/system/univention-samba.service

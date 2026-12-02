@@ -109,14 +109,12 @@ def run_postchange():
             else:
                 sys.stdout.write("WARNING: unexpected server role %s.\n" % server_role)
 
-    for service in ('samba', 'winbind'):
+    for service in ('samba.service', 'winbind.service'):
         # restart services
-        initscript = '/etc/init.d/%s' % service
-        if os.path.isfile(initscript) and os.access(initscript, os.X_OK):
-            if service == 'winbind':
-                time.sleep(3)
-            process = subprocess.Popen([initscript, 'restart'])
-            process.wait()
+        if service == 'winbind.service':
+            time.sleep(3)
+        process = subprocess.Popen(['/usr/bin/systemctl', 'restart', service])
+        process.wait()
 
     return 0
 

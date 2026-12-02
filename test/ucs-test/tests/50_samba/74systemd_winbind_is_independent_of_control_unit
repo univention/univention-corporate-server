@@ -1,0 +1,34 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: winbind.service should be independent of the control unit.
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl stop "$control_unit"
+systemctl stop "$winbind_unit"
+
+# Test
+systemctl start "$control_unit"
+! systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to not start with $control_unit."
+
+systemctl start "$winbind_unit"
+winbind_before="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+[[ -n "$winbind_before" ]] || fail "No InvocationID for $winbind_unit before restart."
+
+systemctl restart "$control_unit"
+winbind_after="$(systemctl show --property=InvocationID --value "$winbind_unit")"
+[[ -n "$winbind_after" && "$winbind_after" = "$winbind_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $winbind_unit to not restart with $control_unit."
+systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to be active."
+
+systemctl stop "$control_unit"
+systemctl is-active --quiet "$winbind_unit" || fail_fast 10 "Expected $winbind_unit to not stop with $control_unit."
+
+exit "$RETVAL"

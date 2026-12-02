@@ -84,7 +84,30 @@ if [ "$1" = "configure" ]; then
 		univention-config-registry set samba/autostart="no"
 	fi
 
+	systemctl daemon-reload
+
 	if [ -n "$2" ]; then
+		if dpkg --compare-versions "$2" lt-nl "17.0.1"; then
+			# We're switching to systemd unit files in this upgrade. Stop
+			# everything and kill all processes that are still hanging around.
+			samba_was_running=1 ; pgrep -f /usr/sbin/smbd || samba_was_running=0
+			winbind_was_running=1 ; pgrep -f /usr/sbin/winbindd || winbind_was_running=0
+			for unit in univention-samba samba-ad-dc smbd winbind nmbd samba-bgqd ; do
+				systemctl --quiet stop ${unit}.service 2>/dev/null || true
+				[ -x /etc/init.d/${unit} ] && /etc/init.d/${unit} stop 2>/dev/null || true
+			done
+			for executable in /usr/sbin/smbd /usr/sbin/nmbd /usr/sbin/winbindd /usr/libexec/samba/* ; do
+				start-stop-daemon --stop --retry TERM/10/KILL/5 --quiet --oknodo --exec "${executable}" 2>/dev/null || true
+			done
+			rm -f /run/samba/*.pid || true
+			# Start samba and winbind via systemd if they were running before.
+			if [ $samba_was_running -eq 1 ] ; then
+				systemctl start univention-samba.service
+			fi
+			if [ $winbind_was_running -eq 1 ] ; then
+				systemctl start winbind.service
+			fi
+		fi
 		if dpkg --compare-versions "$2" lt-nl "14.0.5-6"; then
 			if univention-ldapsearch -LLL "(&(univentionShareHost=$hostname.$domainname)(|(&(univentionShareSambaNtAclSupport=1)(univentionShareSambaInheritAcls=1))(univentionShareSambaVFSObjects=*)(univentionShareSambaWriteList=*)(univentionShareSambaHostsAllow=*)(univentionShareSambaHostsDeny=*)))" 1.1 | grep -q "^dn:"; then
 				univention-directory-listener-ctrl resync samba-shares
@@ -97,19 +120,14 @@ if [ "$1" = "configure" ]; then
 			smbpasswd -W </etc/machine.secret
 		fi
 
-		if [ -x /etc/init.d/samba ]; then
-			if [ -n "$(pgrep -f /usr/sbin/smbd)" ]; then
-				/etc/init.d/samba restart
-			fi
+		systemctl try-restart univention-samba.service
+		if systemctl --quiet is-active winbind.service ; then
+		    if systemctl --quiet is-active univention-samba.service ; then
+				sleep 3
+		    fi
+			systemctl restart winbind.service
 		fi
-		if [ -x /etc/init.d/winbind ]; then
-			if [ -n "$(pgrep -f /usr/sbin/winbindd)" ]; then
-				if [ -n "$(pgrep -f /usr/sbin/smbd)" ]; then
-					sleep 3
-				fi
-				/etc/init.d/winbind restart
-			fi
-		fi
+
 		# Bug 55597 move logfiles to archive directory
 		if dpkg --compare-versions "$2" lt-nl "14.0.8-3"; then
 			mkdir -p /var/log/samba/archive

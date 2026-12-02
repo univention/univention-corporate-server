@@ -19,45 +19,26 @@
 # Short-Description: ensure Samba daemons are started (nmbd and smbd)
 ### END INIT INFO
 
-## This is a convenience script, not a real init script,
-## so don't load /lib/lsb/init-functions.d/40-systemd
-# . /lib/lsb/init-functions
+# This is a convenience script mimicking an init script. It calls through to
+# systemctl as the canonical way of starting/stopping samba.
 
-# start nmbd, smbd and samba-ad-dc unconditionally
-# the init scripts themselves check if they are needed or not
 case $1 in
 	start)
-		/etc/init.d/nmbd start
-		/etc/init.d/smbd start
-		/etc/init.d/samba-ad-dc start
+		systemctl start univention-samba.service
 		;;
 	stop)
-		/etc/init.d/samba-ad-dc stop
-		/etc/init.d/smbd stop
-		/etc/init.d/nmbd stop
+		systemctl stop univention-samba.service
 		;;
 	reload)
-		echo "Reloading smbd."
-		/etc/init.d/smbd reload
+		systemctl reload univention-samba.service
 		;;
 	restart|force-reload)
-		$0 stop
-		sleep 1
-		$0 start
+		systemctl restart univention-samba.service
 		;;
 	status)
-		status=0
-		NMBD_DISABLED=`testparm -s --parameter-name='disable netbios' 2>/dev/null || true`
-		SERVER_ROLE=`samba-tool testparm --parameter-name="server role"  2>/dev/null | tail -1 || true`
-		if [ "$SERVER_ROLE" != "active directory domain controller" ]; then
-			if [ "$NMBD_DISABLED" != "Yes" ]; then
-				/etc/init.d/nmbd status || status=$?
-			fi
-			/etc/init.d/smbd status || status=$?
-		else
-			/etc/init.d/samba-ad-dc status || status=$?
-		fi
-		exit $status
+		# Also show the status of the underlying unit.
+		systemctl status univention-samba.service samba-ad-dc.service
+		exit $?
 		;;
 	*)
 		echo "Usage: /etc/init.d/samba {start|stop|reload|restart|force-reload|status}"

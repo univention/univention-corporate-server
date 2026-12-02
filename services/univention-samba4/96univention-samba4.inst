@@ -180,20 +180,7 @@ set_rid_pool() {
 
 stop_conflicting_services() {
 	## stop samba3 services and heimdal-kdc if present
-	if [ -x /etc/init.d/winbind ]; then
-		if [ -n "$(pgrep -f /usr/sbin/winbindd)" ]; then
-			/etc/init.d/winbind stop
-			# Bug #35600: Really stop all winbind processes
-			start-stop-daemon --stop --quiet --retry 2 --exec /usr/sbin/winbindd
-		fi
-	fi
-	if [ -x /etc/init.d/samba ]; then
-		if [ -n "$(pgrep -f '/usr/sbin/(smbd|nmbd)')" ]; then
-			/etc/init.d/samba stop
-			## the smbd init script might refuse to run if it detects ADDC config in smb.conf
-			start-stop-daemon --stop --quiet --retry 2 --exec /usr/sbin/smbd
-		fi
-	fi
+	systemctl --quiet stop univention-samba.service winbind.service || true
 	if [ -x /etc/init.d/heimdal-kdc ]; then
 		if [ -n "$(pgrep -f '/usr/lib/heimdal-servers/(kdc|kpasswdd)')" ]; then
 			/etc/init.d/heimdal-kdc stop
@@ -759,7 +746,7 @@ if [ "$samba4_role" = 'DC' ]; then
 
 	s4connector_dc=$(get_available_s4connector_dc) || exit $?
 
-	/etc/init.d/samba stop
+	systemctl stop univention-samba.service
 
 	univention-config-registry set \
 		kerberos/kdc=127.0.0.1 \
@@ -808,7 +795,7 @@ if [ "$samba4_role" = 'DC' ]; then
 		fi
 
 		## Start samba daemon
-		/etc/init.d/samba start
+		systemctl start univention-samba.service
 
 	else	## otherwise we will simply join the new DC
 
@@ -856,7 +843,7 @@ if [ "$samba4_role" = 'DC' ]; then
 		fi
 
 		## Start samba daemon
-		/etc/init.d/samba start
+		systemctl start univention-samba.service
 
 	fi
 
@@ -898,7 +885,7 @@ elif [ "$samba4_role" = "RODC" ]; then
 
 	assert_dcaccount_and_bindpwd
 
-	/etc/init.d/samba stop
+	systemctl stop univention-samba.service
 
 
 	if [ $JS_LAST_EXECUTED_VERSION -lt 1 ]; then
@@ -934,7 +921,7 @@ elif [ "$samba4_role" = "RODC" ]; then
 	operatingSystem_attribute add
 
 	## Start samba daemon
-	/etc/init.d/samba start
+	systemctl start univention-samba.service
 
 	## activate sysvol replication
 	univention-config-registry set samba4/sysvol/sync/cron?"*/5 * * * *"
@@ -1015,7 +1002,7 @@ if [ $JS_LAST_EXECUTED_VERSION -le 0 ]; then
 	samba4_ldb_sam_module_prepend || true
 fi
 
-/etc/init.d/samba restart
+systemctl restart univention-samba.service
 
 # To prevent a DRS replication conflict:
 #  https://forge.univention.org/bugzilla/show_bug.cgi?id=32257

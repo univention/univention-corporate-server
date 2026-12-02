@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[Unit]
+Description=Samba SMB Daemon for Univention managed nodes
+Documentation=man:smbd(8) man:samba(7) man:smb.conf(5)
+BindsTo=smbd.service
+After=smbd.service
+PropagatesReloadTo=smbd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecReload=/bin/true # to make PropagatesReloadTo work

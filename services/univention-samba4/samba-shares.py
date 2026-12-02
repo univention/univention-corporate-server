@@ -303,4 +303,4 @@ def clean() -> None:
 
 
 def postrun() -> None:
-    run('/etc/init.d/samba', ['samba', 'reload'], uid=0, wait=True)
+    run('/usr/bin/systemctl', ['reload', 'univention-samba.service'], uid=0, wait=True)

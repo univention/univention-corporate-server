@@ -11,7 +11,7 @@ print("/var/log/samba/%s {" % name)
 for setting in sorted(settings):
     print("\t%s" % settings[setting])
 print("\tpostrotate")
-print("\t\t/etc/init.d/samba reload > /dev/null")
+print("\t\tsystemctl reload univention-samba.service > /dev/null")
 print("\tendscript")
 print("}")
 

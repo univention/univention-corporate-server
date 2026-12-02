@@ -112,7 +112,7 @@ def activate_mdb(lp):
 def stopped_samba_and_s4c():
     print("PROCESS: Stopping Samba and S4-Connector")
     subprocess.call(("systemctl", "stop", "univention-s4-connector"))
-    subprocess.call(("/etc/init.d/samba", "stop"))
+    subprocess.call(("systemctl", "stop", "univention-samba.service"))
 
     try:
         yield
@@ -120,7 +120,7 @@ def stopped_samba_and_s4c():
         raise
 
     print("PROCESS: Starting Samba and S4-Connector again")
-    subprocess.call(("/etc/init.d/samba", "start"))
+    subprocess.call(("systemctl", "start", "univention-samba.service"))
     time.sleep(5)
     subprocess.call(("systemctl", "start", "univention-s4-connector"))
 

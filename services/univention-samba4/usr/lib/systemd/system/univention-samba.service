@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[Unit]
+Description=Samba AD Daemon for Univention directory nodes
+Documentation=man:samba(8) man:samba(7) man:smb.conf(5)
+BindsTo=samba-ad-dc.service
+After=samba-ad-dc.service
+PropagatesReloadTo=samba-ad-dc.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecReload=/bin/true # to make PropagatesReloadTo work

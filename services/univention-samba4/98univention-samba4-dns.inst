@@ -54,7 +54,7 @@ if [ $JS_LAST_EXECUTED_VERSION = 0 ] && [ "$dns_backend" != "samba4" ] && [ -n "
 		else
 			echo -n "."
 			# restart samba-ad-dc every 200 seconds
-			expr $count % 200 >/dev/null || /etc/init.d/samba-ad-dc restart
+			expr $count % 200 >/dev/null || systemctl restart univention-samba.service
 			sleep 1
 		fi;
 		count=$((count+1))

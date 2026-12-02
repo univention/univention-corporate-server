@@ -1,0 +1,35 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: |
+##    samba-bgqd.service should be handled by the control unit if started.
+##    Restarting and stopping Samba should also restart samba-bgqd if it was
+##    running (i.e. started manually).
+## exposure: careful
+## roles: [memberserver]
+## packages: [univention-samba]
+## tags: [samba-systemd]
+
+set -eu
+
+. "$TESTLIBPATH/base.sh" || exit 137
+. systemd_helper.sh
+
+systemctl start "$control_unit"
+systemctl start "$bgqd_unit"
+
+systemctl is-active --quiet "$bgqd_unit" || fail_fast 1 "Expected $bgqd_unit to be active."
+bgqd_before="$(systemctl show --property=InvocationID --value "$bgqd_unit")"
+[[ -n "$bgqd_before" ]] || fail "No InvocationID for $bgqd_unit before restart."
+
+# Test
+systemctl restart "$control_unit"
+systemctl is-active --quiet "$bgqd_unit" || fail_fast 10 "Expected $bgqd_unit to restart with $control_unit."
+
+bgqd_after="$(systemctl show --property=InvocationID --value "$bgqd_unit")"
+[[ -n "$bgqd_after" && "$bgqd_after" != "$bgqd_before" ]] || \
+    fail_fast 10 "Expected InvocationID of $bgqd_unit to change after restart."
+
+systemctl stop "$control_unit"
+! systemctl is-active --quiet "$bgqd_unit" || fail_fast 10 "Expected $bgqd_unit to stop with $control_unit."
+
+exit "$RETVAL"
