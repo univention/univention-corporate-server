@@ -10,3 +10,6 @@ desc: |
    `univentionObjectIdentifier` from the LDAP `entryUUID` and skips temporary
    and Kerberos objects.
 bug: [60153]
+erratum: 736
+announced: 2026-12-02
+support: core
