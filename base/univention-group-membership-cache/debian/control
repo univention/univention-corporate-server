@@ -6,9 +6,12 @@ Standards-Version: 3.9.8
 Build-Depends:
  debhelper-compat (=13),
  dh-python,
+ pybuild-plugin-pyproject,
  python3-all,
  python3-gdbm,
  python3-ldap,
+ python3-setuptools,
+ python3-setuptools-scm,
  python3-univention,
 
 Package: univention-group-membership-cache
