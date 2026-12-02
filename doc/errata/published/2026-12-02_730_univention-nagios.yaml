@@ -10,3 +10,6 @@ desc: |
    credentials instead of attempting root and anonymous logins. This avoids
    unnecessary authentication failures in the Samba logs.
 bug: [56092]
+erratum: 730
+announced: 2026-12-02
+support: core
