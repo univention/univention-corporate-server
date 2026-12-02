@@ -1,97 +1,121 @@
 .. SPDX-FileCopyrightText: 2021 - 2026 Univention GmbH
 .. SPDX-License-Identifier: AGPL-3.0-only
 
-.. _system-administration-retrieval:
+.. _system-administration-mail-retrieval:
 
 Retrieve emails from external mailboxes
 =======================================
 
-Usually, the UCS mail service accepts mails for the users of the UCS domain
-directly via SMTP. UCS also offers optional integration of the software
-*Fetchmail* for fetching emails from external POP3 or IMAP mailboxes.
+Usually, the mail service in Nubus for UCS accepts email for the users of the UCS domain
+directly through SMTP.
+Nubus for UCS also offers optional integration of the software *Fetchmail*
+for fetching emails from external POP3 or IMAP mailboxes.
 
-Fetchmail can be installed via the Univention App Center; simply select the
-:program:`Fetchmail` application and then click on :guilabel:`Install`.
+To install Fetchmail, select the :program:`Fetchmail` application
+in the Univention App Center and click :guilabel:`Install`.
+For more information about installations through the App Center,
+see :ref:`lifecycle-app-center-installation`.
 
-After the installation, the :menuselection:`Advanced settings --> Remote mail retrieval (single)`
-and :menuselection:`Remote mail retrieval (multi)` tabs in the user administration provide
-additional input fields. Use them to configure the retrieval of emails from a remote mail server.
+By default, Fetchmail deletes fetched email from the remote server
+after the transfer.
+To keep the emails on the remote server,
+enable the
+:ref:`system-administration-retrieval-attribute-keep` option.
 
-Fetchmail delivers emails to the inboxes of the corresponding users. The user account must have
-the primary email address configured for this. Before using multi-drop configurations, read
-`THE USE AND ABUSE OF MULTIDROP MAILBOXES <fetchmail-multidrop_>`_ in the Fetchmail manual.
+Fetchmail delivers emails to the inboxes of the corresponding users.
+The user account with the Fetchmail configuration
+must have a primary email address.
+For information about configuring email addresses,
+see :external+uv-nubus-manual:ref:`nubus-domain-mail-users`
+in :cite:t:`uv-nubus-manual`.
+Before using multi-drop configurations, read
+`THE USE AND ABUSE OF MULTIDROP MAILBOXES <https://www.fetchmail.info/fetchmail-man.html#the-use-and-abuse-of-multidrop-mailboxes>`_
+in the Fetchmail manual.
 
-The mail is fetched every twenty minutes once at least one email address is
-configured for mail retrieval. After the initial configuration of a user
-Fetchmail needs to be started in the UMC module :guilabel:`System services`. In
-that module the fetching can also be disabled (alternatively by setting the
-|UCSUCRV| :envvar:`fetchmail/autostart` to ``false``).
+After installation,
+open the user account in the :guilabel:`Users` management module.
 
-.. list-table:: *Remote mail retrieval (single)* tab
-   :header-rows: 1
-   :widths: 3 9
+* For a remote mailbox intended for one recipient,
+  configure the fields on the
+  :menuselection:`Advanced settings --> Remote mail retrieval (single)` tab.
 
-   * - Attribute
-     - Description
+* For a remote mailbox intended for multiple recipients,
+  configure the fields on the
+  :menuselection:`Advanced settings --> Remote mail retrieval (multi)` tab.
 
-   * - Username
-     - The username to connect to the email server for fetching emails.
+To save the user account,
+click :guilabel:`Save`.
 
-   * - Password
-     - The password for the user to connect to the email server for fetching mail.
+By default, Fetchmail checks the configured remote mailboxes every 20 minutes
+while the Fetchmail service is running.
+After the initial configuration of a user account,
+start Fetchmail in the :guilabel:`System services` management module.
+To verify retrieval and delivery,
+send a test email to the remote mailbox.
+After the next retrieval,
+check that the test email arrived in the intended local mailbox.
+You can also deactivate fetching in that module
+or by setting the :term:`UCR variable` :envvar:`fetchmail/autostart` to ``false``.
 
-   * - Protocol
-     - The protocol that Fetchmail uses for fetching emails. Choose either ``IMAP`` or ``POP3``.
+These attributes apply to both retrieval modes:
 
-   * - Remote mail server
-     - The hostname of the email server that Fetchmail uses to fetch emails.
+.. _system-administration-retrieval-attribute-username:
 
-   * - Use SSL
-     - This option enables encrypted mail fetching. For it to work, this feature has to be
-       supported by the mail server.
+Username
+   The username used to connect to the email server.
 
-   * - Keep mail on remote server
-     - By default, Fetchmail deletes fetched email from the remote server after
-       the transfer. To keep the emails on the remote server, enable this option.
+.. _system-administration-retrieval-attribute-password:
 
-.. list-table:: *Remote mail retrieval (multi)* tab
-   :header-rows: 1
-   :widths: 3 9
+Password
+   The password used to connect to the email server.
 
-   * - Attribute
-     - Description
+.. _system-administration-retrieval-attribute-protocol:
 
-   * - Username
-     - The username to connect to the email server for fetching emails.
+Protocol
+   The protocol that Fetchmail uses for fetching emails.
+   Choose either ``IMAP`` or ``POP3``.
 
-   * - Password
-     - The password for the user to connect to the email server for fetching mail.
+.. _system-administration-retrieval-attribute-remote-server:
 
-   * - Protocol
-     - The protocol that Fetchmail uses for fetching emails. Choose either ``IMAP`` or ``POP3``.
+Remote mail server
+   The hostname of the email server that Fetchmail uses to fetch emails.
 
-   * - Remote mail server
-     - The hostname of the email server that Fetchmail uses to fetch emails.
+.. _system-administration-retrieval-attribute-ssl:
 
-   * - Local Domain Names
-     - A space-separated list of local domain names. Leave it empty to use all
-       local domains.
+Use SSL
+   This option enables encrypted mail fetching.
+   The mail server must support encrypted connections.
 
-   * - Virtual *qmail* prefix
-     - Fetchmail removes the defined string prefix from the email address found in the header
-       specified with the envelope header option. For example, if the value is
-       ``example-prefix-`` and Fetchmail retrieves an email whose header matches an address
-       such as ``example-prefix-info@remotedomain.com``, Fetchmail forwards the email as
-       ``info@localdomain.com``.
+.. _system-administration-retrieval-attribute-keep:
 
-   * - Envelope Header
-     - The value of this field sets the header that Fetchmail expects to appear
-       as a copy of the mail envelope address. Fetchmail uses it for mail rerouting.
+Keep mail on remote server
+   By default, Fetchmail deletes fetched email from the remote server after
+   the transfer.
+   To keep the emails on the remote server, enable this option.
 
-   * - Use SSL
-     - This option enables encrypted mail fetching. For it to work, this feature has to be
-       supported by the mail server.
+These attributes apply only to multi-drop retrieval:
 
-   * - Keep mail on remote server
-     - By default, Fetchmail deletes fetched email from the remote server after
-       the transfer. To keep the emails on the remote server, enable this option.
+.. _system-administration-retrieval-attribute-local-domain-name:
+
+Local Domain Names
+   A space-separated list of local domain names.
+   Leave it empty to use all local domains.
+
+.. _system-administration-retrieval-attribute-qmail:
+
+Virtual *qmail* prefix
+   Fetchmail removes the defined prefix from the local part of the email address
+   found in the header specified by the
+   :ref:`system-administration-retrieval-attribute-envelope` option.
+   For example, if the prefix is ``example-prefix-``
+   and the header contains ``example-prefix-info@remotedomain.com``,
+   Fetchmail removes the prefix to obtain ``info@remotedomain.com``.
+
+.. _system-administration-retrieval-attribute-envelope:
+
+Envelope Header
+   The name of the header that contains a copy of the envelope recipient address.
+   Fetchmail uses this address to route the email.
+   Examples of header names include ``X-Original-To`` and ``Delivered-To``.
+   Ask the remote mail provider
+   which header contains the envelope recipient address.
