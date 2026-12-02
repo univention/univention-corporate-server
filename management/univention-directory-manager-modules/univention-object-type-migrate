@@ -30,8 +30,9 @@ def warning_suppressed(dn: str, attributes: dict[str, list[bytes]]) -> bool:
     return ocs == {b'sambaIdmapEntry', b'sambaSidEntry'}
 
 
-def main(args: argparse.Namespace) -> bool:
+def main(args: argparse.Namespace) -> int:
     errors_occurred = False
+    unmigrated_objects = False
     search_filter = '(objectClass=*)' if args.verify else '(!(objectClass=univentionObject))'
     update()
 
@@ -70,6 +71,8 @@ def main(args: argparse.Namespace) -> bool:
             errors_occurred = True
 
         if changes:
+            if not args.action:
+                unmigrated_objects = True
             try:
                 ldap_connection.modify(dn, changes)
             except univention.admin.uexceptions.ldapError as exc:
@@ -79,7 +82,7 @@ def main(args: argparse.Namespace) -> bool:
                 print('ERROR: Could not set univentionObjectType! (%s)\nIt seems that the corresponding LDAP schema extensions are not installed correctly.' % exc, file=sys.stderr)
                 errors_occurred = True
 
-    return errors_occurred
+    return 1 if errors_occurred else (2 if unmigrated_objects else 0)
 
 
 if __name__ == "__main__":
@@ -92,4 +95,4 @@ if __name__ == "__main__":
     group.add_argument('-a', '--action', dest='action', action='store_true', help='do modify the directory')
 
     args = parser.parse_args()
-    sys.exit(int(main(args)))
+    sys.exit(main(args))
