@@ -8,6 +8,7 @@
 ##   - univention-directory-manager-tools
 
 import base64
+import io
 import os
 import pprint
 import random
@@ -15,6 +16,7 @@ import subprocess
 import time
 from datetime import datetime, timedelta
 
+import PIL.Image
 import pytest
 
 import univention.admin.modules as udm_modules
@@ -156,6 +158,32 @@ class Test_UserModification:
         udm.modify_object('users/user', dn=user, jpegPhoto=encoded_image)
         converted_image = base64.b64decode(jpegPhoto.parse(encoded_image))
         utils.verify_ldap_object(user, {'jpegPhoto': [converted_image]})
+
+    def test_user_modification_set_jpegPhoto_webp(self, udm):
+        """Set a WebP jpegPhoto during users/user modification, which is stored as JPEG"""
+        user = udm.create_user()[0]
+
+        webp = io.BytesIO()
+        PIL.Image.new('RGB', (10, 10), 'red').save(webp, format='WEBP')
+        encoded_image = base64.b64encode(webp.getvalue()).decode('ascii')
+
+        udm.modify_object('users/user', dn=user, jpegPhoto=encoded_image)
+        converted_image = base64.b64decode(jpegPhoto.parse(encoded_image))
+        assert converted_image.startswith(b'\xff\xd8')
+        utils.verify_ldap_object(user, {'jpegPhoto': [converted_image]})
+
+    @pytest.mark.parametrize('image_format', ['GIF', 'BMP', 'TIFF'])
+    def test_user_modification_set_jpegPhoto_unsupported_format(self, udm, image_format):
+        """Reject a jpegPhoto that is not a JPEG, PNG or WebP image"""
+        user = udm.create_user()[0]
+
+        image = io.BytesIO()
+        PIL.Image.new('RGB', (10, 10), 'red').save(image, format=image_format)
+        encoded_image = base64.b64encode(image.getvalue()).decode('ascii')
+
+        with pytest.raises(udm_test.UCSTestUDM_ModifyUDMObjectFailed, match=r'The image must be a JPEG, PNG or WebP file\.'):
+            udm.modify_object('users/user', dn=user, jpegPhoto=encoded_image)
+        utils.verify_ldap_object(user, {'jpegPhoto': []})
 
     def test_user_creation_with_umlaut_in_username(self, udm):
         """Create users/user with umlaut in username"""
