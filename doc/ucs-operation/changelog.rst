@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 02. Dec 2026
+     - :ref:`system-administration-mail-retrieval`
+     - Add section about email retrieval from external mailboxes.
+
    * - 01. Dec 2026
      - :ref:`system-administration-mail-dnsbl`
      - Add section about DNS-based block lists for spam identification.
