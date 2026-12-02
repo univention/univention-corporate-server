@@ -11,3 +11,6 @@ desc: |
    contain the user ID and session ID of the login. The module can be
    deactivated with the new UCR variable `pam/session/loginuid`.
 bug: [59763]
+erratum: 726
+announced: 2026-12-02
+support: core
