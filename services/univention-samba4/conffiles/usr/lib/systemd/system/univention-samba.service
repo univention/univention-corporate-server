@@ -1,0 +1,13 @@
+@%@UCRWARNING=# @%@
+
+[Unit]
+Description=Samba AD Daemon for Univention directory nodes
+BindsTo=samba-ad-dc.service
+After=samba-ad-dc.service
+PropagatesReloadTo=samba-ad-dc.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecReload=/bin/true # to make PropagatesReloadTo work
