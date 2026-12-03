@@ -15,3 +15,7 @@ export PYBUILD_NAME=univention-portal
 override_dh_auto_build:
 	dh_auto_build
 	make
+
+override_dh_auto_configure:
+	./frontend/process_vue_files.sh
+	dh_auto_configure

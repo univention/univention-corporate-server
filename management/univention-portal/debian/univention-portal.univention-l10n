@@ -2,7 +2,6 @@
 	{
 		"input_files": [
 			"frontend/src/tmp/.*\\.vue",
-			"frontend/src/.*\\.vue",
 			"frontend/src/.*\\.js",
 			"frontend/src/.*\\.ts"
 		],
@@ -19,4 +18,3 @@
 		"destination": "usr/lib/univention-portal/udm/{lang}.mo"
 	}
 ]
-
