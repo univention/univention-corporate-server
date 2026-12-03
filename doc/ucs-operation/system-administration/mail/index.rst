@@ -33,6 +33,7 @@ see :ref:`system-administration-mail-quota`.
    :caption: Contents
 
    install
+   server
    quota
    spam
    malware
