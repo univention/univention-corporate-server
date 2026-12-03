@@ -8,7 +8,7 @@ Mail server configuration
 
 This section describes the configuration of the :program:`Postfix` mail server in UCS.
 
-.. _mail-serverconfig-relay:
+.. _system-administration-mail-server-relay-host-sending:
 
 Configuration of a relay host for sending the emails
 ----------------------------------------------------
@@ -22,7 +22,7 @@ This is a server that receives mail and handles its transport.
 Administrators may have this type of mail relay server,
 such as one provided by the company's headquarters or internet provider.
 
-To set up a relay host, specify it as a fully qualified domain name (FQDN) in the |UCSUCRV| :envvar:`mail/relayhost`.
+To set up a relay host, specify it as a fully qualified domain name (FQDN) in the :term:`UCR variable` :envvar:`mail/relayhost`.
 
 Examples:
    * ``ucr set mail/relayhost="mx01.example.com"``
@@ -46,7 +46,7 @@ as you see in the following examples:
   The mail server delivers outgoing mail to the mail server ``mx01.example.com`` on port ``587``.
 
 If the relay host requires authentication for sending,
-set the |UCSUCRV| :envvar:`mail/relayauth` to ``yes``
+set the UCR variable :envvar:`mail/relayauth` to ``yes``
 and edit the :file:`/etc/postfix/smtp_auth` file.
 Provide the FQDN for the relay host, username, and password in this file in one line
 in the format: :samp:`{FQDN relay host} {username}:{password}`.
@@ -85,7 +85,7 @@ To adopt the changes in :program:`Postfix`, complete the following commands:
    :program:`Postfix` configuration option ``smtp_tls_security_level`` to
    ``encrypt``.
 
-   |UCSUCS| sets this option automatically, if the |UCSUCRVs|
+   Nubus for UCS sets this option automatically, if the UCR variables
    :envvar:`mail/relayhost` and :envvar:`mail/relayauth` have the value ``yes``
    and if :envvar:`mail/postfix/tls/client/level` doesn't have the value
    ``none``.
@@ -94,58 +94,58 @@ To adopt the changes in :program:`Postfix`, complete the following commands:
 
    `postconf(5) <https://manpages.debian.org/bookworm/postfix/postconf.5.en.html>`_ - manual page for :program:`postconf` - Postfix configuration parameters
       for a reference of the configuration values
-      `relayhost <manpage-postconf-relayhost_>`_,
-      and `smtp_sasl_password_maps <manpage-postconf-smtp-sasl-password-maps_>`_.
+      `relayhost <https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#relayhost_(default:_empty)>`__,
+      and `smtp_sasl_password_maps <https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#smtp_sasl_password_maps_(default:_empty)>`__.
 
 
-.. _mail-serverconfig-mailsize:
+.. _system-administration-mail-server-mail-size:
 
 Configuration of the maximum mail size
 --------------------------------------
 
-The |UCSUCRV| :envvar:`mail/messagesizelimit` can be used to set the maximum
+The :term:`UCR variable` :envvar:`mail/messagesizelimit` can be used to set the maximum
 size in bytes for incoming and outgoing emails. Postfix must be restarted after
 modifying the setting. The preset maximum size is ``10240000`` bytes. If the value
 is configured to ``0`` the limit is effectively removed. Please note that email
 attachments are enlarged by approximately a third due to the *base64* encoding.
 
-.. _mail-serverconfig-archive-folder:
+.. _system-administration-mail-server-archive-folder:
 
 Configuration of a blind carbon copy for mail archiving solutions
 -----------------------------------------------------------------
 
-If the |UCSUCRV| :envvar:`mail/archivefolder` is set to an email address,
+If the :term:`UCR variable` :envvar:`mail/archivefolder` is set to an email address,
 Postfix sends a blind carbon copy of all incoming and outgoing emails to this
 address. This results in an archiving of all emails. The email address must
-already exist. It can be either one already registered in |UCSUCS| as the email
+already exist. It can be either one already registered in Nubus for UCS as the email
 address of a user, or an email account with an external email service. As
 standard the variable is not set.
 
 Postfix must then be restarted.
 
-.. _mail-serverconfig-softbounce:
+.. _system-administration-mail-server-soft-bounce:
 
 Configuration of soft bounces
 -----------------------------
 
 In a number of error situations (e.g., for non-existent users) the result may be
 a mail bounce, i.e., the email cannot be delivered and is returned to the sender.
-When |UCSUCRV| :envvar:`mail/postfix/softbounce` is set to ``yes`` emails are
+When :term:`UCR variable` :envvar:`mail/postfix/softbounce` is set to ``yes`` emails are
 never returned after a bounce, but instead are held in the queue. This setting
 is particularly useful during configuration work on the mail server.
 
-.. _mail-serverconfig-smtp-ports:
+.. _system-administration-mail-server-smtp-ports:
 
 Configuration of SMTP ports
 ---------------------------
 
-On a |UCSUCS| mail server Postfix is configured to listen for connections on
+On a Nubus for UCS mail server Postfix is configured to listen for connections on
 three ports:
 
 Port 25 - SMTP
    Port 25 (``SMTP``) should be used by other mail servers only. By default
    authentication is disabled. If submission of emails from users is wanted on
-   port 25, authentication can be enabled by setting the |UCSUCRV|
+   port 25, authentication can be enabled by setting the :term:`UCR variable`
    :envvar:`mail/postfix/mastercf/options/smtp/smtpd_sasl_auth_enable` to
    ``yes``.
 
@@ -161,7 +161,7 @@ Port 587 - Submission
 The submission port should be preferred by email clients. The use of the ports
 ``25`` and ``465`` for email submission is deprecated.
 
-.. _mail-serverconfig-postscreen:
+.. _system-administration-mail-server-post-screen:
 
 Configuration of additional checks
 ----------------------------------
@@ -178,7 +178,7 @@ connection is passed on to Postfix. Otherwise the SMTP connection is terminated
 and thus the incoming mail is rejected before being in the area of
 responsibility of the UCS mail server.
 
-By default, :program:`postscreen` is not active. By setting the |UCSUCRV|
+By default, :program:`postscreen` is not active. By setting the :term:`UCR variable`
 :envvar:`mail/postfix/postscreen/enabled` to the value ``yes``,
 :program:`postscreen` can be activated.
 
@@ -196,14 +196,14 @@ including descriptions can be retrieved e.g. on command line via the command:
    configuration of Postfix and :program:`postscreen` should be reloaded. This
    can be triggered e.g. via the command :command:`systemctl reload postfix`.
 
-.. _mail-serverconfig-maincflocal:
+.. _system-administration-mail-server-maincf-local:
 
 Custom Postfix configuration
 ----------------------------
 
 It is possible to modify the Postfix configuration, that resides within the file
 :file:`/etc/postfix/main.cf`, beyond the variables that can be set with
-|UCSUCRV|.
+:term:`UCR variable`.
 
 If the file :file:`/etc/postfix/main.cf.local` exists, its content will be
 appended to the file :file:`main.cf`. To transfer changes of
@@ -233,7 +233,7 @@ again in :file:`main.cf.local`, Postfix will issue a warning to the log file
    Next run the two commands above. The configuration will then return to UCS
    defaults.
 
-.. _mail-serverconfig-alias-expansion-limit:
+.. _system-administration-mail-server-alias-expansion-limit:
 
 Configuring the alias expansion limit
 -------------------------------------
@@ -256,13 +256,13 @@ Afterwards Postfix needs to be restarted:
 
    $ systemctl restart postfix
 
-.. _mail-renamed-users:
+.. _system-administration-mail-server-renamed-users:
 
 Handling of mailboxes during email changes and the deletion of user accounts
 -----------------------------------------------------------------------------
 
 A user's mailbox is linked to the primary email address and not to the
-username. The |UCSUCRV| :envvar:`mail/dovecot/mailbox/rename` can be used to
+username. The :term:`UCR variable` :envvar:`mail/dovecot/mailbox/rename` can be used to
 configure the reaction when the primary email address is changed:
 
 * If the variable is set to ``yes``, the name of the user's IMAP mailbox is
@@ -273,7 +273,7 @@ configure the reaction when the primary email address is changed:
   assigned a previously used primary email address, they receive access to the
   old IMAP structure of this mailbox.
 
-The |UCSUCRV| :envvar:`mail/dovecot/mailbox/delete` can be used to configure,
+The UCR variable :envvar:`mail/dovecot/mailbox/delete` can be used to configure,
 whether the IMAP mailbox is also deleted. The value ``yes`` activates the
 removal of the corresponding IMAP mailbox if one of the following actions is
 performed:
@@ -313,7 +313,7 @@ email address is changed:
      - A new, empty mailbox will be created. The old one will be deleted from
        the hard disk.
 
-.. _mail-homeserver:
+.. _system-administration-mail-server-homeserver:
 
 Distribution of an installation on several mail servers
 -------------------------------------------------------
@@ -329,7 +329,7 @@ It must be observed that global IMAP folders (see
 If the mail home server changes for a user, the user's mail data is *not* moved
 to the server automatically.
 
-.. _mail-serverconfig-nfs:
+.. _system-administration-mail-server-nfs:
 
 Mail storage on NFS
 -------------------
@@ -350,16 +350,16 @@ has been configured.
 To achieve higher performance, index files can be kept on the local servers
 disk, instead of storing them together with the messages on NFS. The index
 files can then be found at :file:`/var/lib/dovecot/index/`. To activate this
-option, set |UCSUCRV| :envvar:`mail/dovecot/location/separate_index`\ ``=yes``.
+option, set :term:`UCR variable` :envvar:`mail/dovecot/location/separate_index`\ ``=yes``.
 
 With the above settings the mail server should work without problems on NFS.
 There are however a lot of different client and server systems in service. In
 case you encounter problems, here are some notes that might help:
 
-* If NFSv2 is in use (not the case if the NFS server is a |UCSUCS|), please set
+* If NFSv2 is in use (not the case if the NFS server is a Nubus for UCS), please set
   :envvar:`mail/dovecot/process/dotlock_use_excl`\ ``=no``.
 
-* If *lockd* is not in use (not the case on |UCSUCS| systems) or if even with
+* If *lockd* is not in use (not the case on Nubus for UCS systems) or if even with
   *lockd* in use locking error are encountered, set
   :envvar:`mail/dovecot/process/lock_method`\ ``=dotlock``. This does lower the
   performance, but solves most locking related errors.
@@ -372,21 +372,21 @@ case you encounter problems, here are some notes that might help:
 
 .. seealso::
 
-   `Mail Location Settings <dovecot-mail-location-settings_>`_ in the Dovecot documentation
+   `Mail Location Settings <https://doc.dovecot.org/2.3/configuration_manual/mail_location/>`__ in the Dovecot documentation
       for more information about mailbox locations.
 
-   `Shared mailboxes <dovecot-shared-mailboxes_>`_ in the Dovecot documentation
+   `Shared mailboxes <https://doc.dovecot.org/2.3/configuration_manual/shared_mailboxes/>`__ in the Dovecot documentation
       for more information about mailbox sharing.
 
-   `NFS <dovecot-nfs_>`_ in the Dovecot documentation
+   `NFS <https://doc.dovecot.org/2.3/configuration_manual/nfs/>`__ in the Dovecot documentation
       for more information about using Dovecot with NFS.
 
-.. _mail-serverconfig-limits:
+.. _system-administration-mail-server-limits:
 
 Connection limits
 -----------------
 
-In a default |UCSUCS| configuration Dovecot allows ``400`` concurrent IMAP and POP3
+In a default Nubus for UCS configuration Dovecot allows ``400`` concurrent IMAP and POP3
 connections each. That is enough to serve at least 100 concurrently logged in
 IMAP users, possibly a lot more.
 
@@ -414,10 +414,10 @@ To display the total amount of open connections, run:
 
    $ doveadm who -1 | wc -l
 
-The |UCSUCRVs| :envvar:`mail/dovecot/limits`\ ``/*`` can be set to modify the
+The UCR variables :envvar:`mail/dovecot/limits`\ ``/*`` can be set to modify the
 limits. The process of adapting those variables is only semi automatic, because
 of their complex interaction. For the meaning of each variable refer to `Dovecot
-documentation: Service configuration <dovecot-services_>`_.
+documentation: Service configuration <https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__.
 
 Dovecot uses separate processes for login and to access emails. The limits for
 these can be configured separately. The maximum number of concurrent connections
@@ -426,11 +426,11 @@ configured separately. Setting
 :envvar:`mail/dovecot/limits/default_client_limit`\ ``=3000`` changes the limit
 for the maximum number of concurrent connections to the IMAP and POP3 services
 but does not change the maximum number of processes allowed to run. With the
-|UCSUCS| default settings Dovecot runs in "High-security mode": each connection
+Nubus for UCS default settings Dovecot runs in "High-security mode": each connection
 is served by a separate process. The default is to allow only ``400`` processes, so
 only 400 connections can be made.
 
-To allow 3000 clients to connect to their emails, another |UCSUCRV| has to be
+To allow 3000 clients to connect to their emails, another :term:`UCR variable` has to be
 set:
 
 .. code-block:: console
@@ -487,7 +487,7 @@ service is restarted:
 No more warnings are written to the log file and both IMAP and POP3 servers now
 accept 3000 client connections each.
 
-|UCSUCS| configures Dovecot to run in "High-security mode" by default. For
+Nubus for UCS configures Dovecot to run in "High-security mode" by default. For
 installations with 10.000s of users, Dovecot offers the "High-performance mode".
 The performance guide has further details on how to configure it, see
 :cite:t:`ucs-performance-guide`.
