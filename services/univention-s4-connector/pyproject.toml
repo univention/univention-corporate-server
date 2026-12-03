@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build-system]
+requires = ["setuptools >= 64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+
+[project]
+name = "univention-s4-connector"
+dynamic = ["version"]
+description = "Python libraries for UCS and Samba4 directory synchronization"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = [
+    "dnspython",
+    "python-ldap",
+    "samba",
+    "univention-config-registry",
+    "univention-debug-python>=14.3.0",
+    "univention-directory-manager-modules",
+    "univention-python",
+    "univention-python-heimdal",
+]
+authors = [{ name = "Univention GmbH", email = "packages@univention.de" }]
+maintainers = [{ name = "Univention GmbH", email = "packages@univention.de" }]
+
+[project.urls]
+Homepage = "https://www.univention.de/"
+Repository = "https://github.com/univention/univention-corporate-server/"
+Issues = "https://forge.univention.org/bugzilla/"
+
+[tool.setuptools]
+packages = [
+    "univention.s4connector",
+    "univention.s4connector.s4",
+    "univention.admin",
+    "univention.admin.handlers.container",
+    "univention.admin.handlers.ms",
+    "univention.admin.handlers.settings",
+]
+package-dir = { "" = "modules" }
+include-package-data = false
+license-files = ["debian/copyright"]
+
+[tool.setuptools.package-data]
+"univention.admin" = ["syntax.d/*.py"]
