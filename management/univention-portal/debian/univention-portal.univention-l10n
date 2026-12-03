@@ -2,6 +2,7 @@
 	{
 		"input_files": [
 			"frontend/src/tmp/.*\\.vue",
+			"frontend/src/.*\\.vue",
 			"frontend/src/.*\\.js",
 			"frontend/src/.*\\.ts"
 		],
