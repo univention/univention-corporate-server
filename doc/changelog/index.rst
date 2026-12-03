@@ -2515,7 +2515,7 @@ General
 
 .. _debian:
 
-* |UCSUCS| |release| includes the following updated packages from Debian 0.0:
+* |UCSUCS| |release| includes the following updated packages from Debian 12.15:
 
   :program:`aide`
   :program:`anope`
