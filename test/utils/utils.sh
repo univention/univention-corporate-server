@@ -16,6 +16,7 @@ have () {
 }
 
 FTP_DOM='software-univention.de' FTP_SCHEME='https' FTP_TEST_REPO="updates-test"
+PROVISIONING_SERVICE_APP='provisioning-service=0.0.0-MR-24301-univention/dev/projects/provisioning!459'
 
 # systemd-detect-virt is no longer reliable, it returns kvm in ec2 in some
 # cases (don't know why yet), so we check the system-uuid first, see
