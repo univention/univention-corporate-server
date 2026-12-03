@@ -12,6 +12,7 @@ import ast
 import copy
 import hashlib
 import io
+import json
 import logging
 import operator
 import re
@@ -67,7 +68,7 @@ TO_KEY: "objecttype" | "if" | "position" | "name" | "description"
 to_line: "to" to_kvlistpair+ grant_line*
 to_kvlistpair: NAME "=" valuelist -> to_kvlistpair
 
-GRANT_KEY: "actions" | "properties" | "permission" | "values"
+GRANT_KEY: "actions" | "properties" | "permission" | "values" | "if" | "allow-values" | "dn-allow-values" | "dn-in-position" | "dn-not-in-position" | "dn-disallow-value" | "dn-disallow-values"
 grant_line: "grant" grant_kvlistpair+
 grant_kvlistpair: NAME "=" valuelist -> grant_kvlistpair
 
@@ -283,7 +284,7 @@ class _DSLTransformer(Transformer):
 
     def grant_line(self, items):
         grant = dict(items)
-        self._assert_names('grant', grant, {'actions', 'properties', 'permission', 'values'})
+        self._assert_names('grant', grant, {'actions', 'properties', 'permission', 'values', 'if', 'allow-values', 'dn-allow-values', 'dn-in-position', 'dn-not-in-position', 'dn-disallow-value', 'dn-disallow-values'})
 
         if ('permission' not in grant and 'actions' not in grant) or set(grant) & {'actions', 'permission'} == {'actions', 'permission'}:
             raise DSLSyntaxError('invalid "grant": requires only one of actions or permission', (self.__filename, 0, 0, ''))
@@ -298,6 +299,32 @@ class _DSLTransformer(Transformer):
             perms = grant['permission'].split(',') if isinstance(grant['permission'], str) else grant['permission']
             self._assert_names('permission', set(perms), {*PERMISSIONS, '*'})
 
+        value_keys = {'allow-values', 'dn-allow-values', 'dn-in-position', 'dn-not-in-position', 'dn-disallow-value', 'dn-disallow-values'} & grant.keys()
+        if value_keys:
+            if 'actions' in grant or len(grant.get('properties', [])) != 1 or grant['properties'][0] == '*':
+                raise DSLSyntaxError('value constraints require exactly one named property', (self.__filename, 0, 0, repr(grant)))
+            negative = value_keys <= {'dn-not-in-position', 'dn-disallow-value', 'dn-disallow-values'}
+            required_permission = 'readonly' if negative else 'write'
+            if set(perms) != {required_permission}:
+                raise DSLSyntaxError(
+                    f'{", ".join(sorted(value_keys))} requires permission="{required_permission}"',
+                    (self.__filename, 0, 0, repr(grant)),
+                )
+            if len(value_keys) > 1:
+                raise DSLSyntaxError('only one value constraint per grant is supported', (self.__filename, 0, 0, repr(grant)))
+            if 'values' in grant:
+                raise DSLSyntaxError('values cannot be combined with a value constraint', (self.__filename, 0, 0, repr(grant)))
+            for key in ('dn-in-position', 'dn-not-in-position'):
+                if key in grant and not isinstance(grant[key][1], str):
+                    raise DSLSyntaxError(f'{key} expects one position string', (self.__filename, 0, 0, repr(grant[key])))
+            if 'dn-disallow-value' in grant and not isinstance(grant['dn-disallow-value'], str):
+                raise DSLSyntaxError('dn-disallow-value requires one DN string', (self.__filename, 0, 0, repr(grant['dn-disallow-value'])))
+            for key in ('allow-values', 'dn-allow-values', 'dn-disallow-values'):
+                if key in grant and (not isinstance(grant[key], list) or not grant[key] or not all(isinstance(v, str) for v in grant[key])):
+                    raise DSLSyntaxError(f'{key} requires a nonempty list of strings', (self.__filename, 0, 0, repr(grant[key])))
+
+        if 'if' in grant and not isinstance(grant['if'], str):
+            raise DSLSyntaxError('grant if must be a CEL expression or named condition', (self.__filename, 0, 0, repr(grant['if'])))
         return grant
 
     def by_kvpair(self, items):
@@ -318,9 +345,11 @@ class _DSLTransformer(Transformer):
         key, _, operator = str(key).partition('.')
         if operator and key == 'values':
             raise DSLSyntaxError('values.* operators are deprecated; use values="<CEL>"', (self.__filename, 0, 0, key))
-        if key == 'position':
+        if key in {'position', 'dn-in-position', 'dn-not-in-position'}:
             value = (operator, value)
-            self._assert_names('position.scope', {operator}, set(_SCOPES))
+            self._assert_names(f'{key}.scope', {operator}, set(_SCOPES))
+        elif operator:
+            raise DSLSyntaxError(f'Unsupported key suffix: {key}.{operator}', (self.__filename, 0, 0, key))
         if key in {'actions', 'properties'} and isinstance(value, str):
             value = [v.strip() for v in value.split(',')]
             if key == 'actions':
@@ -365,6 +394,8 @@ class _DSLTransformer(Transformer):
 
         def _v(k, v):
             if isinstance(v, list):
+                if k in {'allow-values', 'dn-allow-values', 'dn-disallow-values'}:
+                    return f'{k}=[{", ".join(json.dumps(x) for x in v)}]'
                 sv = sorted(v, key=lambda x: SORT_PRIO.get(k, {}).get(x, x))
                 return f'{k}="{",".join(sv)}"'
             if isinstance(v, str):
@@ -444,7 +475,8 @@ class UDMAuthorizationConfig:
         Compile DSL grants into additive, action-specific Cerbos role rules.
 
         For each (role, resource, action), alternative grants are ORed. Conditions
-        within one grant (position, if, values) are ANDed. Actions with identical
+        within one grant (position, if, values and allowlists) are ANDed.
+        Actions with identical
         resulting conditions are then grouped back into one Cerbos rule.
         """
         named_conditions = {cond['name']: cond['expr'] for cond in self.parsed['conditions']}
@@ -454,6 +486,8 @@ class UDMAuthorizationConfig:
 
         # (role, resource) -> action -> [(conditions, source_name, description)]
         grants_by_resource = {}
+        constrained_actions = set()
+        unrestricted_actions = set()
         for access_block in self.parsed['rules']:
             roles = sorted({entry['role'] for entry in access_block.get('by', [])})
             for to_clause in access_block.get('to', []):
@@ -469,21 +503,47 @@ class UDMAuthorizationConfig:
                         action_grants = grants_by_resource.setdefault((role, resource), {})
 
                         for grant in to_clause.get('grant', []):
-                            value_condition = None
+                            grant_conditions = []
+                            if grant.get('if'):
+                                grant_conditions.append(named_conditions.get(grant['if'], grant['if']))
                             if grant.get('values'):
-                                value_condition = self._values_to_cel(grant['values'], grant['properties'][0])
+                                grant_conditions.append(self._values_to_cel(grant['values'], grant['properties'][0]))
+                            for key in ('allow-values', 'dn-allow-values', 'dn-in-position', 'dn-not-in-position', 'dn-disallow-value', 'dn-disallow-values'):
+                                if key in grant:
+                                    grant_conditions.append(self._value_constraint_to_cel(key, grant[key], grant['properties'][0], role))
 
                             source_name = to_clause.get('name')
                             description = to_clause.get('description') or access_block.get('description')
                             for action, explicit in self._grant_to_action_origins(grant):
-                                # implicit read/search rights must not depend on a future value
+                                # Conditions on a specific grant must not leak into
+                                # implicitly added read/search permissions.
                                 conditions = list(common_conditions)
-                                if explicit and value_condition:
-                                    conditions.append(value_condition)
+                                if explicit:
+                                    conditions.extend(grant_conditions)
                                 action_grants.setdefault(action, []).append((tuple(dict.fromkeys(conditions)), source_name, description))
+                                if explicit:
+                                    action_key = (role, resource, action)
+                                    (constrained_actions if grant_conditions else unrestricted_actions).add(action_key)
+
+        for key in constrained_actions & unrestricted_actions:
+            role, resource, action = key
+            raise DSLSyntaxError(
+                f'{role} on {resource}: unconstrained grant bypasses constrained {action}',
+            )
 
         policies = {}
         for (role, resource), action_grants in grants_by_resource.items():
+            # Cerbos actions are additive. A wildcard would defeat a
+            # value-restricted grant for the named property.
+            for action, grants in action_grants.items():
+                if action.startswith('udm:property:') and '*' not in action:
+                    permission = action.rsplit(':', 1)[-1]
+                    wildcard = f'udm:property:*:{permission}'
+                    if wildcard in action_grants and (role, resource, action) in constrained_actions:
+                        raise DSLSyntaxError(
+                            f'{role}: {wildcard} bypasses constrained {action}; '
+                            'enumerate the other properties or remove the wildcard grant',
+                        )
             # same condition -> actions and their source labels
             by_condition = {}
             for action, grants in action_grants.items():
@@ -514,7 +574,11 @@ class UDMAuthorizationConfig:
             'roles': policies,
             'derivedRoleSet': f'udm_{sanitize_filename(self.filename.stem).replace("-", "_")}_contexts',
             'derivedRoles': [],
-            'variables': self._position_variable_names,
+            'variables': {
+                'udm_old_properties': 'has(R.attr.properties) ? R.attr.properties : {}',
+                'udm_new_properties': 'has(R.attr.new) && has(R.attr.new.properties) ? R.attr.new.properties : {}',
+                **self._position_variable_names,
+            },
             'resources': resources,
         }
 
@@ -646,9 +710,9 @@ class UDMAuthorizationConfig:
         raise DSLSyntaxError(f'Unsupported context: {context}')
 
     @staticmethod
-    def _dn_position_scope_expr(scope, position_expr):
+    def _dn_position_scope_expr(scope, position_expr, target_expr=RESOURCE_DN):
         base = f'ldapDN({position_expr})'
-        target = f'ldapDN({RESOURCE_DN})'
+        target = f'ldapDN({target_expr})'
 
         if scope == 'base':
             return f'{base} == {target}'
@@ -686,7 +750,7 @@ class UDMAuthorizationConfig:
 
         Property write implies read and search; read implies search.
         Object read implies search.
-        Only explicitly requested actions inherit a grant's ``values`` condition.
+        Only explicitly requested actions inherit a grant-specific condition.
         """
         if 'actions' in grant:
             explicit = set(grant['actions'])
@@ -728,13 +792,73 @@ class UDMAuthorizationConfig:
         return (2, action)
 
     @staticmethod
-    def _values_to_cel(expr, prop):
+    def _format_ucr_value(value):
+        """Expand UCR placeholders; missing keys are an error for allowlists."""
+        class RequiredUCR(dict):
+            def __missing__(self, key):
+                raise DSLSyntaxError(f'Unknown UCR variable {{{key}}} in value constraint')
+
+        return value.format_map(RequiredUCR(ucr))
+
+    @classmethod
+    def _value_list_expr(cls, prop):
+        """Only a string or list of strings is accepted; no coercion of other types."""
+        value = f'V.udm_new_properties[{cls._cel_string(prop)}]'
+        valid = f'(type({value}) == string || type({value}) == type([]))'
+        items = f'(type({value}) == string ? [{value}] : {value})'
+        return value, valid, items
+
+    def _value_constraint_to_cel(self, key, argument, prop, role):
+        _value, valid, items = self._value_list_expr(prop)
+        presence = f'{self._cel_string(prop)} in V.udm_new_properties'
+        if key == 'allow-values':
+            allowed = '[' + ', '.join(self._cel_string(self._format_ucr_value(v)) for v in argument) + ']'
+            predicate = f'v in {allowed}'
+        elif key == 'dn-allow-values':
+            allowed = '[' + ', '.join(
+                f'ldapDN({self._cel_string(self._format_ucr_value(v))})' for v in argument
+            ) + ']'
+            predicate = f'ldapDN(v) in {allowed}'
+        elif key in ('dn-disallow-value', 'dn-disallow-values'):
+            # This is intentionally a blacklist: a false-negative comparison
+            # will NOT block a write. It must not be documented as fail-closed.
+            denied = [argument] if key == 'dn-disallow-value' else argument
+            values = '[' + ', '.join(
+                f'ldapDN({self._cel_string(self._format_ucr_value(v))})' for v in denied
+            ) + ']'
+            predicate = f'ldapDN(v) in {values}'
+        elif key in ('dn-in-position', 'dn-not-in-position'):
+            raw_scope, raw_position = argument
+            scope = _SCOPES[raw_scope]
+            position = self._format_ucr_value(raw_position) if not raw_position.startswith('context=') else raw_position
+            if position.startswith('context='):
+                _, _, context = position.partition('context=')
+                context_key = self._context_key(context)
+                match = self._dn_position_scope_expr(scope, f'a.{context_key}', 'v')
+                predicate = (
+                    'V.udm_assignments.exists(a, '
+                    f'a.role == {self._cel_string(role)} && {match})'
+                )
+            else:
+                predicate = self._dn_position_scope_expr(scope, self._cel_string(position), 'v')
+            if key == 'dn-not-in-position':
+                # Negate the whole existential (not the inner match): when
+                # multiple contexts exist, *any* matching context is enough.
+                predicate = f'!({predicate})'
+        else:
+            raise ValueError(f'Unsupported value constraint: {key}')
+        quantifier = 'exists' if key in ('dn-not-in-position', 'dn-disallow-value', 'dn-disallow-values') else 'all'
+        return f'({presence} && {valid} && {items}.{quantifier}(v, type(v) == string && ({predicate})))'
+
+    @classmethod
+    def _values_to_cel(cls, expr, prop):
+        prop_ref = cls._cel_string(prop)
         replacements = {
-            '$oldValue$': f'request.resource.attr.properties["{prop}"]',
-            '$newValue$': f'request.resource.attr.new.properties["{prop}"]',
-            '$value$': f'request.resource.attr.properties["{prop}"]',
-            '$old$': 'request.resource.attr.properties',
-            '$new$': 'request.resource.attr.new.properties',
+            '$oldValue$': f'V.udm_old_properties[{prop_ref}]',
+            '$newValue$': f'V.udm_new_properties[{prop_ref}]',
+            '$value$': f'V.udm_old_properties[{prop_ref}]',
+            '$old$': 'V.udm_old_properties',
+            '$new$': 'V.udm_new_properties',
         }
         for name, replacement in replacements.items():
             # expr = re.sub(rf'\b{re.escape(name)}\b', replacement, expr)

@@ -1,37 +1,84 @@
 # SPDX-FileCopyrightText: 2025-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
-# Default configuration file for granting access to roles in UDM.
-# Realized with a DSL (domain specific language) using extended BNF grammar and a LALR (Look-Ahead Left <- Right) parser.
-# Comments (#) are everywhere allowed.
-# This rule file must be converted into Guardian rules
-# via the script "/usr/share/univention-directory-manager-tools/univention-configure-udm-authorization".
+# Default configuration file for UDM authorization roles.
+# This DSL is compiled into Cerbos policies by
+# univention-configure-udm-authorization generate.
+# Comments (#) can appear anywhere.
 #
 # access by <who> [to <what> [grant <access>]+ ]+
-#     Access by one or more roles (specified by <who>)
-#     to a set of objects for the given UDM object type (specified by <what>)
-#     (optionally further restricted by conditions)
-#     is granted for common actions on UDM object types or permissions for property manipulation (specified by <access>)
+#   A role receives object actions and/or property permissions on UDM resources.
 #
-# `access by <who>` clause
-#     `access by` clauses describe the actor roles which permissions are granted to. Multiple can be specified.
-#      A optional `description` can describe the achievement of the rule for a human operator.
-#      Example: `access by role="udm:default-roles:..." context="udm:contexts:..." description="Role may do xyz"`
+# `access by`:
+#   by role="udm:default-roles:..." [description="..."]
+#   Multiple `by` clauses may be used in a single access block.
 #
-# `to <what>` clause
-#     `to` clauses describe the target object and the the granted permissions based on UDM object types and is effectively transformed into a capability.
-#     Optional `condition`s can be specified via `if="<CONDITION>"`, or `position[.scope]="<DN>" | "context=udm:contexts:position"` where `scope="base|one|subtree|children"`
-#     A given `position` condition can use `{ldap/base}` as placeholder, which is replaced with the real LDAP base DN.
-#     A given `position` condition can be `context=udm:contexts:position`, which is replaced with the context specified for the role.
-#     An optional `description` and `name` for the `to` clause can be given, which indicate the metadata of the capability
-#     Example: `to objecttype="users/user" position="cn=users,{ldap/base}"`
+# `to`:
+#   to objecttype="users/user" [position[.scope]="<DN>" | "context=udm:contexts:position"]
+#     [if="<CEL or named condition>"] [name="..."] [description="..."]
+#   `if` on a `to` clause applies to all its grants.
+#   Position scopes: base, one, subtree, children, ancestors, hierarchy.
+#   `{ldap/base}` in a fixed position is replaced with the local UCR LDAP base.
+#   `context=udm:contexts:position` refers to positions assigned to the role.
 #
-# `grant <access>` clauses
-#     `grant` clauses are the actually granted permissions for the capability
-#     `properties` can be any UDM property for the given UDM object type (or the wildcard "*" placeholder to allow access to every property)
-#     `permission` can by any of read|search|write|readonly|writeonly|none (or the wildcard "*")
-#     `actions` can be any of search|read|create|modify|rename|remove|move|report-create (or the wildcard "*")
-#     Example: `grant actions="create"` and `grant properties="..." permission="write"`.
+# `grant`:
+#   grant actions="search,read,create,modify,rename,remove,move,report-create,restore"
+#   grant properties="username" permission="read,search,write,readonly,writeonly,none"
+#   `properties="*"` and `actions="*"` expand to all matching permissions.
+#   Property write implies read and search; property read implies search.
+#   Object read implies search. A grant-specific condition is NOT inherited by
+#   implicitly granted actions (notably read/search implied by write).
+#
+#   A grant may have `if="<CEL or named condition>"`, independently of `to if`.
+#   Conditions inside a grant are combined with AND; alternative grants for
+#   the same action are combined with OR. `values="<CEL>"` is supported for
+#   compatibility, but `grant if` with the exported variables is preferred.
+#
+#   Exported Cerbos variables for property conditions:
+#     V.udm_old_properties  - previous properties; empty map for a new object
+#     V.udm_new_properties  - proposed properties on create and modify
+#   Both default to {} when their resource representation is absent.
+#   Example: grant properties="guardianMemberRoles" permission="write"
+#     if="V.udm_new_properties.?guardianMemberRoles.orValue([]).all(r, r != 'udm:default-roles:domain-administrator')"
+#
+#   Positive, write-only value constraints (one explicit property per grant):
+#     grant properties="ip" permission="write" allow-values=["10.200.27.80", "foo"]
+#     grant properties="primaryGroup" permission="write"
+#       dn-allow-values=["cn=Domain Computers,cn=groups,{ldap/base}"]
+#     grant properties="primaryGroup" permission="write"
+#       dn-in-position.subtree="context=udm:contexts:position"
+#   They accept a string or a list of strings; all values must match. A
+#   missing new property, unexpected value type, or missing UCR key fails the
+#   constraint. DN checks use ldapDN() instead of string equality. UCR
+#   placeholders also work in fixed dn-in-position positions.
+#
+#   SECURITY: Cerbos grants are additive. A general `properties="*"` write
+#   grant can bypass a conditional write grant for a named property. The DSL
+#   compiler rejects this collision within a single DSL file; do not rely on
+#   an unconditional wildcard to enforce a positive allowlist. Such conflicts
+#   also need attention when rules are combined across different files.
+#   Negative DN constraints (only for permission="readonly"):
+#     grant properties="primaryGroup" permission="readonly"
+#       dn-not-in-position.subtree="context=udm:contexts:position"
+#     grant properties="primaryGroup" permission="readonly"
+#       dn-disallow-value="cn=Domain Admins,cn=groups,{ldap/base}"
+#     grant properties="groups" permission="readonly"
+#       dn-disallow-values=["cn=Domain Admins,cn=groups,{ldap/base}"]
+#   A negative constraint grants the readonly *signal* when its condition
+#   matches; UDM then blocks writes even if a general write grant exists.
+#   dn-not-in-position blocks when no assigned position matches the DN.
+#   dn-disallow-value(s) blocks when at least one value matches a forbidden
+#   DN. Unlike dn-not-in-position, a false-negative DN equality check can
+#   bypass a blacklist. Neither is a substitute for a positive allowlist.
+#
+#   `readonly`, `writeonly` and `none` are permission signals interpreted by
+#   UDM, not Cerbos EFFECT_DENY rules. For instance, the Linux OU client
+#   manager grants general write but conditionally grants primaryGroup
+#   `readonly` when the selected group is outside an assigned OU. This is a
+#   legacy fail-open scheme, unlike a positive write allowlist. We use
+#   `dn-not-in-position` for this negative signal; `dn-in-position` is NOT
+#   equivalent while wildcard write is present. CEL evaluation errors may
+#   prevent the readonly signal, leaving wildcard write effective.
 
 condition "is-self"
   expr="ldapDN(request.principal.id) == ldapDN(request.resource.id)"
@@ -255,7 +302,9 @@ access by role="udm:default-roles:linux-ou-client-manager"
 
     grant actions="search,read,create,modify,rename,remove,move"
     grant properties="groups" permission="readonly"
-    grant properties="primaryGroup" permission="readonly" values="!V.udm_assignments.exists(a, a.role == 'udm:default-roles:linux-ou-client-manager' && ldapDN(a.position).matchSubtree(ldapDN($newValue$)))"
+    # Block writes to primaryGroup unless its new DN is below an assigned OU.
+    # This is a readonly signal overriding the general write grant below.
+    grant properties="primaryGroup" permission="readonly" dn-not-in-position.subtree="context=udm:contexts:position"
     grant properties="*" permission="write"
 
   to objecttype="computers/linux" position.ancestors="context=udm:contexts:position"
