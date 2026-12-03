@@ -49,7 +49,7 @@ def recycle_share(udm, ucr, ldap_base, random_name, wait_for_replication):
 def test_share_restrictions_with_vfs_options(recycle_share, ucr):
     ucr.handler_set(['samba/share/%s/hosts/deny=%s' % (recycle_share, DENIED_HOST)])
 
-    proc = subprocess.run(['python3', '-m', 'univention.lib.share_restrictions'], capture_output=True, text=True)
+    proc = subprocess.run(['python3', '-m', 'univention.lib.share_restrictions'], capture_output=True, text=True, check=False)
     print(proc.stdout, proc.stderr)
     assert proc.returncode == 0, proc.stderr
     assert 'DuplicateOptionError' not in proc.stderr
@@ -90,7 +90,7 @@ def test_printer_restrictions_with_vfs_share(recycle_share, udm, ucr, ldap_base,
     assert 'printer name = %s' % (printer,) in content
     assert 'invalid users = @%s' % (group,) in content
 
-    testparm = subprocess.run(['testparm', '-s', '--section-name=%s' % (samba_name,), '--parameter-name=invalid users'], capture_output=True, text=True)
+    testparm = subprocess.run(['testparm', '-s', '--section-name=%s' % (samba_name,), '--parameter-name=invalid users'], capture_output=True, text=True, check=False)
     assert testparm.stdout.strip() == '@%s' % (group,), testparm
 
     udm.remove_object('shares/printer', dn=printer_dn)
