@@ -5,8 +5,12 @@ from univention.udm import UDM, NoObject
 
 
 def handler(configRegistry, changes):
-    if configRegistry.get('server/role') != "domaincontroller_master":
-        print('self-service-links module can only run on role Primary Directory Node')
+    backend_server = configRegistry.get('self-service/backend-server', configRegistry.get('ldap/master'))
+    if '%(hostname)s.%(domainname)s' % configRegistry != backend_server:
+        print('self-service-links module only runs on the self-service backend server %s' % (backend_server,))
+        return
+    if configRegistry.get('server/role') not in ('domaincontroller_master', 'domaincontroller_backup'):
+        print('self-service-links module can only run on role Primary or Backup Directory Node')
         return
 
     udm = UDM.machine().version(3)

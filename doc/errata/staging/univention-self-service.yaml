@@ -1,0 +1,14 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-self-service
+fix: 7.8.0
+desc: |
+ This update addresses the following issues:
+ * If the Self Service Backend app runs on a Backup Directory Node, changes
+   to `self-service/ldap_attributes` and `umc/self-service/*/backend/enabled`
+   on that system now update the LDAP ACL for editable profile attributes
+   and the portal entries. Before, these changes only had an effect on the
+   Primary Directory Node.
+bug: [59815]
