@@ -326,9 +326,8 @@ msgid "Business unit"
 msgstr "Abteilung"
 
 #: umc/js/setup/CertificatePage.js:89
-#, fuzzy
 msgid "No valid e-mail address."
-msgstr "E-Mail-Adresse"
+msgstr "Keine gültige E-Mail-Adresse."
 
 #: umc/js/setup/CertificatePage.js:90
 msgid "Email address"

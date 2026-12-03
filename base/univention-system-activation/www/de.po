@@ -45,15 +45,15 @@ msgid "No valid email address."
 msgstr "Keine gültige E-Mail-Adresse."
 
 #: www/ActivationWizard.js:53
-#, fuzzy, javascript-format
+#, javascript-format
 msgid ""
 "More details about the activation can be found in the <a "
-"href=\"https://docs.software-univention.de/manual/%s/de/central-management-"
+"href=\"https://docs.software-univention.de/manual/%s/en/central-management-"
 "umc/umc.html#central-license\" target=\"_blank\">UCS manual</a>."
 msgstr ""
 "Weitere Informationen zu der Aktivierung können im <a "
 "href=\"https://docs.software-"
-"univention.de/handbuch-%s.html#central:license\" target=\"_blank\">UCS-"
+"univention.de/manual/%s/de/central-management-umc/umc.html#central-license\" target=\"_blank\">UCS-"
 "Handbuch</a> gefunden werden."
 
 #: www/ActivationWizard.js:57

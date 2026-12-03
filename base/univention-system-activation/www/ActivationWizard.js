@@ -50,7 +50,7 @@ define([
 						name: 'email'
 					}, {
 						type: Text,
-						content: _('More details about the activation can be found in the <a href="https://docs.software-univention.de/manual/%s/de/central-management-umc/umc.html#central-license" target="_blank">UCS manual</a>.', version),
+						content: _('More details about the activation can be found in the <a href="https://docs.software-univention.de/manual/%s/en/central-management-umc/umc.html#central-license" target="_blank">UCS manual</a>.', version),
 						name: 'moreDetails'
 					}, {
 						type: Text,
