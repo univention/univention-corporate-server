@@ -7,9 +7,14 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 version := $(shell dpkg-parsechangelog -SVersion)
+export PYBUILD_SYSTEM=pyproject
+export PYBUILD_DESTDIR=debian/python3-univention-pkgdb
+export PYBUILD_TEST_PYTEST := 1
+export PYBUILD_DISABLE := test
+export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
 
-override_dh_install:
-	dh_install
+override_dh_python3:
+	dh_python3
 	sed -e "s/@%@package_version@%@/${version}/" -i debian/python3-univention-pkgdb/usr/lib/python3/dist-packages/univention/pkgdb.py
 
 override_dh_fixperms:
@@ -17,4 +22,4 @@ override_dh_fixperms:
 	chmod +x debian/univention-pkgdb/usr/lib/univention-directory-listener/system/pkgdb.py
 
 %:
-	dh $@ --with python3,univention-l10n,univention-join,umc,ucr
+	dh $@ --with python3,univention-l10n,univention-join,umc,ucr --buildsystem=pybuild
