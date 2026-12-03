@@ -1,3 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build-system]
+requires = ["setuptools >= 64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+
+[project]
+name = "univention-monitoring-client"
+dynamic = ["version"]
+description = "UCS monitoring client library"
+license = { text = "AGPL-3.0-only" }
+requires-python = ">=3.11"
+dependencies = ["prometheus-client", "univention-config-registry"]
+authors = [{ name = "Univention GmbH", email = "packages@univention.de" }]
+maintainers = [{ name = "Univention GmbH", email = "packages@univention.de" }]
+
+[project.urls]
+Homepage = "https://www.univention.de/"
+Repository = "https://github.com/univention/univention-corporate-server/"
+Issues = "https://forge.univention.org/bugzilla/"
+
+[tool.setuptools]
+packages = ["univention.monitoring"]
+package-dir = { "" = "src" }
+include-package-data = false
+license-files = ["debian/copyright"]
+
 [tool.ruff]
 extend = "../../pyproject.toml"
 [tool.ruff.lint]

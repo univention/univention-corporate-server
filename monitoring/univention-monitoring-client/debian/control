@@ -5,7 +5,10 @@ Maintainer: Univention GmbH <packages@univention.de>
 Build-Depends:
  debhelper-compat (= 13),
  dh-python,
+ pybuild-plugin-pyproject,
  python3-all,
+ python3-setuptools,
+ python3-setuptools-scm,
  univention-config-dev,
  univention-join-dev,
  univention-l10n-dev,

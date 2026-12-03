@@ -7,6 +7,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 #
 
+export PYBUILD_SYSTEM=pyproject
+export PYBUILD_DESTDIR=debian/univention-monitoring-client
+export PYBUILD_TEST_PYTEST := 1
+export PYBUILD_DISABLE := test
+export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
+
 override_dh_install:
 	dh_install
 	mv debian/univention-monitoring-client/usr/share/univention-management-console/i18n/de/udm.mo debian/univention-monitoring-client/usr/lib/univention-monitoring-client/umc/de-udm-monitoring.mo
@@ -15,4 +21,4 @@ override_dh_install:
 	rm -rf debian/univention-monitoring-client/usr/share/univention-management-console debian/univention-monitoring-client/usr/share/univention-management-console-frontend
 
 %:
-	dh $@ --with ucr,univention-join,univention-l10n,python3,umc
+	dh $@ --with ucr,univention-join,univention-l10n,python3,umc --buildsystem=pybuild
