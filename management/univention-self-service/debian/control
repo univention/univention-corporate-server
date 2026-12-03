@@ -43,8 +43,8 @@ Depends:
  univention-self-service-passwordreset-umc,
  ${misc:Depends},
 Description: Univention Self Service
- This package contains the required dependencies for the Primary Directory Node
- where the self service runs on.
+ This package contains the required dependencies for the Primary or Backup
+ Directory Node where the self service backend runs on.
  .
  This package is part of Univention Corporate Server (UCS),
  an integrated, directory driven solution for managing

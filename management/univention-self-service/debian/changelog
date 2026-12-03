@@ -1,3 +1,11 @@
+univention-self-service (7.8.1) unstable; urgency=medium
+
+  * Bug #59815: manage the profile data LDAP ACL and the portal entries on
+    the self-service backend server, which can be a Backup Directory Node;
+    remove the ACL only when profile data is explicitly disabled there
+
+ -- Felix Botner <botner@univention.de>  Tue, 15 Dec 2026 17:33:23 +0100
+
 univention-self-service (7.8.0) unstable; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump

@@ -1,6 +1,6 @@
 [self-service/backend-server]
-Description[de]=Primary oder Backup Directory Node, auf dem das UMC-Backend läuft (es muss dort das Paket 'univention-management-console-module-passwordreset' installert sein. Standard ist der Primary Directory Node.
-Description[en]=Primary or Backup Directory Node on which the UMC backend is running (package 'univention-management-console-module-passwordreset' must be installed there). Defaults to the domains Primary Directory Node.
+Description[de]=Primary oder Backup Directory Node, auf dem das Self-Service-Backend läuft (dort muss das Paket 'univention-self-service-master' installiert sein). Standard ist der Primary Directory Node.
+Description[en]=Primary or Backup Directory Node on which the Self Service backend is running (package 'univention-self-service-master' must be installed there). Defaults to the domain's Primary Directory Node.
 Type=str
 Categories=self-service
 
