@@ -6,6 +6,8 @@ set -x
 
 . utils.sh
 
+KELVIN_VERSION='0.0.0-MR-24303-univention/dev/education/ucsschool-kelvin-rest-api!333'
+
 install_kelvin_api () {
   install_docker_app_from_branch ucsschool-kelvin-rest-api "$UCS_ENV_KELVIN_IMAGE" ucsschool/kelvin/processes=0 ucsschool/kelvin/log_level=DEBUG || return $?
 }
