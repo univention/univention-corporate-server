@@ -1,1 +1,1 @@
-modules/univention/connector/ad/*.py	usr/lib/python3/dist-packages/univention/connector/ad/
+usr/lib/python3*/dist-packages/univention/connector/ad/*.py usr/lib/python3/dist-packages/univention/connector/ad/
