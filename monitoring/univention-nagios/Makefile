@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2004-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
-SRC := $(wildcard usr/lib/nagios/plugins/check_univention_*_suidwrapper.c)
+SRC := $(wildcard usr/lib/nagios/plugins/check_univention*.c)
 BIN := $(patsubst %.c,%,$(SRC))
 
 all: $(BIN)

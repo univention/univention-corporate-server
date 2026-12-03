@@ -1,0 +1,27 @@
+#!/usr/share/ucs-test/runner bash
+## desc: Verify the Nagios SMB check wrapper permissions and argument forwarding
+## bugs: [60238]
+## tags: [basic, univention]
+## exposure: safe
+## packages:
+##  - univention-nagios-client
+
+set -eu
+
+wrapper=/usr/lib/nagios/plugins/check_univention_smbd
+plugin=${wrapper}_script
+
+# Must be suid, but only runnable by nagios group.
+test "$(stat -c '%U:%G %a' "$wrapper")" = 'root:nagios 4750'
+runuser -u nagios -- test -x "$wrapper"
+runuser -u nobody -- test ! -x "$wrapper"
+
+# Test output with just the --help argument.
+output="$(runuser -u nagios -- "$wrapper" -U guest -H 'server name' --help)"
+test "$output" = "$("$plugin" --help)"
+
+# Should exit with error if not running with root.
+rc=0
+output="$(runuser -u nagios -- /usr/bin/setpriv --no-new-privs "$wrapper" --help 2>&1)" || rc=$?
+test "$rc" -eq 3
+test "$output" = 'SMB check helper is not running with root privileges'
