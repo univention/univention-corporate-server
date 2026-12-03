@@ -1,3 +1,9 @@
+univention-bind (16.8.0) UNRELEASED; urgency=medium
+
+  * Bug #60226: UCS 5.2-8 version bump
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:57 +0100
+
 univention-bind (16.7.0) UNRELEASED; urgency=medium
 
   * Bug #59722: UCS 5.2-7 version bump

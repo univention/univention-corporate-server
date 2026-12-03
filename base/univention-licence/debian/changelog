@@ -1,3 +1,9 @@
+univention-licence (13.8.0) UNRELEASED; urgency=medium
+
+  * Bug #60226: UCS 5.2-8 version bump
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:47:02 +0100
+
 univention-licence (13.7.0) unstable; urgency=medium
 
   [ Rehema Owino ]

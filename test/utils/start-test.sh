@@ -7,7 +7,7 @@
 #
 
 # defaults for release
-release='5.2-7'  #
+release='5.2-8'  #
 export CURRENT_AMI="${CURRENT_AMI:=ami-0878344441a36a0c0}"  # AMI: Univention Corporate Server (UCS) 5.2 (official image) rev. 8
 old_release='5.0-10'  #
 export OLD_AMI="${OLD_AMI:=ami-00c198b3f9bb2c1ba}"  # AMI: Univention Corporate Server (UCS) 5.0 (official image) rev. 11

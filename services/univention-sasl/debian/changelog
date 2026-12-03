@@ -1,3 +1,9 @@
+univention-sasl (10.8.0) UNRELEASED; urgency=medium
+
+  * Bug #60226: UCS 5.2-8 version bump
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:56 +0100
+
 univention-sasl (10.7.1) unstable; urgency=medium
 
   * Bug #58791: re-add START=yes and add saslauthd/autostart to start saslauthd automatically

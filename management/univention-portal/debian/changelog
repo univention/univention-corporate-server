@@ -1,3 +1,9 @@
+univention-portal (6.8.0) UNRELEASED; urgency=medium
+
+  * Bug #60226: UCS 5.2-8 version bump
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:53 +0100
+
 univention-portal (6.7.3) unstable; urgency=medium
 
   * Bug #60001: combine multiple set ACL into one
