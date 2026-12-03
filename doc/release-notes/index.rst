@@ -200,10 +200,10 @@ and run it on the UCS system.
 .. code-block:: console
 
    # download
-   $ curl -OOf https://updates.software-univention.de/download/univention-update-checks/pre-update-checks-5.2-7{.gpg,}
+   $ curl -OOf https://updates.software-univention.de/download/univention-update-checks/pre-update-checks-5.2-8{.gpg,}
 
    # verify and run script
-   $ apt-key verify pre-update-checks-5.2-7{.gpg,} && bash pre-update-checks-5.2-7
+   $ apt-key verify pre-update-checks-5.2-8{.gpg,} && bash pre-update-checks-5.2-8
 
    ...
 
@@ -294,7 +294,7 @@ Changelog
 *********
 
 You can find the changes since UCS 5.2-6 in
-:external+uv-changelog-5.2-7:doc:`index`.
+:external+uv-changelog-5.2-8:doc:`index`.
 
 .. _biblio:
 
