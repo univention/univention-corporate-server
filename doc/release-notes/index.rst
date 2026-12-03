@@ -36,10 +36,23 @@ depending on system performance, network connection, and installed software.
 For large environments,
 consult :cite:t:`ucs-performance-guide`.
 
+.. _relnotes-sequence:
+
+Updating multiple UCS systems
+=============================
+
+In environments with multiple UCS systems,
+follow the update sequence described later.
+
+.. _relnotes-breaking-changes:
+
+Breaking changes
+================
+
 .. _relnotes-update-deactivated-accounts:
 
 Password authentication for deactivated accounts
-================================================
+------------------------------------------------
 
 As of UCS |release|,
 deactivating a user account no longer invalidates its password hash.
@@ -74,13 +87,16 @@ do one of the following:
    for example, by using
    ``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``.
 
-.. _relnotes-sequence:
+UDM
+---
+* UDM syntax extensions are now loaded in an isolated namespace,
+  preventing extensions from overwriting names used by other syntax extensions.
+  Syntax extension files now must import the modules and syntax classes they
+  use instead of relying on names implicitly available in ``univention.admin.syntax``.
 
-Updating multiple UCS systems
-=============================
-
-In environments with multiple UCS systems,
-follow the update sequence described later.
+* Extended attributes are no longer copied when their ``copyable`` property
+  is unset or disabled. This prevents LDAP operational attributes such as
+  ``createTimestamp`` from being written when copying users or groups.
 
 .. _relnotes-bootloader:
 
