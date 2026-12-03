@@ -116,12 +116,15 @@ use the following UCR variables:
 
    This variable configures the *LDAP* attributes
    that users can modify on their own user account.
-   You need to set the variable on the
-   :term:`UCS Primary Directory Node`
-   in your Nubus for UCS domain.
-   On the Primary Directory Node,
+   You need to set the variable on the system
+   defined in :envvar:`self-service/backend-server`.
+   It must be the :term:`UCS Primary Directory Node`
+   or a :term:`UCS Backup Directory Node`.
+   On that system,
    the UCR module generates and activates the ACL definition list
    in the directory service.
+   If you empty the variable on that system,
+   the UCR module removes the ACL definition list.
 
    :Default value: ``jpegPhoto,mail,telephoneNumber,roomNumber,departmentNumber,st,c,homePhone,mobile,homePostalAddress``
    :Type: List of strings, separated by commas
@@ -164,6 +167,15 @@ use the following UCR variables:
 
    Set the value of this variable to ``true`` on all involved Nubus for UCS systems
    to enable the profile data mechanism.
+
+   On the system defined in :envvar:`self-service/backend-server`,
+   the variable also controls the ACL definition list
+   for the attributes in :envvar:`self-service/ldap_attributes`.
+   If you change the value from ``true`` to ``false`` on that system,
+   the UCR module removes the ACL definition list from the directory service,
+   and users can't modify these attributes on any system.
+   Package updates and changes to :envvar:`self-service/backend-server`
+   don't remove the ACL definition list.
 
    :Default value: ``true``
    :Type: boolean
