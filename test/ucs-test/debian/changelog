@@ -1,3 +1,9 @@
+ucs-test (12.7.30) unstable; urgency=medium
+
+  * Bug #60300: Add 22_nagios/08smbd-suidwrapper
+
+ -- Arvid Requate <requate@univention.de>  Tue, 15 Dec 2026 18:39:30 +0100
+
 ucs-test (12.7.29) unstable; urgency=medium
 
   * Issue univention/dev/ucs#3845: Speed up the AD->UCS group membership sync
