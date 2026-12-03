@@ -15,6 +15,7 @@ usr/lib/nagios/plugins/check_univention_replication	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_slapd_mdb_maxsize	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_slapd_mdb_maxsize_suidwrapper	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_smbd	usr/lib/nagios/plugins/
+usr/lib/nagios/plugins/check_univention_smbd_script	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_smtp	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_ssl_certificate	usr/lib/nagios/plugins/
 usr/lib/nagios/plugins/check_univention_winbind	usr/lib/nagios/plugins/

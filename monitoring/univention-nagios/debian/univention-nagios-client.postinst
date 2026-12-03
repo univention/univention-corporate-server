@@ -23,6 +23,11 @@ chmod 644 /var/lib/univention-nagios/check_univention_replication.cache
 chown nagios:nagios /var/lib/univention-nagios/check_univention_replication.cache
 
 if [ "$1" = "configure" ]; then
+    smbd_wrapper=/usr/lib/nagios/plugins/check_univention_smbd
+    if ! dpkg-statoverride --list "$smbd_wrapper" >/dev/null; then
+        chown root:nagios "$smbd_wrapper" && chmod 4750 "$smbd_wrapper" || exit $?
+    fi
+
     cd /usr/share/nagios-plugins/templates-univention
     for f in *cfg; do
         ucf $f /etc/nagios-plugins/config/$f
