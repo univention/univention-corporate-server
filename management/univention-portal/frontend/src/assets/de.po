@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoenixportal\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2022-06-22 14:15+0200\n"
+"POT-Creation-Date: 2026-12-03 13:49+0100\n"
 "PO-Revision-Date: 2021-02-18 00:49+0100\n"
 "Last-Translator: Dirk Wiesenthal <wiesenthal@univention.de>\n"
 "Language-Team: German <packages@univention.de>\n"
@@ -12,905 +12,334 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/tmp/ts/src/components/modal/ModalDialog.vue:37
-msgid "%(key1)s"
-msgstr "%(key1)s"
-
-#: src/tmp/ts/src/components/widgets/MultiInput.vue:80
-msgid "%(label)s %(idx)s added"
-msgstr "%(label)s %(idx)s hinzugefügt"
-
-#: src/tmp/ts/src/components/widgets/MultiInput.vue:99
-msgid "%(label)s %(idx)s removed"
-msgstr "%(label)s %(idx)s entfernt"
-
-#: src/tmp/ts/src/components/widgets/AddObjects.vue:37
-msgid "%(num)s result(s)"
-msgstr "%(num)s Ergebnis(se)"
-
-#: src/tmp/ts/src/components/search/PortalSearch.vue:40
-msgid "%(num)s search results"
-msgstr "%(num)s Suchergebnisse"
-
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:79
-msgid "(maximum file size is %(maxFileSize)s MB)"
-msgstr "(maximale Dateigröße ist %(maxFileSize)s MB)"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:66
-msgid "(retype)"
-msgstr "(Wiederholung)"
-
-#: src/tmp/ts/src/components/globals/CookieBanner.vue:29
-msgid "Accept"
-msgstr "Akzeptieren"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:107
-msgid "Account creation successful"
-msgstr "Kontoerstellung erfolgreich"
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:314
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:45
-msgid "Account deletion"
-msgstr "Kontolöschung"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:69
-msgid "Account verification"
-msgstr "Kontoverifizierung"
-
-#: src/store/modules/portalData/index.ts:428
-#: src/store/modules/portalData/index.ts:432
-msgid "Action not possible. Please try another direction."
-msgstr ""
-"Diese Aktion ist nicht möglich. Versuchen Sie bitte eine andere Richtung."
-
-#: src/tmp/ts/src/components/admin/Entry.vue:67
-msgid "Activated"
-msgstr "Aktiviert"
-
-#: src/tmp/ts/src/components/widgets/AddObjects.vue:49
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:37
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:61
-msgid "Add"
-msgstr "Hinzufügen"
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:40
-msgid "Add Groups"
-msgstr "Gruppen hinzufügen"
-
-#: src/tmp/ts/src/views/Portal.vue:50 src/tmp/ts/src/views/NotFound.vue:51
-#: src/tmp/ts/src/components/admin/CategoryAddModal.vue:29
+#: frontend/src/views/NotFound.vue:64 frontend/src/views/Portal.vue:145
+#: frontend/src/components/admin/CategoryAddModal.vue:63
 msgid "Add category"
 msgstr "Kategorie hinzufügen"
 
-#: src/tmp/ts/src/components/admin/TileAddModal.vue:37
-msgid "Add entry"
-msgstr "Eintrag hinzufügen"
-
-#: src/tmp/ts/src/components/admin/CategoryAddModal.vue:18
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:40
-msgid "Add existing category"
-msgstr "Bestehende Kategorie hinzufügen"
-
-#: src/tmp/ts/src/components/admin/TileAddModal.vue:28
-msgid "Add existing entry"
-msgstr "Bestehenden Eintrag hinzufügen"
-
-#: src/tmp/ts/src/components/admin/TileAddModal.vue:34
-msgid "Add existing folder"
-msgstr "Bestehenden Ordner hinzufügen"
-
-#: src/tmp/ts/src/components/widgets/AddObjects.vue:43
-msgid "Add groups"
-msgstr "Gruppen hinzufügen"
-
-#: src/tmp/ts/src/components/widgets/LinkWidget.vue:52
-msgid "Add link"
-msgstr "Link hinzufügen"
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:37
-msgid "Add more"
-msgstr "Mehr hinzufügen"
-
-#: src/tmp/ts/src/components/widgets/MultiInput.vue:61
-msgid "Add new %(label)s"
-msgstr "Neue %(label)s hinzufügen"
-
-#: src/tmp/ts/src/components/admin/TileAdd.vue:40
-msgid "Add new Tile"
-msgstr "Neue Kachel hinzufügen"
-
-#: src/tmp/ts/src/components/admin/CategoryAddModal.vue:15
-msgid "Add new category"
-msgstr "Neue Kategorie hinzufügen"
-
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:33
-msgid "Add or update your account recovery options."
-msgstr "Konto-Wiederherstellungsoptionen hinzufügen oder aktualisieren."
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:78
-msgid "Added to selection"
-msgstr "Zur Auswahl hinzugefügt"
-
-#: src/tmp/ts/src/views/selfservice/ErrorDialog.vue:32
-msgid "An error occurred"
-msgstr "Ein Fehler ist aufgetreten"
-
-#: src/tmp/ts/src/views/selfservice/GuardedSite.vue:165
-msgid "Authentification failed"
-msgstr "Authentifizierung fehlgeschlagen"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:38
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:39
-msgid "Background"
-msgstr "Hintergrund"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:97
-msgid "Background color"
-msgstr "Hintergrundfarbe"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:101
-msgid "Can only be seen by these groups"
-msgstr "Kann nur von diesen Gruppen gesehen werden"
-
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:69
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:54
-#: src/tmp/ts/src/components/widgets/AddObjects.vue:46
-#: src/tmp/ts/src/components/modal/ModalDialog.vue:40
-#: src/tmp/ts/src/components/admin/ConfirmDialog.vue:22
-#: src/tmp/ts/src/components/admin/TranslationEditing.vue:45
-#: src/tmp/ts/src/components/admin/EditWidget.vue:46
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:34
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:58
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: src/store/modules/portalData/index.ts:619
-msgid "Categories could not be re-sorted"
-msgstr "Kategorien konnten nicht umsortiert werden"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:121
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:127
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:72
-msgid "Category could not be added"
-msgstr "Kategorie konnte nicht hinzugefügt werden"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:117
-msgid "Category could not be modified"
-msgstr "Kategorie konnte nicht bearbeitet werden"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:102
-msgid "Category could not be removed"
-msgstr "Kategorie konnte nicht gelöscht werden"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:92
-msgid "Category could not be unlinked"
-msgstr "Kategorie konnte nicht entfernt werden"
-
-#: src/store/modules/portalData/portalData.helper.ts:65
-msgid ""
-"Category moved to position %(newCategoryPosition)s of %(numberOfCategories)s"
-msgstr ""
-"Kategorie zu Position %(newCategoryPosition)s von %(numberOfCategories)s "
-"bewegt"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:127
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:72
-msgid "Category successfully added"
-msgstr "Kategorie erfolgreich hinzugefügt"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:117
-msgid "Category successfully modified"
-msgstr "Kategorie erfolgreich bearbeitet"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:102
-msgid "Category successfully removed"
-msgstr "Kategorie erfolgreich gelöscht"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:92
-msgid "Category successfully unlinked"
-msgstr "Kategorie erfolgreich entfernt"
-
-#: src/tmp/ts/src/components/navigation/SideNavigation.vue:65
-msgid "Change language"
-msgstr "Sprache ändern"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:96
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:63
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:72
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:99
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:108
-msgid "Change password"
-msgstr "Passwort ändern"
-
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:66
-msgid "Change your password"
-msgstr "Passwort ändern"
-
-#: src/tmp/ts/src/components/ChooseTabs.vue:22
-msgid "Choose a tab"
-msgstr "Tab wählen"
-
-#: src/tmp/ts/src/views/selfservice/ErrorDialog.vue:35
-#: src/tmp/ts/src/views/selfservice/Profile.vue:93
-#: src/tmp/ts/src/components/ChooseTabs.vue:45
-#: src/tmp/ts/src/components/navigation/HeaderTab.vue:51
-msgid "Close"
-msgstr "schließen"
-
-#: src/tmp/ts/src/components/PortalToolTip.vue:62
-msgid "Close Tooltip"
-msgstr "Tooltip schließen"
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:90
-msgid "Continue"
-msgstr "Weiter"
-
-#: src/tmp/ts/src/components/globals/CookieBanner.vue:23
-msgid "Cookie Settings"
-msgstr "Cookie-Einstellungen"
-
-#: src/tmp/ts/src/components/admin/TileAddModal.vue:25
-msgid "Create a new Entry"
-msgstr "Neuen Eintrag erstellen"
-
-#: src/tmp/ts/src/components/admin/TileAddModal.vue:31
-msgid "Create a new folder"
-msgstr "Neuen Ordner erstellen"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:36
-msgid "Create an account"
-msgstr "Konto erstellen"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:127
-msgid "Creating a new user failed."
-msgstr "Anlegen eines neuen Nutzers fehlgeschlagen."
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:81
-msgid "Customize your profile"
-msgstr "Passen Sie Ihre Profildaten an"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:43
-msgid "Default link behaviour for portal entries"
-msgstr "Standardverhalten für Links von Portaleinträgen"
-
-#: src/tmp/ts/src/components/admin/ConfirmDialog.vue:25
-msgid "Delete"
-msgstr "Löschen"
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:99
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:57
-msgid "Delete my account"
-msgstr "Mein Konto löschen"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:57
-#: src/tmp/ts/src/components/admin/Entry.vue:58
-msgid "Description"
-msgstr "Beschreibung"
-
-#: src/tmp/ts/src/components/notifications/Notification.vue:68
-msgid "Dismiss notification"
-msgstr "Benachrichtigung schließen"
-
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:51
-msgid "Do you really want to delete your account?"
-msgstr "Wollen Sie Ihr Konto wirklich löschen?"
-
-#: src/tmp/ts/src/components/admin/ConfirmDialog.vue:19
-msgid ""
-"Do you really want to remove this object? You can completely delete it, or "
-"just remove the link to the object here, so that you can still use it "
-"somewhere else."
-msgstr ""
-"Wollen Sie wirklich dieses Objekt entfernen? Sie können es komplett löschen "
-"oder nur die Verbindung des Objektes hierhin entfernen, sodass Sie es noch "
-"anderswo nutzen können."
-
-#: src/tmp/ts/src/components/PortalTile.vue:246
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:84
-msgid "Download"
-msgstr "Download"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:85
-msgid "Edit Folder: %(folder)s"
-msgstr "Ordner %(folder)s bearbeiten"
-
-#: src/tmp/ts/src/components/widgets/LocaleInput.vue:57
-msgid "Edit Translations"
-msgstr "Übersetzungen bearbeiten"
-
-#: src/tmp/ts/src/components/PortalCategory.vue:63
-msgid "Edit category: %(category)s"
-msgstr "Kategorie %(category)s bearbeiten"
-
-#: src/tmp/ts/src/components/PortalTile.vue:205
-msgid "Edit entry"
-msgstr "Eintrag bearbeiten"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:148
-msgid "Edit folder"
-msgstr "Ordner bearbeiten"
-
-#: src/tmp/ts/src/components/PortalHeader.vue:53
-msgid "Exit edit mode"
-msgstr "Editiermodus verlassen"
-
-#: src/tmp/ts/src/components/navigation/SideNavigation.vue:62
-msgid "Edit portal"
-msgstr "Portal bearbeiten"
-
-#: src/tmp/ts/src/components/PortalTile.vue:133
-msgid "Edit tile: %(entry)s"
-msgstr "Kachel %(entry)s bearbeiten"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:87
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:52
-msgid "Embedded"
-msgstr "Eingebettet"
-
-#: src/store/modules/portalData/index.ts:679
-msgid "Entered edit mode"
-msgstr "Editiermodus betreten"
-
-#: src/store/modules/portalData/index.ts:573
-#: src/store/modules/portalData/index.ts:594
-#: src/store/modules/portalData/index.ts:604
-msgid "Entries could not be re-sorted"
-msgstr "Einträge konnten nicht umsortiert werden"
-
-#: src/store/modules/portalData/index.ts:626
-msgid "Entries successfully re-sorted"
-msgstr "Einträge erfolgreich umsortiert"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:270
-#: src/tmp/ts/src/components/admin/Entry.vue:273
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:95
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:100
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:107
-msgid "Entry could not be added"
-msgstr "Eintrag konnte nicht hinzugefügt werden"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:267
-msgid "Entry could not be modified"
-msgstr "Eintrag konnte nicht bearbeitet werden"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:226
-msgid "Entry could not be removed"
-msgstr "Eintrag konnte nicht gelöscht werden"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:216
-msgid "Entry could not be unlinked"
-msgstr "Eintrag konnte nicht entfernt werden"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:273
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:95
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:100
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:107
-msgid "Entry successfully added"
-msgstr "Eintrag erfolgreich hinzugefügt"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:267
-msgid "Entry successfully modified"
-msgstr "Eintrag erfolgreich bearbeitet"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:226
-msgid "Entry successfully removed"
-msgstr "Eintrag erfolgreich gelöscht"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:216
-msgid "Entry successfully unlinked"
-msgstr "Eintrag erfolgreich entfernt"
-
-#: src/tmp/ts/src/components/notifications/Notification.vue:63
-msgid "Error"
-msgstr "Fehler"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:130
-msgid "Failed to send verification token"
-msgstr "Senden des Verifizierungs-Token fehlgeschlagen"
-
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:65
-msgid "Failed to set a password"
-msgstr "Passwort setzen ist fehlgeschlagen"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:79
-msgid "Folder"
-msgstr "Ordner"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:120
-#: src/tmp/ts/src/components/admin/Folder.vue:123
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:109
-msgid "Folder could not be added"
-msgstr "Ordner konnte nicht hinzugefügt werden"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:117
-msgid "Folder could not be modified"
-msgstr "Ordner konnte nicht bearbeitet werden"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:102
-msgid "Folder could not be removed"
-msgstr "Ordner konnte nicht gelöscht werden"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:92
-msgid "Folder could not be unlinked"
-msgstr "Ordner konnte nicht entfernt werden"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:123
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:109
-msgid "Folder successfully added"
-msgstr "Ordner erfolgreich hinzugefügt"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:117
-msgid "Folder successfully modified"
-msgstr "Ordner erfolgreich bearbeitet"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:102
-msgid "Folder successfully removed"
-msgstr "Ordner erfolgreich gelöscht"
-
-#: src/tmp/ts/src/components/admin/Folder.vue:92
-msgid "Folder successfully unlinked"
-msgstr "Ordner erfolgreich entfernt"
-
-#: src/tmp/ts/src/views/selfservice/PasswordForgotten.vue:32
-msgid "Forgot your password? Set a new one:"
-msgstr "Haben Sie Ihr Passwort vergessen? Setzen Sie ein neues:"
-
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:37
-msgid "Generate WLAN password"
-msgstr "WLAN-Passwort erzeugen"
-
-#: src/tmp/ts/src/components/navigation/SideNavigation.vue:59
-msgid "Go Back"
-msgstr "Gehe zurück"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:103
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:113
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:123
-msgid "Hello %(username)s,"
-msgstr "Hallo %(username)s,"
-
-#: src/tmp/ts/src/components/forms/FormLabel.vue:45
-msgid "Hide Description"
-msgstr "Beschreibung verstecken"
-
-#: src/tmp/ts/src/components/widgets/PasswordBox.vue:66
-msgid "Hide password"
-msgstr "Passwort verstecken"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:92
-#: src/tmp/ts/src/components/admin/Entry.vue:93
-msgid "Icon"
-msgstr "Icon"
-
-#: src/tmp/ts/src/components/notifications/Notification.vue:55
-msgid "Info"
-msgstr "Info"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:35
-#: src/tmp/ts/src/components/admin/Entry.vue:43
-#: src/tmp/ts/src/components/admin/Folder.vue:39
-msgid "Internal name"
-msgstr "Interner Name"
-
-#: src/jsHelper/forms.ts:287
-msgid ""
-"Internal name must not contain anything other than digits, letters or dots, "
-"must be at least 2 characters long, and start and end with a digit or "
-"letter!"
-msgstr ""
-"Interner Name darf nur Ziffern, Buchstaben und Punkte enthalten, muss "
-"mindestens 2 Zeichen lang sein, und mit einer Ziffer oder einem Buchstaben "
-"beginnen und enden."
-
-#: src/tmp/ts/src/components/PortalFolder.vue:74
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:61
-msgid "Item"
-msgstr "Eintrag"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:76
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:63
-msgid "Items"
-msgstr "Einträge"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:62
-#: src/tmp/ts/src/components/admin/Entry.vue:63
-msgid "Keywords"
-msgstr "Schlüsselwörter"
-
-#: src/store/modules/portalData/index.ts:681
-msgid "Left edit mode"
-msgstr "Editiermodus verlassen"
-
-#: src/tmp/ts/src/components/widgets/LinkWidget.vue:85
-msgid "Link"
-msgstr "Link"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:71
-#: src/tmp/ts/src/components/admin/Entry.vue:145
-msgid "Links"
-msgstr "Links"
-
-#: src/store/modules/user/index.ts:66
-msgid "Logged in as \"%(username)s\""
-msgstr "Angemeldet als \"%(username)s\""
-
-#: src/tmp/ts/src/components/navigation/SideNavigation.vue:56
-msgid "Login"
-msgstr "Anmelden"
-
-#: src/tmp/ts/src/components/navigation/SideNavigation.vue:53
-msgid "Logout"
-msgstr "Abmelden"
-
-#: src/tmp/ts/src/components/PortalHeader.vue:71
-msgid "Menu"
-msgstr "Menü"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:88
-msgid "Move Folder: %(folder)s"
-msgstr "Ordner %(folder)s verschieben"
-
-#: src/tmp/ts/src/components/PortalCategory.vue:60
-msgid "Move category: %(category)s"
-msgstr "Kategorie %(category)s verschieben"
-
-#: src/tmp/ts/src/components/PortalTile.vue:130
-msgid "Move tile: %(entry)s"
-msgstr "Kachel %(entry)s verschieben"
-
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:43
-#: src/tmp/ts/src/components/admin/FormCategoryEdit.vue:44
-#: src/tmp/ts/src/components/admin/Entry.vue:51
-#: src/tmp/ts/src/components/admin/Entry.vue:52
-#: src/tmp/ts/src/components/admin/Folder.vue:47
-#: src/tmp/ts/src/components/admin/Folder.vue:48
-#: src/tmp/ts/src/components/admin/ExistingCategory.vue:31
-#: src/tmp/ts/src/components/admin/ExistingEntry.vue:55
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:32
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:33
-msgid "Name"
-msgstr "Name"
-
-#: src/tmp/ts/src/components/PortalTile.vue:238
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:82
-msgid "New Tab"
-msgstr "Neuer Tab"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:59
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:37
-msgid "New password"
-msgstr "Neues Passwort"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:65
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:44
-msgid "New password (retype)"
-msgstr "Neues Passwort (Wiederholung)"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:84
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:49
-msgid "New tab"
-msgstr "Neuer Tab"
-
-#: src/tmp/ts/src/views/selfservice/GuardedSite.vue:98
-msgid "Next"
-msgstr "Weiter"
-
-#: src/tmp/ts/src/components/PortalFolder.vue:72
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:59
-msgid "No items"
-msgstr "Keine Einträge"
-
-#: src/tmp/ts/src/components/notifications/Notifications.vue:39
-msgid "No notifications"
-msgstr "Keine Benachrichtigungen"
-
-#: src/tmp/ts/src/views/Portal.vue:53
+#: frontend/src/views/Portal.vue:148
 msgid "No search results"
 msgstr "Keine Suchergebnisse"
 
-#: src/store/modules/user/index.ts:68
-msgid "Not logged in"
-msgstr "Nicht angemeldet"
+#: frontend/src/views/selfservice/VerifyAccount.vue:93
+#: frontend/src/views/selfservice/VerifyAccount.vue:131
+#: frontend/src/views/selfservice/GuardedSite.vue:105
+#: frontend/src/views/selfservice/GuardedSite.vue:147
+#: frontend/src/views/selfservice/NewPassword.vue:78
+#: frontend/src/views/selfservice/NewPassword.vue:155
+#: frontend/src/views/selfservice/Profile.vue:119
+#: frontend/src/views/selfservice/Profile.vue:157
+#: frontend/src/views/selfservice/Profile.vue:208
+msgid "Username"
+msgstr "Benutzername"
 
-#: src/tmp/ts/src/components/notifications/Notifications.vue:45
-#: src/tmp/ts/src/components/notifications/Notifications.vue:73
-msgid "Notification removed"
-msgstr "Benachrichtigungen gelöscht"
+#: frontend/src/views/selfservice/VerifyAccount.vue:99
+#: frontend/src/views/selfservice/VerifyAccount.vue:134
+#: frontend/src/views/selfservice/NewPassword.vue:85
+#: frontend/src/views/selfservice/NewPassword.vue:158
+msgid "Token"
+msgstr "Token"
 
-#: src/tmp/ts/src/components/PortalHeader.vue:68
-msgid "Notifications"
-msgstr "Benachrichtigungen"
+#: frontend/src/views/selfservice/VerifyAccount.vue:110
+msgid "Account verification"
+msgstr "Kontoverifizierung"
 
-#: src/tmp/ts/src/components/notifications/Notifications.vue:42
-#: src/tmp/ts/src/components/notifications/Notifications.vue:66
-msgid "Notifications removed"
-msgstr "Benachrichtigungen gelöscht"
-
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:30
-msgid "Old password"
-msgstr "Altes Passwort"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:105
-msgid "Only visible if not logged in"
-msgstr "Nur sichtbar, wenn nicht angemeldet"
-
-#: src/tmp/ts/src/components/PortalHeader.vue:56
-msgid "Open edit sidebar"
-msgstr "Editierseite öffnen"
-
-#: src/tmp/ts/src/components/globals/PortalError.vue:19
-msgid "Page not found"
-msgstr "Seite nicht gefunden"
-
-#: src/tmp/ts/src/views/selfservice/GuardedSite.vue:76
-#: src/tmp/ts/src/views/selfservice/Profile.vue:52
-#: src/tmp/ts/src/views/selfservice/Profile.vue:87
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:36
-msgid "Password"
-msgstr "Passwort"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:157
-msgid "Password change successful"
-msgstr "Passwortänderung erfolgreich"
-
-#: src/tmp/ts/src/views/selfservice/PasswordForgotten.vue:29
-msgid "Password forgotten"
-msgstr "Passwort vergessen"
-
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:46
-msgid ""
-"Please add it to your device now. You will not be able to see it again."
-msgstr ""
-"Bitte hinterlegen Sie es jetzt auf Ihrem Gerät. Das Passwort wird nicht noch"
-" einmal angezeigt."
-
-#: src/tmp/ts/src/views/selfservice/PasswordForgotten.vue:41
-msgid "Please choose an option to renew your password."
-msgstr "Bitte wählen Sie eine Wiederherstellungsoption aus."
-
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:50
-msgid "Please confirm your %(label)s"
-msgstr "Bitte bestätigen Sie Ihr %(label)s"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:67
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:68
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:46
-msgid "Please confirm your new password"
-msgstr "Bitte bestätigen Sie Ihr neues Passwort"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:151
-msgid "Please enter at least one English link"
-msgstr "Bitte geben Sie mindestens einen englischen Link ein"
-
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:39
-msgid "Please enter your new password"
-msgstr "Bitte geben Sie ein neues Passwort ein"
-
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:32
-msgid "Please enter your old password"
-msgstr "Bitte geben Sie Ihr altes Passwort ein"
-
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:38
-msgid "Please enter your password"
-msgstr "Bitte geben Sie Ihr Passwort ein"
-
-#: src/tmp/ts/src/views/selfservice/ConfirmDeregistration.vue:49
-msgid "Please enter your password to delete your account"
-msgstr "Bitte geben Sie Ihr Passwort ein um Ihr Konto zu löschen"
-
-#: src/store/modules/portalData/index.ts:222
-msgid "Portal Menu"
-msgstr "Portal-Menü"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:27
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:28
-msgid "Portal logo"
-msgstr "Portal-Logo"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:102
-msgid "Portal settings"
-msgstr "Portal-Einstellungen"
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:78
-msgid "Profile"
-msgstr "Profil"
-
-#: src/tmp/ts/src/views/selfservice/Profile.vue:232
-#: src/tmp/ts/src/views/selfservice/Profile.vue:256
-msgid "Profile changes"
-msgstr "Profil-Änderungen"
-
-#: src/views/selfservice/Profile.vue:353
-msgid "Successfully saved changes"
-msgstr "Änderungen erfolgreich gespeichert"
-
-#: src/views/selfservice/Profile.vue:329
-msgid "Your profile data is up to date"
-msgstr "Ihre Profildaten sind aktuell"
-
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:30
-msgid "Protect account"
-msgstr "Kontozugang schützen"
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:43
-#: src/tmp/ts/src/components/widgets/LinkWidget.vue:49
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:72
-#: src/tmp/ts/src/components/admin/ConfirmDialog.vue:28
-#: src/tmp/ts/src/components/admin/EditWidget.vue:49
-msgid "Remove"
-msgstr "Entfernen"
-
-#: src/tmp/ts/src/components/widgets/MultiInput.vue:142
-msgid "Remove %(label)s %(idx)s"
-msgstr "%(label)s %(idx)s entfernen"
-
-#: src/tmp/ts/src/components/notifications/Notifications.vue:36
-msgid "Remove all"
-msgstr "Entfernen"
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:46
-msgid "Remove selection"
-msgstr "Auswahl entfernen"
-
-#: src/tmp/ts/src/components/widgets/MultiSelect.vue:90
-msgid "Removed selection"
-msgstr "Auswahl entfernt"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:72
+#: frontend/src/views/selfservice/VerifyAccount.vue:113
 msgid "Request new token"
 msgstr "Neuen Token anfordern"
 
-#: src/tmp/ts/src/components/PortalTile.vue:234
-#: src/tmp/ts/src/components/admin/Entry.vue:81
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:81
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:46
-msgid "Same tab"
-msgstr "Gleicher Tab"
+#: frontend/src/views/selfservice/VerifyAccount.vue:116
+msgid "Verify account"
+msgstr "Konto verifizieren"
 
-#: src/tmp/ts/src/views/selfservice/Profile.vue:96
-#: src/tmp/ts/src/components/admin/TranslationEditing.vue:48
-#: src/tmp/ts/src/components/admin/EditWidget.vue:43
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:105
-msgid "Save"
-msgstr "Speichern"
+#: frontend/src/views/selfservice/VerifyAccount.vue:179
+#: frontend/src/views/selfservice/CreateAccount.vue:136
+#: frontend/src/views/selfservice/CreateAccount.vue:146
+msgid "Hello %(username)s,"
+msgstr "Hallo %(username)s,"
 
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:73
-msgid "Save successful"
-msgstr "Speichern erfolgreich"
-
-#: src/tmp/ts/src/components/widgets/AddObjects.vue:40
-msgid "Search"
-msgstr "Suchen"
-
-#: src/tmp/ts/src/components/ChooseTabs.vue:42
-#: src/tmp/ts/src/components/navigation/HeaderTab.vue:54
-msgid "Select"
-msgstr "auswählen"
-
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:66
-msgid "Select file"
-msgstr "Datei auswählen"
-
-#: src/tmp/ts/src/components/widgets/LinkWidget.vue:88
-msgid "Select locale for Link"
-msgstr "Sprache für Link wählen"
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:90
-msgid "Set new password"
-msgstr "Neues Passwort setzen"
-
-#: src/tmp/ts/src/components/forms/FormLabel.vue:45
-msgid "Show Description"
-msgstr "Beschreibung zeigen"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:61
-msgid "Show local UMC modules"
-msgstr "UMC-Module anzeigen"
-
-#: src/tmp/ts/src/components/widgets/PasswordBox.vue:65
-msgid "Show password"
-msgstr "Passwort anzeigen"
-
-#: src/tmp/ts/src/components/header/PortalTitle.vue:22
-msgid "Show portal"
-msgstr "Portal anzeigen"
-
-#: src/tmp/ts/src/components/PortalTile.vue:136
-msgid "Show tooltip"
-msgstr "Kurzinfo anzeigen"
-
-#: src/tmp/ts/src/components/globals/PortalError.vue:21
-msgid "Sorry."
-msgstr "Entschuldigung."
-
-#: src/tmp/ts/src/components/PortalHeader.vue:59
-msgid "Stop edit portal"
-msgstr "Bearbeiten abbrechen"
-
-#: src/tmp/ts/src/views/selfservice/GuardedSite.vue:96
-msgid "Submit"
-msgstr "Abschicken"
-
-#: src/tmp/ts/src/components/notifications/Notification.vue:60
-msgid "Success"
-msgstr "Aktion erfolgreich"
-
-#: src/tmp/ts/src/views/selfservice/PasswordForgotten.vue:52
-msgid "Successfully sent Token."
-msgstr "Token Erfolgreich versendet"
-
-#: src/tmp/ts/src/components/PortalHeader.vue:62
-msgid "Tabs"
-msgstr "Tabs"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:167
-msgid "The account could not be verified. Please verify your input."
-msgstr ""
-"Das Konto konnte nicht verifiziert werden. Bitte überprüfen Sie Ihre "
-"Eingabe."
-
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:151
+#: frontend/src/views/selfservice/VerifyAccount.vue:180
 msgid ""
-"The file \"%(filename)s\" could not be uploaded because it is an unaccepted "
-"file type."
+"We have sent you an email to your registered address. Please follow the "
+"instructions in the email to verify your account."
 msgstr ""
-"Die Datei \"%(filename)s\" konnte nicht hochgeladen werden, da es sich um "
-"einen nicht akzeptierten Dateityp handelt."
+"Wir haben Ihnen eine E-Mail and Ihre registrierte Adresse geschickt. Bitte "
+"folgen Sie den Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
 
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:120
-msgid ""
-"The image \"%(filename)s\" could not be uploaded because it exceeds the "
-"maximum file size of %(maxFileSize)s MB."
-msgstr ""
-"Das Bild \"%(filename)s\" konnte nicht hochgeladen werden, da es die "
-"maximale Dateigröße von %(maxFileSize)s MB überschreitet."
+#: frontend/src/views/selfservice/VerifyAccount.vue:181
+msgid "Verification token send"
+msgstr "Verifizierung-Token versendet"
 
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:53
-msgid "The inputs do not match"
-msgstr "Die Eingaben stimmen nicht überein."
-
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:70
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:71
-#: src/tmp/ts/src/views/selfservice/PasswordChange.vue:49
-msgid "The new passwords do not match"
-msgstr "Die Passwörter stimmen nicht überein."
-
-#: src/tmp/ts/src/components/globals/PortalError.vue:27
-msgid ""
-"The portal is temporarily unavailable. If the problem persists, please "
-"contact your system administrator."
-msgstr ""
-"Das Portal ist momentan nicht verfügbar. Wenn das Problem weiterhin besteht,"
-" wenden Sie sich bitte an Ihren Systemadministrator."
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:130
+#: frontend/src/views/selfservice/VerifyAccount.vue:186
 msgid "The verification token could not be sent. Please verify your input."
 msgstr ""
 "Ein Verifizierungs-Token konnte nicht gesendet werden. Bitte überprüfen Sie "
 "Ihre Eingabe."
 
-#: src/tmp/ts/src/components/globals/PortalError.vue:25
-msgid "This URL does not exist (anymore)."
-msgstr "Diese URL existiert nicht (mehr)."
+#: frontend/src/views/selfservice/VerifyAccount.vue:186
+msgid "Failed to send verification token"
+msgstr "Senden des Verifizierungs-Token fehlgeschlagen"
 
-#: src/store/modules/portalData/portalData.helper.ts:55
+#: frontend/src/views/selfservice/VerifyAccount.vue:212
+#: frontend/src/views/selfservice/VerifyAccount.vue:218
+msgid "Welcome, %(username)s"
+msgstr "Willkommen, %(username)s"
+
+#: frontend/src/views/selfservice/VerifyAccount.vue:213
+msgid "Your account has been successfully verified."
+msgstr "Ihr Konto wurde erfolgreich verifiziert"
+
+#: frontend/src/views/selfservice/VerifyAccount.vue:219
+msgid "Your account has already been verified."
+msgstr "Ihr Konto wurde bereits verifiziert"
+
+#: frontend/src/views/selfservice/VerifyAccount.vue:223
+msgid "The account could not be verified. Please verify your input."
+msgstr ""
+"Das Konto konnte nicht verifiziert werden. Bitte überprüfen Sie Ihre "
+"Eingabe."
+
+#: frontend/src/views/selfservice/VerifyAccount.vue:223
+msgid "Verification failed"
+msgstr "Verifizierung fehlgeschlagen"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:86
+#: frontend/src/views/selfservice/GuardedSite.vue:114
+#: frontend/src/views/selfservice/GuardedSite.vue:150
+#: frontend/src/views/selfservice/Profile.vue:125
+#: frontend/src/views/selfservice/Profile.vue:160
+#: frontend/src/views/selfservice/Profile.vue:211
+msgid "Password"
+msgstr "Passwort"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:88
+msgid "Please enter your password"
+msgstr "Bitte geben Sie Ihr Passwort ein"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:95
+#: frontend/src/views/selfservice/Profile.vue:424
+msgid "Account deletion"
+msgstr "Kontolöschung"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:99
+msgid "Please enter your password to delete your account"
+msgstr "Bitte geben Sie Ihr Passwort ein um Ihr Konto zu löschen"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:101
+msgid "Do you really want to delete your account?"
+msgstr "Wollen Sie Ihr Konto wirklich löschen?"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:104
+#: frontend/src/views/selfservice/PasswordChange.vue:104
+#: frontend/src/components/admin/ExistingCategory.vue:92
+#: frontend/src/components/admin/TranslationEditing.vue:80
+#: frontend/src/components/admin/EditWidget.vue:95
+#: frontend/src/components/admin/ConfirmDialog.vue:63
+#: frontend/src/components/admin/ExistingEntry.vue:113
+#: frontend/src/components/modal/ModalDialog.vue:87
+#: frontend/src/components/widgets/AddObjects.vue:116
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: frontend/src/views/selfservice/ConfirmDeregistration.vue:107
+#: frontend/src/views/selfservice/Profile.vue:172
+msgid "Delete my account"
+msgstr "Mein Konto löschen"
+
+#: frontend/src/views/selfservice/GuardedSite.vue:133
+msgid "Submit"
+msgstr "Abschicken"
+
+#: frontend/src/views/selfservice/GuardedSite.vue:135
+msgid "Next"
+msgstr "Weiter"
+
+#: frontend/src/views/selfservice/GuardedSite.vue:217
+msgid "Authentification failed"
+msgstr "Authentifizierung fehlgeschlagen"
+
+#: frontend/src/views/selfservice/CreateAccount.vue:69
+msgid "Create an account"
+msgstr "Konto erstellen"
+
+#: frontend/src/views/selfservice/CreateAccount.vue:99
+msgid "(retype)"
+msgstr "(Wiederholung)"
+
+#: frontend/src/views/selfservice/CreateAccount.vue:101
+#: frontend/src/views/selfservice/NewPassword.vue:100
+#: frontend/src/views/selfservice/PasswordChange.vue:81
+msgid "Please confirm your new password"
+msgstr "Bitte bestätigen Sie Ihr neues Passwort"
+
+#: frontend/src/views/selfservice/CreateAccount.vue:104
+#: frontend/src/views/selfservice/NewPassword.vue:103
+#: frontend/src/views/selfservice/PasswordChange.vue:84
+msgid "The new passwords do not match"
+msgstr "Die Passwörter stimmen nicht überein."
+
+#: frontend/src/views/selfservice/CreateAccount.vue:137
 msgid ""
-"Tile in Folder moved into position %(newPositionInArray)s of "
-"%(numberOfTilesInFolder)s"
+"we have sent you an email to %(email)s. Please follow the instructions in "
+"the email to verify your account."
 msgstr ""
-"Kachel im Ordner zu Position %(newPositionInArray)s von "
-"%(numberOfTilesInFolder)s verschoben"
+"wir haben Ihnen eine E-Mail an %(email)s gesendet. Bitte folgen Sie den "
+"Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
 
-#: src/store/modules/portalData/portalData.helper.ts:44
-msgid "Tile moved into category %(category)s"
-msgstr "Kachel in Kategorie %(category)s verschoben"
+#: frontend/src/views/selfservice/CreateAccount.vue:140
+msgid "Account creation successful"
+msgstr "Kontoerstellung erfolgreich"
 
-#: src/store/modules/portalData/portalData.helper.ts:48
-msgid "Tile moved into position %(positionInArray)s of %(numberOfTiles)s"
+#: frontend/src/views/selfservice/CreateAccount.vue:147
+msgid ""
+"an error occurred while sending the verification token for your account. "
+"Please request a new one."
 msgstr ""
-"Kachel zu Position %(positionInArray)s von %(numberOfTiles)s verschoben"
+"beim Senden des Verifizierungs-Tokens für Ihr Konto ist ein Fehler "
+"aufgetreten. Bitte fordern Sie einen neuen an."
 
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:34
+#: frontend/src/views/selfservice/CreateAccount.vue:160
+msgid "Creating a new user failed."
+msgstr "Anlegen eines neuen Nutzers fehlgeschlagen."
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:48
+msgid "Protect account"
+msgstr "Kontozugang schützen"
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:51
+msgid "Add or update your account recovery options."
+msgstr "Konto-Wiederherstellungsoptionen hinzufügen oder aktualisieren."
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:68
+msgid "Please confirm your %(label)s"
+msgstr "Bitte bestätigen Sie Ihr %(label)s"
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:71
+msgid "The inputs do not match"
+msgstr "Die Eingaben stimmen nicht überein."
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:86
+msgid "Your account recovery options have been updated."
+msgstr "Ihre Konto-Wiederherstellungsoptionen wurden aktualisiert."
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:88
+msgid ""
+"Your account has to be verified again after changing your email. We have "
+"sent you an email to %(email)s. Please follow the instructions in the email "
+"to verify your account."
+msgstr ""
+"Ihr Konto muss nach der Änderung Ihrer E-Mail erneut verifiziert werden. Wir"
+" haben Ihnen eine E-Mail an %(email)s gesendet. Bitte folgen Sie den "
+"Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
+
+#: frontend/src/views/selfservice/ProtectAccount.vue:91
+msgid "Save successful"
+msgstr "Speichern erfolgreich"
+
+#: frontend/src/views/selfservice/NewPassword.vue:92
+#: frontend/src/views/selfservice/NewPassword.vue:161
+#: frontend/src/views/selfservice/PasswordChange.vue:72
+#: frontend/src/views/selfservice/PasswordChange.vue:119
+msgid "New password"
+msgstr "Neues Passwort"
+
+#: frontend/src/views/selfservice/NewPassword.vue:98
+#: frontend/src/views/selfservice/NewPassword.vue:164
+#: frontend/src/views/selfservice/PasswordChange.vue:79
+#: frontend/src/views/selfservice/PasswordChange.vue:122
+msgid "New password (retype)"
+msgstr "Neues Passwort (Wiederholung)"
+
+#: frontend/src/views/selfservice/NewPassword.vue:123
+msgid "Set new password"
+msgstr "Neues Passwort setzen"
+
+#: frontend/src/views/selfservice/NewPassword.vue:129
+#: frontend/src/views/selfservice/PasswordChange.vue:98
+#: frontend/src/views/selfservice/PasswordChange.vue:107
+#: frontend/src/views/selfservice/PasswordChange.vue:152
+#: frontend/src/views/selfservice/PasswordChange.vue:161
+msgid "Change password"
+msgstr "Passwort ändern"
+
+#: frontend/src/views/selfservice/NewPassword.vue:211
+msgid "Your password has been successfully changed."
+msgstr "Ihr Passwort wurden erfolgreich geändert."
+
+#: frontend/src/views/selfservice/NewPassword.vue:211
+msgid "Password change successful"
+msgstr "Passwortänderung erfolgreich"
+
+#: frontend/src/views/selfservice/Profile.vue:151
+msgid "Profile"
+msgstr "Profil"
+
+#: frontend/src/views/selfservice/Profile.vue:154
+msgid "Customize your profile"
+msgstr "Passen Sie Ihre Profildaten an"
+
+#: frontend/src/views/selfservice/Profile.vue:163
+msgid "Continue"
+msgstr "Weiter"
+
+#: frontend/src/views/selfservice/Profile.vue:166
+#: frontend/src/views/selfservice/ErrorDialog.vue:79
+#: frontend/src/components/ChooseTabs.vue:108
+#: frontend/src/components/navigation/HeaderTab.vue:99
+#: frontend/src/components/widgets/Announcement.vue:79
+msgid "Close"
+msgstr "schließen"
+
+#: frontend/src/views/selfservice/Profile.vue:169
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:144
+#: frontend/src/components/admin/TranslationEditing.vue:83
+#: frontend/src/components/admin/EditWidget.vue:92
+msgid "Save"
+msgstr "Speichern"
+
+#: frontend/src/views/selfservice/Profile.vue:320
+#: frontend/src/views/selfservice/Profile.vue:340
+msgid "Profile changes"
+msgstr "Profil-Änderungen"
+
+#: frontend/src/views/selfservice/Profile.vue:321
+msgid "Your profile data is up to date"
+msgstr "Ihre Profildaten sind aktuell"
+
+#: frontend/src/views/selfservice/Profile.vue:341
+msgid "Successfully saved changes"
+msgstr "Änderungen erfolgreich gespeichert"
+
+#: frontend/src/views/selfservice/Profile.vue:424
+msgid "Your account has been successfully deleted."
+msgstr "Ihr Konto wurde erfolgreich gelöscht"
+
+#: frontend/src/views/selfservice/PasswordChange.vue:65
+#: frontend/src/views/selfservice/PasswordChange.vue:116
+msgid "Old password"
+msgstr "Altes Passwort"
+
+#: frontend/src/views/selfservice/PasswordChange.vue:67
+msgid "Please enter your old password"
+msgstr "Bitte geben Sie Ihr altes Passwort ein"
+
+#: frontend/src/views/selfservice/PasswordChange.vue:74
+msgid "Please enter your new password"
+msgstr "Bitte geben Sie ein neues Passwort ein"
+
+#: frontend/src/views/selfservice/PasswordChange.vue:101
+msgid "Change your password"
+msgstr "Passwort ändern"
+
+#: frontend/src/views/selfservice/ErrorDialog.vue:76
+msgid "An error occurred"
+msgstr "Ein Fehler ist aufgetreten"
+
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:64
+msgid "Wireless LAN Password"
+msgstr "WLAN-Passwort"
+
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:67
 msgid ""
 "To login to the WLAN, you need a specific password. The password will be "
 "generated by the system and is valid until overwritten. You will be able to "
@@ -922,80 +351,284 @@ msgstr ""
 " wird. Sie können das Passwort einmalig beim Anlegen ansehen. Ein neues "
 "Passwort kann jederzeit erzeugt werden, womit das alte ungültig wird."
 
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:52
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:58
-msgid "Token"
-msgstr "Token"
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:70
+msgid "Generate WLAN password"
+msgstr "WLAN-Passwort erzeugen"
 
-#: src/tmp/ts/src/views/selfservice/PasswordForgotten.vue:51
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:73
+msgid ""
+"You have already set a Wireless LAN password. You can overwrite it by "
+"clicking on the button below."
+msgstr ""
+"Sie haben bereits ein WLAN-Passwort gesetzt. Sie können es überschreiben "
+"durch einen Klick auf den unten befindlichen Knopf."
+
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:76
+msgid "Your new password is:"
+msgstr "Ihr neues Passwort lautet:"
+
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:79
+msgid ""
+"Please add it to your device now. You will not be able to see it again."
+msgstr ""
+"Bitte hinterlegen Sie es jetzt auf Ihrem Gerät. Das Passwort wird nicht noch"
+" einmal angezeigt."
+
+#: frontend/src/views/selfservice/ServiceSpecificPasswords.vue:98
+msgid "Failed to set a password"
+msgstr "Passwort setzen ist fehlgeschlagen"
+
+#: frontend/src/views/selfservice/PasswordForgotten.vue:48
+msgid "Password forgotten"
+msgstr "Passwort vergessen"
+
+#: frontend/src/views/selfservice/PasswordForgotten.vue:51
+msgid "Forgot your password? Set a new one:"
+msgstr "Haben Sie Ihr Passwort vergessen? Setzen Sie ein neues:"
+
+#: frontend/src/views/selfservice/PasswordForgotten.vue:60
+msgid "Please choose an option to renew your password."
+msgstr "Bitte wählen Sie eine Wiederherstellungsoption aus."
+
+#: frontend/src/views/selfservice/PasswordForgotten.vue:70
 msgid "Token sent"
 msgstr "Token versendet"
 
-#: src/tmp/ts/src/components/PortalTile.vue:215
-msgid "Tooltip displayed"
-msgstr "Tooltip angezeigt"
+#: frontend/src/views/selfservice/PasswordForgotten.vue:71
+msgid "Successfully sent Token."
+msgstr "Token Erfolgreich versendet"
 
-#: src/tmp/ts/src/components/PortalTile.vue:212
-msgid "Tooltip hidden"
-msgstr "Tooltip versteckt"
+#: frontend/src/jsHelper/forms.ts:134
+msgid "This value is required"
+msgstr ""
 
-#: src/tmp/ts/src/components/admin/TranslationEditing.vue:42
-msgid "Translation: %(key1)s"
-msgstr "Übersetzung: %(key1)s"
+#: frontend/src/jsHelper/forms.ts:263
+msgid ""
+"Internal name must not contain anything other than digits, letters or dots, "
+"must be at least 2 characters long, and start and end with a digit or "
+"letter!"
+msgstr ""
+"Interner Name darf nur Ziffern, Buchstaben und Punkte enthalten, muss "
+"mindestens 2 Zeichen lang sein, und mit einer Ziffer oder einem Buchstaben "
+"beginnen und enden."
 
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:69
-msgid "Upload"
-msgstr "Hochladen"
+#: frontend/src/store/modules/portalData/portalData.helper.ts:20
+msgid "Tile moved into category %(category)s"
+msgstr "Kachel in Kategorie %(category)s verschoben"
 
-#: src/tmp/ts/src/components/admin/Entry.vue:78
-msgid "Use default of portal"
-msgstr "Portal-Vorgabe nutzen"
+#: frontend/src/store/modules/portalData/portalData.helper.ts:24
+msgid "Tile moved into position %(positionInArray)s of %(numberOfTiles)s"
+msgstr ""
+"Kachel zu Position %(positionInArray)s von %(numberOfTiles)s verschoben"
 
-#: src/store/modules/portalData/index.ts:232
+#: frontend/src/store/modules/portalData/portalData.helper.ts:31
+msgid ""
+"Tile in Folder moved into position %(newPositionInArray)s of "
+"%(numberOfTilesInFolder)s"
+msgstr ""
+"Kachel im Ordner zu Position %(newPositionInArray)s von "
+"%(numberOfTilesInFolder)s verschoben"
+
+#: frontend/src/store/modules/portalData/portalData.helper.ts:41
+msgid ""
+"Category moved to position %(newCategoryPosition)s of %(numberOfCategories)s"
+msgstr ""
+"Kategorie zu Position %(newCategoryPosition)s von %(numberOfCategories)s "
+"bewegt"
+
+#: frontend/src/store/modules/portalData/index.ts:156
+#: frontend/src/store/modules/portalData/index.ts:157
+#: frontend/src/store/modules/portalData/index.ts:158
+#: frontend/src/store/modules/portalData/index.ts:159
+msgid "Portal"
+msgstr "Portal"
+
+#: frontend/src/store/modules/portalData/index.ts:205
+#: frontend/src/store/modules/portalData/index.ts:206
+#: frontend/src/store/modules/portalData/index.ts:207
+#: frontend/src/store/modules/portalData/index.ts:208
+msgid "Portal Menu"
+msgstr "Portal-Menü"
+
+#: frontend/src/store/modules/portalData/index.ts:218
+#: frontend/src/store/modules/portalData/index.ts:219
+#: frontend/src/store/modules/portalData/index.ts:220
+#: frontend/src/store/modules/portalData/index.ts:221
 msgid "User Menu"
 msgstr "Benutzer-Menü"
 
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:45
-#: src/tmp/ts/src/views/selfservice/GuardedSite.vue:67
-#: src/tmp/ts/src/views/selfservice/Profile.vue:46
-#: src/tmp/ts/src/views/selfservice/Profile.vue:84
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:52
-msgid "Username"
-msgstr "Benutzername"
-
-#: src/tmp/ts/src/components/navigation/EditModeSideNavigation.vue:57
-msgid "Users are required to login"
-msgstr "Benutzer müssen sich anmelden"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:167
-msgid "Verification failed"
-msgstr "Verifizierung fehlgeschlagen"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:125
-msgid "Verification token send"
-msgstr "Verifizierung-Token versendet"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:75
-msgid "Verify account"
-msgstr "Konto verifizieren"
-
-#: src/tmp/ts/src/components/notifications/Notification.vue:57
-msgid "Warning"
-msgstr "Warnung"
-
-#: src/tmp/ts/src/components/admin/Entry.vue:75
-msgid "Way of opening links"
-msgstr "Art, wie Links geöffnet werden"
-
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:124
-msgid ""
-"We have sent you an email to your registered address. Please follow the "
-"instructions in the email to verify your account."
+#: frontend/src/store/modules/portalData/index.ts:418
+#: frontend/src/store/modules/portalData/index.ts:422
+msgid "Action not possible. Please try another direction."
 msgstr ""
-"Wir haben Ihnen eine E-Mail and Ihre registrierte Adresse geschickt. Bitte "
-"folgen Sie den Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
+"Diese Aktion ist nicht möglich. Versuchen Sie bitte eine andere Richtung."
 
-#: src/tmp/ts/src/components/globals/CookieBanner.vue:26
+#: frontend/src/store/modules/portalData/index.ts:563
+#: frontend/src/store/modules/portalData/index.ts:584
+#: frontend/src/store/modules/portalData/index.ts:594
+msgid "Entries could not be re-sorted"
+msgstr "Einträge konnten nicht umsortiert werden"
+
+#: frontend/src/store/modules/portalData/index.ts:609
+msgid "Categories could not be re-sorted"
+msgstr "Kategorien konnten nicht umsortiert werden"
+
+#: frontend/src/store/modules/portalData/index.ts:616
+msgid "Entries successfully re-sorted"
+msgstr "Einträge erfolgreich umsortiert"
+
+#: frontend/src/store/modules/portalData/index.ts:669
+msgid "Entered edit mode"
+msgstr "Editiermodus betreten"
+
+#: frontend/src/store/modules/portalData/index.ts:671
+msgid "Left edit mode"
+msgstr "Editiermodus verlassen"
+
+#: frontend/src/store/modules/user/index.ts:42
+msgid "Logged in as \"%(username)s\""
+msgstr "Angemeldet als \"%(username)s\""
+
+#: frontend/src/store/modules/user/index.ts:44
+msgid "Not logged in"
+msgstr "Nicht angemeldet"
+
+#: frontend/src/components/PortalToolTip.vue:144
+msgid "Close Tooltip"
+msgstr "Tooltip schließen"
+
+#: frontend/src/components/PortalTile.vue:235
+msgid "Move tile: %(entry)s"
+msgstr "Kachel %(entry)s verschieben"
+
+#: frontend/src/components/PortalTile.vue:238
+msgid "Edit tile: %(entry)s"
+msgstr "Kachel %(entry)s bearbeiten"
+
+#: frontend/src/components/PortalTile.vue:241
+msgid "Show tooltip"
+msgstr "Kurzinfo anzeigen"
+
+#: frontend/src/components/PortalTile.vue:310
+msgid "Edit entry"
+msgstr "Eintrag bearbeiten"
+
+#: frontend/src/components/PortalTile.vue:317
+msgid "Tooltip hidden"
+msgstr "Tooltip versteckt"
+
+#: frontend/src/components/PortalTile.vue:320
+msgid "Tooltip displayed"
+msgstr "Tooltip angezeigt"
+
+#: frontend/src/components/PortalTile.vue:339
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:99
+#: frontend/src/components/navigation/MenuItem.vue:128
+#: frontend/src/components/admin/Entry.vue:101
+msgid "Same tab"
+msgstr "Gleicher Tab"
+
+#: frontend/src/components/PortalTile.vue:343
+#: frontend/src/components/navigation/MenuItem.vue:129
+msgid "New Tab"
+msgstr "Neuer Tab"
+
+#: frontend/src/components/PortalTile.vue:347
+#: frontend/src/components/navigation/MenuItem.vue:130
+msgid "iFrame"
+msgstr "iFrame"
+
+#: frontend/src/components/PortalTile.vue:351
+#: frontend/src/components/navigation/MenuItem.vue:131
+msgid "Download"
+msgstr "Download"
+
+#: frontend/src/components/ChooseTabs.vue:85
+msgid "Choose a tab"
+msgstr "Tab wählen"
+
+#: frontend/src/components/ChooseTabs.vue:88
+msgid "active"
+msgstr "aktiv"
+
+#: frontend/src/components/ChooseTabs.vue:105
+#: frontend/src/components/navigation/HeaderTab.vue:102
+msgid "Select"
+msgstr "auswählen"
+
+#: frontend/src/components/PortalCategory.vue:147
+msgid "Move category: %(category)s"
+msgstr "Kategorie %(category)s verschieben"
+
+#: frontend/src/components/PortalCategory.vue:150
+msgid "Edit category: %(category)s"
+msgstr "Kategorie %(category)s bearbeiten"
+
+#: frontend/src/components/PortalHeader.vue:180
+msgid "Exit edit mode"
+msgstr "Editiermodus verlassen"
+
+#: frontend/src/components/PortalHeader.vue:183
+msgid "Open edit sidebar"
+msgstr "Editierseite öffnen"
+
+#: frontend/src/components/PortalHeader.vue:186
+msgid "Stop edit portal"
+msgstr "Bearbeiten abbrechen"
+
+#: frontend/src/components/PortalHeader.vue:189
+msgid "Tabs"
+msgstr "Tabs"
+
+#: frontend/src/components/PortalHeader.vue:192
+#: frontend/src/components/search/PortalSearch.vue:58
+msgid "search"
+msgstr "suche"
+
+#: frontend/src/components/PortalHeader.vue:195
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+#: frontend/src/components/PortalHeader.vue:198
+msgid "Menu"
+msgstr "Menü"
+
+#: frontend/src/components/PortalFolder.vue:186
+#: frontend/src/components/navigation/MenuItem.vue:106
+msgid "No items"
+msgstr "Keine Einträge"
+
+#: frontend/src/components/PortalFolder.vue:188
+#: frontend/src/components/navigation/MenuItem.vue:108
+msgid "Item"
+msgstr "Eintrag"
+
+#: frontend/src/components/PortalFolder.vue:190
+#: frontend/src/components/navigation/MenuItem.vue:110
+msgid "Items"
+msgstr "Einträge"
+
+#: frontend/src/components/PortalFolder.vue:193
+msgid "Folder"
+msgstr "Ordner"
+
+#: frontend/src/components/PortalFolder.vue:199
+msgid "Edit Folder: %(folder)s"
+msgstr "Ordner %(folder)s bearbeiten"
+
+#: frontend/src/components/PortalFolder.vue:202
+msgid "Move Folder: %(folder)s"
+msgstr "Ordner %(folder)s verschieben"
+
+#: frontend/src/components/PortalFolder.vue:263
+msgid "Edit folder"
+msgstr "Ordner bearbeiten"
+
+#: frontend/src/components/globals/CookieBanner.vue:68
+msgid "Cookie Settings"
+msgstr "Cookie-Einstellungen"
+
+#: frontend/src/components/globals/CookieBanner.vue:71
 msgid ""
 "We use cookies in order to provide you with certain functions and to be able"
 " to guarantee an unrestricted service. By clicking on \"Accept\", you "
@@ -1006,102 +639,497 @@ msgstr ""
 " \"Akzeptieren\" willigen Sie in die Erhebung von Informationen auf diesem "
 "Portal ein."
 
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:156
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:162
-msgid "Welcome, %(username)s"
-msgstr "Willkommen, %(username)s"
+#: frontend/src/components/globals/CookieBanner.vue:74
+msgid "Accept"
+msgstr "Akzeptieren"
 
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:31
-msgid "Wireless LAN Password"
-msgstr "WLAN-Passwort"
+#: frontend/src/components/globals/PortalError.vue:31
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
 
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:40
+#: frontend/src/components/globals/PortalError.vue:33
+msgid "Sorry."
+msgstr "Entschuldigung."
+
+#: frontend/src/components/globals/PortalError.vue:37
+msgid "This URL does not exist (anymore)."
+msgstr "Diese URL existiert nicht (mehr)."
+
+#: frontend/src/components/globals/PortalError.vue:39
 msgid ""
-"You have already set a Wireless LAN password. You can overwrite it by "
-"clicking on the button below."
+"The portal is temporarily unavailable. If the problem persists, please "
+"contact your system administrator."
 msgstr ""
-"Sie haben bereits ein WLAN-Passwort gesetzt. Sie können es überschreiben "
-"durch einen Klick auf den unten befindlichen Knopf."
+"Das Portal ist momentan nicht verfügbar. Wenn das Problem weiterhin besteht,"
+" wenden Sie sich bitte an Ihren Systemadministrator."
 
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:163
-msgid "Your account has already been verified."
-msgstr "Ihr Konto wurde bereits verifiziert"
+#: frontend/src/components/header/PortalTitle.vue:59
+msgid "Show portal"
+msgstr "Portal anzeigen"
 
-#: src/tmp/ts/src/views/selfservice/Profile.vue:314
-msgid "Your account has been successfully deleted."
-msgstr "Ihr Konto wurde erfolgreich gelöscht"
+#: frontend/src/components/search/PortalSearch.vue:74
+msgid "%(num)s search results"
+msgstr "%(num)s Suchergebnisse"
 
-#: src/tmp/ts/src/views/selfservice/VerifyAccount.vue:157
-msgid "Your account has been successfully verified."
-msgstr "Ihr Konto wurde erfolgreich verifiziert"
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:80
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:81
+msgid "Portal logo"
+msgstr "Portal-Logo"
 
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:70
-msgid ""
-"Your account has to be verified again after changing your email. We have "
-"sent you an email to %(email)s. Please follow the instructions in the email "
-"to verify your account."
-msgstr ""
-"Ihr Konto muss nach der Änderung Ihrer E-Mail erneut verifiziert werden. Wir"
-" haben Ihnen eine E-Mail an %(email)s gesendet. Bitte folgen Sie den "
-"Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:85
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:86
+#: frontend/src/components/admin/Entry.vue:71
+#: frontend/src/components/admin/Entry.vue:72
+#: frontend/src/components/admin/Folder.vue:66
+#: frontend/src/components/admin/Folder.vue:67
+#: frontend/src/components/admin/ExistingCategory.vue:89
+#: frontend/src/components/admin/FormCategoryEdit.vue:62
+#: frontend/src/components/admin/FormCategoryEdit.vue:63
+#: frontend/src/components/admin/ExistingEntry.vue:110
+msgid "Name"
+msgstr "Name"
 
-#: src/tmp/ts/src/views/selfservice/ProtectAccount.vue:68
-msgid "Your account recovery options have been updated."
-msgstr "Ihre Konto-Wiederherstellungsoptionen wurden aktualisiert."
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:91
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:92
+msgid "Background"
+msgstr "Hintergrund"
 
-#: src/tmp/ts/src/views/selfservice/ServiceSpecificPasswords.vue:43
-msgid "Your new password is:"
-msgstr "Ihr neues Passwort lautet:"
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:96
+msgid "Default link behaviour for portal entries"
+msgstr "Standardverhalten für Links von Portaleinträgen"
 
-#: src/tmp/ts/src/views/selfservice/NewPassword.vue:157
-msgid "Your password has been successfully changed."
-msgstr "Ihr Passwort wurden erfolgreich geändert."
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:102
+#: frontend/src/components/admin/Entry.vue:104
+msgid "New tab"
+msgstr "Neuer Tab"
 
-#: src/tmp/ts/src/components/ChooseTabs.vue:25
-msgid "active"
-msgstr "aktiv"
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:105
+#: frontend/src/components/admin/Entry.vue:107
+msgid "Embedded"
+msgstr "Eingebettet"
 
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:114
-msgid ""
-"an error occurred while sending the verification token for your account. "
-"Please request a new one."
-msgstr ""
-"beim Senden des Verifizierungs-Tokens für Ihr Konto ist ein Fehler "
-"aufgetreten. Bitte fordern Sie einen neuen an."
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:110
+msgid "Users are required to login"
+msgstr "Benutzer müssen sich anmelden"
 
-#: src/tmp/ts/src/components/PortalTile.vue:242
-#: src/tmp/ts/src/components/navigation/MenuItem.vue:83
-msgid "iFrame"
-msgstr "iFrame"
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:114
+msgid "Show local UMC modules"
+msgstr "UMC-Module anzeigen"
 
-#: src/tmp/ts/src/components/widgets/LinkWidget.vue:91
-msgid "insert valid Link"
-msgstr "validen Link einfügen"
+#: frontend/src/components/navigation/EditModeSideNavigation.vue:141
+msgid "Portal settings"
+msgstr "Portal-Einstellungen"
 
-#: src/tmp/ts/src/components/navigation/HeaderButton.vue:47
+#: frontend/src/components/navigation/SideNavigation.vue:200
+msgid "Logout"
+msgstr "Abmelden"
+
+#: frontend/src/components/navigation/SideNavigation.vue:203
+msgid "Login"
+msgstr "Anmelden"
+
+#: frontend/src/components/navigation/SideNavigation.vue:206
+msgid "Go Back"
+msgstr "Gehe zurück"
+
+#: frontend/src/components/navigation/SideNavigation.vue:209
+msgid "Edit portal"
+msgstr "Portal bearbeiten"
+
+#: frontend/src/components/navigation/SideNavigation.vue:212
+msgid "Change language"
+msgstr "Sprache ändern"
+
+#: frontend/src/components/navigation/HeaderButton.vue:81
 msgid "item"
 msgstr "Eintrag"
 
-#: src/tmp/ts/src/components/navigation/HeaderButton.vue:49
+#: frontend/src/components/navigation/HeaderButton.vue:83
 msgid "items"
 msgstr "Einträge"
 
-#: src/tmp/ts/src/components/widgets/ImageUploader.vue:84
+#: frontend/src/components/admin/Entry.vue:63
+#: frontend/src/components/admin/Folder.vue:58
+#: frontend/src/components/admin/FormCategoryEdit.vue:54
+msgid "Internal name"
+msgstr "Interner Name"
+
+#: frontend/src/components/admin/Entry.vue:77
+#: frontend/src/components/admin/Entry.vue:78
+msgid "Description"
+msgstr "Beschreibung"
+
+#: frontend/src/components/admin/Entry.vue:82
+#: frontend/src/components/admin/Entry.vue:83
+msgid "Keywords"
+msgstr "Schlüsselwörter"
+
+#: frontend/src/components/admin/Entry.vue:87
+msgid "Activated"
+msgstr "Aktiviert"
+
+#: frontend/src/components/admin/Entry.vue:91
+#: frontend/src/components/admin/Entry.vue:164
+msgid "Links"
+msgstr "Links"
+
+#: frontend/src/components/admin/Entry.vue:95
+msgid "Way of opening links"
+msgstr "Art, wie Links geöffnet werden"
+
+#: frontend/src/components/admin/Entry.vue:98
+msgid "Use default of portal"
+msgstr "Portal-Vorgabe nutzen"
+
+#: frontend/src/components/admin/Entry.vue:112
+#: frontend/src/components/admin/Entry.vue:113
+msgid "Icon"
+msgstr "Icon"
+
+#: frontend/src/components/admin/Entry.vue:117
+msgid "Background color"
+msgstr "Hintergrundfarbe"
+
+#: frontend/src/components/admin/Entry.vue:121
+msgid "Can only be seen by these groups"
+msgstr "Kann nur von diesen Gruppen gesehen werden"
+
+#: frontend/src/components/admin/Entry.vue:125
+msgid "Only visible if not logged in"
+msgstr "Nur sichtbar, wenn nicht angemeldet"
+
+#: frontend/src/components/admin/Entry.vue:170
+msgid "Please enter at least one English link"
+msgstr "Bitte geben Sie mindestens einen englischen Link ein"
+
+#: frontend/src/components/admin/Entry.vue:235
+msgid "Entry successfully unlinked"
+msgstr "Eintrag erfolgreich entfernt"
+
+#: frontend/src/components/admin/Entry.vue:235
+msgid "Entry could not be unlinked"
+msgstr "Eintrag konnte nicht entfernt werden"
+
+#: frontend/src/components/admin/Entry.vue:245
+msgid "Entry successfully removed"
+msgstr "Eintrag erfolgreich gelöscht"
+
+#: frontend/src/components/admin/Entry.vue:245
+msgid "Entry could not be removed"
+msgstr "Eintrag konnte nicht gelöscht werden"
+
+#: frontend/src/components/admin/Entry.vue:286
+msgid "Entry could not be modified"
+msgstr "Eintrag konnte nicht bearbeitet werden"
+
+#: frontend/src/components/admin/Entry.vue:286
+msgid "Entry successfully modified"
+msgstr "Eintrag erfolgreich bearbeitet"
+
+#: frontend/src/components/admin/Entry.vue:289
+#: frontend/src/components/admin/Entry.vue:292
+#: frontend/src/components/admin/ExistingEntry.vue:150
+#: frontend/src/components/admin/ExistingEntry.vue:155
+#: frontend/src/components/admin/ExistingEntry.vue:162
+msgid "Entry could not be added"
+msgstr "Eintrag konnte nicht hinzugefügt werden"
+
+#: frontend/src/components/admin/Entry.vue:292
+#: frontend/src/components/admin/ExistingEntry.vue:150
+#: frontend/src/components/admin/ExistingEntry.vue:155
+#: frontend/src/components/admin/ExistingEntry.vue:162
+msgid "Entry successfully added"
+msgstr "Eintrag erfolgreich hinzugefügt"
+
+#: frontend/src/components/admin/Folder.vue:111
+msgid "Folder successfully unlinked"
+msgstr "Ordner erfolgreich entfernt"
+
+#: frontend/src/components/admin/Folder.vue:111
+msgid "Folder could not be unlinked"
+msgstr "Ordner konnte nicht entfernt werden"
+
+#: frontend/src/components/admin/Folder.vue:121
+msgid "Folder successfully removed"
+msgstr "Ordner erfolgreich gelöscht"
+
+#: frontend/src/components/admin/Folder.vue:121
+msgid "Folder could not be removed"
+msgstr "Ordner konnte nicht gelöscht werden"
+
+#: frontend/src/components/admin/Folder.vue:136
+msgid "Folder could not be modified"
+msgstr "Ordner konnte nicht bearbeitet werden"
+
+#: frontend/src/components/admin/Folder.vue:136
+msgid "Folder successfully modified"
+msgstr "Ordner erfolgreich bearbeitet"
+
+#: frontend/src/components/admin/Folder.vue:139
+#: frontend/src/components/admin/Folder.vue:142
+#: frontend/src/components/admin/ExistingEntry.vue:164
+msgid "Folder could not be added"
+msgstr "Ordner konnte nicht hinzugefügt werden"
+
+#: frontend/src/components/admin/Folder.vue:142
+#: frontend/src/components/admin/ExistingEntry.vue:164
+msgid "Folder successfully added"
+msgstr "Ordner erfolgreich hinzugefügt"
+
+#: frontend/src/components/admin/ExistingCategory.vue:95
+#: frontend/src/components/admin/ExistingEntry.vue:116
+#: frontend/src/components/widgets/AddObjects.vue:119
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: frontend/src/components/admin/ExistingCategory.vue:98
+#: frontend/src/components/admin/CategoryAddModal.vue:52
+msgid "Add existing category"
+msgstr "Bestehende Kategorie hinzufügen"
+
+#: frontend/src/components/admin/ExistingCategory.vue:130
+#: frontend/src/components/admin/FormCategoryEdit.vue:140
+#: frontend/src/components/admin/FormCategoryEdit.vue:146
+msgid "Category could not be added"
+msgstr "Kategorie konnte nicht hinzugefügt werden"
+
+#: frontend/src/components/admin/ExistingCategory.vue:130
+#: frontend/src/components/admin/FormCategoryEdit.vue:146
+msgid "Category successfully added"
+msgstr "Kategorie erfolgreich hinzugefügt"
+
+#: frontend/src/components/admin/CategoryAddModal.vue:49
+msgid "Add new category"
+msgstr "Neue Kategorie hinzufügen"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:111
+msgid "Category could not be unlinked"
+msgstr "Kategorie konnte nicht entfernt werden"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:111
+msgid "Category successfully unlinked"
+msgstr "Kategorie erfolgreich entfernt"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:121
+msgid "Category successfully removed"
+msgstr "Kategorie erfolgreich gelöscht"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:121
+msgid "Category could not be removed"
+msgstr "Kategorie konnte nicht gelöscht werden"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:136
+msgid "Category could not be modified"
+msgstr "Kategorie konnte nicht bearbeitet werden"
+
+#: frontend/src/components/admin/FormCategoryEdit.vue:136
+msgid "Category successfully modified"
+msgstr "Kategorie erfolgreich bearbeitet"
+
+#: frontend/src/components/admin/TranslationEditing.vue:77
+msgid "Translation: %(key1)s"
+msgstr "Übersetzung: %(key1)s"
+
+#: frontend/src/components/admin/EditWidget.vue:98
+#: frontend/src/components/admin/ConfirmDialog.vue:69
+#: frontend/src/components/widgets/ImageUploader.vue:165
+#: frontend/src/components/widgets/LinkWidget.vue:118
+#: frontend/src/components/widgets/MultiSelect.vue:108
+msgid "Remove"
+msgstr "Entfernen"
+
+#: frontend/src/components/admin/ConfirmDialog.vue:60
+msgid ""
+"Do you really want to remove this object? You can completely delete it, or "
+"just remove the link to the object here, so that you can still use it "
+"somewhere else."
+msgstr ""
+"Wollen Sie wirklich dieses Objekt entfernen? Sie können es komplett löschen "
+"oder nur die Verbindung des Objektes hierhin entfernen, sodass Sie es noch "
+"anderswo nutzen können."
+
+#: frontend/src/components/admin/ConfirmDialog.vue:66
+msgid "Delete"
+msgstr "Löschen"
+
+#: frontend/src/components/admin/TileAdd.vue:59
+msgid "Add new Tile"
+msgstr "Neue Kachel hinzufügen"
+
+#: frontend/src/components/admin/TileAddModal.vue:77
+msgid "Create a new Entry"
+msgstr "Neuen Eintrag erstellen"
+
+#: frontend/src/components/admin/TileAddModal.vue:80
+msgid "Add existing entry"
+msgstr "Bestehenden Eintrag hinzufügen"
+
+#: frontend/src/components/admin/TileAddModal.vue:83
+msgid "Create a new folder"
+msgstr "Neuen Ordner erstellen"
+
+#: frontend/src/components/admin/TileAddModal.vue:86
+msgid "Add existing folder"
+msgstr "Bestehenden Ordner hinzufügen"
+
+#: frontend/src/components/admin/TileAddModal.vue:89
+msgid "Add entry"
+msgstr "Eintrag hinzufügen"
+
+#: frontend/src/components/modal/ModalDialog.vue:84
+msgid "%(key1)s"
+msgstr "%(key1)s"
+
+#: frontend/src/components/widgets/ImageUploader.vue:159
+msgid "Select file"
+msgstr "Datei auswählen"
+
+#: frontend/src/components/widgets/ImageUploader.vue:162
+msgid "Upload"
+msgstr "Hochladen"
+
+#: frontend/src/components/widgets/ImageUploader.vue:172
+msgid "(maximum file size is %(maxFileSize)s MB)"
+msgstr "(maximale Dateigröße ist %(maxFileSize)s MB)"
+
+#: frontend/src/components/widgets/ImageUploader.vue:177
 msgid "no file selected"
 msgstr "keine Datei ausgewählt"
 
-#: src/tmp/ts/src/components/PortalHeader.vue:65
-#: src/tmp/ts/src/components/search/PortalSearch.vue:24
-msgid "search"
-msgstr "suche"
-
-#: src/tmp/ts/src/views/selfservice/CreateAccount.vue:104
+#: frontend/src/components/widgets/ImageUploader.vue:213
 msgid ""
-"we have sent you an email to %(email)s. Please follow the instructions in "
-"the email to verify your account."
+"The image \"%(filename)s\" could not be uploaded because it exceeds the "
+"maximum file size of %(maxFileSize)s MB."
 msgstr ""
-"wir haben Ihnen eine E-Mail an %(email)s gesendet. Bitte folgen Sie den "
-"Anweisungen in der E-Mail, um Ihr Konto zu verifizieren."
+"Das Bild \"%(filename)s\" konnte nicht hochgeladen werden, da es die "
+"maximale Dateigröße von %(maxFileSize)s MB überschreitet."
 
-msgid "Portal"
-msgstr "Portal"
+#: frontend/src/components/widgets/ImageUploader.vue:244
+msgid ""
+"The file \"%(filename)s\" could not be uploaded because it is an unaccepted "
+"file type."
+msgstr ""
+"Die Datei \"%(filename)s\" konnte nicht hochgeladen werden, da es sich um "
+"einen nicht akzeptierten Dateityp handelt."
+
+#: frontend/src/components/widgets/LinkWidget.vue:121
+msgid "Add link"
+msgstr "Link hinzufügen"
+
+#: frontend/src/components/widgets/LinkWidget.vue:154
+msgid "Link"
+msgstr "Link"
+
+#: frontend/src/components/widgets/LinkWidget.vue:157
+msgid "Select locale for Link"
+msgstr "Sprache für Link wählen"
+
+#: frontend/src/components/widgets/LinkWidget.vue:160
+msgid "insert valid Link"
+msgstr "validen Link einfügen"
+
+#: frontend/src/components/widgets/MultiInput.vue:121
+msgid "Add new %(label)s"
+msgstr "Neue %(label)s hinzufügen"
+
+#: frontend/src/components/widgets/MultiInput.vue:140
+msgid "%(label)s %(idx)s added"
+msgstr "%(label)s %(idx)s hinzugefügt"
+
+#: frontend/src/components/widgets/MultiInput.vue:159
+msgid "%(label)s %(idx)s removed"
+msgstr "%(label)s %(idx)s entfernt"
+
+#: frontend/src/components/widgets/MultiInput.vue:202
+msgid "Remove %(label)s %(idx)s"
+msgstr "%(label)s %(idx)s entfernen"
+
+#: frontend/src/components/widgets/AddObjects.vue:107
+msgid "%(num)s result(s)"
+msgstr "%(num)s Ergebnis(se)"
+
+#: frontend/src/components/widgets/AddObjects.vue:110
+msgid "Search"
+msgstr "Suchen"
+
+#: frontend/src/components/widgets/AddObjects.vue:113
+msgid "Add groups"
+msgstr "Gruppen hinzufügen"
+
+#: frontend/src/components/widgets/MultiSelect.vue:102
+msgid "Add more"
+msgstr "Mehr hinzufügen"
+
+#: frontend/src/components/widgets/MultiSelect.vue:105
+msgid "Add Groups"
+msgstr "Gruppen hinzufügen"
+
+#: frontend/src/components/widgets/MultiSelect.vue:111
+msgid "Remove selection"
+msgstr "Auswahl entfernen"
+
+#: frontend/src/components/widgets/MultiSelect.vue:143
+msgid "Added to selection"
+msgstr "Zur Auswahl hinzugefügt"
+
+#: frontend/src/components/widgets/MultiSelect.vue:155
+msgid "Removed selection"
+msgstr "Auswahl entfernt"
+
+#: frontend/src/components/widgets/LocaleInput.vue:93
+msgid "Edit Translations"
+msgstr "Übersetzungen bearbeiten"
+
+#: frontend/src/components/widgets/PasswordBox.vue:101
+msgid "Show password"
+msgstr "Passwort anzeigen"
+
+#: frontend/src/components/widgets/PasswordBox.vue:102
+msgid "Hide password"
+msgstr "Passwort verstecken"
+
+#: frontend/src/components/forms/FormLabel.vue:80
+msgid "Hide Description"
+msgstr "Beschreibung verstecken"
+
+#: frontend/src/components/forms/FormLabel.vue:80
+msgid "Show Description"
+msgstr "Beschreibung zeigen"
+
+#: frontend/src/components/notifications/Notifications.vue:85
+msgid "Remove all"
+msgstr "Entfernen"
+
+#: frontend/src/components/notifications/Notifications.vue:88
+msgid "No notifications"
+msgstr "Keine Benachrichtigungen"
+
+#: frontend/src/components/notifications/Notifications.vue:91
+#: frontend/src/components/notifications/Notifications.vue:115
+msgid "Notifications removed"
+msgstr "Benachrichtigungen gelöscht"
+
+#: frontend/src/components/notifications/Notifications.vue:94
+#: frontend/src/components/notifications/Notifications.vue:122
+msgid "Notification removed"
+msgstr "Benachrichtigungen gelöscht"
+
+#: frontend/src/components/notifications/Notification.vue:111
+msgid "Info"
+msgstr "Info"
+
+#: frontend/src/components/notifications/Notification.vue:113
+msgid "Warning"
+msgstr "Warnung"
+
+#: frontend/src/components/notifications/Notification.vue:116
+msgid "Success"
+msgstr "Aktion erfolgreich"
+
+#: frontend/src/components/notifications/Notification.vue:119
+msgid "Error"
+msgstr "Fehler"
+
+#: frontend/src/components/notifications/Notification.vue:124
+msgid "Dismiss notification"
+msgstr "Benachrichtigung schließen"

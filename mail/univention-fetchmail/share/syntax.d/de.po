@@ -1,8 +1,9 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: univention-fetchmail\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2023-02-07 12:30+0200\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2023-02-07 12:50+0200\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -11,38 +12,38 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: share/syntax.d/fetchmail.py:40 share/syntax.d/fetchmail.py:78
+#: share/syntax.d/fetchmail.py:15 share/syntax.d/fetchmail.py:52
 msgid "Remote Server"
 msgstr "Externer Server"
 
-#: share/syntax.d/fetchmail.py:40 share/syntax.d/fetchmail.py:78
+#: share/syntax.d/fetchmail.py:15 share/syntax.d/fetchmail.py:52
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: share/syntax.d/fetchmail.py:41 share/syntax.d/fetchmail.py:79
+#: share/syntax.d/fetchmail.py:16 share/syntax.d/fetchmail.py:53
 msgid "Remote Username"
 msgstr "Externer Benutzername"
 
-#: share/syntax.d/fetchmail.py:41 share/syntax.d/fetchmail.py:79
+#: share/syntax.d/fetchmail.py:16 share/syntax.d/fetchmail.py:53
 msgid "Password"
 msgstr "Passwort"
 
-#: share/syntax.d/fetchmail.py:42 share/syntax.d/fetchmail.py:81
+#: share/syntax.d/fetchmail.py:17 share/syntax.d/fetchmail.py:55
 msgid "Use SSL"
 msgstr "SSL verwenden"
 
-#: share/syntax.d/fetchmail.py:42 share/syntax.d/fetchmail.py:81
+#: share/syntax.d/fetchmail.py:17 share/syntax.d/fetchmail.py:55
 msgid "Keep on remote server"
 msgstr "E-mails auf externem Server behalten"
 
-#: share/syntax.d/fetchmail.py:42
+#: share/syntax.d/fetchmail.py:54
 msgid "Local Domain Names"
 msgstr "Lokale Domänennamen"
 
-#: share/syntax.d/fetchmail.py:42
+#: share/syntax.d/fetchmail.py:54
 msgid "Virtual Qmail Prefix"
 msgstr "Virtueller Qmail-Präfix"
 
-#: share/syntax.d/fetchmail.py:42
+#: share/syntax.d/fetchmail.py:55
 msgid "Envelope Header"
 msgstr "Envelope-Header"

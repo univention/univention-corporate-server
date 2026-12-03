@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-management-console-frontend\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2021-05-13 07:17+0200\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2023-07-27 18:03+0200\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -12,44 +12,98 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: www/management/widgets/LicenseImportPage.js:48
-msgid ""
-"<p><b>You have got mail!</b></p><p>A license file should have been sent to "
-"your email address. Upload the license file from the email to activate your "
-"UCS instance.</p>"
-msgstr ""
-"<p><b>Sie haben eine E-Mail erhalten!</b></p><p>Eine Lizenzdatei wurde an "
-"Ihre E-Mail-Adresse gesendet. Laden Sie die Lizenzdatei aus der E-Mail hoch, um Ihre UCS-Instanz zu aktivieren."
+#: www/management/main.js:407
+msgid "SSL root certificate"
+msgstr "SSL-Root-Zertifikat"
 
-#: www/management/widgets/HelpPage.js:44
+#: www/management/main.js:410
+msgid "SSL host certificate"
+msgstr "SSL-Host-Zertifikat"
+
+#: www/management/main.js:415
+msgid ""
+"The %(certificate)s will expire in %(days)d days and should be renewed!"
+msgstr ""
+"Das %(certificate)s läuft in %(days)d Tagen ab und sollte erneuert werden!"
+
+#: www/management/main.js:604
+msgid "Search"
+msgstr "Suchen"
+
+#: www/management/main.js:665
+msgid "Documentation and Support"
+msgstr "Dokumentation und Support"
+
+#: www/management/main.js:672
+msgid "About UMC"
+msgstr "Über UMC"
+
+#: www/management/main.js:685
+msgid "Usage statistics"
+msgstr "Nutzungsstatistiken"
+
+#: www/management/main.js:698
+msgid "Close"
+msgstr "Schließen"
+
+#: www/management/main.js:1119
+#, javascript-format
+msgid "Could not load module \"%s\"."
+msgstr "Konnte das Modul \"%s\" nicht laden."
+
+#: www/management/main.js:1183
+#, javascript-format
+msgid "There is no module available for the authenticated user %s."
+msgstr "Für den Benutzer %s steht kein UMC-Modul zur Verfügung."
+
+#: www/management/main.js:1335
+msgid "Open module"
+msgstr "Modul öffnen"
+
+#: www/management/main.js:1345
+msgid "Remove from favorites"
+msgstr "Aus den Favoriten entfernen"
+
+#: www/management/main.js:1345
+msgid "Add to favorites"
+msgstr "Zu Favoriten hinzufügen"
+
+#: www/management/main.js:1481
+#, javascript-format
+msgid "Search query ›%s‹"
+msgstr "Suchfilter ›%s‹"
+
+#: www/management/widgets/HelpPage.js:13
+msgid "Further Information"
+msgstr "Weitere Informationen."
+
+#: www/management/widgets/HelpPage.js:20
 msgid ""
 "<p>Detailed usage information on Univention Management Console can be found "
 "in the UCS manual. The manual as well as further important information are "
 "available via the following links:</p>"
 msgstr ""
-"<p>Detaillierte Informationen zur Verwendung der Univention Management Console finden Sie "
-"im UCS-Handbuch. Das Handbuch sowie weitere wichtige Informationen sind "
-"unter den folgenden Links verfügbar:</p>"
+"<p>Detaillierte Informationen zur Verwendung der Univention Management "
+"Console finden Sie im UCS-Handbuch. Das Handbuch sowie weitere wichtige "
+"Informationen sind unter den folgenden Links verfügbar:</p>"
 
-
-#: www/management/widgets/ActivationPage.js:65
+#: www/management/widgets/HelpPage.js:24
 msgid ""
-"<p>Details about the activation of a UCS license can be found in the <a "
-"href=\"https://docs.software-"
-"univention.de/manual-%(version)s.html#central:license\" "
-"target=\"_blank\">UCS manual</a>.</p>"
+"<ul><li><a href=\"https://docs.software-univention.de/\" "
+"target=\"_blank\">Online documentation</a></li><li><a "
+"href=\"https://www.univention.com/products/support/community-support/\" "
+"target=\"_blank\">Community and support</a></li></ul>"
 msgstr ""
-"<p>Details zur Aktivierung einer UCS-Lizenz finden Sie im <a href=\"https://docs.software-univention.de/manual-%(version)s.html#central:license\" target=\"_blank\">UCS-Handbuch</a>.</p>"
+"<ul><li><a href=\"https://docs.software-univention.de/\" "
+"target=\"_blank\">Online-Dokumentation</a></li><li><a "
+"href=\"https://www.univention.com/products/support/community-support/\" "
+"target=\"_blank\">Community und Support</a></li></ul>"
 
-#: www/management/widgets/ActivationPage.js:61
-msgid ""
-"<p>Leave the field empty to perform the activation at a later point in time "
-"via the user menu in top right corner.</p>"
-msgstr ""
-"<p>Lassen Sie das Feld leer, um die Aktivierung zu einem späteren Zeitpunkt "
-"über das Benutzermenü in der oberen rechten Ecke durchzuführen.</p>"
+#: www/management/widgets/FeedbackPage.js:16
+msgid "Feedback via usage statistics"
+msgstr "Rückmeldung über Benutzerstatistiken."
 
-#: www/management/widgets/FeedbackPage.js:47
+#: www/management/widgets/FeedbackPage.js:23
 msgid ""
 "<p>On UCS evaluation systems, anonymous usage statistics are created by "
 "default and sent to Univention. This allows to continuously adapt UCS to "
@@ -62,196 +116,147 @@ msgid ""
 "deactivated when importing a commercial license.</p>"
 msgstr ""
 
-#: www/management/widgets/FinishedActivationPage.js:44
+#: www/management/widgets/FeedbackPage.js:30
+msgid "Enable one-time statistic on hardware configuration."
+msgstr "Aktiviere die einmalige Übermittlung der Hardware-Konfiguration."
+
+#: www/management/widgets/LicenseImportPage.js:17
+msgid "License import"
+msgstr "Lizenz-Import"
+
+#: www/management/widgets/LicenseImportPage.js:24
+msgid ""
+"<p><b>You have got mail!</b></p><p>A license file should have been sent to "
+"your email address. Upload the license file from the email to activate your "
+"UCS instance.</p>"
+msgstr ""
+"<p><b>Sie haben eine E-Mail erhalten!</b></p><p>Eine Lizenzdatei wurde an "
+"Ihre E-Mail-Adresse gesendet. Laden Sie die Lizenzdatei aus der E-Mail hoch,"
+" um Ihre UCS-Instanz zu aktivieren."
+
+#: www/management/widgets/LicenseImportPage.js:28
+msgid "Upload license file..."
+msgstr "Lade Lizenzdatei hoch..."
+
+#: www/management/widgets/LicenseImportPage.js:33
+#: www/management/widgets/ActivationDialog.js:115
+msgid "Importing license data..."
+msgstr "Importiere Lizenzdaten..."
+
+#: www/management/widgets/LicenseImportPage.js:38
+msgid "Updating session data..."
+msgstr "Aktualisiere Sitzungsdaten..."
+
+#: www/management/widgets/LicenseImportPage.js:54
+msgid ""
+"You may as well import the license file at a later point in time via the "
+"user menu in the top right."
+msgstr ""
+"Sie können die Lizenzdatei auch zu einem späteren Zeitpunkt über das "
+"Nutzermenü in der rechten oberen Ecke importieren."
+
+#: www/management/widgets/FinishedActivationPage.js:20
 msgid ""
 "<p>The license has been updated successfully.</p><p>You can now continue to "
 "use UMC, all applications in the Univention App Center are now available for"
 " installation on this system.</p>"
 msgstr ""
-"<p>Die Lizenz wurde erfolgreich aktualisiert.</p><p>Sie können nun weiterhin "
-"UMC verwenden, alle Anwendungen im Univention App Center sind nun zur "
+"<p>Die Lizenz wurde erfolgreich aktualisiert.</p><p>Sie können nun weiterhin"
+" UMC verwenden, alle Anwendungen im Univention App Center sind nun zur "
 "Installation auf diesem System verfügbar.</p>"
 
-#: www/management/widgets/ActivationPage.js:47
+#: www/management/widgets/AboutPage.js:20
+msgid "Univention Management Console"
+msgstr "Univention Management Console"
+
+#: www/management/widgets/AboutPage.js:23
+msgid "Server"
+msgstr "Server"
+
+#: www/management/widgets/AboutPage.js:26
+msgid "UCS Version"
+msgstr "UCS-Version"
+
+#: www/management/widgets/AboutPage.js:29
+msgid "UMC Version"
+msgstr "UMC-Version"
+
+#: www/management/widgets/AboutPage.js:32
+msgid "Date of expiry of the SSL root certificate"
+msgstr "Ablaufdatum des SSL-Root-Zertifikats."
+
+#: www/management/widgets/AboutPage.js:35
+msgid "Date of expiry of the SSL certificate for this system"
+msgstr "Ablaufdatum des SSL-Zertifikats für dieses System."
+
+#: www/management/widgets/ActivationPage.js:16
+#: www/management/widgets/ActivationDialog.js:32
+msgid "Activation of Univention Corporate Server"
+msgstr "Aktivierung vom Univention Corporate Server"
+
+#: www/management/widgets/ActivationPage.js:23
 msgid ""
 "<p>You may now enter a valid e-mail address in order to activate the UCS "
 "system to use the App Center. In the next step you can upload the license "
 "file that has been sent to your email address.</p>"
 msgstr ""
-"<p>Sie können nun eine gültige E-Mail-Adresse eingeben, um das UCS-"
-"System für die Nutzung des App Centers zu aktivieren. Im nächsten Schritt "
-"können Sie die Lizenz Datei hochladen, die an Ihre E-Mail-Adresse gesendet wurde.</p>"
+"<p>Sie können nun eine gültige E-Mail-Adresse eingeben, um das UCS-System "
+"für die Nutzung des App Centers zu aktivieren. Im nächsten Schritt können "
+"Sie die Lizenz Datei hochladen, die an Ihre E-Mail-Adresse gesendet "
+"wurde.</p>"
 
-#: www/management/widgets/HelpPage.js:48
-msgid ""
-"<ul><li><a href=\"https://docs.software-univention.de/\" "
-"target=\"_blank\">Online documentation</a></li><li><a "
-"href=\"https://www.univention.com/products/support/community-support/\" "
-"target=\"_blank\">Community and support</a></li></ul>"
-msgstr ""
-"<ul><li><a href=\"https://docs.software-univention.de/\" "
-"target=\"_blank\">Online-Dokumentation</a></li><li><a "
-"href=\"https://www.univention.com/products/support/community-support/\" "
-"target=\"_blank\">Community und Support</a></li></ul>"
-
-#: www/management/main.js:781
-msgid "About UMC"
-msgstr "Über UMC"
-
-#: www/management/widgets/ActivationPage.js:40
-#: www/management/widgets/ActivationDialog.js:56
-msgid "Activation of Univention Corporate Server"
-msgstr "Aktivierung vom Univention Corporate Server"
-
-#: www/management/main.js:1436
-msgid "Add to favorites"
-msgstr "Zu Favoriten hinzufügen"
-
-#: www/management/main.js:807
-msgid "Close"
-msgstr "Schließen"
-
-#: www/management/main.js:1213
-#, javascript-format
-msgid "Could not load module \"%s\"."
-msgstr "Konnte das Modul \"%s\" nicht laden."
-
-#: www/management/widgets/AboutPage.js:59
-msgid "Date of expiry of the SSL certificate for this system"
-msgstr "Ablaufdatum des SSL-Zertifikats für dieses System."
-
-#: www/management/widgets/AboutPage.js:56
-msgid "Date of expiry of the SSL root certificate"
-msgstr "Ablaufdatum des SSL-Root-Zertifikats."
-
-#: www/management/main.js:774
-msgid "Documentation and Support"
-msgstr "Dokumentation und Support"
-
-#: www/management/widgets/ActivationPage.js:51
+#: www/management/widgets/ActivationPage.js:27
 msgid "E-mail address"
 msgstr "E-Mail-Adresse"
 
-#: www/management/widgets/FeedbackPage.js:54
-msgid "Enable one-time statistic on hardware configuration."
-msgstr ""
-"Aktiviere die einmalige Übermittlung der Hardware-Konfiguration."
-
-#: www/management/widgets/FeedbackPage.js:40
-msgid "Feedback via usage statistics"
-msgstr "Rückmeldung über Benutzerstatistiken."
-
-#: www/management/widgets/HelpPage.js:37
-msgid "Further Information"
-msgstr "Weitere Informationen."
-
-#: www/management/widgets/LicenseImportPage.js:57
-#: www/management/widgets/ActivationDialog.js:139
-msgid "Importing license data..."
-msgstr "Importiere Lizenzdaten..."
-
-#: www/management/widgets/LicenseImportPage.js:41
-msgid "License import"
-msgstr "Lizenz-Import"
-
-#: www/management/widgets/ActivationPage.js:53
+#: www/management/widgets/ActivationPage.js:29
 msgid "No valid e-mail address."
 msgstr "Keine gültige E-Mail-Adresse."
 
-#: www/management/main.js:1426
-msgid "Open module"
-msgstr "Modul öffnen"
+#: www/management/widgets/ActivationPage.js:37
+msgid ""
+"<p>Leave the field empty to perform the activation at a later point in time "
+"via the user menu in top right corner.</p>"
+msgstr ""
+"<p>Lassen Sie das Feld leer, um die Aktivierung zu einem späteren Zeitpunkt "
+"über das Benutzermenü in der oberen rechten Ecke durchzuführen.</p>"
 
-#: www/management/main.js:1436
-msgid "Remove from favorites"
-msgstr "Aus den Favoriten entfernen"
+#: www/management/widgets/ActivationPage.js:41
+msgid ""
+"<p>Details about the activation of a UCS license can be found in the <a "
+"href=\"https://docs.software-"
+"univention.de/manual-%(version)s.html#central:license\" "
+"target=\"_blank\">UCS manual</a>.</p>"
+msgstr ""
+"<p>Details zur Aktivierung einer UCS-Lizenz finden Sie im <a "
+"href=\"https://docs.software-"
+"univention.de/manual-%(version)s.html#central:license\" "
+"target=\"_blank\">UCS-Handbuch</a>.</p>"
 
-#: www/management/main.js:432
-msgid "SSL host certificate"
-msgstr "SSL-Host-Zertifikat"
-
-#: www/management/main.js:429
-msgid "SSL root certificate"
-msgstr "SSL-Root-Zertifikat"
-
-#: www/management/main.js:713
-msgid "Search"
-msgstr "Suchen"
-
-#: www/management/main.js:1572
-#, javascript-format
-msgid "Search query ›%s‹"
-msgstr "Suchfilter ›%s‹"
-
-#: www/management/widgets/ActivationDialog.js:133
-msgid "Send license"
-msgstr "Sende Lizenz"
-
-#: www/management/widgets/ActivationDialog.js:101
+#: www/management/widgets/ActivationDialog.js:77
 msgid "Sending activation email..."
 msgstr "Sende Aktivierungsmail..."
 
-#: www/management/widgets/AboutPage.js:47
-msgid "Server"
-msgstr "Server"
+#: www/management/widgets/ActivationDialog.js:109
+msgid "Send license"
+msgstr "Sende Lizenz"
 
-#: www/management/widgets/ActivationDialog.js:150
-msgid "Server error message:"
-msgstr "Fehlernachricht des Servers:"
-
-#: www/management/main.js:437
-msgid ""
-"The %(certificate)s will expire in %(days)d days and should be renewed!"
-msgstr ""
-"Das %(certificate)s läuft in %(days)d Tagen ab und sollte erneuert werden!"
-
-#: www/management/widgets/ActivationDialog.js:188
-msgid ""
-"The activation of UCS failed. Please re-try to perform the activation "
-"again via the user menu in the top right."
-msgstr "Die Aktivierung von UCS schlug fehl. Bitte versuchen Sie, die "
-"Aktivierung erneut über das Nutzermenü in der rechten oberen Ecke "
-"durchzuführen."
-
-#: www/management/widgets/ActivationDialog.js:148
+#: www/management/widgets/ActivationDialog.js:124
 msgid ""
 "The import of the license failed. Check the integrity of the original file "
 "given to you."
-msgstr "Der Import der Lizenzdatei schlug fehl. Bitte prüfen Sie die Integrität "
-"der ausgestellten Datei."
+msgstr ""
+"Der Import der Lizenzdatei schlug fehl. Bitte prüfen Sie die Integrität der "
+"ausgestellten Datei."
 
-#: www/management/main.js:1277
-#, javascript-format
-msgid "There is no module available for the authenticated user %s."
-msgstr "Für den Benutzer %s steht kein UMC-Modul zur Verfügung."
+#: www/management/widgets/ActivationDialog.js:126
+msgid "Server error message:"
+msgstr "Fehlernachricht des Servers:"
 
-#: www/management/widgets/AboutPage.js:50
-msgid "UCS Version"
-msgstr "UCS-Version"
-
-#: www/management/widgets/AboutPage.js:53
-msgid "UMC Version"
-msgstr "UMC-Version"
-
-#: www/management/widgets/AboutPage.js:44
-msgid "Univention Management Console"
-msgstr "Univention Management Console"
-
-#: www/management/widgets/LicenseImportPage.js:62
-msgid "Updating session data..."
-msgstr "Aktualisiere Sitzungsdaten..."
-
-#: www/management/widgets/LicenseImportPage.js:52
-msgid "Upload license file..."
-msgstr "Lade Lizenzdatei hoch..."
-
-#: www/management/main.js:794
-msgid "Usage statistics"
-msgstr "Nutzungsstatistiken"
-
-#: www/management/widgets/LicenseImportPage.js:78
+#: www/management/widgets/ActivationDialog.js:164
 msgid ""
-"You may as well import the license file at a later point in time via the "
-"user menu in the top right."
-msgstr "Sie können die Lizenzdatei auch zu einem späteren Zeitpunkt über "
-"das Nutzermenü in der rechten oberen Ecke importieren."
+"The activation of UCS failed. Please re-try to perform the activation again "
+"via the user menu in the top right."
+msgstr ""
+"Die Aktivierung von UCS schlug fehl. Bitte versuchen Sie, die Aktivierung "
+"erneut über das Nutzermenü in der rechten oberen Ecke durchzuführen."

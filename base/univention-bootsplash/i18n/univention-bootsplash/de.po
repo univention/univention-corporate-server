@@ -1,8 +1,9 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: univention-welcome-screen\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: Thu, 21 Mar 2013 21:11:08 +0100\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -11,8 +12,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "Stopping Univention Management Console Server"
-msgstr "Stoppe Univention Management Console Server"
-
+#: ucs/set-translated-status-text.sh:11
 msgid "Starting Univention Management Console Server"
 msgstr "Starte Univention Management Console Server"
+
+#: ucs/set-translated-status-text.sh:12
+msgid "Stopping Univention Management Console Server"
+msgstr "Stoppe Univention Management Console Server"

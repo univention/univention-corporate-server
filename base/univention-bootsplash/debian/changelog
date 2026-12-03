@@ -1,6 +1,7 @@
-univention-bootsplash (13.8.0) UNRELEASED; urgency=medium
+univention-bootsplash (13.8.0) unstable; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump
+  * Bug #59672: re-sort translations files
 
  -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:59 +0100
 

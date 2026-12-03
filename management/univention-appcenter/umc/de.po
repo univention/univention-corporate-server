@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-management-console-module-appcenter\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: Fri, 25 Sep 2020 01:15:08 +0200\n"
+"POT-Creation-Date: Thu, 03 Dec 2026 12:48:18 +0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Frank Greif <fg@it25.de>\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -17,20 +17,20 @@ msgstr "App Center"
 msgid "Install or remove applications"
 msgstr "Applikationen hinzufügen oder entfernen"
 
-msgid "Installation of software packages"
-msgstr "Installation von Software-Paketen"
+msgid "install,uninstall,software,update"
+msgstr ""
 
 msgid "Package Management"
 msgstr "Paket-Verwaltung"
+
+msgid "Installation of software packages"
+msgstr "Installation von Software-Paketen"
+
+msgid "update,install,uninstall"
+msgstr ""
 
 msgid "Repository Settings"
 msgstr "Repository-Einstellungen"
 
 msgid "Repository server configuration"
 msgstr "Konfiguration des Repository-Servers"
-
-msgid "install,uninstall,software,update"
-msgstr ""
-
-msgid "update,install,uninstall"
-msgstr ""

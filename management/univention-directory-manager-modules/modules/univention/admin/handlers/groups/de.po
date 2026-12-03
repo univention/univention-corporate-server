@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-directory-manager-modules\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2026-03-20 16:32+0100\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2011-10-09 19:21+0200\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: German <packages@univention.de>\n"
@@ -13,6 +13,49 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: unicode\n"
+
+#: modules/univention/admin/handlers/groups/group.py:32
+#: modules/univention/admin/handlers/groups/group.py:33
+msgid "Group"
+msgstr "Gruppe"
+
+#: modules/univention/admin/handlers/groups/group.py:34
+#: modules/univention/admin/handlers/groups/group.py:163
+msgid "Groups"
+msgstr "Gruppen"
+
+#: modules/univention/admin/handlers/groups/group.py:44
+msgid "Posix group"
+msgstr "Posix-Gruppe"
+
+#: modules/univention/admin/handlers/groups/group.py:49
+msgid "Samba group"
+msgstr "Samba-Gruppe"
+
+#: modules/univention/admin/handlers/groups/group.py:57
+msgid "Name"
+msgstr "Name"
+
+#: modules/univention/admin/handlers/groups/group.py:66
+#: modules/univention/admin/handlers/groups/group.py:223
+msgid "Group ID"
+msgstr "Gruppen-ID"
+
+#: modules/univention/admin/handlers/groups/group.py:73
+msgid "Relative ID"
+msgstr "Relative ID"
+
+#: modules/univention/admin/handlers/groups/group.py:80
+msgid "Windows group type"
+msgstr "Windows Gruppentyp"
+
+#: modules/univention/admin/handlers/groups/group.py:88
+msgid "Samba privilege"
+msgstr "Samba-Privileg"
+
+#: modules/univention/admin/handlers/groups/group.py:89
+msgid "Manage samba privileges"
+msgstr "Samba-Privilegien verwalten"
 
 #: modules/univention/admin/handlers/groups/group.py:96
 msgid "AD group type"
@@ -22,69 +65,46 @@ msgstr "AD Gruppentyp"
 msgid "Active Directory group type"
 msgstr "Active Directory Gruppentyp"
 
-#: modules/univention/admin/handlers/groups/group.py:145
-msgid ""
-"Additional e-mail addresses for which e-mails will be delivered to the "
-"\"Mail address\". The domain must be one of the UCS hosted e-mail domains."
-msgstr ""
-"Zusätzliche E-Mail Adresse, für die E-Mails zur \"Mail-Adresse"
-"\" gesendet werden. Die Domäne muss eine der von UCS gehosteten "
-"E-Mail Domänen sein."
-
-#: modules/univention/admin/handlers/groups/group.py:202
-msgid "Basic settings"
-msgstr "Grundeinstellungen"
-
 #: modules/univention/admin/handlers/groups/group.py:106
 msgid "Description"
 msgstr "Beschreibung"
 
-#: modules/univention/admin/handlers/groups/group.py:144
-msgid "E-mail alias address"
-msgstr "Alternative E-Mail-Adresse"
-
-#: modules/univention/admin/handlers/groups/group.py:202
-msgid "General"
-msgstr "Allgemein"
-
-#: modules/univention/admin/handlers/groups/group.py:32
-#: modules/univention/admin/handlers/groups/group.py:33
-msgid "Group"
-msgstr "Gruppe"
-
-#: modules/univention/admin/handlers/groups/group.py:66
-#: modules/univention/admin/handlers/groups/group.py:223
-msgid "Group ID"
-msgstr "Gruppen-ID"
-
-#: modules/univention/admin/handlers/groups/group.py:203
-msgid "Group account"
-msgstr "Gruppen-Konto"
-
-#: modules/univention/admin/handlers/groups/group.py:34
-#: modules/univention/admin/handlers/groups/group.py:163
-msgid "Groups"
-msgstr "Gruppen"
-
-#: modules/univention/admin/handlers/groups/group.py:182
-msgid "Groups that are allowed to send e-mails to the group"
-msgstr "Gruppen, die berechtigt sind, E-Mails an diese Gruppe zu versenden"
-
-#: modules/univention/admin/handlers/groups/group.py:217
-msgid "Host members"
-msgstr "enthaltene Rechner"
-
-#: modules/univention/admin/handlers/groups/group.py:217
-msgid "Host members of this group"
-msgstr "in dieser Gruppe enthaltene Rechner"
+#: modules/univention/admin/handlers/groups/group.py:115
+msgid "Users"
+msgstr "Benutzer"
 
 #: modules/univention/admin/handlers/groups/group.py:125
 msgid "Hosts"
 msgstr "enthaltene Rechner"
 
-#: modules/univention/admin/handlers/groups/group.py:223
-msgid "ID of this group"
-msgstr "ID dieser Gruppe"
+#: modules/univention/admin/handlers/groups/group.py:136
+msgid "Mail address"
+msgstr "Mail-Adresse"
+
+#: modules/univention/admin/handlers/groups/group.py:144
+msgid "E-mail alias address"
+msgstr "Alternative E-Mail-Adresse"
+
+#: modules/univention/admin/handlers/groups/group.py:145
+msgid ""
+"Additional e-mail addresses for which e-mails will be delivered to the "
+"\"Mail address\". The domain must be one of the UCS hosted e-mail domains."
+msgstr ""
+"Zusätzliche E-Mail Adresse, für die E-Mails zur \"Mail-Adresse\" gesendet "
+"werden. Die Domäne muss eine der von UCS gehosteten E-Mail Domänen sein."
+
+#: modules/univention/admin/handlers/groups/group.py:153
+#: modules/univention/admin/handlers/groups/group.py:220
+msgid "Member of"
+msgstr "Mitglied von"
+
+#: modules/univention/admin/handlers/groups/group.py:173
+msgid "Users that are allowed to send e-mails to the group"
+msgstr "Benutzer, die berechtigt sind, E-Mails an diese Gruppe zu versenden"
+
+#: modules/univention/admin/handlers/groups/group.py:182
+msgid "Groups that are allowed to send e-mails to the group"
+msgstr "Gruppen, die berechtigt sind, E-Mails an diese Gruppe zu versenden"
 
 #: modules/univention/admin/handlers/groups/group.py:191
 msgid "Immutable Identifier of the source IAM"
@@ -95,67 +115,45 @@ msgid "Immutable attribute referencing the name of the source IAM"
 msgstr ""
 "Unveränderlicher Identifikator der den Namen der IAM-Quelle referenziert"
 
-#: modules/univention/admin/handlers/groups/group.py:582
-#, python-format
-msgid "It is used as %s."
-msgstr "Sie wird als %s genutzt."
+#: modules/univention/admin/handlers/groups/group.py:202
+msgid "General"
+msgstr "Allgemein"
 
-#: modules/univention/admin/handlers/groups/group.py:211
-msgid "Mail"
-msgstr "Mail"
+#: modules/univention/admin/handlers/groups/group.py:202
+msgid "Basic settings"
+msgstr "Grundeinstellungen"
 
-#: modules/univention/admin/handlers/groups/group.py:136
-msgid "Mail address"
-msgstr "Mail-Adresse"
-
-#: modules/univention/admin/handlers/groups/group.py:211
-msgid "Mail settings of this group"
-msgstr "Mail-Einstellungen dieser Gruppe"
-
-#: modules/univention/admin/handlers/groups/group.py:89
-msgid "Manage samba privileges"
-msgstr "Samba-Privilegien verwalten"
-
-#: modules/univention/admin/handlers/groups/group.py:153
-#: modules/univention/admin/handlers/groups/group.py:220
-msgid "Member of"
-msgstr "Mitglied von"
+#: modules/univention/admin/handlers/groups/group.py:203
+msgid "Group account"
+msgstr "Gruppen-Konto"
 
 #: modules/univention/admin/handlers/groups/group.py:206
 msgid "Members of this group"
 msgstr "Mitglieder dieser Gruppe"
 
+#: modules/univention/admin/handlers/groups/group.py:211
+msgid "Mail"
+msgstr "Mail"
+
+#: modules/univention/admin/handlers/groups/group.py:211
+msgid "Mail settings of this group"
+msgstr "Mail-Einstellungen dieser Gruppe"
+
+#: modules/univention/admin/handlers/groups/group.py:217
+msgid "Host members"
+msgstr "enthaltene Rechner"
+
+#: modules/univention/admin/handlers/groups/group.py:217
+msgid "Host members of this group"
+msgstr "in dieser Gruppe enthaltene Rechner"
+
 #: modules/univention/admin/handlers/groups/group.py:220
 msgid "Membership in other groups"
 msgstr "Mitgliedschaft in weiteren Gruppen"
 
-#: modules/univention/admin/handlers/groups/group.py:57
-msgid "Name"
-msgstr "Name"
-
-#: modules/univention/admin/handlers/groups/group.py:44
-msgid "Posix group"
-msgstr "Posix-Gruppe"
-
-#: modules/univention/admin/handlers/groups/group.py:73
-msgid "Relative ID"
-msgstr "Relative ID"
-
-#: modules/univention/admin/handlers/groups/group.py:49
-msgid "Samba group"
-msgstr "Samba-Gruppe"
-
-#: modules/univention/admin/handlers/groups/group.py:88
-msgid "Samba privilege"
-msgstr "Samba-Privileg"
-
-#: modules/univention/admin/handlers/groups/group.py:115
-msgid "Users"
-msgstr "Benutzer"
-
-#: modules/univention/admin/handlers/groups/group.py:173
-msgid "Users that are allowed to send e-mails to the group"
-msgstr "Benutzer, die berechtigt sind, E-Mails an diese Gruppe zu versenden"
+#: modules/univention/admin/handlers/groups/group.py:223
+msgid "ID of this group"
+msgstr "ID dieser Gruppe"
 
 #: modules/univention/admin/handlers/groups/group.py:226
 msgid "Windows"
@@ -165,6 +163,7 @@ msgstr "Windows"
 msgid "Windows account settings"
 msgstr "Windows-Kontoeinstellungen"
 
-#: modules/univention/admin/handlers/groups/group.py:80
-msgid "Windows group type"
-msgstr "Windows Gruppentyp"
+#: modules/univention/admin/handlers/groups/group.py:605
+#, python-format
+msgid "It is used as %s."
+msgstr "Sie wird als %s genutzt."

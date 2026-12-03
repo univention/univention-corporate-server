@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-appcenter\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2026-09-01 19:06+0200\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2020-09-05 16:26+0200\n"
 "Last-Translator: Dirk Wiesenthal <wiesenthal@univention.de>\n"
 "Language-Team: German <packages@univention.de>\n"
@@ -12,23 +12,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: python/appcenter/utils.py:277
+#: python/appcenter/app.py:1579 python/appcenter/install_checks.py:379
 #, python-format
 msgid ""
-"%s could not be downloaded. This seems to be a problem with the App Center "
-"server. Please try again later."
+"The application needs a %(needs)s-bit operating system. This server is "
+"running a %(has)s-bit operating system."
 msgstr ""
-"Konnte %s nicht herunterladen. Das deutet auf ein Problem auf dem App "
-"Center-Server hin. Bitte versuchen Sie es später noch einmal."
-
-#: python/appcenter/exceptions.py:317
-msgid "An error occurred!"
-msgstr "Es ist ein Fehler aufgetreten!"
-
-#: python/appcenter/exceptions.py:328
-msgid "An unexpected error occured before the installation started!"
-msgstr ""
-"Bevor die Installation begann, ist ein unerwarteter Fehler aufgetreten!"
+"Die Applikation benötigt ein %(needs)s-Bit-Betriebssystem. Dieser Server "
+"läuft mit einem %(has)s-Bit-Betriebssystem."
 
 #: python/appcenter/exceptions.py:264
 msgid ""
@@ -39,59 +30,9 @@ msgstr ""
 "Zertifikat des LDAP-Servers liegen. Bitte prüfen Sie auch die Proxy- und "
 "Firewall-Einstellungen, sofern vorhanden."
 
-#: python/appcenter/settings.py:232
-msgid "Password"
-msgstr "Passwort"
-
-#: python/appcenter/app.py:1567 python/appcenter/install_checks.py:379
-#, python-format
-msgid ""
-"The application needs a %(needs)s-bit operating system. This server is "
-"running a %(has)s-bit operating system."
-msgstr ""
-"Die Applikation benötigt ein %(needs)s-Bit-Betriebssystem. Dieser Server "
-"läuft mit einem %(has)s-Bit-Betriebssystem."
-
-#: python/appcenter/exceptions.py:323
-msgid "The docker container could not be started!"
-msgstr "Der Docker Container konnte nicht gestartet werden!"
-
-#: python/appcenter/utils.py:283 python/appcenter/utils.py:304
-#, python-format
-msgid "There is a problem with the certificate of the App Center server %s."
-msgstr "Es gibt ein Problem mit dem Zertifikat des App Center Servers %s."
-
-#: python/appcenter/utils.py:306
-msgid ""
-"There was a problem with the HTTP response of the server (BadStatusLine). "
-"Please try again later."
-msgstr ""
-"Es gab ein Problem mit der HTTP-Antwort des Servers (BadStatusLine). Bitte "
-"versuchen Sie es später noch einmal."
-
-#: python/appcenter/utils.py:279
-msgid "This is a problem with the App Center server. Please try again later."
-msgstr ""
-"Das ist ein Problem auf dem App Center-Server. Bitte versuchen Sie es später"
-" noch einmal."
-
-#: python/appcenter/utils.py:299
-#, python-format
-msgid ""
-"This is probably due to the DNS settings of your server. You may find help "
-"at %s."
-msgstr ""
-"Grund sind wahrscheinlich die DNS-Einstellungen Ihres Servers. Sie finden "
-"Hilfe unter %s."
-
-#: python/appcenter/utils.py:296
-#, python-format
-msgid ""
-"This may be a problem with the firewall or proxy of your system. You may "
-"find help at %s."
-msgstr ""
-"Dies kann auf ein Problem mit einer auf Ihrem System eingerichteten Firewall"
-" oder Proxy hindeuten. Sie finden Hilfe unter %s."
+#: python/appcenter/exceptions.py:317
+msgid "An error occurred!"
+msgstr "Es ist ein Fehler aufgetreten!"
 
 #: python/appcenter/exceptions.py:318
 msgid ""
@@ -102,6 +43,35 @@ msgstr ""
 "App Center und die Apps zu verbessern, indem Sie uns die unten stehenden "
 "Informationen senden."
 
+#: python/appcenter/exceptions.py:323
+msgid "The docker container could not be started!"
+msgstr "Der Docker Container konnte nicht gestartet werden!"
+
+#: python/appcenter/exceptions.py:328
+msgid "An unexpected error occured before the installation started!"
+msgstr ""
+"Bevor die Installation begann, ist ein unerwarteter Fehler aufgetreten!"
+
+#: python/appcenter/utils.py:277
+#, python-format
+msgid ""
+"%s could not be downloaded. This seems to be a problem with the App Center "
+"server. Please try again later."
+msgstr ""
+"Konnte %s nicht herunterladen. Das deutet auf ein Problem auf dem App "
+"Center-Server hin. Bitte versuchen Sie es später noch einmal."
+
+#: python/appcenter/utils.py:279
+msgid "This is a problem with the App Center server. Please try again later."
+msgstr ""
+"Das ist ein Problem auf dem App Center-Server. Bitte versuchen Sie es später"
+" noch einmal."
+
+#: python/appcenter/utils.py:283 python/appcenter/utils.py:304
+#, python-format
+msgid "There is a problem with the certificate of the App Center server %s."
+msgstr "Es gibt ein Problem mit dem Zertifikat des App Center Servers %s."
+
 #: python/appcenter/utils.py:295
 #, python-format
 msgid ""
@@ -111,7 +81,37 @@ msgstr ""
 "https://docs.software-univention.de/handbuch-%s.html#ip-config:Web-"
 "Proxy_fuer_Caching_und_Policy_Management_Virenscan"
 
+#: python/appcenter/utils.py:296
+#, python-format
+msgid ""
+"This may be a problem with the firewall or proxy of your system. You may "
+"find help at %s."
+msgstr ""
+"Dies kann auf ein Problem mit einer auf Ihrem System eingerichteten Firewall"
+" oder Proxy hindeuten. Sie finden Hilfe unter %s."
+
 #: python/appcenter/utils.py:298
 #, python-format
 msgid "https://docs.software-univention.de/manual-%s.html#networks:dns"
 msgstr "https://docs.software-univention.de/handbuch-%s.html#networks:dns"
+
+#: python/appcenter/utils.py:299
+#, python-format
+msgid ""
+"This is probably due to the DNS settings of your server. You may find help "
+"at %s."
+msgstr ""
+"Grund sind wahrscheinlich die DNS-Einstellungen Ihres Servers. Sie finden "
+"Hilfe unter %s."
+
+#: python/appcenter/utils.py:306
+msgid ""
+"There was a problem with the HTTP response of the server (BadStatusLine). "
+"Please try again later."
+msgstr ""
+"Es gab ein Problem mit der HTTP-Antwort des Servers (BadStatusLine). Bitte "
+"versuchen Sie es später noch einmal."
+
+#: python/appcenter/settings.py:235
+msgid "Password"
+msgstr "Passwort"

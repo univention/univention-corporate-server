@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: python-univention-connector-s4\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2020-10-08 14:50+0200\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2016-01-14 11:26+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -12,72 +12,72 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: unicode\n"
 
-#: modules/univention/admin/handlers/container/msgpo.py:119
-msgid "Basic settings"
-msgstr "Grundeinstellungen"
-
-#: modules/univention/admin/handlers/container/msgpo.py:44
+#: modules/univention/admin/handlers/container/msgpo.py:20
 msgid "Container: MS Group Policy"
 msgstr "Container: MS Group Policy"
 
-#: modules/univention/admin/handlers/container/msgpo.py:62
+#: modules/univention/admin/handlers/container/msgpo.py:32
+msgid "Name"
+msgstr "Name"
+
+#: modules/univention/admin/handlers/container/msgpo.py:39
 msgid "Description"
 msgstr "Beschreibung"
 
-#: modules/univention/admin/handlers/container/msgpo.py:67
+#: modules/univention/admin/handlers/container/msgpo.py:44
 msgid "Display name"
 msgstr "Anzeigename"
 
-#: modules/univention/admin/handlers/container/msgpo.py:125
-#: modules/univention/admin/handlers/container/msgpo.py:126
-msgid "GPO settings"
-msgstr "GPO-Einstellungen"
-
-#: modules/univention/admin/handlers/container/msgpo.py:119
-#: modules/univention/admin/handlers/container/msgpo.py:120
-msgid "General"
-msgstr "Allgemein"
-
-#: modules/univention/admin/handlers/container/msgpo.py:125
-msgid "MS GPO settings"
-msgstr "MS GPO-Einstellungen"
-
-#: modules/univention/admin/handlers/container/msgpo.py:92
-msgid "MS Group Policy File Sys Path"
-msgstr "MS Group Policy File Sys Path"
-
-#: modules/univention/admin/handlers/container/msgpo.py:72
+#: modules/univention/admin/handlers/container/msgpo.py:49
 msgid "MS Group Policy Flags"
 msgstr "MS Group Policy Flags"
 
-#: modules/univention/admin/handlers/container/msgpo.py:87
-msgid "MS Group Policy Functionality Version"
-msgstr "MS Group Policy Functionsversion"
-
-#: modules/univention/admin/handlers/container/msgpo.py:102
-msgid "MS Group Policy Machine Extension Names"
-msgstr "MS Group Policy Rechner Extension Name"
-
-#: modules/univention/admin/handlers/container/msgpo.py:82
-msgid "MS Group Policy System Flags"
-msgstr "MS Group Policy System-Flags"
-
-#: modules/univention/admin/handlers/container/msgpo.py:97
-msgid "MS Group Policy User Extension Names"
-msgstr "MS Group Policy Benutzer Extension Name"
-
-#: modules/univention/admin/handlers/container/msgpo.py:77
+#: modules/univention/admin/handlers/container/msgpo.py:54
 msgid "MS Group Policy Version Number"
 msgstr "MS Group Policy Versionsnummer"
 
-#: modules/univention/admin/handlers/container/msgpo.py:107
+#: modules/univention/admin/handlers/container/msgpo.py:59
+msgid "MS Group Policy System Flags"
+msgstr "MS Group Policy System-Flags"
+
+#: modules/univention/admin/handlers/container/msgpo.py:64
+msgid "MS Group Policy Functionality Version"
+msgstr "MS Group Policy Functionsversion"
+
+#: modules/univention/admin/handlers/container/msgpo.py:69
+msgid "MS Group Policy File Sys Path"
+msgstr "MS Group Policy File Sys Path"
+
+#: modules/univention/admin/handlers/container/msgpo.py:74
+msgid "MS Group Policy User Extension Names"
+msgstr "MS Group Policy Benutzer Extension Name"
+
+#: modules/univention/admin/handlers/container/msgpo.py:79
+msgid "MS Group Policy Machine Extension Names"
+msgstr "MS Group Policy Rechner Extension Name"
+
+#: modules/univention/admin/handlers/container/msgpo.py:84
 msgid "MS Group Policy WQL Filter"
 msgstr "MS Group Policy WQL Filter"
 
-#: modules/univention/admin/handlers/container/msgpo.py:112
+#: modules/univention/admin/handlers/container/msgpo.py:89
 msgid "MS NT Security Descriptor"
 msgstr "MS NT Sicherheitsbeschreibung"
 
-#: modules/univention/admin/handlers/container/msgpo.py:55
-msgid "Name"
-msgstr "Name"
+#: modules/univention/admin/handlers/container/msgpo.py:96
+#: modules/univention/admin/handlers/container/msgpo.py:97
+msgid "General"
+msgstr "Allgemein"
+
+#: modules/univention/admin/handlers/container/msgpo.py:96
+msgid "Basic settings"
+msgstr "Grundeinstellungen"
+
+#: modules/univention/admin/handlers/container/msgpo.py:102
+#: modules/univention/admin/handlers/container/msgpo.py:103
+msgid "GPO settings"
+msgstr "GPO-Einstellungen"
+
+#: modules/univention/admin/handlers/container/msgpo.py:102
+msgid "MS GPO settings"
+msgstr "MS GPO-Einstellungen"

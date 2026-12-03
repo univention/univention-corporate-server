@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-system-setup\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2020-12-15 02:38+0100\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2021-01-06 08:47+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language-Team: German <packages@univention.de>\n"
@@ -13,71 +13,154 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:326
+#: usr/share/univention-system-setup/www/VirtualKeyboardBox.js:30
+msgid "Virtual keyboard"
+msgstr "Virtuelle Tastatur"
+
+#: usr/share/univention-system-setup/www/VirtualKeyboardBox.js:43
+msgid "Please click on the required character."
+msgstr "Bitte klicken Sie auf das gewünschte Zeichen."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:109
+msgid "Invalid e-mail address!<br/>Expected format is:<i>mail@example.com</i>"
+msgstr ""
+"Ungültige E-Mail-Adresse!<br/>Erwartetes Format: <i>mail@beispiel.de</i>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:117
+msgid "Invalid IP address!<br/>Expected format is IPv4 or IPv6."
+msgstr "Ungültige IP-Adresse!<br/>Erwartetes Format ist IPv4 oder IPv6."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:128
+msgid ""
+"Invalid IPv4 net mask or IPv6 prefix!<br/>Expected for IPv4 is a number "
+"between 0 and 32 or a format similar to <i>255.255.255.0</i>.<br/>Expected "
+"format for IPv6 is a number between 0 and 128."
+msgstr ""
+"Ungültige IPv4-Netzmaske oder IPv6-Präfix!<br/>Erwartetes Format für IPv4 "
+"ist eine Zahl zwischen 0 und 32 oder ein Format vergleichbar zu "
+"<i>255.255.255.0</i>.<br/>Erwartetes Format für IPv6 ist eine Zahl zwischen "
+"0 und 128."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:171
+msgid "Invalid domain name!<br/>Expected format: <i>mydomain.intranet</i>"
+msgstr ""
+"Ungültiger Domänenname!<br/>Erwartetes Format: <i>meinedomaene.intranet</i>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:178
+msgid ""
+"Invalid fully qualified domain name!<br/>Expected format: "
+"<i>hostname.mydomain.intranet</i>"
+msgstr ""
+"Ungültiger vollqualifizierter Domänenname!<br/>Erwartetes Format: "
+"<i>rechnername.meinedomaene.intranet</i>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:186
+msgid ""
+"Invalid hostname or fully qualified domain name!<br/>Expected format: "
+"<i>myhost</i> or <i>hostname.mydomain.intranet</i>"
+msgstr ""
+"Ungültiger Rechnername oder vollständiger Domänenname!<br/>Erwartetes "
+"Format: <i>rechnername</i> oder <i>rechnername.meinedomaene.intranet</i>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:194
+msgid ""
+"Invalid LDAP base!<br/>The LDAP base may neither contain blanks nor any "
+"special characters. Its structure needs to consist of at least two relative "
+"distinguished names (RDN) with attribute tags 'dc', 'cn', 'c', 'o', or 'l' "
+"(e.g., dc=test,dc=net)."
+msgstr ""
+"Ungültige LDAP-Basis!<br/>Die LDAP-Basis darf weder Leer- noch Sonderzeichen"
+" enthalten. Ihre Struktur muss aus mindestens zwei Relative Distinguished "
+"Names (RDN) bestehen, die eines der Attribut-Tags 'dc', 'cn', 'c', 'o', or "
+"'l' verwenden (z.B. dc=test,dc=net)."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:240
+msgid "Validation error"
+msgstr "Validierungsfehler"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:292
+msgid "Welcome to Univention Corporate Server (UCS)."
+msgstr "Wilkommen bei Univention Corporate Server (UCS)."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:293
+msgid "UCS setup"
+msgstr "UCS-Einrichtung"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:294
+msgid "UCS setup successful"
+msgstr "UCS-Einrichtung erfolgreich"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:295
+msgid "UCS setup - An error occurred"
+msgstr "UCS-Einrichtung - Ein Fehler ist aufgetreten"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:296
+msgid "Create a new UCS domain"
+msgstr "Erstellen einer neuen UCS-Domäne"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:297
+msgid ""
+"Configure this system as first system for the new domain. Additional systems"
+" can join the domain later."
+msgstr ""
+"Dieses System als erstes System einer neuen Domäne einrichten. Zusätzliche "
+"Systeme können der Domäne später beitreten."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:298
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1690
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1789
+msgid "E-mail address to activate UCS"
+msgstr "E-Mail-Adresse zur Aktivierung von UCS"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:299
+msgid ""
+"<p>Enter the name of your organization, an e-mail address to activate UCS "
+"and a password for your <i>Administrator</i> account.</p><p>The password is "
+"mandatory, it will be used for the domain Administrator as well as for the "
+"local superuser <i>root</i>.</p>"
+msgstr ""
+"<p>Geben Sie den Namen Ihrer Organisation, eine E-Mail-Adresse für die "
+"Aktivierung von UCS sowie ein Passwort für das Konto <i>Administrator</i> "
+"an.</p><p>Das Passwort ist ein Pflichtfeld. Es wird sowohl für das Domänen-"
+"Administrator-Konto als auch für den lokalen Superuser <i>root</i> "
+"verwendet.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:302
+#, javascript-format
+msgid "Welcome to the setup of %s Appliance."
+msgstr "Wilkommen bei der Einrichtung von %s Appliance."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:303
 #, javascript-format
 msgid "%s Appliance"
 msgstr "%s Appliance"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2009
-#, javascript-format
-msgid "%s Appliance has been successfully set up."
-msgstr "%s Appliance wurde erfolgreich eingerichtet."
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:304
+msgid "Setup successful"
+msgstr "Einrichtung erfolgreich"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1152
-#, javascript-format
-msgid "%s GiB"
-msgstr "%s GiB"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:305
+msgid "Setup - An error occurred"
+msgstr "Einrichtung - Ein Fehler ist aufgetreten"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1150
-#, javascript-format
-msgid "%s MiB"
-msgstr "%s MiB"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:306
+msgid "Manage users and permissions directly on this system"
+msgstr "Verwalten von Benutzern und Rechten direkt auf diesem System"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:463
-msgid "(Request address again)"
-msgstr "(Adresse erneut anfordern)"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:571
-msgid "(configure proxy settings)"
-msgstr "(Einrichten von Proxy-Einstellungen)"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1561
-msgid "<b>Unknown</b>"
-msgstr "<b>Unbekannt</b>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:427
-msgid "<b>Warning:</b> Not enough available memory"
-msgstr "<b>Warnung:</b> Nicht genügend freier Arbeitsspeicher"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2025
-msgid "<p>Click on <i>Finish</i> for putting UCS into operation.</p>"
-msgstr ""
-"<p>Klicken Sie auf <i>Fertigstellen</i>, um UCS in Betrieb zu nehmen.</p>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2016
-msgid "<p>Click on <i>Finish</i> for putting this system into operation.</p>"
-msgstr ""
-"<p>Klicken Sie auf <i>Fertigstellen</i>, um dieses System in Betrieb zu "
-"nehmen.</p>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2014
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:307
 msgid ""
-"<p>Click on <i>Finish</i> to conclude the installation. The system will be "
-"prepared for the first boot procedure and will be rebooted afterwards.</p>"
+"A new domain directory is created on this system. User and management data "
+"are stored locally."
 msgstr ""
-"<p>Klicken Sie auf <i>Fertigstellen</i> um die Installation abzuschließen. "
-"Anschließend wird das System auf den ersten Bootvorgang vorbereitet und neu "
-"gestartet.</p>"
+"Ein neues Domänenverzeichnis wird auf diesem System erstellt. Benutzer- und "
+"Verwaltungsdaten werden lokal gespeichert."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:962
-msgid ""
-"<p>Enter the name of your organization and an e-mail address to activate "
-"UCS.</p>"
-msgstr ""
-"<p>Geben Sie den Namen Ihrer Organisation und eine E-Mail-Adresse für die "
-"Aktivierung von UCS ein.</p>"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:308
+#, javascript-format
+msgid "E-mail address to activate %s Appliance"
+msgstr "E-Mail-Adresse zur Aktivierung von %s Appliance"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:332
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:309
 #, javascript-format
 msgid ""
 "<p>Enter the name of your organization, an e-mail address to activate %s "
@@ -91,34 +174,381 @@ msgstr ""
 "sowohl für das Domänen-Administrator-Konto als auch für den lokalen "
 "Superuser <i>root</i> verwendet.</p>"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:322
-msgid ""
-"<p>Enter the name of your organization, an e-mail address to activate UCS "
-"and a password for your <i>Administrator</i> account.</p><p>The password is "
-"mandatory, it will be used for the domain Administrator as well as for the "
-"local superuser <i>root</i>.</p>"
-msgstr ""
-"<p>Geben Sie den Namen Ihrer Organisation, eine E-Mail-Adresse für die "
-"Aktivierung von UCS sowie ein Passwort für das Konto <i>Administrator</i> "
-"an.</p><p>Das Passwort ist ein Pflichtfeld. Es wird sowohl für das Domänen-"
-"Administrator-Konto als auch für den lokalen Superuser <i>root</i> "
-"verwendet.</p>"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:311
+msgid "A few questions are needed to complete the configuration process."
+msgstr "Ein paar Fragen sind notwendig, um die Einrichtung abzuschließen."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2641
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:345
+msgid "Choose your language"
+msgstr "Wählen Sie Ihre Sprache aus"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:358
+msgid ""
+"Enter a city nearby to preconfigure settings such as timezone, system "
+"language, keyboard layout."
+msgstr ""
+"Geben Sie eine nahegelegene Stadt zur Einrichtung von Zeitzone, "
+"Systemsprache und Tastaturlayout ein."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:359
+msgid "e.g., Boston..."
+msgstr "bspw. Bremen..."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:366
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:372
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1774
+msgid "Localization settings"
+msgstr "Standorteinstellungen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:373
+msgid "Choose your system's localization settings."
+msgstr "Wählen Sie die Systemsprache."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:377
+msgid "Default system locale"
+msgstr "Standard-System-Sprachdefinition"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:385
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:392
+msgid "Keyboard layout"
+msgstr "Tastaturlayout"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:404
+msgid "<b>Warning:</b> Not enough available memory"
+msgstr "<b>Warnung:</b> Nicht genügend freier Arbeitsspeicher"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:406
+msgid "The available memory is not sufficient."
+msgstr "Der verfügbare Arbeitsspeicher reicht nicht aus."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:414
+msgid "License agreement"
+msgstr "Lizenzvereinbarung"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:415
 #, javascript-format
-msgid ""
-"<p>One or more network interfaces could not obtain an IP address via DHCP. "
-"These interfaces will use automatic generated private addresses instead "
-"(APIPA).</p> <ul> %s </ul> <p>Please adjust your DHCP settings or confirm "
-"use of private address(es).</p>"
-msgstr ""
-"<p>Eine oder mehrere Netzwerkgeräte konnten keine IP Adresse durch DHCP "
-"beziehen. Diese Netzwerkgeräte werden stattdessen automatisch generierte "
-"private Adressen verwenden (APIPA).</p> <ul> %s </ul> <p>Bitte passen Sie "
-"ihre DHCP-Konfiguration an oder bestätigen Sie die Nutzung der privaten "
-"Adresse(n).</p>"
+msgid "Please read carefully the license agreement for %s Appliance."
+msgstr "Bitte lesen Sie die nachstehende Lizenzvereinbarung für %s Appliance."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:837
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:424
+msgid "Domain and network configuration"
+msgstr "Domänen- und<br />Netzwerkeinstellung"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:425
+msgid "Specify the network settings for this system."
+msgstr "Eingabe der Netzwerkeinstellungen dieses Systems."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:440
+msgid "(Request address again)"
+msgstr "(Adresse erneut anfordern)"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:446
+msgid "Obtain IP address automatically (DHCP)"
+msgstr "IP-Adresse automatisch beziehen (DHCP)"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:460
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:476
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:494
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:512
+msgid "IPv4/IPv6 address {interface}"
+msgstr "IPv4/IPv6-Adresse {interface}"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:469
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:486
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:504
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:522
+msgid "IPv4 net mask/IPv6 prefix {interface}"
+msgstr "IPv4-Netzmaske/IPv6-Präfix {interface}"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:530
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1828
+msgid "Gateway"
+msgstr "Gateway"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:536
+msgid "Preferred DNS server"
+msgstr "Bevorzugter DNS-Server"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:542
+msgid "Alternate DNS server"
+msgstr "Alternativer DNS-Server"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:549
+msgid "(configure proxy settings)"
+msgstr "(Einrichten von Proxy-Einstellungen)"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:555
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1840
+msgid "HTTP proxy"
+msgstr "HTTP-Proxy"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:557
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:646
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:786
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:852
+msgid "more information"
+msgstr "mehr Informationen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:563
+msgid "Domain setup"
+msgstr "Domäneneinstellungen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:564
+msgid "Please select your domain settings."
+msgstr "Bitte wählen Sie die Domäneneinstellungen."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:570
+msgid "Fast demo configuration"
+msgstr "Schnelle Demo-Konfiguration"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:571
+msgid ""
+"Quick setup of a system for testing purposes. Several system configurations "
+"are predefined and cannot be changed at a later point."
+msgstr ""
+"Schnelle Einrichtung eines Systems zu Testzwecken. Einige "
+"Systemeinstellungen sind vorgegeben und können im Nachhinein nicht mehr "
+"geändert werden"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:581
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:588
+msgid "Join into an existing UCS domain"
+msgstr "Einer bestehenden UCS-Domäne beitreten"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:589
+msgid "Use this option if you already have one or more UCS systems."
+msgstr ""
+"Wählen Sie diese Option, falls bereits mindestens ein UCS-System existiert."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:595
+msgid "Join into an existing Microsoft Active Directory domain"
+msgstr "Einer bestehenden Microsoft Active-Directory-Domäne beitreten"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:596
+msgid ""
+"This system will become part of an existing non-UCS Active Directory domain."
+msgstr ""
+"Dieses System wird Teil einer existierenden nicht-UCS Active-Directory-"
+"Domäne."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:600
+msgid "System role"
+msgstr "Systemrolle"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:601
+msgid "Specify the type of this system."
+msgstr "Eingabe des Typs dieses Systems."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:607
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1757
+msgid "Backup Directory Node"
+msgstr "Backup Directory Node"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:608
+msgid ""
+"A Backup Directory Node is the fallback system for the UCS Primary Directory"
+" Node and can take over the role of the Primary Directory Node permanently. "
+"It is recommended to use at least one Backup Directory Node in the domain."
+msgstr ""
+"Ein Backup Directory Node fungiert als Ersatzsystem für den Primary "
+"Directory Node und kann die Rolle des Primary Directory Nodes langfristig "
+"übernehmen. Es ist empfohlen, mindestens einen Backup DN in der Domäne zu "
+"verwenden."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:615
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1758
+msgid "Replica Directory Node"
+msgstr "Replica Directory Node"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:616
+msgid ""
+"Replica Directory Node systems are ideal for site servers, they provide "
+"authentication services for the domain. Local services running on a Replica "
+"Directory Node can access the local LDAP database."
+msgstr ""
+"Replica Directory Node-Systeme bieten sich für Standortserver an, sie "
+"stellen Authentifizierungsdienste bereit. Lokale Dienste auf einem Replica "
+"Directory Node haben Zugriff auf die lokale LDAP-Datenbank."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:622
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1759
+msgid "Managed Node"
+msgstr "Managed Node"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:623
+msgid ""
+"Managed Nodes should be used for services which do not need a local "
+"authentication database, for example for file or print servers."
+msgstr ""
+"Managed Nodes sollten für Dienste genutzt werden, die keine lokale Datenbank"
+" für die Authentifizierung benötigen, beispielsweise Datei- oder "
+"Druckserver."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:627
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1786
+msgid "Account information"
+msgstr "Kontoinformationen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:638
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1788
+msgid "Organization name"
+msgstr "Name der Organisation"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:654
+msgid ""
+"Fill in the password for the system administrator user <b>root</b> and the "
+"domain administrative user account <b>Administrator</b>."
+msgstr ""
+"Füllen Sie das Passwort für den Systemadministrator-Benutzer <b>root</b> und"
+" den Domänenadministrator-Benutzeraccount <b>Administrator</b> aus."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:659
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:679
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:725
+msgid "Password"
+msgstr "Passwort"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:663
+msgid "Active Directory join information"
+msgstr "Active Directory-Kontoinformationen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:664
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:685
+msgid ""
+"Enter name and password of a user account which is authorised to join a "
+"system into this domain."
+msgstr ""
+"Geben Sie Namen und Passwort eines Benutzerkontos an, das für den Beitritt "
+"eines Systems in diese Domäne berechtigt ist."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:668
+msgid ""
+"Address of Active Directory domain controller or name of Active Directory "
+"domain"
+msgstr ""
+"Adresse des Active Directory-Domänencontrollers oder Name der Active "
+"Directory-Domäne"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:673
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:719
+msgid "Username"
+msgstr "Benutzername"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:684
+msgid "Domain join information"
+msgstr "Informationen zum Domänenbeitritt"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:689
+msgid "Start join at the end of the installation"
+msgstr "Domänenbeitritt am Ende der Installation starten"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:702
+msgid "Search Primary Directory Node in DNS"
+msgstr "Primary Directory Node im DNS suchen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:711
+msgid "Hostname of the Primary Directory Node"
+msgstr "Rechnername des Primary Directory Nodes"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:730
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:775
+msgid "Host settings"
+msgstr "Rechnereinstellungen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:731
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:776
+msgid "Specify the name of this system."
+msgstr "Eingabe des Namens dieses Systems."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:739
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1508
+msgid "Hostname (unchangeable. Was set while creating the container)"
+msgstr ""
+"Rechnername (unveränderbar. Wurde beim Erstellen des Containers vergeben)"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:747
+msgid "Domain name"
+msgstr "Domänenname"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:760
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1708
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1801
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1805
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1809
+msgid "Fully qualified domain name"
+msgstr "Vollqualifizierter Domänenname"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:768
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1813
+msgid "LDAP base"
+msgstr "LDAP-Basis"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:784
+msgid "Hostname or fully qualified domain name"
+msgstr "Rechnername oder vollständiger Domänenname"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:794
+msgid "Local root password"
+msgstr "Lokales Root-Passwort"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:799
+msgid "Server role inside the UCS@school domain"
+msgstr "Serverrolle in der UCS@school-Domäne"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:800
+msgid ""
+"Choose which role this server is supposed to take in your UCS@school domain."
+msgstr ""
+"Wählen Sie welche Rolle dieses System in Ihrer UCS@school-Domäne übernehmen "
+"soll."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:807
+msgid "School server of the educational network"
+msgstr "Schulserver im Edukativnetz"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:808
+msgid ""
+"The server will provide educational UCS@school services for a school, e.g. "
+"exam mode."
+msgstr ""
+"Dieser Server wird edukative UCS@school-Dienste für eine Schule "
+"bereitstellen, z.B. den Klassenarbeitsmodus."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:814
+msgid "School server of the administrative network"
+msgstr "Schulserver im Verwaltungsnetz"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:815
+msgid ""
+"The server will only provide domain services to a school's administrative "
+"network, not educational UCS@school services."
+msgstr ""
+"Der Server wird nur Domänendienste für das Verwaltungsnetz einer Schule "
+"bereitstellen, jedoch keine edukativen UCS@school-Dienste."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:821
+msgid "Central server"
+msgstr "Zentraler Server"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:822
+msgid ""
+"The server will not be assigned to a specific school and will not provide "
+"UCS@school services."
+msgstr ""
+"Der Server wird keiner speziellen Schule zugeordnet und wird keine "
+"UCS@school-Dienste bereitstellen."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:826
+msgid "Software configuration"
+msgstr "Software-Konfiguration"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:827
 msgid ""
 "<p>Select UCS software components for installation on this system. This step"
 " can be skipped; the components are also available in the Univention App "
@@ -131,122 +561,57 @@ msgstr ""
 "verfügbar.</p><p>Software von Drittanbietern (bspw. Groupware) kann "
 "ebenfalls über das Univention App Center installiert werden.</p>"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2967
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:830
+msgid "Validation failed"
+msgstr "Validierungsfehler"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:831
+msgid "The following entries could not be validated:"
+msgstr "Die folgenden Einträge konnten nicht validiert werden:"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:839
+msgid "Confirm configuration settings"
+msgstr "Bestätigen der Einstellungen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:840
+msgid ""
+"Please confirm the chosen configuration settings which are summarized in the"
+" following."
+msgstr ""
+"Bitte bestätigen Sie die gewählten Einstellungen, die nachstehend "
+"zusammengefasst sind."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:850
+msgid "Update system after setup"
+msgstr "System nach der Einrichtung aktualisieren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:952
+msgid ""
+"<p>Enter the name of your organization and an e-mail address to activate "
+"UCS.</p>"
+msgstr ""
+"<p>Geben Sie den Namen Ihrer Organisation und eine E-Mail-Adresse für die "
+"Aktivierung von UCS ein.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1079
+msgid "DHCP query failed."
+msgstr "DHCP-Anfrage schlug fehl."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1107
 #, javascript-format
 msgid ""
-"<p>The hostname <i>%s</i> is longer than 15 characters.</p><p>It will not be"
-" possible to install an Active Directory compatible Domaincontroller (Samba "
-"4) or UCS@school. The hostname cannot be changed after the installation of "
-"%s. It is recommended to shorten the hostname to maximal 15 characters.</p>"
+"A valid e-mail address is required to activate %s Appliance. The address can"
+" be specified now or also at a later point in time. An e-mail with a "
+"personalized license key will then be sent to your e-mail address. This "
+"license can be uploaded after the setup process."
 msgstr ""
-"<p>Der Rechnername <i>%s</i> ist länger als 15 Zeichen.</p><p>Es wird nicht "
-"möglich sein, diese Domäne als Active Directory-kompatiblen "
-"Domänencontroller oder UCS@school zu betreiben. Der Rechnername kann nach "
-"der Installation %s nicht mehr geändert werden. Es wird empfohlen, den "
-"Rechnernamen auf maximal 15 Zeichen zu kürzen.</p>"
+"Eine gültige E-Mail-Adresse ist für die Aktivierung von %s Appliance "
+"notwendig. Die Adresse kann jetzt oder auch zu einem späteren Zeitpunkt "
+"angegeben werden. An diese E-Mail-Adresse wird Ihnen dann ein "
+"personalisierter Lizenzschlüssel zugesendet. Die Lizenz kann über den "
+"Lizenzdialog der Univention Management Console eingespielt werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2021
-msgid ""
-"<p>When accessing the system for the first time, you will be asked to "
-"request and upload a new license.</p>"
-msgstr ""
-"<p>Beim initialen Zugriff auf das System, werden Sie gebeten eine "
-"Lizenzdatei anzufordern und hochzuladen.</p>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2019
-msgid ""
-"<p>When accessing the system for the first time, you will be asked to upload"
-" a new license that has been sent to your email account.</p>"
-msgstr ""
-"<p>Beim initialen Zugriff auf das System, werden Sie gebeten eine "
-"Lizenzdatei, die an Ihre E-Mail-Adresse gesendet wurde, hochzuladen.</p>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2649
-msgid ""
-"<p>With the current settings <b> no </b> internet access is "
-"available.</p><p>Because of this some functions like the App Center or "
-"software-updates will not be accessible</p>"
-msgstr ""
-"<p>Mit den aktuellen Einstellungen ist <b> kein </b> Internetzugriff "
-"möglich.</p><p>Dadurch werden einige Funktionen wie zum Beispiel das App "
-"Center oder Software-Aktualisierungen nicht zur Verfügung stehen.</p>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1559
-#, javascript-format
-msgid "<tr><td>City:</td><td>%s</td></tr>"
-msgstr "<tr><td>Stadt:</td><td>%s</td></tr>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1579
-#, javascript-format
-msgid "<tr><td>Default locale:</td><td>%s</td></tr>"
-msgstr "<tr><td>Standard-Systemsprache:</td><td>%s</td></tr>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1608
-#, javascript-format
-msgid "<tr><td>Keyboard layout:</td><td>%s</td></tr>"
-msgstr "<tr><td>Tastaturlayout:</td><td>%s</td></tr>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1562
-#, javascript-format
-msgid "<tr><td>Timezone:</td><td>%s</td></tr>"
-msgstr "<tr><td>Zeitzone:</td><td>%s</td></tr>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:625
-msgid ""
-"A Backup Directory Node is the fallback system for the UCS Primary Directory"
-" Node and can take over the role of the Primary Directory Node permanently. "
-"It is recommended to use at least one Backup Directory Node in the domain."
-msgstr ""
-"Ein Backup Directory Node fungiert als Ersatzsystem für den Primary "
-"Directory Node und kann die Rolle des Primary Directory Nodes langfristig "
-"übernehmen. Es ist empfohlen, mindestens einen Backup DN in der Domäne zu "
-"verwenden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:334
-msgid "A few questions are needed to complete the configuration process."
-msgstr "Ein paar Fragen sind notwendig, um die Einrichtung abzuschließen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1762
-msgid "A new UCS domain will be created."
-msgstr "Eine neue UCS-Domäne wird erstellt."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:330
-msgid ""
-"A new domain directory is created on this system. User and management data "
-"are stored locally."
-msgstr ""
-"Ein neues Domänenverzeichnis wird auf diesem System erstellt. Benutzer- und "
-"Verwaltungsdaten werden lokal gespeichert."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1764
-msgid "A preconfigured test domain will be instantiated."
-msgstr "Eine vorkonfigurierte UCS-Test-Domäne wird instanziiert."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2822
-msgid ""
-"A previous UCS system has already joined into the Active Directory domain. "
-"Please make sure the system \"%(ucs_master_fqdn)s\" is reachable via SSH. If"
-" you continue with \"Replace system\" the registration of the previous UCS "
-"system will be removed."
-msgstr ""
-"Ein früheres UCS System ist bereits der Active Directory Domäne beigetreten."
-" Bitte stellen Sie sicher, dass das System \"%(ucs_master_fqdn)s\" per SSH "
-"erreichbar ist. Wenn Sie mit \"System ersetzen\" fortfahren wird die "
-"Registrierung des früheren Systems gelöscht."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1126
-msgid ""
-"A proxy address needs to be specified in the format: "
-"<i>http://proxy.mydomain.intranet:3128</i><br/>Proxy access with username "
-"and password may be specified via the format: "
-"<i>http://username:password@proxy.mydomain.intranet:3128</i>"
-msgstr ""
-"Eine Proxy-Adresse kann angegeben werden in dem Format: "
-"<i>http://proxy.meinedomaene.intranet:3128</i><br/>Für Proxy-Zugang mit "
-"Benutzername und Password kann das folgenden Format verwendet werden: "
-"<i>http://benutzername:passwort@proxy.meinedomaene.intranet:3128</i>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1119
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1109
 msgid ""
 "A valid e-mail address allows to activate the UCS system for using the "
 "Univention App Center. The address can be specified now or also at a later "
@@ -261,286 +626,7 @@ msgstr ""
 " werden. Die Lizenz kann über den Lizenzdialog der Univention Management "
 "Console eingespielt werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1117
-#, javascript-format
-msgid ""
-"A valid e-mail address is required to activate %s Appliance. The address can"
-" be specified now or also at a later point in time. An e-mail with a "
-"personalized license key will then be sent to your e-mail address. This "
-"license can be uploaded after the setup process."
-msgstr ""
-"Eine gültige E-Mail-Adresse ist für die Aktivierung von %s Appliance "
-"notwendig. Die Adresse kann jetzt oder auch zu einem späteren Zeitpunkt "
-"angegeben werden. An diese E-Mail-Adresse wird Ihnen dann ein "
-"personalisierter Lizenzschlüssel zugesendet. Die Lizenz kann über den "
-"Lizenzdialog der Univention Management Console eingespielt werden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:642
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1796
-msgid "Account information"
-msgstr "Kontoinformationen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:678
-msgid "Active Directory join information"
-msgstr "Active Directory-Kontoinformationen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1618
-msgid "Adapt settings"
-msgstr "Einstellungen anpassen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1827
-msgid "Address configuration"
-msgstr "Adresskonfiguration"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1836
-#, javascript-format
-msgid "Address for %s"
-msgstr "Adresse für %s"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:683
-msgid ""
-"Address of Active Directory domain controller or name of Active Directory "
-"domain"
-msgstr ""
-"Adresse des Active Directory-Domänencontrollers oder Name der Active "
-"Directory-Domäne"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2970
-msgid "Adjust hostname"
-msgstr "Rechnernamen anpassen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1676
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2671
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2697
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2809
-msgid "Adjust settings"
-msgstr "Einstellungen anpassen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:564
-msgid "Alternate DNS server"
-msgstr "Alternativer DNS-Server"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1937
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1945
-msgid ""
-"Alternatively, you may click on the button <i>Finish</i> to exit the wizard "
-"and resolve the described problems via Univention Management Console."
-msgstr ""
-"Alternativ können Sie auf den Button <i>Fertigstellen</i> klicken, um den "
-"Einrichtungsassistenten zu beenden und die beschriebenen Probleme mittels "
-"Univention Management Console zu beheben."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2316
-msgid "At least one network device needs to be properly configured."
-msgstr "Wenigstens ein Netzwerkgerät muss konfiguriert werden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1155
-msgid ""
-"At least {memory_min} RAM is required for the installation of "
-"{product_name}."
-msgstr ""
-"Mindestens {memory_min} Arbeitsspeicher sind notwendig für die Installation "
-"von {product_name}."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:624
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1767
-msgid "Backup Directory Node"
-msgstr "Backup Directory Node"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2655
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2823
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2994
-msgid "Cancel"
-msgstr "Abbrechen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:831
-msgid "Central server"
-msgstr "Zentraler Server"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:813
-msgid ""
-"Choose which role this server is supposed to take in your UCS@school domain."
-msgstr ""
-"Wählen Sie welche Rolle dieses System in Ihrer UCS@school-Domäne übernehmen "
-"soll."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:368
-msgid "Choose your language"
-msgstr "Wählen Sie Ihre Sprache aus"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:396
-msgid "Choose your system's localization settings."
-msgstr "Wählen Sie die Systemsprache."
-
-#: usr/share/univention-system-setup/www/main.js:207
-msgid "Close"
-msgstr "Schließen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1326
-msgid "Configure system"
-msgstr "System konfigurieren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:320
-msgid ""
-"Configure this system as first system for the new domain. Additional systems"
-" can join the domain later."
-msgstr ""
-"Dieses System als erstes System einer neuen Domäne einrichten. Zusätzliche "
-"Systeme können der Domäne später beitreten."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:849
-msgid "Confirm configuration settings"
-msgstr "Bestätigen der Einstellungen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1941
-msgid ""
-"Connect to Univention Management Console on this system either as user "
-"<b>Administrator</b> or as user <b>root</b> in case the system has not yet "
-"created a new UCS domain:"
-msgstr ""
-"Verbinden Sie sich auf diesem System zur Univention Management Console "
-"entweder als Benutzer <b>Administrator</b> oder als Benutzer <b>root</b>, "
-"falls das System noch keine neue UCS-Domäne erstellt hat:"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1949
-msgid ""
-"Connect to Univention Management Console on this system either as user "
-"<b>Administrator</b> or as user <b>root</b> in case the system has not yet "
-"joined the domain:"
-msgstr ""
-"Verbinden Sie sich auf diesem System zur Univention Management Console "
-"entweder als Benutzer <b>Administrator</b> oder als Benutzer <b>root</b>, "
-"falls das System noch nicht der Domäne beigetreten ist:"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2973
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2997
-msgid "Continue"
-msgstr "Fortfahren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2646
-msgid "Continue with 169.254.*.* addresse(s)"
-msgstr "Fortfahren mit 169.254.*.* Adresse(n)"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1679
-msgid "Continue with duplicate hostname"
-msgstr "Mit vergebenem Rechnernamen fortfahren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2812
-msgid "Continue with incomplete settings"
-msgstr "Fortfahren mit unvollständigen Einstellungen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2701
-msgid "Continue without access to the repository servers"
-msgstr "Ohne Zugriff auf die Repositories fortfahren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2652
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2674
-msgid "Continue without internet access"
-msgstr "Ohne Internetzugriff fortfahren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1156
-msgid "Continuing the installation might lead to a non-functional system."
-msgstr ""
-"Ein Fortsetzen der Installation kann zu einem nicht funktionsfähigen System "
-"führen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:319
-msgid "Create a new UCS domain"
-msgstr "Erstellen einer neuen UCS-Domäne"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1089
-msgid "DHCP query failed."
-msgstr "DHCP-Anfrage schlug fehl."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1846
-msgid "DNS server"
-msgstr "DNS-Server"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:400
-msgid "Default system locale"
-msgstr "Standard-System-Sprachdefinition"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1804
-msgid "Domain and host configuration"
-msgstr "Domänen- und Rechnereinstellung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:447
-msgid "Domain and network configuration"
-msgstr "Domänen- und<br />Netzwerkeinstellung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:699
-msgid "Domain join information"
-msgstr "Informationen zum Domänenbeitritt"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:760
-msgid "Domain name"
-msgstr "Domänenname"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:585
-msgid "Domain setup"
-msgstr "Domäneneinstellungen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:331
-#, javascript-format
-msgid "E-mail address to activate %s Appliance"
-msgstr "E-Mail-Adresse zur Aktivierung von %s Appliance"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:321
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1700
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1799
-msgid "E-mail address to activate UCS"
-msgstr "E-Mail-Adresse zur Aktivierung von UCS"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:381
-msgid ""
-"Enter a city nearby to preconfigure settings such as timezone, system "
-"language, keyboard layout."
-msgstr ""
-"Geben Sie eine nahegelegene Stadt zur Einrichtung von Zeitzone, "
-"Systemsprache und Tastaturlayout ein."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:679
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:700
-msgid ""
-"Enter name and password of a user account which is authorised to join a "
-"system into this domain."
-msgstr ""
-"Geben Sie Namen und Passwort eines Benutzerkontos an, das für den Beitritt "
-"eines Systems in diese Domäne berechtigt ist."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1938
-msgid ""
-"Failed join scripts can be executed via the UMC module <i>Domain join</i>."
-msgstr ""
-"Fehlgeschlagene Domänenbeitritt-Skripte können mit dem UMC-Modul "
-"<i>Domänenbeitritt</i> ausgeführt werden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1946
-msgid ""
-"Failed join scripts or a new join of the system can be executed via the UMC "
-"module <i>Domain join</i>."
-msgstr ""
-"Fehlgeschlagene Domänenbeitritt-Skripte oder ein erneuter Domänenbeitritt "
-"kann mit dem UMC-Modul <i>Domänenbeitritt</i> ausgeführt werden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:591
-msgid "Fast demo configuration"
-msgstr "Schnelle Demo-Konfiguration"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:669
-msgid ""
-"Fill in the password for the system administrator user <b>root</b> and the "
-"domain administrative user account <b>Administrator</b>."
-msgstr ""
-"Füllen Sie das Passwort für den Systemadministrator-Benutzer <b>root</b> und"
-" den Domänenadministrator-Benutzeraccount <b>Administrator</b> aus."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1329
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1332
-msgid "Finish"
-msgstr "Fertigstellen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1123
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1113
 msgid ""
 "For a specified host name, the domain name is automatically derived from the"
 " domain name server. A fully qualified domain may be necessary for mail "
@@ -553,14 +639,383 @@ msgstr ""
 "eingerichtete Domänenname kann nach dem Durchlaufen des UCS-"
 "Einrichtungsassistenten <b>nicht</b> mehr geändert werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1157
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1116
+msgid ""
+"A proxy address needs to be specified in the format: "
+"<i>http://proxy.mydomain.intranet:3128</i><br/>Proxy access with username "
+"and password may be specified via the format: "
+"<i>http://username:password@proxy.mydomain.intranet:3128</i>"
+msgstr ""
+"Eine Proxy-Adresse kann angegeben werden in dem Format: "
+"<i>http://proxy.meinedomaene.intranet:3128</i><br/>Für Proxy-Zugang mit "
+"Benutzername und Password kann das folgenden Format verwendet werden: "
+"<i>http://benutzername:passwort@proxy.meinedomaene.intranet:3128</i>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1119
+msgid "Install the latest errata and app updates after the setup."
+msgstr ""
+"Nach der Einrichtung alle verfügbaren Errata und App Updates installieren."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1121
+msgid ""
+"Install the latest patch level, errata and app updates after the setup."
+msgstr ""
+"Nach der Einrichtung alle verfügbaren Patch-Level, Errata und App Updates "
+"installieren."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1123
+msgid ""
+"Update system to the UCS release version of the Primary Directory Node and "
+"install all available errata and app updates after the setup."
+msgstr ""
+"System nach der Einrichtung auf die Release Version des Primary Directory "
+"Node aktualisieren und alle verfügbaren Errata und App Updates installieren."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1140
+#, javascript-format
+msgid "%s MiB"
+msgstr "%s MiB"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1142
+#, javascript-format
+msgid "%s GiB"
+msgstr "%s GiB"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1145
+msgid ""
+"At least {memory_min} RAM is required for the installation of "
+"{product_name}."
+msgstr ""
+"Mindestens {memory_min} Arbeitsspeicher sind notwendig für die Installation "
+"von {product_name}."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1146
+msgid "This system only has {memory_total} RAM."
+msgstr "Dieses System verfügt nur über {memory_total} Arbeitsspeicher."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1146
+msgid "Continuing the installation might lead to a non-functional system."
+msgstr ""
+"Ein Fortsetzen der Installation kann zu einem nicht funktionsfähigen System "
+"führen."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1147
 msgid ""
 "For further information please look at https://help.univention.com/t/13595."
 msgstr ""
 "Für weitere Informationen schauen Sie bitte auf "
 "https://help.univention.com/t/13595."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2260
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1150
+msgid "Univention Corporate Server"
+msgstr "Univention Corporate Server"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1227
+msgid "Software component"
+msgstr "Softwarekomponente"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1237
+msgid "No additional software component will be installed."
+msgstr "Keine zusätzliche Software-Komponente wird installiert."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1240
+msgid "Installation of one additional software component."
+msgstr "Installation einer zusätzlichen Software-Komponente."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1242
+#, javascript-format
+msgid "Installation of %d additional software components."
+msgstr "Installation von %d zusätzlichen Software-Komponenten."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1316
+msgid "Configure system"
+msgstr "System konfigurieren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1318
+msgid "Reconfigure"
+msgstr "Erneut konfigurieren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1319
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1322
+msgid "Finish"
+msgstr "Fertigstellen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1321
+msgid "Ignore"
+msgstr "Ignorieren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1459
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2445
+msgid "Waiting for restart of server components..."
+msgstr "Warten auf den Neustart der Server-Komponenten ..."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1549
+#, javascript-format
+msgid "<tr><td>City:</td><td>%s</td></tr>"
+msgstr "<tr><td>Stadt:</td><td>%s</td></tr>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1551
+msgid "<b>Unknown</b>"
+msgstr "<b>Unbekannt</b>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1552
+#, javascript-format
+msgid "<tr><td>Timezone:</td><td>%s</td></tr>"
+msgstr "<tr><td>Zeitzone:</td><td>%s</td></tr>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1569
+#, javascript-format
+msgid "<tr><td>Default locale:</td><td>%s</td></tr>"
+msgstr "<tr><td>Standard-Systemsprache:</td><td>%s</td></tr>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1598
+#, javascript-format
+msgid "<tr><td>Keyboard layout:</td><td>%s</td></tr>"
+msgstr "<tr><td>Tastaturlayout:</td><td>%s</td></tr>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1608
+msgid "Adapt settings"
+msgstr "Einstellungen anpassen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1661
+#, javascript-format
+msgid ""
+"The hostname '%s' is already used for a computer with a different role, in "
+"the UCS domain. It is recommended to change the hostname for UCS to work "
+"properly."
+msgstr ""
+"Der Rechnername '%s' wird bereits für einen Rechner einer anderen Rolle "
+"verwendet. Es wird empfohlen den Rechnernamen zu ändern, damit UCS voll "
+"funktionsfähig ist."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1666
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2669
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2695
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2807
+msgid "Adjust settings"
+msgstr "Einstellungen anpassen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1669
+msgid "Continue with duplicate hostname"
+msgstr "Mit vergebenem Rechnernamen fortfahren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1672
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1799
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2659
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2675
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2703
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2813
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2826
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2973
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2997
+msgid "Warning"
+msgstr "Warnung"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1701
+msgid "Network interfaces"
+msgstr "Netzwerkgeräte"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1704
+msgid "Primary network interface"
+msgstr "Primäres Netzwerkgerät"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1710
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1809
+msgid "Hostname"
+msgstr "Rechnername"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1749
+msgid "UCS configuration"
+msgstr "UCS-Konfiguration"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1752
+msgid "A new UCS domain will be created."
+msgstr "Eine neue UCS-Domäne wird erstellt."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1754
+msgid "A preconfigured test domain will be instantiated."
+msgstr "Eine vorkonfigurierte UCS-Test-Domäne wird instanziiert."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1763
+msgid "Primary Directory Node"
+msgstr "Primary Directory Node"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1765
+#, javascript-format
+msgid "This system will join an existing AD domain with the role <i>%s</i>."
+msgstr ""
+"Das System tritt einer existierenden AD-Domäne mit der Rolle <i>%s</i> bei."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1767
+#, javascript-format
+msgid "This system will join an existing UCS domain with the role <i>%s</i>."
+msgstr ""
+"Das System tritt einer existierenden UCS-Domäne mit der Rolle <i>%s</i> bei."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1794
+msgid "Domain and host configuration"
+msgstr "Domänen- und Rechnereinstellung"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1817
+msgid "Address configuration"
+msgstr "Adresskonfiguration"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1817
+msgid "IP address is obtained dynamically via DHCP"
+msgstr "Die IP-Adresse wird dynamisch über DHCP bezogen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1826
+#, javascript-format
+msgid "Address for %s"
+msgstr "Adresse für %s"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1836
+msgid "DNS server"
+msgstr "DNS-Server"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1912
+msgid "Help us improve UCS by sending the occurred errors as feedback."
+msgstr ""
+"Helfen Sie uns UCS zu verbessern, indem Sie uns die aufgetretenen Fehler als"
+" Feedback senden."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1925
+msgid ""
+"You may restart the configuration process again with modified settings."
+msgstr ""
+"Sie können den Konfigurationsvorgang mit veränderten Einstellungen erneut "
+"starten."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1930
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1938
+msgid ""
+"Alternatively, you may click on the button <i>Finish</i> to exit the wizard "
+"and resolve the described problems via Univention Management Console."
+msgstr ""
+"Alternativ können Sie auf den Button <i>Fertigstellen</i> klicken, um den "
+"Einrichtungsassistenten zu beenden und die beschriebenen Probleme mittels "
+"Univention Management Console zu beheben."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1931
+msgid ""
+"Failed join scripts can be executed via the UMC module <i>Domain join</i>."
+msgstr ""
+"Fehlgeschlagene Domänenbeitritt-Skripte können mit dem UMC-Modul "
+"<i>Domänenbeitritt</i> ausgeführt werden."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1934
+msgid ""
+"Connect to Univention Management Console on this system either as user "
+"<b>Administrator</b> or as user <b>root</b> in case the system has not yet "
+"created a new UCS domain:"
+msgstr ""
+"Verbinden Sie sich auf diesem System zur Univention Management Console "
+"entweder als Benutzer <b>Administrator</b> oder als Benutzer <b>root</b>, "
+"falls das System noch keine neue UCS-Domäne erstellt hat:"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1939
+msgid ""
+"Failed join scripts or a new join of the system can be executed via the UMC "
+"module <i>Domain join</i>."
+msgstr ""
+"Fehlgeschlagene Domänenbeitritt-Skripte oder ein erneuter Domänenbeitritt "
+"kann mit dem UMC-Modul <i>Domänenbeitritt</i> ausgeführt werden."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1942
+msgid ""
+"Connect to Univention Management Console on this system either as user "
+"<b>Administrator</b> or as user <b>root</b> in case the system has not yet "
+"joined the domain:"
+msgstr ""
+"Verbinden Sie sich auf diesem System zur Univention Management Console "
+"entweder als Benutzer <b>Administrator</b> oder als Benutzer <b>root</b>, "
+"falls das System noch nicht der Domäne beigetreten ist:"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1951
+msgid "Send feedback"
+msgstr "Feedback senden"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1958
+msgid "Send to vendor"
+msgstr "An den Hersteller senden"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1984
+msgid ""
+"The system configuration could not be completed. Please choose to retry the "
+"configuration process or finish the wizard."
+msgstr ""
+"Die Systemkonfiguration konnte nicht fertiggestellt werden. Bitte wählen Sie"
+" den Konfigurationsvorgang zu wiederholen oder den Einrichtungsassistenten "
+"zu beenden."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:1985
+msgid "The following errors occurred while applying the settings."
+msgstr ""
+"Die folgenden Fehler sind beim Setzen der Konfigurationseinstellungen "
+"aufgetreten."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2002
+#, javascript-format
+msgid "%s Appliance has been successfully set up."
+msgstr "%s Appliance wurde erfolgreich eingerichtet."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2004
+msgid "UCS has been successfully set up."
+msgstr "UCS wurde erfolgreich eingerichtet."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2007
+msgid ""
+"<p>Click on <i>Finish</i> to conclude the installation. The system will be "
+"prepared for the first boot procedure and will be rebooted afterwards.</p>"
+msgstr ""
+"<p>Klicken Sie auf <i>Fertigstellen</i> um die Installation abzuschließen. "
+"Anschließend wird das System auf den ersten Bootvorgang vorbereitet und neu "
+"gestartet.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2009
+msgid "<p>Click on <i>Finish</i> for putting this system into operation.</p>"
+msgstr ""
+"<p>Klicken Sie auf <i>Fertigstellen</i>, um dieses System in Betrieb zu "
+"nehmen.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2012
+msgid ""
+"<p>When accessing the system for the first time, you will be asked to upload"
+" a new license that has been sent to your email account.</p>"
+msgstr ""
+"<p>Beim initialen Zugriff auf das System, werden Sie gebeten eine "
+"Lizenzdatei, die an Ihre E-Mail-Adresse gesendet wurde, hochzuladen.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2014
+msgid ""
+"<p>When accessing the system for the first time, you will be asked to "
+"request and upload a new license.</p>"
+msgstr ""
+"<p>Beim initialen Zugriff auf das System, werden Sie gebeten eine "
+"Lizenzdatei anzufordern und hochzuladen.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2018
+msgid "<p>Click on <i>Finish</i> for putting UCS into operation.</p>"
+msgstr ""
+"<p>Klicken Sie auf <i>Fertigstellen</i>, um UCS in Betrieb zu nehmen.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2211
+msgid ""
+"It is not possible to install Samba 3 and Samba 4 on one system. Please "
+"select only one of these components."
+msgstr ""
+"Es ist nicht möglich Samba 3 und Samba 4 auf einem System zu installieren. "
+"Bitte wählen Sie nur eine dieser Komponenten aus."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2239
+msgid ""
+"The root password is too short. For security reasons, your password must "
+"contain at least 8 characters."
+msgstr ""
+"Das Root-Passwort ist zu kurz, aus Sicherheitsgründen muss es mindestens 8 "
+"Zeichen lang sein."
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2258
 msgid ""
 "For this system, a computer object already exists in the LDAP directory that"
 " has been configured for the role &quot;<i>school server in the "
@@ -572,7 +1027,7 @@ msgstr ""
 "konfiguriert wurde, und widerspricht damit Ihrer Auswahl. Bitte prüfen und "
 "korrigieren Sie dies, bevor Sie fortfahren."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2263
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2261
 msgid ""
 "For this system, a computer object already exists in the LDAP directory that"
 " was configured for the role &quot;<i>school server in the educational "
@@ -584,73 +1039,18 @@ msgstr ""
 "konfiguriert wurde, und widerspricht damit Ihrer Auswahl. Bitte prüfen und "
 "korrigieren Sie dies, bevor Sie fortfahren."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:773
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1718
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1811
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1815
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1819
-msgid "Fully qualified domain name"
-msgstr "Vollqualifizierter Domänenname"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:552
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1838
-msgid "Gateway"
-msgstr "Gateway"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:577
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1850
-msgid "HTTP proxy"
-msgstr "HTTP-Proxy"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1919
-msgid "Help us improve UCS by sending the occurred errors as feedback."
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2264
+msgid ""
+"If this system is to become a school server in the educational network, "
+"please first check whether a corresponding school exists and whether the "
+"computer name of this system was specified as the <i>school server for the "
+"educational network</i>."
 msgstr ""
-"Helfen Sie uns UCS zu verbessern, indem Sie uns die aufgetretenen Fehler als"
-" Feedback senden."
+"Wenn dieses System ein Schulserver im Edukativnetz werden soll, prüfen Sie "
+"bitte zuerst, ob eine entsprechende Schule existiert und der Rechnername "
+"dieses Systems als <i>Schulserver für das Edukativnetz</i> angegeben wurde."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:743
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:788
-msgid "Host settings"
-msgstr "Rechnereinstellungen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1720
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1819
-msgid "Hostname"
-msgstr "Rechnername"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:752
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1518
-msgid "Hostname (unchangeable. Was set while creating the container)"
-msgstr ""
-"Rechnername (unveränderbar. Wurde beim Erstellen des Containers vergeben)"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:724
-msgid "Hostname of the Primary Directory Node"
-msgstr "Rechnername des Primary Directory Nodes"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:797
-msgid "Hostname or fully qualified domain name"
-msgstr "Rechnername oder vollständiger Domänenname"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1827
-msgid "IP address is obtained dynamically via DHCP"
-msgstr "Die IP-Adresse wird dynamisch über DHCP bezogen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:491
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:508
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:526
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:544
-msgid "IPv4 net mask/IPv6 prefix {interface}"
-msgstr "IPv4-Netzmaske/IPv6-Präfix {interface}"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:482
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:498
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:516
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:534
-msgid "IPv4/IPv6 address {interface}"
-msgstr "IPv4/IPv6-Adresse {interface}"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2269
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2267
 msgid ""
 "If this system is to become a school server in the administration network, "
 "please first check whether a corresponding school exists and whether the "
@@ -662,194 +1062,54 @@ msgstr ""
 " dieses Systems als <i>Schulserver für das Verwaltungsnetz</i> angegeben "
 "wurde."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2266
-msgid ""
-"If this system is to become a school server in the educational network, "
-"please first check whether a corresponding school exists and whether the "
-"computer name of this system was specified as the <i>school server for the "
-"educational network</i>."
-msgstr ""
-"Wenn dieses System ein Schulserver im Edukativnetz werden soll, prüfen Sie "
-"bitte zuerst, ob eine entsprechende Schule existiert und der Rechnername "
-"dieses Systems als <i>Schulserver für das Edukativnetz</i> angegeben wurde."
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2314
+msgid "At least one network device needs to be properly configured."
+msgstr "Wenigstens ein Netzwerkgerät muss konfiguriert werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1331
-msgid "Ignore"
-msgstr "Ignorieren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2326
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2324
 msgid "Initialize the configuration process ..."
 msgstr "Initialisiere den Konfigurationsvorgang ..."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1129
-msgid "Install the latest errata and app updates after the setup."
-msgstr ""
-"Nach der Einrichtung alle verfügbaren Errata und App Updates installieren."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1131
-msgid ""
-"Install the latest patch level, errata and app updates after the setup."
-msgstr ""
-"Nach der Einrichtung alle verfügbaren Patch-Level, Errata und App Updates "
-"installieren."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1252
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2639
 #, javascript-format
-msgid "Installation of %d additional software components."
-msgstr "Installation von %d zusätzlichen Software-Komponenten."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1250
-msgid "Installation of one additional software component."
-msgstr "Installation einer zusätzlichen Software-Komponente."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:141
-msgid "Invalid IP address!<br/>Expected format is IPv4 or IPv6."
-msgstr "Ungültige IP-Adresse!<br/>Erwartetes Format ist IPv4 oder IPv6."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:152
 msgid ""
-"Invalid IPv4 net mask or IPv6 prefix!<br/>Expected for IPv4 is a number "
-"between 0 and 32 or a format similar to <i>255.255.255.0</i>.<br/>Expected "
-"format for IPv6 is a number between 0 and 128."
+"<p>One or more network interfaces could not obtain an IP address via DHCP. "
+"These interfaces will use automatic generated private addresses instead "
+"(APIPA).</p> <ul> %s </ul> <p>Please adjust your DHCP settings or confirm "
+"use of private address(es).</p>"
 msgstr ""
-"Ungültige IPv4-Netzmaske oder IPv6-Präfix!<br/>Erwartetes Format für IPv4 "
-"ist eine Zahl zwischen 0 und 32 oder ein Format vergleichbar zu "
-"<i>255.255.255.0</i>.<br/>Erwartetes Format für IPv6 ist eine Zahl zwischen "
-"0 und 128."
+"<p>Eine oder mehrere Netzwerkgeräte konnten keine IP Adresse durch DHCP "
+"beziehen. Diese Netzwerkgeräte werden stattdessen automatisch generierte "
+"private Adressen verwenden (APIPA).</p> <ul> %s </ul> <p>Bitte passen Sie "
+"ihre DHCP-Konfiguration an oder bestätigen Sie die Nutzung der privaten "
+"Adresse(n).</p>"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:218
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2644
+msgid "Continue with 169.254.*.* addresse(s)"
+msgstr "Fortfahren mit 169.254.*.* Adresse(n)"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2647
 msgid ""
-"Invalid LDAP base!<br/>The LDAP base may neither contain blanks nor any "
-"special characters. Its structure needs to consist of at least two relative "
-"distinguished names (RDN) with attribute tags 'dc', 'cn', 'c', 'o', or 'l' "
-"(e.g., dc=test,dc=net)."
+"<p>With the current settings <b> no </b> internet access is "
+"available.</p><p>Because of this some functions like the App Center or "
+"software-updates will not be accessible</p>"
 msgstr ""
-"Ungültige LDAP-Basis!<br/>Die LDAP-Basis darf weder Leer- noch Sonderzeichen"
-" enthalten. Ihre Struktur muss aus mindestens zwei Relative Distinguished "
-"Names (RDN) bestehen, die eines der Attribut-Tags 'dc', 'cn', 'c', 'o', or "
-"'l' verwenden (z.B. dc=test,dc=net)."
+"<p>Mit den aktuellen Einstellungen ist <b> kein </b> Internetzugriff "
+"möglich.</p><p>Dadurch werden einige Funktionen wie zum Beispiel das App "
+"Center oder Software-Aktualisierungen nicht zur Verfügung stehen.</p>"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:195
-msgid "Invalid domain name!<br/>Expected format: <i>mydomain.intranet</i>"
-msgstr ""
-"Ungültiger Domänenname!<br/>Erwartetes Format: <i>meinedomaene.intranet</i>"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2650
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2672
+msgid "Continue without internet access"
+msgstr "Ohne Internetzugriff fortfahren"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:133
-msgid "Invalid e-mail address!<br/>Expected format is:<i>mail@example.com</i>"
-msgstr ""
-"Ungültige E-Mail-Adresse!<br/>Erwartetes Format: <i>mail@beispiel.de</i>"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2653
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2821
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2991
+msgid "Cancel"
+msgstr "Abbrechen"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:202
-msgid ""
-"Invalid fully qualified domain name!<br/>Expected format: "
-"<i>hostname.mydomain.intranet</i>"
-msgstr ""
-"Ungültiger vollqualifizierter Domänenname!<br/>Erwartetes Format: "
-"<i>rechnername.meinedomaene.intranet</i>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:210
-msgid ""
-"Invalid hostname or fully qualified domain name!<br/>Expected format: "
-"<i>myhost</i> or <i>hostname.mydomain.intranet</i>"
-msgstr ""
-"Ungültiger Rechnername oder vollständiger Domänenname!<br/>Erwartetes "
-"Format: <i>rechnername</i> oder <i>rechnername.meinedomaene.intranet</i>"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2213
-msgid ""
-"It is not possible to install Samba 3 and Samba 4 on one system. Please "
-"select only one of these components."
-msgstr ""
-"Es ist nicht möglich Samba 3 und Samba 4 auf einem System zu installieren. "
-"Bitte wählen Sie nur eine dieser Komponenten aus."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2845
-msgid ""
-"It seems that a UCS Primary Directory Node system has already joined into "
-"the Windows AD domain. Please choose a different option as other system "
-"roles for joining an AD domain are not available."
-msgstr ""
-"Es scheint, dass ein UCS Primary Directory Node-System bereis der Windows "
-"AD-Domäne beigetreten ist. Bitte wählen Sie eine andere Option, da weitere "
-"Systemrollen für den Joinvorgang nicht zur Verfügung stehen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:613
-msgid "Join into an existing Microsoft Active Directory domain"
-msgstr "Einer bestehenden Microsoft Active-Directory-Domäne beitreten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:607
-msgid "Join into an existing UCS domain"
-msgstr "Einer bestehenden UCS-Domäne beitreten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:415
-msgid "Keyboard layout"
-msgstr "Tastaturlayout"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:781
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1823
-msgid "LDAP base"
-msgstr "LDAP-Basis"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:437
-msgid "License agreement"
-msgstr "Lizenzvereinbarung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:807
-msgid "Local root password"
-msgstr "Lokales Root-Passwort"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:389
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:395
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1784
-msgid "Localization settings"
-msgstr "Standorteinstellungen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:329
-msgid "Manage users and permissions directly on this system"
-msgstr "Verwalten von Benutzern und Rechten direkt auf diesem System"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:637
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1769
-msgid "Managed Node"
-msgstr "Managed Node"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:638
-msgid ""
-"Managed Nodes should be used for services which do not need a local "
-"authentication database, for example for file or print servers."
-msgstr ""
-"Managed Nodes sollten für Dienste genutzt werden, die keine lokale Datenbank "
-"für die Authentifizierung benötigen, beispielsweise Datei- oder Druckserver."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1711
-msgid "Network interfaces"
-msgstr "Netzwerkgeräte"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1247
-msgid "No additional software component will be installed."
-msgstr "Keine zusätzliche Software-Komponente wird installiert."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1857
-msgid "No additional software components will be installed."
-msgstr "Keine zusätzliche Software-Komponenten werden installiert."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2808
-msgid ""
-"No domain controller was found at the address of the name server. It is "
-"recommended to verify that the network settings are correct."
-msgstr ""
-"Unter der Adresse des DNS-Servers konnte kein Domänencontroller gefunden "
-"werden. Die Netzwerkeinstellungen sollten überprüft werden."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2840
-msgid ""
-"No domain controller was found at the address of the name server. Please "
-"adjust your network settings."
-msgstr ""
-"Unter der Adresse des DNS-Servers konnte kein Domänencontroller gefunden "
-"werden. Bitte überprüfen Sie die Netzwerkeinstellungen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2667
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2665
 msgid ""
 "No gateway has been specified and thus no access to the internet is "
 "possible. As UCS requires internet access for its functionality, certain "
@@ -862,202 +1122,7 @@ msgstr ""
 "Aktualisierungen, Installation weiterer Software-Komponenten) nicht wie "
 "erwatet funtionieren werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:469
-msgid "Obtain IP address automatically (DHCP)"
-msgstr "IP-Adresse automatisch beziehen (DHCP)"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:653
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1798
-msgid "Organization name"
-msgstr "Name der Organisation"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:674
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:694
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:738
-msgid "Password"
-msgstr "Passwort"
-
-#: usr/share/univention-system-setup/www/VirtualKeyboardBox.js:67
-msgid "Please click on the required character."
-msgstr "Bitte klicken Sie auf das gewünschte Zeichen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:850
-msgid ""
-"Please confirm the chosen configuration settings which are summarized in the"
-" following."
-msgstr ""
-"Bitte bestätigen Sie die gewählten Einstellungen, die nachstehend "
-"zusammengefasst sind."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:438
-#, javascript-format
-msgid "Please read carefully the license agreement for %s Appliance."
-msgstr "Bitte lesen Sie die nachstehende Lizenzvereinbarung für %s Appliance."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:586
-msgid "Please select your domain settings."
-msgstr "Bitte wählen Sie die Domäneneinstellungen."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:558
-msgid "Preferred DNS server"
-msgstr "Bevorzugter DNS-Server"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1773
-msgid "Primary Directory Node"
-msgstr "Primary Directory Node"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1714
-msgid "Primary network interface"
-msgstr "Primäres Netzwerkgerät"
-
-#: usr/share/univention-system-setup/www/main.js:195
-msgid "Privacy Statement"
-msgstr "Datenschutzerklärung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:592
-msgid ""
-"Quick setup of a system for testing purposes. Several system configurations "
-"are predefined and cannot be changed at a later point."
-msgstr ""
-"Schnelle Einrichtung eines Systems zu Testzwecken. Einige "
-"Systemeinstellungen sind vorgegeben und können im Nachhinein nicht mehr "
-"geändert werden"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:601
-msgid "Recommended"
-msgstr "Empfohlen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1328
-msgid "Reconfigure"
-msgstr "Erneut konfigurieren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2826
-msgid "Replace system"
-msgstr "System ersetzen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:631
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1768
-msgid "Replica Directory Node"
-msgstr "Replica Directory Node"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:632
-msgid ""
-"Replica Directory Node systems are ideal for site servers, they provide "
-"authentication services for the domain. Local services running on a Replica "
-"Directory Node can access the local LDAP database."
-msgstr ""
-"Replica Directory Node-Systeme bieten sich für Standortserver an, sie "
-"stellen Authentifizierungsdienste bereit. Lokale Dienste auf einem Replica "
-"Directory Node haben Zugriff auf die lokale LDAP-Datenbank."
-
-#: usr/share/univention-system-setup/www/main.js:268
-msgid "Restarting server components..."
-msgstr "Neustart der Server-Komponenten..."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2993
-msgid "Root password empty. Continue?"
-msgstr "Root-Passwort ist leer. Möchten Sie fortfahren?"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:825
-msgid "School server of the administrative network"
-msgstr "Schulserver im Verwaltungsnetz"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:819
-msgid "School server of the educational network"
-msgstr "Schulserver im Edukativnetz"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:716
-msgid "Search Primary Directory Node in DNS"
-msgstr "Primary Directory Node im DNS suchen"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1958
-msgid "Send feedback"
-msgstr "Feedback senden"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1965
-msgid "Send to vendor"
-msgstr "An den Hersteller senden"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:812
-msgid "Server role inside the UCS@school domain"
-msgstr "Serverrolle in der UCS@school-Domäne"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:328
-msgid "Setup - An error occurred"
-msgstr "Einrichtung - Ein Fehler ist aufgetreten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:327
-msgid "Setup successful"
-msgstr "Einrichtung erfolgreich"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1237
-msgid "Software component"
-msgstr "Softwarekomponente"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1857
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1860
-msgid "Software components"
-msgstr "Softwarekomponenten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:836
-msgid "Software configuration"
-msgstr "Software-Konfiguration"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:744
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:789
-msgid "Specify the name of this system."
-msgstr "Eingabe des Namens dieses Systems."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:448
-msgid "Specify the network settings for this system."
-msgstr "Eingabe der Netzwerkeinstellungen dieses Systems."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:619
-msgid "Specify the type of this system."
-msgstr "Eingabe des Typs dieses Systems."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:704
-msgid "Start join at the end of the installation"
-msgstr "Domänenbeitritt am Ende der Installation starten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:618
-msgid "System role"
-msgstr "Systemrolle"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:429
-msgid "The available memory is not sufficient."
-msgstr "Der verfügbare Arbeitsspeicher reicht nicht aus."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:841
-msgid "The following entries could not be validated:"
-msgstr "Die folgenden Einträge konnten nicht validiert werden:"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1992
-msgid "The following errors occurred while applying the settings."
-msgstr ""
-"Die folgenden Fehler sind beim Setzen der Konfigurationseinstellungen "
-"aufgetreten."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1671
-#, javascript-format
-msgid ""
-"The hostname '%s' is already used for a computer with a different role, in "
-"the UCS domain. It is recommended to change the hostname for UCS to work "
-"properly."
-msgstr ""
-"Der Rechnername '%s' wird bereits für einen Rechner einer anderen Rolle "
-"verwendet. Es wird empfohlen den Rechnernamen zu ändern, damit UCS voll "
-"funktionsfähig ist."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2241
-msgid ""
-"The root password is too short. For security reasons, your password must "
-"contain at least 8 characters."
-msgstr ""
-"Das Root-Passwort ist zu kurz, aus Sicherheitsgründen muss es mindestens 8 "
-"Zeichen lang sein."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2688
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2686
 #, javascript-format
 msgid ""
 "The server <b>%s</b> cannot be reached. For UCS to work properly, please "
@@ -1076,186 +1141,119 @@ msgstr[1] ""
 "konfigurieren Sie das Netzwerk, alle Proxyserver und Firewalls so, dass "
 "diese Server erreichbar sind. Nur so kann UCS voll funktionsfähig sein."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:832
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2699
+msgid "Continue without access to the repository servers"
+msgstr "Ohne Zugriff auf die Repositories fortfahren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2806
 msgid ""
-"The server will not be assigned to a specific school and will not provide "
-"UCS@school services."
+"No domain controller was found at the address of the name server. It is "
+"recommended to verify that the network settings are correct."
 msgstr ""
-"Der Server wird keiner speziellen Schule zugeordnet und wird keine "
-"UCS@school-Dienste bereitstellen."
+"Unter der Adresse des DNS-Servers konnte kein Domänencontroller gefunden "
+"werden. Die Netzwerkeinstellungen sollten überprüft werden."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:826
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2810
+msgid "Continue with incomplete settings"
+msgstr "Fortfahren mit unvollständigen Einstellungen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2820
 msgid ""
-"The server will only provide domain services to a school's administrative "
-"network, not educational UCS@school services."
+"A previous UCS system has already joined into the Active Directory domain. "
+"Please make sure the system \"%(ucs_master_fqdn)s\" is reachable via SSH. If"
+" you continue with \"Replace system\" the registration of the previous UCS "
+"system will be removed."
 msgstr ""
-"Der Server wird nur Domänendienste für das Verwaltungsnetz einer Schule "
-"bereitstellen, jedoch keine edukativen UCS@school-Dienste."
+"Ein früheres UCS System ist bereits der Active Directory Domäne beigetreten."
+" Bitte stellen Sie sicher, dass das System \"%(ucs_master_fqdn)s\" per SSH "
+"erreichbar ist. Wenn Sie mit \"System ersetzen\" fortfahren wird die "
+"Registrierung des früheren Systems gelöscht."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:820
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2824
+msgid "Replace system"
+msgstr "System ersetzen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2838
 msgid ""
-"The server will provide educational UCS@school services for a school, e.g. "
-"exam mode."
+"No domain controller was found at the address of the name server. Please "
+"adjust your network settings."
 msgstr ""
-"Dieser Server wird edukative UCS@school-Dienste für eine Schule "
-"bereitstellen, z.B. den Klassenarbeitsmodus."
+"Unter der Adresse des DNS-Servers konnte kein Domänencontroller gefunden "
+"werden. Bitte überprüfen Sie die Netzwerkeinstellungen."
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1991
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2843
 msgid ""
-"The system configuration could not be completed. Please choose to retry the "
-"configuration process or finish the wizard."
+"It seems that a UCS Primary Directory Node system has already joined into "
+"the Windows AD domain. Please choose a different option as other system "
+"roles for joining an AD domain are not available."
 msgstr ""
-"Die Systemkonfiguration konnte nicht fertiggestellt werden. Bitte wählen Sie"
-" den Konfigurationsvorgang zu wiederholen oder den Einrichtungsassistenten "
-"zu beenden."
+"Es scheint, dass ein UCS Primary Directory Node-System bereis der Windows "
+"AD-Domäne beigetreten ist. Bitte wählen Sie eine andere Option, da weitere "
+"Systemrollen für den Joinvorgang nicht zur Verfügung stehen."
 
-#: usr/share/univention-system-setup/www/main.js:268
-msgid "This may take a few seconds..."
-msgstr "Dies kann einige Sekunden in Anspruch nehmen..."
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2960
+msgid "the UCS system"
+msgstr "des UCS-Systems"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1156
-msgid "This system only has {memory_total} RAM."
-msgstr "Dieses System verfügt nur über {memory_total} Arbeitsspeicher."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:614
-msgid ""
-"This system will become part of an existing non-UCS Active Directory domain."
-msgstr ""
-"Dieses System wird Teil einer existierenden nicht-UCS Active-Directory-"
-"Domäne."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1775
-#, javascript-format
-msgid "This system will join an existing AD domain with the role <i>%s</i>."
-msgstr ""
-"Das System tritt einer existierenden AD-Domäne mit der Rolle <i>%s</i> bei."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1777
-#, javascript-format
-msgid "This system will join an existing UCS domain with the role <i>%s</i>."
-msgstr ""
-"Das System tritt einer existierenden UCS-Domäne mit der Rolle <i>%s</i> bei."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:408
-msgid "Time zone"
-msgstr "Zeitzone"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1759
-msgid "UCS configuration"
-msgstr "UCS-Konfiguration"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2011
-msgid "UCS has been successfully set up."
-msgstr "UCS wurde erfolgreich eingerichtet."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:316
-msgid "UCS setup"
-msgstr "UCS-Einrichtung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:318
-msgid "UCS setup - An error occurred"
-msgstr "UCS-Einrichtung - Ein Fehler ist aufgetreten"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:317
-msgid "UCS setup successful"
-msgstr "UCS-Einrichtung erfolgreich"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1160
-msgid "Univention Corporate Server"
-msgstr "Univention Corporate Server"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:860
-msgid "Update system after setup"
-msgstr "System nach der Einrichtung aktualisieren"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1133
-msgid ""
-"Update system to the UCS release version of the Primary Directory Node and "
-"install all available errata and app updates after the setup."
-msgstr ""
-"System nach der Einrichtung auf die Release Version des Primary Directory "
-"Node aktualisieren und alle verfügbaren Errata und App Updates installieren."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:608
-msgid "Use this option if you already have one or more UCS systems."
-msgstr ""
-"Wählen Sie diese Option, falls bereits mindestens ein UCS-System existiert."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:688
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:732
-msgid "Username"
-msgstr "Benutzername"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:264
-msgid "Validation error"
-msgstr "Validierungsfehler"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:840
-msgid "Validation failed"
-msgstr "Validierungsfehler"
-
-#: usr/share/univention-system-setup/www/VirtualKeyboardBox.js:54
-msgid "Virtual keyboard"
-msgstr "Virtuelle Tastatur"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1469
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2447
-msgid "Waiting for restart of server components..."
-msgstr "Warten auf den Neustart der Server-Komponenten ..."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1682
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1809
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2661
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2677
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2705
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2815
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2828
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2976
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:3000
-msgid "Warning"
-msgstr "Warnung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:315
-msgid "Welcome to Univention Corporate Server (UCS)."
-msgstr "Wilkommen bei Univention Corporate Server (UCS)."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:325
-#, javascript-format
-msgid "Welcome to the setup of %s Appliance."
-msgstr "Wilkommen bei der Einrichtung von %s Appliance."
-
-#: usr/share/univention-system-setup/www/main.js:225
-#, javascript-format
-msgid "With the activation of UCS you agree to our %s."
-msgstr "Mit der Inbetriebnahme von UCS willigen Sie in unsere %s ein."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:1932
-msgid ""
-"You may restart the configuration process again with modified settings."
-msgstr ""
-"Sie können den Konfigurationsvorgang mit veränderten Einstellungen erneut "
-"starten."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:382
-msgid "e.g., Boston..."
-msgstr "bspw. Bremen..."
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:579
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:661
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:799
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:862
-msgid "more information"
-msgstr "mehr Informationen"
-
-#: usr/share/univention-system-setup/www/main.js:224
-msgid "privacy statement"
-msgstr "Datenschutzerklärung"
-
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2965
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2962
 #, javascript-format
 msgid "the %s Appliance"
 msgstr "der %s Appliance"
 
-#: usr/share/univention-system-setup/www/ApplianceWizard.js:2963
-msgid "the UCS system"
-msgstr "des UCS-Systems"
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2964
+#, javascript-format
+msgid ""
+"<p>The hostname <i>%s</i> is longer than 15 characters.</p><p>It will not be"
+" possible to install an Active Directory compatible Domaincontroller (Samba "
+"4) or UCS@school. The hostname cannot be changed after the installation of "
+"%s. It is recommended to shorten the hostname to maximal 15 characters.</p>"
+msgstr ""
+"<p>Der Rechnername <i>%s</i> ist länger als 15 Zeichen.</p><p>Es wird nicht "
+"möglich sein, diese Domäne als Active Directory-kompatiblen "
+"Domänencontroller oder UCS@school zu betreiben. Der Rechnername kann nach "
+"der Installation %s nicht mehr geändert werden. Es wird empfohlen, den "
+"Rechnernamen auf maximal 15 Zeichen zu kürzen.</p>"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2967
+msgid "Adjust hostname"
+msgstr "Rechnernamen anpassen"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2970
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2994
+msgid "Continue"
+msgstr "Fortfahren"
+
+#: usr/share/univention-system-setup/www/ApplianceWizard.js:2990
+msgid "Root password empty. Continue?"
+msgstr "Root-Passwort ist leer. Möchten Sie fortfahren?"
+
+#: usr/share/univention-system-setup/www/main.js:181
+msgid "Privacy Statement"
+msgstr "Datenschutzerklärung"
+
+#: usr/share/univention-system-setup/www/main.js:193
+msgid "Close"
+msgstr "Schließen"
+
+#: usr/share/univention-system-setup/www/main.js:210
+msgid "privacy statement"
+msgstr "Datenschutzerklärung"
+
+#: usr/share/univention-system-setup/www/main.js:211
+#, javascript-format
+msgid "With the activation of UCS you agree to our %s."
+msgstr "Mit der Inbetriebnahme von UCS willigen Sie in unsere %s ein."
+
+#: usr/share/univention-system-setup/www/main.js:254
+msgid "Restarting server components..."
+msgstr "Neustart der Server-Komponenten..."
+
+#: usr/share/univention-system-setup/www/main.js:254
+msgid "This may take a few seconds..."
+msgstr "Dies kann einige Sekunden in Anspruch nehmen..."
+
+#~ msgid "No additional software components will be installed."
+#~ msgstr "Keine zusätzliche Software-Komponenten werden installiert."
+
+#~ msgid "Software components"
+#~ msgstr "Softwarekomponenten"

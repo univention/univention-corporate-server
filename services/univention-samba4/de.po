@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: univention-samba4 1.0.131-2\n"
 "Report-Msgid-Bugs-To: packages@univention.de\n"
-"POT-Creation-Date: 2012-03-27 14:29+0200\n"
+"POT-Creation-Date: 2026-12-03 12:48+0100\n"
 "PO-Revision-Date: 2020-09-05 16:31+0200\n"
 "Last-Translator: <requate@univention.de>\n"
 "Language-Team: German <packages@univention.de>\n"
@@ -16,12 +16,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: scripts/mount_extfs_with_user_xattr.py:85
 #, python-format
-msgid "Device could not be found: %s"
-msgstr "Gerät nicht gefunden: %s"
+#~ msgid "Device could not be found: %s"
+#~ msgstr "Gerät nicht gefunden: %s"
 
-#: scripts/mount_extfs_with_user_xattr.py:95
 #, python-format
-msgid "Remounting partition failed: %s"
-msgstr "Erneutes Einbinden der Partition schlug fehl: %s"
+#~ msgid "Remounting partition failed: %s"
+#~ msgstr "Erneutes Einbinden der Partition schlug fehl: %s"
