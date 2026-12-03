@@ -3,7 +3,6 @@
 dovecot-postlogin.py	usr/lib/dovecot/
 dovecot-shared-folder.py	usr/lib/univention-directory-listener/system/
 dovecot.py	usr/lib/univention-directory-listener/system/
-modules/univention/mail/*.py	usr/lib/python3/dist-packages/univention/mail/
 quota-warning.sh	usr/lib/dovecot/
 usr/lib/univention-server/server_password_change.d/univention-mail-dovecot	usr/lib/univention-server/server_password_change.d/
 usr/share/univention-mail-dovecot/reapply_shared_folder_acls	usr/share/univention-mail-dovecot/
