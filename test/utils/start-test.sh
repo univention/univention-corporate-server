@@ -42,7 +42,7 @@ export UCS_TEST_RUN="${UCS_TEST_RUN:=$(_jenkins)}"
 export TERMINATE="${TERMINATE:=$(_jenkins)}"
 export OS_CLOUD="${OS_CLOUD:=univention-development}"
 export PROXMOX_BRIDGE="${PROXMOX_BRIDGE:=Deploy - 10.150.12.0/22}" # e150012
-export PROXMOX_TEMPLATE_ID="${PROXMOX_TEMPLATE_ID:=181}" # template-generic-ucs-5.2-7-e606 2026-10-16 11:34:26  dev, template (packer)
+export PROXMOX_TEMPLATE_ID="${PROXMOX_TEMPLATE_ID:=900001}" # Proxmox VM ID
 export PROXMOX_TEMPLATE_ID_OLD="${PROXMOX_TEMPLATE_ID_OLD:=175}" # template-generic-ucs-5.0-10-e1220 2026-10-16 11:32:39  dev, template (packer)
 export PROXMOX_UCS_ISO="${PROXMOX_UCS_ISO:=cephfs:iso/ucs_${release}-latest-amd64.iso}"
 
