@@ -347,7 +347,7 @@ _upgrade_to_latest () {
 			route -n
 			iptables -L -n -v
 			eval "$(ucr shell repository/online/server)"
-			repository_online_server="${repository_online_server%%/*}"
+			repository_online_server=$(printf '%s\n' "$repository_online_server" | sed -E 's#^[^:]+://([^/]+).*#\1#')
 			ping -4 -c 3 "${repository_online_server#*:\/\/}"
 		fi
 		ps faxwww
