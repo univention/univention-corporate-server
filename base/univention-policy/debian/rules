@@ -12,6 +12,9 @@ include /usr/share/dpkg/pkg-info.mk
 include /usr/share/rustc/architecture.mk
 
 export CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
+export PYBUILD_TEST_PYTEST := 1
+export PYBUILD_DISABLE := test
 export DEB_HOST_RUST_TYPE DEB_HOST_GNU_TYPE
 
 # Use Debian's cargo wrapper.
@@ -41,7 +44,9 @@ export DEB_CARGO_CRATE=$(CRATE_NAME)_$(DEB_UPSTREAM_VERSION)
 
 
 override_dh_auto_clean:
+	pybuild --clean --system=pyproject
 	dh_auto_clean
+	$(RM) -r .pybuild build
 
 	$(CARGO) clean
 	$(RM) -r debian/cargo_home
@@ -66,6 +71,7 @@ override_dh_auto_configure:
 	cp debian/cargo-checksum.json .cargo-checksum.json
 	$(RM) Cargo.lock
 	$(CARGO) prepare-debian debian/cargo_registry --link-from-system
+	pybuild --configure --system=pyproject
 
 
 override_dh_auto_build:
@@ -75,6 +81,7 @@ override_dh_auto_build:
 	# LIBRARY_PATH makes lib/.libs/libuniventionpolicy.so available to the
 	# linker while building the Rust crate.
 	$(CARGO_ENV) $(CARGO) build
+	pybuild --build --system=pyproject
 
 
 override_dh_auto_test-arch:
@@ -87,6 +94,7 @@ override_dh_auto_test-arch:
 
 override_dh_auto_install:
 	dh_auto_install
+	pybuild --install --system=pyproject --dest-dir=debian/univention-policy-tools
 
 	# Install the Rust crate source.
 	#
@@ -110,6 +118,8 @@ override_dh_auto_install:
 	$(RM) -r \
 		$(CRATE_DIR)/.pybuild \
 		$(CRATE_DIR)/.pytest_cache \
+		$(CRATE_DIR)/build \
+		$(CRATE_DIR)/*.egg-info \
 		$(CRATE_DIR)/autom4te.cache \
 		$(CRATE_DIR)/doc \
 		$(CRATE_DIR)/etc \
@@ -137,6 +147,7 @@ override_dh_auto_install:
 			-name '*.pm' -o \
 			-name 'setup.py' -o \
 			-name 'setup.cfg' -o \
+			-name 'pyproject.toml' -o \
 			-name '.coverage' -o \
 			-name 'pytest.xml' \
 		\) -delete

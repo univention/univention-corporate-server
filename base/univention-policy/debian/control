@@ -26,7 +26,10 @@ Build-Depends:
  libtool,
  libunivention-config-dev,
  libunivention-debug-dev (>= 5.0.2-1),
+ pybuild-plugin-pyproject,
  python3-all,
+ python3-setuptools,
+ python3-setuptools-scm,
  rustc:native,
 X-Cargo-Crate: univentionpolicy
 
