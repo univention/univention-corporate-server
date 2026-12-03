@@ -116,6 +116,7 @@ class SourceFileSetCreator:
     process_by_type = {
         'text/x-shellscript': SourceFilesShell,
         'text/x-python': SourceFilesPython,
+        'text/x-script.python': SourceFilesPython,
         'text/html': SourceFilesHTML,
         'application/javascript': SourceFilesJavaScript}
 
