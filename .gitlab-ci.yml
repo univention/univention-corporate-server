@@ -23,6 +23,7 @@ include:
   - local: '.gitlab-ci/base.yml'
   - project: univention/infrastructure/docker-services
     file: prek.yml
+  - local: '.gitlab-ci/pip-packages.yml'
 
 variables:
   pipeline:
