@@ -1606,9 +1606,23 @@ This section provides a reference for UCR variables.
    :Type: boolean
 
 
+.. envvar:: mail/archivefolder
+
+   Specifies an email address
+   that receives a blind carbon copy of incoming and outgoing emails.
+   When unset,
+   Postfix doesn't configure an archive address through this variable.
+
+   For information about configuring mail archiving,
+   see :ref:`system-administration-mail-server-archive-folder`.
+
+   :Default value: not set
+   :Type: string
+
+
 .. envvar:: mail/dovecot/auth/cache_negative_ttl
 
-   Sets the time-to-live for negative authentication results in Dovecot,
+   Sets the time to live for negative authentication results in Dovecot,
    such as when a user isn't found or a password doesn't match.
    When set to ``0``,
    Dovecot doesn't cache negative results.
@@ -1626,7 +1640,7 @@ This section provides a reference for UCR variables.
 
 .. envvar:: mail/dovecot/auth/cache_ttl
 
-   Sets the time-to-live for cached authentication data in Dovecot.
+   Sets the time to live for cached authentication data in Dovecot.
    After the TTL expires,
    Dovecot no longer uses the cached record,
    except when the LDAP lookup fails with an internal error.
@@ -1672,15 +1686,43 @@ This section provides a reference for UCR variables.
    :Default value: ``Spam``
    :Type: string
 
+.. envvar:: mail/dovecot/limits/default_client_limit
+
+   Sets the default maximum number of concurrent client connections
+   for a Dovecot service.
+   Individual services can have separate limits.
+   Process limits can also restrict the number of connections.
+
+   For information about connection and process limits,
+   see :ref:`system-administration-mail-server-limits`.
+
+   :Default value: ``400``
+   :Type: integer
+
+
+.. envvar:: mail/dovecot/location/separate_index
+
+   Controls whether Dovecot stores index files separately from mail files.
+   When you set this variable to ``yes``,
+   Dovecot stores the index files on the local server.
+   This setting can improve performance when you store mail files on NFS.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``no``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
 
 .. envvar:: mail/dovecot/mailbox/delete
 
    Controls whether Dovecot deletes a user's IMAP mailbox
-   when the corresponding user account is deleted.
-   When activated,
+   when you delete the corresponding user account.
+   When you activate this variable,
    Dovecot removes the mailbox together with the account.
-   When unset or deactivated,
-   the mailbox is retained after the account is deleted.
+   When you leave this variable unset or deactivate it,
+   Dovecot retains the mailbox after you delete the account.
 
    For general information about the *Mail* management module,
    see :external+uv-nubus-manual:ref:`nubus-domain-mail`
@@ -1695,9 +1737,9 @@ This section provides a reference for UCR variables.
 
    Controls whether Dovecot renames a user's IMAP mailbox
    when the user's primary email address changes.
-   The mailbox name is linked to the primary email address,
+   The mailbox name corresponds to the primary email address,
    not to the username.
-   When activated,
+   When you activate this variable,
    Dovecot renames the mailbox to match the new primary email address.
 
    .. caution::
@@ -1712,6 +1754,100 @@ This section provides a reference for UCR variables.
    in :cite:t:`uv-nubus-manual`.
 
    :Default value: not set
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/dovecot/process/dotlock_use_excl
+
+   Controls whether Dovecot relies on the ``O_EXCL`` flag
+   when creating dotlock files.
+   For NFSv2, set this variable to ``no``.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``yes``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/dovecot/process/lock_method
+
+   Specifies the locking method that Dovecot uses for index files.
+   When you use NFS without a working lock manager,
+   you can use ``dotlock``.
+   The ``flock`` method doesn't work on NFS.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``fcntl``
+   :Possible values: ``fcntl``, ``flock``, ``dotlock``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/process/mail_fsync
+
+   Controls when Dovecot uses ``fsync()`` or ``fdatasync()``
+   to synchronize changes to storage.
+
+   When :envvar:`mail/dovecot/process/mail_nfs_index` is set to ``yes``,
+   the generated Dovecot configuration uses ``always``
+   regardless of this variable's value.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``optimized``
+   :Possible values: ``optimized``, ``always``, ``never``
+   :Type: string
+
+
+.. envvar:: mail/dovecot/process/mail_nfs_index
+
+   Controls whether Dovecot flushes NFS caches
+   after writing index files.
+
+   When set to ``yes``,
+   the generated Dovecot configuration also uses ``mmap_disable = yes``
+   and ``mail_fsync = always``.
+   These settings don't change the corresponding UCR variables.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``no``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/dovecot/process/mail_nfs_storage
+
+   Controls whether Dovecot flushes NFS caches as needed
+   when you store mail data on NFS.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``no``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/dovecot/process/mmap_disable
+
+   Controls whether Dovecot uses ``mmap()`` for mail index files.
+   Set this variable to ``yes`` to prevent the use of ``mmap()``.
+
+   When you set :envvar:`mail/dovecot/process/mail_nfs_index` to ``yes``,
+   Dovecot doesn't use ``mmap()``,
+   regardless of this variable's value.
+
+   For information about mail storage on NFS,
+   see :ref:`system-administration-mail-server-nfs`.
+
+   :Default value: ``no``
    :Possible values: ``yes``, ``no``, not set
    :Type: boolean
 
@@ -1806,6 +1942,42 @@ This section provides a reference for UCR variables.
    :Type: string
 
 
+.. envvar:: mail/messagesizelimit
+
+   Sets the maximum size in bytes for incoming and outgoing emails.
+   A value of ``0`` removes the size limit.
+   Base64 encoding increases the size of email attachments
+   by approximately one third.
+
+   The Postfix package sets this variable during installation
+   if it isn't already set.
+
+   For information about the maximum mail size,
+   see :ref:`system-administration-mail-server-mail-size`.
+
+   :Default value: ``10240000``
+   :Type: integer
+
+
+.. envvar:: mail/postfix/mastercf/options/smtp/smtpd_sasl_auth_enable
+
+   Controls the Postfix ``smtpd_sasl_auth_enable`` option
+   for the SMTP service.
+   Set this variable to ``yes`` to allow authentication
+   for email submission on port 25.
+
+   When unset,
+   this variable doesn't provide a service-specific override.
+   The effective setting can depend on the global Postfix configuration.
+
+   For information about SMTP ports,
+   see :ref:`system-administration-mail-server-smtp-ports`.
+
+   :Default value: not set
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
 .. envvar:: mail/postfix/policy/listfilter
 
    Controls whether Postfix enforces sender restrictions
@@ -1820,6 +1992,76 @@ This section provides a reference for UCR variables.
    in :cite:t:`uv-nubus-manual`.
 
    :Default value: not set
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/postfix/postscreen/
+
+   Identifies the family of UCR variables that configure
+   the Postfix :program:`postscreen` service.
+   The prefix itself isn't a configuration variable.
+
+   To activate the service,
+   use :envvar:`mail/postfix/postscreen/enabled`.
+
+   For information about listing and configuring the variables,
+   see :ref:`system-administration-mail-server-post-screen`.
+
+   :Type: variable family
+
+
+.. envvar:: mail/postfix/postscreen/enabled
+
+   Controls whether Postfix uses :program:`postscreen`
+   to check incoming SMTP connections before passing them to ``smtpd``.
+
+   For information about additional connection checks,
+   see :ref:`system-administration-mail-server-post-screen`.
+
+   :Default value: ``no``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/postfix/softbounce
+
+   Controls whether Postfix uses soft bounces.
+   When set to ``yes``,
+   Postfix changes permanent SMTP rejection responses
+   into temporary responses and keeps undeliverable mail in the queue.
+
+   For information about soft bounces,
+   see :ref:`system-administration-mail-server-soft-bounce`.
+
+   :Default value: not set, equivalent to ``no``
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
+.. envvar:: mail/postfix/tls/policy/maps
+
+   Specifies the lookup maps
+   that the Postfix SMTP client uses for TLS security policies.
+
+   For information about TLS policies for a relay host,
+   see :ref:`system-administration-mail-server-relay-host-sending`.
+
+   :Default value: ``hash:/etc/postfix/tls_policy``
+   :Type: string
+
+
+.. envvar:: mail/relayauth
+
+   Controls whether Postfix authenticates
+   when sending email through a relay host.
+   When set to ``yes``,
+   configure the relay host credentials in :file:`/etc/postfix/smtp_auth`.
+
+   For information about configuring relay authentication,
+   see :ref:`system-administration-mail-server-relay-host-sending`.
+
+   :Default value: not set, equivalent to ``no``
    :Possible values: ``yes``, ``no``, not set
    :Type: boolean
 
