@@ -44,8 +44,10 @@ TRANSLATIONS = {
         'Access forbidden.': 'Zugriff verboten.',
         'Menu': 'Menü',
         'Login': 'Anmelden',
+        'The account is locked.': 'Das Benutzerkonto ist gesperrt.',
         'User settings': 'Benutzereinstellungen',
         'Register Passkey': 'Passkey registrieren',
+        'Unknown user authenticated by the Passkey.': 'Unbekannter Benutzer, der mit dem Passkey authentifiziert wurde.',
     },
 }
 

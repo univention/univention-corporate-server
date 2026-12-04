@@ -7,10 +7,12 @@
 import json
 import re
 from collections.abc import Iterator
+from datetime import date, timedelta
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from keycloak import KeycloakAdmin
 from playwright.sync_api import Page, expect
 from utils import _, get_portal_tile, keycloak_login, run_command
 
@@ -112,6 +114,12 @@ def keycloak_passkey_login(page: Page, portal_config: SimpleNamespace, authentic
     button.click()
 
 
+def keycloak_error_message(page: Page) -> str:
+    error = page.locator('#kc-error-message .pf-c-alert__title')
+    expect(error, 'Keycloak error page not visible').to_be_visible()
+    return error.inner_text()
+
+
 @pytest.mark.usefixtures('restore_passkey_settings')
 def test_passkeys_cli():
     run_command(['univention-keycloak', 'passkeys', 'disable'])
@@ -187,3 +195,59 @@ def test_passkey_login(tracing_page: Page, udm: UCSTestUDM, portal_config: Simpl
     keycloak_passkey_login(page, portal_config, authenticator, credentials)
     page.wait_for_url(re.compile(r'/univention/portal/'))
     assert portal_session_username(page, portal_config) == username
+
+
+@pytest.mark.usefixtures('restore_passkey_settings', 'passkey_portal_entry')
+def test_passkey_login_fails_for_rejected_accounts(
+    tracing_page: Page,
+    udm: UCSTestUDM,
+    portal_config: SimpleNamespace,
+    keycloak_config: SimpleNamespace,
+    keycloak_admin_connection: KeycloakAdmin,
+    subtests,
+):
+    if keycloak_admin_connection is None:
+        pytest.skip('needs /etc/keycloak.secret to clear the user cache of Keycloak')
+    page = tracing_page
+    run_command(['univention-keycloak', 'passkeys', 'enable'])
+    dn, username = udm.create_user(password='univention')
+    authenticator = VirtualAuthenticator(page)
+
+    open_portal_and_click_oidc_login_tile(page, portal_config)
+    keycloak_login(page, keycloak_config, username, 'univention')
+    page.wait_for_url(re.compile(r'/univention/portal/'))
+    assert portal_session_username(page, portal_config) == username
+    register_passkey_from_portal(page)
+    credentials = authenticator.get_credentials()
+    assert len(credentials) == 1
+
+    account_states = [
+        ('disabled', {'disabled': '1'}, {'disabled': '0'}, 'The account is disabled.'),
+        ('expired', {'userexpiry': (date.today() - timedelta(days=1)).isoformat()}, {'set': {'userexpiry': ''}}, 'The account has expired.'),
+        ('locked', {'locked': '1'}, {'locked': '0'}, 'The account is locked.'),
+    ]
+    for account_state, change, reset, message in account_states:
+        with subtests.test(msg=account_state):
+            udm.modify_object('users/user', dn=dn, **change)
+            # Keycloak caches the LDAP users for 5 minutes (documented known issue), so clear the cache instead of waiting
+            keycloak_admin_connection.clear_user_cache()
+            try:
+                page.context.clear_cookies()
+                keycloak_passkey_login(page, portal_config, authenticator, credentials)
+                assert keycloak_error_message(page) == _(message)
+            finally:
+                udm.modify_object('users/user', dn=dn, **reset)
+
+    with subtests.test(msg='deleted'):
+        udm.remove_object('users/user', dn=dn)
+        keycloak_admin_connection.clear_user_cache()
+        page.context.clear_cookies()
+        error = page.get_by_text(_('Unknown user authenticated by the Passkey.'))
+        try:
+            keycloak_passkey_login(page, portal_config, authenticator, credentials)
+            expect(error).to_be_visible()
+        finally:
+            # the virtual authenticator answers the passkey autofill of the login page again, so remove the passkey to stop repeated logins
+            authenticator.clear_credentials()
+        page.wait_for_load_state('networkidle')
+        expect(error).to_be_visible()
