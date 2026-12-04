@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# One wheel per Python package; each matrix job runs only when its package or this file changes.
+# GitLab evaluates rules:changes per matrix job, with that job's PACKAGE_ROOT.
+# expand_vars leaves $PACKAGE_ROOT literal, so the shell of the job expands it.
+# The packages carry neither an epoch nor a Debian revision in debian/changelog, which PEP 440 would reject.
+include:
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@2.30.0"
+    inputs:
+      stage: build
+      job_name: uv-publish
+      package_root: $PACKAGE_ROOT
+      semantic_version: $(dpkg-parsechangelog -SVersion -l $PACKAGE_ROOT/debian/changelog)
+      changes_paths:
+        - $PACKAGE_ROOT/**/*
+        - .gitlab-ci/pip-packages.yml
+
+# Not published: univention-debug-python and univention-python-heimdal need C headers the uv image lacks,
+# the UDM REST clients need build_clients.py first,
+# and the package template and the UDM module example are no libraries.
+uv-publish:
+  parallel:
+    matrix:
+      - PACKAGE_ROOT:
+          - base/univention-config-registry
+          - base/univention-group-membership-cache
+          - base/univention-ipcalc
+          - base/univention-lib
+          - base/univention-licence-python
+          - base/univention-policy
+          - base/univention-python
+          - base/univention-updater
+          - mail/univention-mail-dovecot
+          - management/univention-appcenter
+          - management/univention-authorization
+          - management/univention-directory-listener
+          - management/univention-directory-manager-modules
+          - management/univention-directory-manager-rest
+          - management/univention-directory-reports
+          - management/univention-management-console-module-diagnostic
+          - management/univention-management-console-module-udm
+          - management/univention-management-console
+          - management/univention-portal
+          - monitoring/univention-monitoring-client
+          - packaging/ucslint
+          - packaging/univention-debhelper
+          - packaging/univention-l10n
+          - packaging/univention-unittests
+          - services/univention-ad-connector
+          - services/univention-admin-diary
+          - services/univention-pkgdb
+          - services/univention-s4-connector
+          - test/ucs-test
