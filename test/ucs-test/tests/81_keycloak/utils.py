@@ -44,6 +44,8 @@ TRANSLATIONS = {
         'Access forbidden.': 'Zugriff verboten.',
         'Menu': 'Menü',
         'Login': 'Anmelden',
+        'User settings': 'Benutzereinstellungen',
+        'Register Passkey': 'Passkey registrieren',
     },
 }
 
