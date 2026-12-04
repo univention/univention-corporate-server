@@ -23,6 +23,11 @@ include:
   - local: '.gitlab-ci/base.yml'
   - project: univention/infrastructure/docker-services
     file: prek.yml
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@2.29.0"
+    inputs:
+      stage: build
+      package_root: base/univention-group-membership-cache
+      job_name_suffix: "-group-membership-cache"
 
 variables:
   pipeline:
@@ -267,3 +272,36 @@ errata validation:
 #    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 #    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_PROTECTED == "true"
 #    - if: "$CI_COMMIT_MESSAGE =~ /force-sonarqube/ || $pipeline =~ /force-sonarqube/"
+
+# The image of the publish job has no dpkg-parsechangelog, so this job hands the version over in SEMANTIC_VERSION,
+# which the component reads by default.
+group-membership-cache-version:
+  stage: prepare
+  image: $DEB
+  rules: &group-membership-cache-rules
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "manual"
+      when: never
+    - changes:
+        - base/univention-group-membership-cache/**/*
+  script:
+    - echo "SEMANTIC_VERSION=$(dpkg-parsechangelog -SVersion -l base/univention-group-membership-cache/debian/changelog)" | tee version.env
+  artifacts:
+    reports:
+      dotenv: version.env
+
+# A job's own rules win over the component's, so the job publishes only when the package changes.
+pip-package-and-publish-with-uv-group-membership-cache:
+  # The prek job pulls the same image, which carries uv.
+  image:
+    name: docker-registry.knut.univention.de/knut/prek:latest@sha256:80c452cee8e4343efa6aeaa7ce90a67f7bfe65b87c4a261c0ce21401ae594775
+    entrypoint: [""]
+  rules: *group-membership-cache-rules
+  needs:
+    - group-membership-cache-version
+  # The component sets no SETUPTOOLS_SCM_PRETEND_VERSION yet, which the dynamic version needs.
+  # Drop this script once a component release exports it.
+  script:
+    - cd base/univention-group-membership-cache
+    - export SETUPTOOLS_SCM_PRETEND_VERSION="$PACKAGE_VERSION"
+    - 'uv build -o "$DIST_DIR"'
+    - 'uv publish --publish-url "$PUBLISH_URL" --check-url "$CHECK_URL" --username "gitlab-ci-token" --password $CI_JOB_TOKEN "$DIST_DIR"/*'
