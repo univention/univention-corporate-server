@@ -6,11 +6,13 @@
 
 import json
 import re
+import time
 from collections.abc import Iterator
 from datetime import date, timedelta
 from types import SimpleNamespace
 from typing import Any
 
+import pyotp
 import pytest
 from keycloak import KeycloakAdmin
 from playwright.sync_api import Page, expect
@@ -118,6 +120,64 @@ def keycloak_error_message(page: Page) -> str:
     error = page.locator('#kc-error-message .pf-c-alert__title')
     expect(error, 'Keycloak error page not visible').to_be_visible()
     return error.inner_text()
+
+
+def keycloak_totp_setup(page: Page) -> pyotp.TOTP:
+    """Set up the one-time password on the Keycloak page "Mobile Authenticator Setup" and return the generator of the codes."""
+    page.locator('#mode-manual').click()
+    secret = page.locator('#kc-totp-secret-key')
+    expect(secret).to_be_visible()
+    totp = pyotp.TOTP(secret.inner_text().replace(' ', ''))
+    page.locator('#totp').fill(totp.now())
+    page.locator('#saveTOTPBtn').click()
+    return totp
+
+
+def keycloak_totp_login(page: Page, totp: pyotp.TOTP) -> None:
+    otp = page.locator('#otp')
+    expect(otp, 'one-time code input not visible').to_be_visible()
+    # use the code of the next period, the code used for the setup is invalid after its use
+    otp.fill(totp.at(int(time.time()), counter_offset=1))
+    page.locator('#kc-login').click()
+
+
+@pytest.fixture
+def twofa_group(udm: UCSTestUDM, keycloak_admin_connection: KeycloakAdmin) -> Iterator[str]:
+    """
+    Enable 2FA for a new group with "univention-keycloak 2fa enable", as documented.
+
+    "univention-keycloak" has no command to disable 2FA, so the cleanup removes the 2FA configuration from Keycloak.
+    """
+    if keycloak_admin_connection is None:
+        pytest.skip('needs /etc/keycloak.secret to remove the 2FA configuration')
+    connection = keycloak_admin_connection
+    group_dn, group_name = udm.create_group()
+    browser_flow = connection.get_realm('ucs')['browserFlow']
+    flows_before = {flow['alias'] for flow in connection.get_authentication_flows()}
+    roles_before = {role['name'] for role in connection.get_realm_roles()}
+    groups_before = {group['name'] for group in connection.get_groups()}
+    ldap_provider_id = connection.get_components(query={'name': 'ldap-provider', 'type': 'org.keycloak.storage.UserStorageProvider'})[0]['id']
+    mapper_query = {'parent': ldap_provider_id, 'name': 'univention-groups', 'type': 'org.keycloak.storage.ldap.mappers.LDAPStorageMapper'}
+    mappers_before = connection.get_components(query=mapper_query)
+
+    run_command(['univention-keycloak', '2fa', 'enable', '--group-2fa', group_name])
+
+    yield group_dn
+
+    connection.update_realm('ucs', {'browserFlow': browser_flow})
+    for flow in connection.get_authentication_flows():
+        if flow['alias'] not in flows_before:
+            connection.delete_authentication_flow(flow['id'])
+    for role in connection.get_realm_roles():
+        if role['name'] not in roles_before:
+            connection.delete_realm_role(role['name'])
+    for group in connection.get_groups():
+        if group['name'] not in groups_before:
+            connection.delete_group(group['id'])
+    for mapper in connection.get_components(query=mapper_query):
+        connection.delete_component(mapper['id'])
+    for mapper in mappers_before:
+        connection.create_component({key: value for key, value in mapper.items() if key != 'id'})
 
 
 @pytest.mark.usefixtures('restore_passkey_settings')
@@ -251,3 +311,34 @@ def test_passkey_login_fails_for_rejected_accounts(
             authenticator.clear_credentials()
         page.wait_for_load_state('networkidle')
         expect(error).to_be_visible()
+
+
+@pytest.mark.usefixtures('restore_passkey_settings', 'passkey_portal_entry')
+def test_passkey_login_with_2fa_activated(tracing_page: Page, twofa_group: str, udm: UCSTestUDM, portal_config: SimpleNamespace, keycloak_config: SimpleNamespace):
+    page = tracing_page
+    run_command(['univention-keycloak', 'passkeys', 'enable'])
+    _dn, username = udm.create_user(password='univention', groups=[twofa_group])
+    authenticator = VirtualAuthenticator(page)
+
+    open_portal_and_click_oidc_login_tile(page, portal_config)
+    keycloak_login(page, keycloak_config, username, 'univention')
+    totp = keycloak_totp_setup(page)
+    page.wait_for_url(re.compile(r'/univention/portal/'))
+    assert portal_session_username(page, portal_config) == username
+    register_passkey_from_portal(page)
+    credentials = authenticator.get_credentials()
+    assert len(credentials) == 1
+
+    page.context.clear_cookies()
+    # the passkey autofill would sign in with a stored passkey before the password is entered, so remove the passkey
+    authenticator.clear_credentials()
+    open_portal_and_click_oidc_login_tile(page, portal_config)
+    keycloak_login(page, keycloak_config, username, 'univention')
+    keycloak_totp_login(page, totp)
+    page.wait_for_url(re.compile(r'/univention/portal/'))
+    assert portal_session_username(page, portal_config) == username
+
+    page.context.clear_cookies()
+    keycloak_passkey_login(page, portal_config, authenticator, credentials)
+    page.wait_for_url(re.compile(r'/univention/portal/'))
+    assert portal_session_username(page, portal_config) == username

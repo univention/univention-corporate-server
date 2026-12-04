@@ -741,6 +741,7 @@ Depends:
  chromium,
  python3-bs4,
  python3-dnspython,
+ python3-pyotp,
  python3-pytest-playwright,
  python3-requests,
  python3-requests-kerberos,
