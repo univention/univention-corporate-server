@@ -85,6 +85,24 @@ if [ "$1" = "configure" ]; then
 	fi
 
 	if [ -n "$2" ]; then
+		if dpkg --compare-versions "$2" lt-nl "17.0.1"; then
+			# We're switching to systemd unit files in this upgrade. Stop
+			# everything and kill all processes that are still hanging around.
+			samba_should_run="true" ; pgrep -x smbd || samba_should_run="false"
+			systemctl daemon-reload
+			for unit in univention-samba samba-ad-dc smbd winbind nmbd samba-bgqd ; do
+				systemctl --quiet stop ${unit}.service 2>/dev/null || true
+				[ -x /etc/init.d/${unit} ] && /etc/init.d/${unit} stop 2>/dev/null || true
+			done
+			for executable in /usr/sbin/smbd /usr/sbin/nmbd /usr/sbin/winbindd /usr/libexec/samba/* ; do
+				start-stop-daemon --stop --retry TERM/10/KILL/5 --quiet --oknodo --exec "${executable}" 2>/dev/null || true
+			done
+			rm -f /run/samba/*.pid || true
+			# Start samba via systemd if it was running before.
+			if [ "$samba_should_run" = "true" ] ; then
+				systemctl start univention-samba.service
+			fi
+		fi
 		if dpkg --compare-versions "$2" lt-nl "14.0.5-6"; then
 			if univention-ldapsearch -LLL "(&(univentionShareHost=$hostname.$domainname)(|(&(univentionShareSambaNtAclSupport=1)(univentionShareSambaInheritAcls=1))(univentionShareSambaVFSObjects=*)(univentionShareSambaWriteList=*)(univentionShareSambaHostsAllow=*)(univentionShareSambaHostsDeny=*)))" 1.1 | grep -q "^dn:"; then
 				univention-directory-listener-ctrl resync samba-shares

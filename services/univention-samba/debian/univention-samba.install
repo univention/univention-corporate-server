@@ -1,5 +1,6 @@
 26univention-samba.inst	usr/lib/univention-install/
 74univention-samba.uinst	usr/lib/univention-uninstall/
+etc/init.d/samba	etc/init.d/samba
 samba-privileges.py	usr/lib/univention-directory-listener/system/
 samba-shares.py	usr/lib/univention-directory-listener/system/
 scripts/addmachine.sh	usr/share/univention-samba/
@@ -7,3 +8,6 @@ scripts/kerberize_user	usr/share/univention-samba/
 scripts/mount_extfs_with_user_xattr.py	usr/share/univention-samba/
 scripts/password_check	usr/share/univention-samba/
 server_password_change.d/univention-samba	usr/lib/univention-server/server_password_change.d/
+usr/lib/systemd/system/samba-bgqd.d/univention-samba.conf	usr/lib/systemd/system/samba-bgqd.d/univention-samba.conf
+usr/lib/systemd/system/smbd.service.d/univention-samba.conf	usr/lib/systemd/system/smbd.service.d/univention-samba.conf
+usr/lib/systemd/system/univention-samba.service	usr/lib/systemd/system/univention-samba.service
