@@ -14,7 +14,7 @@ default:
 
 variables:
   ucs: 527
-  UCS_VERSION: "5.2-6"
+  UCS_VERSION: "5.2-7"
   UCS_RELEASE: "5.2"
   DOC_TARGET_VERSION: "5.2"
   CHANGELOG_TARGET_VERSION: "5.2-7"
