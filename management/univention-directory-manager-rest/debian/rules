@@ -7,6 +7,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 export PYBUILD_SYSTEM := pyproject
+# Direct client pybuild calls bypass dh_auto_*'s SCM version export.
+export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
 export PYBUILD_TEST_PYTEST := 1
 export PYBUILD_DISABLE := test
 
