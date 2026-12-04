@@ -4,6 +4,7 @@
 ## roles: [domaincontroller_master, domaincontroller_backup]
 ## exposure: dangerous
 
+import copy
 import os
 
 import pytest
@@ -16,6 +17,35 @@ from univention.config_registry import ucr
 def get_client_by_id(connection, client_id):
     kc_id = connection.get_client_id(client_id)
     return kc_id, connection.get_client(kc_id)
+
+
+def get_mapper_config(client, name):
+    """Return the 'config' dict of the protocol mapper with this name, or an empty dict if the client has no such mapper."""
+    for mapper in client.get('protocolMappers', []):
+        if mapper['name'] == name:
+            return mapper['config']
+    return {}
+
+
+def expected_client_after_fix_audience_mappers(kc_client, expected_client):
+    """
+    On updated systems, expect the lower case FQDN in included.custom.audience of the mapper id-audience-0.
+
+    The client ID of the UMC OIDC client keeps the letter case of the FQDN, but the
+    mapper id-audience-0 uses the lower case FQDN as included.client.audience. If the
+    FQDN contains upper case letters, the two values differ, and on the update from
+    UCS before 5.2-7 fix-audience-mappers moves the value to included.custom.audience.
+    If the mapper of the client in Keycloak has included.custom.audience, expect the
+    value there.
+    """
+    if 'included.custom.audience' not in get_mapper_config(kc_client, 'id-audience-0'):
+        return expected_client
+
+    # copy, so that UMC_OIDC_CLIENT in DATA.py is not changed
+    expected_client = copy.deepcopy(expected_client)
+    expected_config = get_mapper_config(expected_client, 'id-audience-0')
+    expected_config['included.custom.audience'] = expected_config.pop('included.client.audience')
+    return expected_client
 
 
 def compare_client(old, new, substitutes, client_id):
@@ -66,6 +96,7 @@ def test_create_client(keycloak_administrator_connection, client, client_id, arg
             substitutes['fqdn'] = f'{ucr["hostname"]}.{ucr["domainname"]}'
             substitutes['fqdn_lower'] = f'{ucr["hostname"]}.{ucr["domainname"]}'.lower()
             substitutes['ip'] = f'{ucr["interfaces/eth0/address"]}'
+            client = expected_client_after_fix_audience_mappers(new_client, client)
         compare_client(new_client, client, substitutes, client_id)
     finally:
         if args:

@@ -1,3 +1,10 @@
+ucs-test (12.8.13) unstable; urgency=medium
+
+  * Bug #60006: accept the ID token audience of the UMC OIDC client in
+    included.custom.audience on systems installed before UCS 5.2-7
+
+ -- Christian Castens <castens@univention.de>  Fri, 18 Dec 2026 13:48:08 +0100
+
 ucs-test (12.8.12) unstable; urgency=medium
 
   * Bug #60218: make delegative administration tests more stable
