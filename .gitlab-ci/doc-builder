@@ -71,6 +71,11 @@ DOC_TARGET_PATHS: dict[str, dict[str, object]] = {
     },
 }
 
+# Sub directories of a document that are no part of its build, e.g. the
+# changelog fragments in doc/changelog/staged/, which are merged into
+# doc/changelog/index.rst only at release time.
+IGNORED_DIRS = {"staged"}
+
 
 all_paths: list[str] = []
 pipeline: dict[str, object] = {
@@ -163,9 +168,7 @@ def job_desc(
                 "if": "$CI_COMMIT_MESSAGE =~ /force-doc/ || $pipeline =~ /force-doc/",
             },
             {
-                "changes": [
-                    job_path(path),
-                ],
+                "changes": job_paths(path),
             },
         ],
         "parallel": {
@@ -202,23 +205,33 @@ def lint_envvars(pkg: str, path: Path, extends: str) -> dict[str, object]:
         "rules": [
             {
                 "if": "$CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH",
-                "changes": [
-                    job_path(path),
-                ],
+                "changes": job_paths(path),
             },
         ],
     }
     return job
 
 
-def job_path(path: Path) -> str:
+def job_paths(path: Path) -> list[str]:
     """
-    Return the GitLab CI changes glob pattern for a document directory.
+    Return the GitLab CI changes glob patterns for a document directory.
 
-    The pattern matches any file under the document's directory and is used
+    The patterns match any file under the document's directory and are used
     in the rules.changes list to trigger jobs when the document changes.
+    GitLab can't exclude a directory from a glob, so a document with an
+    ignored sub directory gets one pattern for its own files and one for each
+    other sub directory.
     """
-    return f"{path.relative_to(ROOT).as_posix()}/**/*"
+    rel = path.relative_to(ROOT).as_posix()
+    # The CI image has no git: read the directory. Skip the local build output
+    # (_build/) and hidden directories, they are not in the repository.
+    subdirs = sorted(
+        entry.name for entry in path.iterdir()
+        if entry.is_dir() and entry.name != "_build" and not entry.name.startswith(".")
+    )
+    if not IGNORED_DIRS & set(subdirs):
+        return [f"{rel}/**/*"]
+    return [f"{rel}/*"] + [f"{rel}/{name}/**/*" for name in subdirs if name not in IGNORED_DIRS]
 
 
 def find_docs() -> dict[Path, list[str]]:
@@ -465,7 +478,7 @@ def add_jobs(pipeline: dict[str, object]) -> None:
     cycle_job_map = {name.removesuffix(" cycle"): name for name in cycle_jobs}
 
     for path, languages in docs.items():
-        all_paths.append(job_path(path))
+        all_paths.extend(job_paths(path))
         pkg = path.name
 
         # Rewrite dependencies: replace any dep that has a cycle job with its cycle job name
@@ -507,10 +520,10 @@ def add_jobs(pipeline: dict[str, object]) -> None:
         # Also trigger this cycle job when any direct dependent changes
         for dep_name in triggers:
             dep_path = ROOT / "doc" / dep_name
-            extra = job_path(dep_path)
+            extra = job_paths(dep_path)
             for rule in job["rules"]:
                 if "changes" in rule:
-                    rule["changes"].append(extra)
+                    rule["changes"].extend(extra)
 
         pipeline.update({name: job})
 
