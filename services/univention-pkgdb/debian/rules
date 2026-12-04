@@ -7,8 +7,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 version := $(shell dpkg-parsechangelog -SVersion)
-export PYBUILD_SYSTEM=pyproject
-export PYBUILD_DESTDIR=debian/python3-univention-pkgdb
+export PYBUILD_SYSTEM := pyproject
+export PYBUILD_DESTDIR := debian/python3-univention-pkgdb
 export PYBUILD_TEST_PYTEST := 1
 export PYBUILD_DISABLE := test
 export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')

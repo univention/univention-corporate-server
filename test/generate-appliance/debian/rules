@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 export LC_ALL=C.UTF-8
-export PYBUILD_NAME=generate_appliance
+export PYBUILD_NAME := generate_appliance
 export DH_VERBOSE=1
 
 %:

@@ -7,16 +7,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 export DH_VERBOSE=1
-export PYBUILD_SYSTEM=pyproject
+export PYBUILD_SYSTEM := pyproject
 export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
-export PYBUILD_TEST_PYTEST = 1
+export PYBUILD_TEST_PYTEST := 1
 # The UCS unit tests use a separate test setup, not pybuild's wheel test tree.
-export PYBUILD_DISABLE = test
+export PYBUILD_DISABLE := test
 
 %:
 	dh $@ --with python3,univention-l10n,umc,ucr,univention-join --buildsystem=pybuild
 
-export PYBUILD_NAME=univention-appcenter
+export PYBUILD_NAME := univention-appcenter
 
 override_dh_auto_clean:
 	dh_auto_clean --buildsystem=pybuild

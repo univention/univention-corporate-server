@@ -6,8 +6,8 @@
 # SPDX-FileCopyrightText: 2004-2026 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
-export PYBUILD_SYSTEM=pyproject
-export PYBUILD_DESTDIR=debian/python3-univention-connector-s4
+export PYBUILD_SYSTEM := pyproject
+export PYBUILD_DESTDIR := debian/python3-univention-connector-s4
 export PYBUILD_TEST_PYTEST := 1
 export PYBUILD_DISABLE := test
 export SETUPTOOLS_SCM_PRETEND_VERSION := $(shell dpkg-parsechangelog -SVersion | sed -e 's/^[0-9]*://' -e 's/-[^-]*$$//')
