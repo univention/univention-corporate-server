@@ -6,6 +6,14 @@
 Mail server configuration
 =========================
 
+.. TODO: Fix passive voices in some of the sections.
+
+.. TODO: Add :name: and :caption: to every codeblock and a :numref: reference in the referencing
+   prose section.
+
+.. TODO: Add referenceable section about how to restart postfix and replace the simple restart
+   instructions with a cross-reference to that section.
+
 This section describes the configuration of the :program:`Postfix` mail server in UCS.
 
 .. _system-administration-mail-server-relay-host-sending:
@@ -164,7 +172,7 @@ on three ports:
 
 Port 25 - SMTP
    Reserve port 25 (``SMTP``) for other mail servers.
-   By default, authentication is deactivated.
+   By default, Postfix doesn't enable authentication on port 25.
    To allow users to submit email on port 25,
    you can enable authentication by setting the :term:`UCR variable`
    :envvar:`mail/postfix/mastercf/options/smtp/smtpd_sasl_auth_enable` to
@@ -230,7 +238,7 @@ run the following command:
    $ ucr commit /etc/postfix/main.cf
 
 
-For the Postfix service to accept the changes, it must be reloaded:
+To apply the changes, reload Postfix:
 
 .. code-block:: console
 
@@ -279,9 +287,9 @@ Then restart Postfix:
 .. _system-administration-mail-server-renamed-users:
 
 Mailboxes after email address changes and user account deletion
---------------------------------------------------------------
+---------------------------------------------------------------
 
-A user's mailbox is linked to the primary email address, not the username.
+The primary email address determines a user's mailbox, not the username.
 The :term:`UCR variable` :envvar:`mail/dovecot/mailbox/rename` controls
 what happens to the mailbox when the primary email address changes:
 
@@ -351,6 +359,8 @@ from the LDAP directory.
 Global IMAP folders also have an assigned mail home server.
 For more information, see :ref:`mail-management-shared-folder`.
 
+.. TODO: Convert to important admonition
+
 If you change a user's mail home server,
 the system doesn't automatically move the user's mail data to the new server.
 Depending on :envvar:`mail/dovecot/mailbox/delete`,
@@ -370,6 +380,7 @@ at the same time.
 This assumption applies if each user has exactly one configured mail home server.
 For information about setting UCR variables, see :ref:`system-administration-ucr-command-line-set`.
 
+.. FIXME: Formatting of the UCR variables here.
 
 * :envvar:`mail/dovecot/process/mmap_disable`\ ``=yes``
 
@@ -447,6 +458,8 @@ To display the total number of open connections, run:
 You can modify the limits with the UCR variables :envvar:`mail/dovecot/limits`\ ``/*``.
 Adapting these variables is only semi-automatic because of their complex interaction.
 For the meaning of each variable, see the `Dovecot documentation: Service configuration <https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__.
+
+.. TODO: Clarify, what semi-automatic means here. Look at the source code.
 
 Dovecot uses separate processes for login and email access.
 You can configure the limits for these processes separately.
