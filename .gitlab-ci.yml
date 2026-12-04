@@ -23,6 +23,13 @@ include:
   - local: '.gitlab-ci/base.yml'
   - project: univention/infrastructure/docker-services
     file: prek.yml
+  # Every commit that reaches a protected branch (merge request or direct
+  # push) needs a reference: Bug #N, Issue <group>/<project>#N, ticket, CVE.
+  # TODO: pin a released version instead of the commit of ci-components!90
+  - component: $CI_SERVER_FQDN/univention/dev/tooling/ci-components/pre-commit@a505c0ea0499cd2d3a2fd8b6f969fff626fff8b7
+    inputs:
+      pipeline_stage: prepare
+      check_commit_references: true
 
 variables:
   pipeline:
@@ -33,6 +40,16 @@ variables:
 prek:
   stage: prepare
   extends: .prek
+
+# The job "prek" above runs the hooks already; only lint_commit_references of
+# the pre-commit component is used.
+run_pre_commit:
+  rules:
+    - when: never
+
+lint_commit_messages:
+  rules:
+    - when: never
 
 generate-config:
   stage: prepare

@@ -6,6 +6,8 @@ exclude: "^packaging/ucslint/testframework/\
           |^services/univention-ldb-modules/buildtools/\
           |^services/univention-ldb-modules/third_party/
          "
+# "prek install" also installs the commit-msg hook check-commit-references
+default_install_hook_types: [pre-commit, commit-msg]
 repos:
   - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-ucr
     rev: 0.1.7
@@ -217,6 +219,14 @@ repos:
         stages: [ manual ]
       - id: reuse-lint-file
         <<: *common
+  - repo: https://git.knut.univention.de/univention/dev/tooling/ci-components
+    # TODO: a released version instead of the commit of ci-components!90
+    rev: a505c0ea0499cd2d3a2fd8b6f969fff626fff8b7
+    hooks:
+      # Commits on protected branches (5.2-8, ...) need a reference, the same
+      # rules as the CI job lint_commit_references; feature branches are free
+      - id: check-commit-references
+        args: ["--gitlab"]
   - repo: local
     hooks:
       - id: conventional-commit-message
