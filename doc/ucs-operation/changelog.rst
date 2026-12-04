@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 04. Dec 2026
+     - :ref:`system-administration-mail-server`
+     - Add section about the configuration of the mail server.
+
    * - 02. Dec 2026
      - :ref:`system-administration-mail-ox-connector`
      - Add reference to *OX Connector* app.
