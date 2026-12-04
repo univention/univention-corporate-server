@@ -6,15 +6,21 @@
 Mail server configuration
 =========================
 
-.. TODO: Fix passive voices in some of the sections.
+This section describes the configuration of the :program:`Postfix` mail server in Nubus for UCS.
 
-.. TODO: Add :name: and :caption: to every codeblock and a :numref: reference in the referencing
-   prose section.
+.. _system-administration-mail-server-restart:
 
-.. TODO: Add referenceable section about how to restart postfix and replace the simple restart
-   instructions with a cross-reference to that section.
+How to restart the mail server
+------------------------------
 
-This section describes the configuration of the :program:`Postfix` mail server in UCS.
+Some configuration steps require a mail server restart.
+To restart the mail server, run the command in :numref:`` as ``root`` user.
+
+.. code-block:: console
+   :caption: Restart Postfix
+   :name: system-administration-mail-server-restart-listing
+
+   $ systemctl restart postfix
 
 .. _system-administration-mail-server-relay-host-sending:
 
@@ -74,22 +80,31 @@ The following examples show entries for a relay host:
 
 To apply the changes in :program:`Postfix`, run the following commands:
 
-#. Update the authentication mapping:
+#. Update the authentication mapping with the command in
+   :numref:`system-administration-mail-relay-auth-postmap-listing`.
 
    .. code-block:: console
+      :caption: Update the relay authentication mapping
+      :name: system-administration-mail-relay-auth-postmap-listing
 
       $ postmap /etc/postfix/smtp_auth
 
-#. If you changed :envvar:`mail/relayauth`, you must update the TLS policy mapping file:
+#. If you changed :envvar:`mail/relayauth`,
+   update the TLS policy mapping file with the command in
+   :numref:`system-administration-mail-relay-tls-map-listing`.
 
    .. code-block:: console
+      :caption: Update the relay TLS policy mapping
+      :name: system-administration-mail-relay-tls-map-listing
 
       $ postmap /etc/postfix/tls_policy
 
-#. If you changed :envvar:`mail/relayhost`, you must tell the mail server
-   to reload the configuration:
+#. If you changed :envvar:`mail/relayhost`,
+   reload Postfix with the command in :numref:`system-administration-mail-relay-reload-listing`.
 
    .. code-block:: console
+      :caption: Reload Postfix after changing the relay host
+      :name: system-administration-mail-relay-reload-listing
 
       $ service postfix reload
 
@@ -111,7 +126,7 @@ To apply the changes in :program:`Postfix`, run the following commands:
    :file:`/etc/postfix/tls_policy`.
    You can configure a different map with
    :envvar:`mail/postfix/tls/policy/maps`.
-   The UCR variables :envvar:`mail/postfix/tls/client/policy/`\ ``*``
+   The UCR variables ``mail/postfix/tls/client/policy/*``
    configure entries in :file:`/etc/postfix/tls_policy`.
 
 .. seealso::
@@ -128,7 +143,8 @@ Configuration of the maximum mail size
 
 Use the :term:`UCR variable` :envvar:`mail/messagesizelimit`
 to set the maximum size in bytes for incoming and outgoing emails.
-Restart Postfix after you change the setting.
+Restart Postfix after you change the setting,
+as described in :ref:`system-administration-mail-server-restart`.
 The default maximum size is ``10240000`` bytes.
 If you set the value to ``0``, you effectively remove the limit.
 Base64 encoding increases the size of email attachments by approximately one third.
@@ -145,7 +161,7 @@ It can be the email address of a user registered in Nubus for UCS
 or an email account with an external email service.
 By default, the variable has no value.
 
-Then restart Postfix.
+Then restart Postfix, as described in :ref:`system-administration-mail-server-restart`.
 
 .. _system-administration-mail-server-soft-bounce:
 
@@ -209,9 +225,12 @@ To activate it, set the :term:`UCR variable`
 
 You can configure :program:`postscreen` with UCR variables
 that have the prefix :envvar:`mail/postfix/postscreen/`.
-To list these variables and their descriptions, run:
+To list these variables and their descriptions,
+run the command in :numref:`system-administration-mail-postscreen-variables-listing`.
 
 .. code-block:: console
+   :caption: List postscreen UCR variables
+   :name: system-administration-mail-postscreen-variables-listing
 
    $ ucr search --verbose mail/postfix/postscreen/
 
@@ -231,16 +250,21 @@ beyond the settings available through UCR variables.
 If :file:`/etc/postfix/main.cf.local` exists,
 UCR appends its content to :file:`main.cf`.
 To transfer changes from :file:`main.cf.local` to :file:`main.cf`,
-run the following command:
+run the command in :numref:`system-administration-mail-postfix-commit-listing`.
 
 .. code-block:: console
+   :caption: Apply the local Postfix configuration
+   :name: system-administration-mail-postfix-commit-listing
 
    $ ucr commit /etc/postfix/main.cf
 
 
-To apply the changes, reload Postfix:
+To apply the changes, reload Postfix with the command in
+:numref:`system-administration-mail-postfix-reload-listing`.
 
 .. code-block:: console
+   :caption: Reload Postfix
+   :name: system-administration-mail-postfix-reload-listing
 
    $ systemctl reload postfix
 
@@ -272,17 +296,16 @@ that virtual alias expansion produces to ``1000`` per original recipient.
 To apply a change to this limit, follow :ref:`system-administration-mail-server-maincf-local`
 before you restart Postfix.
 For example, to increase the limit to ``5000`` addresses,
-add or edit the following line in :file:`/etc/postfix/main.cf.local`:
+add or edit the line in :numref:`system-administration-mail-alias-limit-listing`
+in :file:`/etc/postfix/main.cf.local`.
 
 .. code-block::
+   :caption: Set the virtual alias expansion limit
+   :name: system-administration-mail-alias-limit-listing
 
    virtual_alias_expansion_limit = 5000
 
-Then restart Postfix:
-
-.. code-block:: console
-
-   $ systemctl restart postfix
+Then restart Postfix, as described in :ref:`system-administration-mail-server-restart`.
 
 .. _system-administration-mail-server-renamed-users:
 
@@ -359,13 +382,13 @@ from the LDAP directory.
 Global IMAP folders also have an assigned mail home server.
 For more information, see :ref:`mail-management-shared-folder`.
 
-.. TODO: Convert to important admonition
+.. important::
 
-If you change a user's mail home server,
-the system doesn't automatically move the user's mail data to the new server.
-Depending on :envvar:`mail/dovecot/mailbox/delete`,
-the system can delete the mailbox on the original server.
-For details, see :ref:`system-administration-mail-server-renamed-users`.
+   If you change a user's mail home server,
+   the system doesn't automatically move the user's mail data to the new server.
+   Depending on :envvar:`mail/dovecot/mailbox/delete`,
+   the system can delete the mailbox on the original server.
+   For details, see :ref:`system-administration-mail-server-renamed-users`.
 
 .. _system-administration-mail-server-nfs:
 
@@ -380,35 +403,33 @@ at the same time.
 This assumption applies if each user has exactly one configured mail home server.
 For information about setting UCR variables, see :ref:`system-administration-ucr-command-line-set`.
 
-.. FIXME: Formatting of the UCR variables here.
+* :envvar:`mail/dovecot/process/mmap_disable` with value ``yes``
 
-* :envvar:`mail/dovecot/process/mmap_disable`\ ``=yes``
+* :envvar:`mail/dovecot/process/dotlock_use_excl` with value ``yes``
 
-* :envvar:`mail/dovecot/process/dotlock_use_excl`\ ``=yes``
-
-* :envvar:`mail/dovecot/process/mail_fsync`\ ``=always``
+* :envvar:`mail/dovecot/process/mail_fsync` with value ``always``
 
 To improve performance, you can keep index files on the local server's disk
 instead of storing them with the messages on NFS.
 The index files are then available at :file:`/var/lib/dovecot/index/`.
 To activate this option, set the :term:`UCR variable`
-:envvar:`mail/dovecot/location/separate_index`\ ``=yes``.
+:envvar:`mail/dovecot/location/separate_index` to ``yes``.
 
 NFS client and server configurations differ.
 If you encounter problems, the following notes may help:
 
 * If you use NFSv2, set
-  :envvar:`mail/dovecot/process/dotlock_use_excl`\ ``=no``.
+  :envvar:`mail/dovecot/process/dotlock_use_excl` to ``no``.
   A Nubus for UCS NFS server doesn't use NFSv2.
 
 * If you don't use *lockd*, or if locking errors occur despite using *lockd*,
-  set :envvar:`mail/dovecot/process/lock_method`\ ``=dotlock``.
+  set :envvar:`mail/dovecot/process/lock_method` to ``dotlock``.
   Nubus for UCS systems use *lockd*.
   This setting reduces performance but solves most locking-related errors.
 
-* If you set :envvar:`mail/dovecot/process/mail_nfs_storage`\ ``=yes``,
+* If you set :envvar:`mail/dovecot/process/mail_nfs_storage` to ``yes``,
   Dovecot flushes NFS caches when needed.
-  If you set :envvar:`mail/dovecot/process/mail_nfs_index`\ ``=yes``,
+  If you set :envvar:`mail/dovecot/process/mail_nfs_index` to ``yes``,
   Dovecot flushes NFS caches after writing index files.
   These cache flushes don't always prevent errors.
 
@@ -443,29 +464,37 @@ The number of IMAP connections per user depends on the clients they use:
 The limits help protect against denial-of-service attacks
 that open many connections and create many processes.
 
-To list the open connections, run:
+To list the open connections,
+run the command in :numref:`system-administration-mail-list-connections-listing`.
 
 .. code-block:: console
+   :caption: List open connections
+   :name: system-administration-mail-list-connections-listing
 
    $ doveadm who
 
-To display the total number of open connections, run:
+To display the total number of open connections,
+run the command in :numref:`system-administration-mail-count-connections-listing`.
 
 .. code-block:: console
+   :caption: Count open connections
+   :name: system-administration-mail-count-connections-listing
 
    $ doveadm who -1 | wc -l
 
-You can modify the limits with the UCR variables :envvar:`mail/dovecot/limits`\ ``/*``.
-Adapting these variables is only semi-automatic because of their complex interaction.
-For the meaning of each variable, see the `Dovecot documentation: Service configuration <https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__.
+You can modify the limits with the UCR variables ``mail/dovecot/limits/*``.
+Some services use a default limit unless you configure a limit for the service.
+Other services, such as ``auth`` and ``anvil``, have separate limits.
+When you change a default limit, check whether you also need to adjust
+the limits for individual services.
 
-.. TODO: Clarify, what semi-automatic means here. Look at the source code.
+For the meaning of each variable, see the `Dovecot documentation: Service configuration <https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__.
 
 Dovecot uses separate processes for login and email access.
 You can configure the limits for these processes separately.
 You can also configure the maximum number of concurrent connections to a service
 separately from the maximum number of processes for that service.
-For example, setting :envvar:`mail/dovecot/limits/default_client_limit`\ ``=3000``
+For example, setting :envvar:`mail/dovecot/limits/default_client_limit` to ``3000``
 changes the connection limit for the IMAP and POP3 services
 but doesn't change the process limit.
 With the default Nubus for UCS settings, Dovecot runs in "High-security mode":
@@ -473,18 +502,23 @@ each connection uses a separate process.
 The default process limit is ``400``, so it also limits connections to 400.
 
 To allow 3000 clients to connect to their email,
-increase both the connection limit and the process limit:
+increase both the connection limit and the process limit
+as shown in :numref:`system-administration-mail-default-limits-listing`.
 
 .. code-block:: console
+   :caption: Increase the default connection and process limits
+   :name: system-administration-mail-default-limits-listing
 
    $ ucr set mail/dovecot/limits/default_client_limit=3000
    $ ucr set mail/dovecot/limits/default_process_limit=3000
    $ doveadm reload
 
 Inspect :file:`/var/log/dovecot.info` for warnings.
-For example, the log can contain the following warnings:
+For example, the log can contain the warnings in :numref:`system-administration-mail-limit-warnings-listing`.
 
-::
+.. code-block:: text
+   :caption: Example connection-limit warnings
+   :name: system-administration-mail-limit-warnings-listing
 
    config: Warning: service auth { client_limit=2000 } is lower than required under max. load (15000)
    config: Warning: service anvil { client_limit=1603 } is lower than required under max. load (12003)
@@ -505,27 +539,34 @@ This increases the possible number of concurrent connections
 to the ``auth`` and ``anvil`` services.
 
 Adjust the service client limits using the values from your log file.
-For the example warnings, use the following commands:
+For the example warnings, run the commands in :numref:`system-administration-mail-service-limits-listing`.
 
 .. code-block:: console
+   :caption: Adjust service client limits
+   :name: system-administration-mail-service-limits-listing
 
    $ ucr set mail/dovecot/limits/auth/client_limit=15000
    $ ucr set mail/dovecot/limits/anvil/client_limit=12003
    $ doveadm reload
 
-Another warning appears in
-:file:`/var/log/dovecot.info`:
+For example, :file:`/var/log/dovecot.info` can contain the warning
+in :numref:`system-administration-mail-fd-warning-listing`.
 
-::
+.. code-block:: text
+   :caption: Example file-descriptor limit warning
+   :name: system-administration-mail-fd-warning-listing
 
    master: Warning: fd limit (ulimit -n) is lower than required under max. load (2000 < 15000),…
     because of service auth { client_limit }
 
 The ``ulimit`` setting limits the number of files and connections
 that a process can open.
-To apply the changed limit, restart Dovecot:
+To apply the changed limit,
+restart Dovecot with the command in :numref:`system-administration-mail-dovecot-restart-listing`.
 
 .. code-block:: console
+   :caption: Restart Dovecot
+   :name: system-administration-mail-dovecot-restart-listing
 
    $ systemctl restart dovecot
 
