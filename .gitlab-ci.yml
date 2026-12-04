@@ -23,6 +23,16 @@ include:
   - local: '.gitlab-ci/base.yml'
   - project: univention/infrastructure/docker-services
     file: prek.yml
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@2.30.0"
+    inputs:
+      stage: build
+      package_root: base/univention-group-membership-cache
+      # The component's before_script runs this; the package has neither an epoch nor a Debian revision,
+      # which PEP 440 would reject.
+      semantic_version: $(dpkg-parsechangelog -SVersion -l base/univention-group-membership-cache/debian/changelog)
+      job_name_suffix: "-group-membership-cache"
+      changes_paths:
+        - base/univention-group-membership-cache/**/*
 
 variables:
   pipeline:
