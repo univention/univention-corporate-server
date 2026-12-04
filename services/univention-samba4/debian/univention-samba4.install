@@ -2,6 +2,7 @@
 96univention-samba4.inst	usr/lib/univention-install/
 98univention-samba4-dns.inst	usr/lib/univention-install/
 debian/tmp/lib/security/*.so	lib/security/
+etc/init.d/samba	etc/init.d/samba
 lib/*.sh	usr/share/univention-samba4/lib/
 s4search-decode	usr/sbin/
 samba-shares.py	usr/lib/univention-directory-listener/system/
@@ -11,3 +12,6 @@ scripts/*.py	usr/share/univention-samba4/scripts/
 scripts/*.sh	usr/share/univention-samba4/scripts/
 server_password_change.d/univention-samba4	usr/lib/univention-server/server_password_change.d/
 univention-s4search	usr/sbin/
+usr/lib/systemd/system/samba-ad-dc.service.d/univention-samba.conf	usr/lib/systemd/system/samba-ad-dc.service.d/univention-samba.conf
+usr/lib/systemd/system/samba-bgqd.d/univention-samba.conf	usr/lib/systemd/system/samba-bgqd.d/univention-samba.conf
+usr/lib/systemd/system/univention-samba.service	usr/lib/systemd/system/univention-samba.service

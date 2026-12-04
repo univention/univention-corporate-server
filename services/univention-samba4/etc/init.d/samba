@@ -1,0 +1,47 @@
+#!/bin/sh -e
+
+#
+# Univention Samba4
+#  init script
+#
+# SPDX-FileCopyrightText: 2017-2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+#
+# samba         start/stop samba services
+#
+### BEGIN INIT INFO
+# Provides:          samba
+# Required-Start:
+# Required-Stop:
+# Default-Start:
+# Default-Stop:
+# Short-Description: ensure Samba daemons are started (nmbd and smbd)
+### END INIT INFO
+
+# This is a convenience script mimicking an init script. It calls through to
+# systemctl as the canonical way of starting/stopping samba.
+
+case $1 in
+    start)
+        systemctl start univention-samba.service
+        ;;
+    stop)
+        systemctl stop univention-samba.service
+        ;;
+    reload)
+        systemctl reload univention-samba.service
+        ;;
+    restart|force-reload)
+        systemctl restart univention-samba.service
+        ;;
+    status)
+        # Also show the status of the underlying unit.
+        systemctl status univention-samba.service samba-ad-dc.service
+        exit $?
+        ;;
+    *)
+        echo "Usage: /etc/init.d/samba {start|stop|reload|restart|force-reload|status}"
+        exit 1
+        ;;
+esac

@@ -4,8 +4,7 @@ description[en]=Provides Services for Windows
 icon=service/samba
 programs=/usr/sbin/samba
 start_type=samba4/autostart
-init_script=samba
-systemd=samba-ad-dc.service
+systemd=univention-samba.service
 
 [nmbd]
 description[de]=Stellt NetBIOS Dienste für Windows Systeme zur Verfügung
