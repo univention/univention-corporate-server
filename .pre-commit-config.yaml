@@ -6,8 +6,8 @@ exclude: "^packaging/ucslint/testframework/\
           |^services/univention-ldb-modules/buildtools/\
           |^services/univention-ldb-modules/third_party/
          "
-# "prek install" also installs the commit-msg hook check-commit-references
-default_install_hook_types: [pre-commit, commit-msg]
+# "prek install" also installs the commit message template and check
+default_install_hook_types: [pre-commit, prepare-commit-msg, commit-msg]
 repos:
   - repo: https://git.knut.univention.de/univention/infrastructure/pre-commit-ucr
     rev: 0.1.7

@@ -18,7 +18,7 @@ There are some requirements for submitting a Pull Request:
 
 * All commits on release branches (e.g. `5.2-8`) need a reference to a bug or issue, for example `Bug #12345` or `Issue: univention/dev/ucs#1234` (always with the full project path, `Issue #1234` is not accepted).
   The CI job `lint_commit_references` checks merge requests into release branches and direct pushes to them.
-  The `commit-msg` hook `check-commit-references` checks it before the commit; `prek install` installs it.
+  The `commit-msg` hook `check-commit-references` checks it before the commit; `prek install` installs it, together with the commit message template.
   Feature branches have no restrictions.
 
 * The changes should be done in the current default branch, we are releasing changes only for [recent maintained UCS versions](https://help.univention.com/t/maintenance-cycle-for-ucs/21843).
