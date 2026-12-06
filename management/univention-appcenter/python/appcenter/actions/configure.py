@@ -13,7 +13,7 @@ from tempfile import NamedTemporaryFile
 from univention.appcenter.actions import StoreAppAction, UniventionAppAction
 from univention.appcenter.actions.install_base import StoreConfigAction
 from univention.appcenter.exceptions import ConfigureFailed
-from univention.appcenter.settings import FileSetting, SettingValueError
+from univention.appcenter.settings import FileSetting, PasswordSetting, SettingValueError
 from univention.appcenter.ucr import ucr_save
 from univention.appcenter.utils import app_is_running, get_locale
 
@@ -45,6 +45,8 @@ class Configure(UniventionAppAction):
                     if value is not None:
                         if isinstance(setting, FileSetting):
                             value = 'File %s contains %s bytes' % (setting.filename, len(value))
+                        elif isinstance(setting, PasswordSetting):
+                            value = '********'
                         else:
                             value = repr(value)
                     else:
@@ -56,6 +58,8 @@ class Configure(UniventionAppAction):
                         if initial_value is not None:
                             if isinstance(setting, FileSetting):
                                 value = '%s [initial value: %s bytes]' % (value, len(initial_value))
+                            elif isinstance(setting, PasswordSetting):
+                                value = '%s [initial value: ********]' % (value,)
                             else:
                                 value = '%s [initial value: %r]' % (value, initial_value)
                 self.log('%s: %s (%s)' % (setting.name, value, setting.description))
