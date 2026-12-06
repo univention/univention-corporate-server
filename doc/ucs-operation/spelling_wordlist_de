@@ -24,6 +24,7 @@ Back-Channel
 Balancer
 Berichtsvorlagen
 Bootloader-Menü
+Bounces
 Brute-Force-Angriffe
 Build-Tools
 CA-Zertifikat
@@ -40,6 +41,9 @@ Cron-Format
 Crypt-Hash
 DDS
 DNS-Domänennamens
+Dateideskriptoren
+Dateideskriptorgrenze
+Dateideskriptorgrenzen
 Debug-Ausgabe
 Debug-Ebenen
 Debug-Logs
@@ -56,7 +60,12 @@ Docker-basierten
 Domänenbeitritte
 Domänendatenbank
 Domänenmodi
+Dovecot-Dokumentation
+Dovecot-Konfiguration
+Dovecot-Masterprozess
+Dovecot-Masterprozesses
 Dovecot-Paket
+E-Mailanhänge
 End-of-Life
 Engine
 Engines
@@ -79,6 +88,7 @@ Härtungsmaßnahmen
 Infrastrukturdienste
 Infrastrukturumgebungen
 Integrationen
+Konfigurationsvariable
 Konnektoren
 LDB-Datenbank
 Label
@@ -96,6 +106,9 @@ Logeinträgen
 Logging
 Logs
 Loopback-Schnittstelle
+MX-Abfrage
+MX-Einträge
+Mail-Home
 Meldungstexte
 Mirror
 Mirror-Server
@@ -127,6 +140,11 @@ Pipe-Zeichen
 Plattformspezifische
 Portnummer
 Portnummern
+Postfix-Einstellung
+Postfix-Einstellungen
+Postfix-Konfiguration
+Postfix-Mailserver
+Postfix-Paket
 Pre-Update
 Principal
 Provisioning
@@ -135,6 +153,8 @@ Ratenbegrenzung
 Ratenbegrenzungen
 Registrierungsformular
 Reinitialisierung
+Relay-Authentifizierung
+Relay-Servers
 Release-Informationen
 Release-Typen
 Remote-Servern
@@ -153,7 +173,12 @@ Shell-Scripting
 Sitzungs-ID
 Skriptnamen
 Skriptversion
+Spambots
 Stummschaltungen
+TLS-Richtlinie
+TLS-Richtlinien
+TLS-Richtlinienzuordnung
+TLS-Sicherheitsrichtlinien
 TLS-Zertifikate
 Treiberanforderungen
 UCR-Befehle
@@ -162,6 +187,8 @@ UCR-Einstellungen
 UCR-Update
 UCR-Vorlage
 UCR-Vorlagen
+Unzustellbarkeitsmeldung
+Unzustellbarkeitsmeldungen
 Updater-Prozess
 Upstream
 Upstream-Servern
@@ -176,6 +203,7 @@ aufgabenorientierte
 bcrypt
 cloudbasierte
 containerisierte
+dienstspezifisch
 domänenweiter
 festhängende
 gRPC-Schnittstelle

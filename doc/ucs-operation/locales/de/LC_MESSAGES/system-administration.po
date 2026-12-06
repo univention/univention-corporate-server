@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:19+0000\n"
-"PO-Revision-Date: 2026-12-02 18:22+0100\n"
+"POT-Creation-Date: 2026-12-06 17:32+0000\n"
+"PO-Revision-Date: 2026-12-06 18:36+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -2037,10 +2037,10 @@ msgstr ""
 ":program:`OX Connector` ist eine App im Univention App Center. Sie "
 "synchronisiert ausgewählte Benutzer und Gruppen mit Installationen der "
 ":program:`OX App Suite`, einschließlich entfernter Installationen wie "
-"einer :spelling:word:`gehosteten` OX App Suite. Ab Version ``2.1.2`` von :program:`OX "
-"Connector` und Version ``7.10.6-ucs4`` der :program:`OX App Suite` "
-"integriert sich der Connector außerdem mit der :program:`OX App Suite` "
-"aus dem Univention App Center, um Benutzer- und Gruppenkonten "
+"einer :spelling:word:`gehosteten` OX App Suite. Ab Version ``2.1.2`` von "
+":program:`OX Connector` und Version ``7.10.6-ucs4`` der :program:`OX App "
+"Suite` integriert sich der Connector außerdem mit der :program:`OX App "
+"Suite` aus dem Univention App Center, um Benutzer- und Gruppenkonten "
 "bereitzustellen."
 
 #: ../../system-administration/mail/ox-connector.rst:19
@@ -2066,10 +2066,10 @@ msgid ""
 "connector:ref:`ox-connector-limitations-integration-app-suite` in :cite:t"
 ":`ox-connector-doc`."
 msgstr ""
-"Weitere Informationen zur Integration mit der App :program:`OX App "
-"Suite` aus dem Univention App Center finden Sie unter :external+uv-ox-"
-"connector:ref:`ox-connector-limitations-integration-app-suite` in "
-":cite:t:`ox-connector-doc`."
+"Weitere Informationen zur Integration mit der App :program:`OX App Suite`"
+" aus dem Univention App Center finden Sie unter :external+uv-ox-"
+"connector:ref:`ox-connector-limitations-integration-app-suite` in :cite:t"
+":`ox-connector-doc`."
 
 #: ../../system-administration/mail/quota.rst:7
 msgid "Mail quota"
@@ -2459,6 +2459,1399 @@ msgstr ""
 "Beispiele für Header-Namen sind ``X-Original-To`` und ``Delivered-To``. "
 "Fragen Sie den Anbieter des entfernten Mailservers, welcher Header die "
 "Envelope-Empfängeradresse enthält."
+
+#: ../../system-administration/mail/server.rst:7
+msgid "Mail server configuration"
+msgstr "Konfiguration des Mailservers"
+
+#: ../../system-administration/mail/server.rst:9
+msgid ""
+"This section describes how to configure Postfix and Dovecot for the Nubus"
+" for UCS mail service."
+msgstr ""
+"Dieser Abschnitt beschreibt, wie Sie Postfix und Dovecot für den Mail-"
+"Dienst von Nubus für UCS konfigurieren."
+
+#: ../../system-administration/mail/server.rst:15
+#: ../../system-administration/mail/server.rst:22
+msgid "Restart Postfix"
+msgstr "Postfix neu starten"
+
+#: ../../system-administration/mail/server.rst:17
+msgid ""
+"Some configuration steps require a mail server restart. To restart the "
+"Postfix mail server, run the command in :numref:`system-administration-"
+"mail-server-restart-listing` as the ``root`` user."
+msgstr ""
+"Einige Konfigurationsschritte erfordern einen Neustart des Mailservers. "
+"Um den Postfix-Mailserver neu zu starten, führen Sie den Befehl in "
+":numref:`system-administration-mail-server-restart-listing` als Benutzer "
+"``root`` aus."
+
+#: ../../system-administration/mail/server.rst:22
+msgid "$ systemctl restart postfix"
+msgstr "$ systemctl restart postfix"
+
+#: ../../system-administration/mail/server.rst:31
+msgid "Configure a relay server for sending email"
+msgstr "Einen Relay-Server für den E-Mailversand konfigurieren"
+
+#: ../../system-administration/mail/server.rst:33
+msgid ""
+"By default, :program:`Postfix` connects directly through SMTP to the mail"
+" server responsible for the domain when sending email to a non-local "
+"address."
+msgstr ""
+"Standardmäßig verbindet sich :program:`Postfix` beim Versand von E-Mails "
+"an eine nicht lokale Adresse über SMTP direkt mit dem für die Domäne "
+"zuständigen Mailserver."
+
+#: ../../system-administration/mail/server.rst:37
+msgid ""
+"Alternatively, :program:`Postfix` can use a mail relay server. This is a "
+"server that receives mail and handles its transport. Administrators may "
+"have this type of mail relay server, such as one provided by the "
+"company's headquarters or internet provider."
+msgstr ""
+"Alternativ kann :program:`Postfix` einen Mail-Relay-Server verwenden. "
+"Dieser Server empfängt E-Mails und übernimmt deren Transport. "
+"Administratoren können einen solchen Mail-Relay-Server verwenden, zum "
+"Beispiel einen Server der Unternehmenszentrale oder des "
+"Internetanbieters."
+
+#: ../../system-administration/mail/server.rst:42
+msgid ""
+"To set up a relay server, specify it as a fully qualified domain name "
+"(FQDN) in the :term:`UCR variable` :envvar:`mail/relayhost`. Run UCR "
+"commands on the command line as the ``root`` user. For information about "
+"setting UCR variables, see :ref:`system-administration-ucr-command-line-"
+"set`."
+msgstr ""
+"Um einen Relay-Server einzurichten, geben Sie ihn als vollständig "
+"qualifizierten Domänennamen (FQDN) in der :term:`UCR-Variable <UCR "
+"variable>` :envvar:`mail/relayhost` an. Führen Sie UCR-Befehle auf der "
+"Befehlszeile als Benutzer ``root`` aus. Informationen zum Setzen von UCR-"
+"Variablen finden Sie unter :ref:`system-administration-ucr-command-line-"
+"set`."
+
+#: ../../system-administration/mail/server.rst:47
+msgid "The following examples configure a relay server:"
+msgstr "Die folgenden Beispiele konfigurieren einen Relay-Server:"
+
+#: ../../system-administration/mail/server.rst:49
+msgid "``ucr set mail/relayhost=\"mx01.example.com\"``"
+msgstr "``ucr set mail/relayhost=\"mx01.example.com\"``"
+
+#: ../../system-administration/mail/server.rst:51
+#: ../../system-administration/mail/server.rst:64
+msgid ""
+"The mail server delivers outgoing mail to the mail server "
+"``mx01.example.com`` on port ``25``."
+msgstr ""
+"Der Mailserver stellt ausgehende E-Mails an den Mailserver "
+"``mx01.example.com`` über Port ``25`` zu."
+
+#: ../../system-administration/mail/server.rst:53
+msgid "``ucr set mail/relayhost=\"mx01.example.com:587\"``"
+msgstr "``ucr set mail/relayhost=\"mx01.example.com:587\"``"
+
+#: ../../system-administration/mail/server.rst:55
+#: ../../system-administration/mail/server.rst:68
+msgid ""
+"The mail server delivers outgoing mail to the mail server "
+"``mx01.example.com`` on port ``587``."
+msgstr ""
+"Der Mailserver stellt ausgehende E-Mails an den Mailserver "
+"``mx01.example.com`` über Port ``587`` zu."
+
+#: ../../system-administration/mail/server.rst:57
+#, python-brace-format
+msgid ""
+"If you enable DNS :spelling:word:`lookups`, :program:`Postfix` queries "
+"DNS for MX records for the relay server unless you enclose the host in "
+"square brackets. To turn off MX lookup, use the format :samp:`[{FQDN "
+"relay host}]`, as you see in the following examples:"
+msgstr ""
+"Wenn Sie DNS-Abfragen aktivieren, fragt :program:`Postfix` MX-Einträge "
+"für den Relay-Server im DNS ab, sofern Sie den Server nicht in eckige "
+"Klammern setzen. Um die MX-Abfrage auszuschalten, verwenden Sie das "
+"Format :samp:`[{FQDN relay host}]`, wie in den folgenden Beispielen:"
+
+#: ../../system-administration/mail/server.rst:62
+msgid "``ucr set mail/relayhost=\"[mx01.example.com]\"``"
+msgstr "``ucr set mail/relayhost=\"[mx01.example.com]\"``"
+
+#: ../../system-administration/mail/server.rst:66
+msgid "``ucr set mail/relayhost=\"[mx01.example.com]:587\"``"
+msgstr "``ucr set mail/relayhost=\"[mx01.example.com]:587\"``"
+
+#: ../../system-administration/mail/server.rst:70
+msgid ""
+"If the relay server requires authentication for sending, set the UCR "
+"variable :envvar:`mail/relayauth` to ``yes``. Create or edit the "
+":file:`/etc/postfix/smtp_auth` file."
+msgstr ""
+"Wenn der Relay-Server für den Versand eine Authentifizierung verlangt, "
+"setzen Sie die UCR-Variable :envvar:`mail/relayauth` auf ``yes``. "
+"Erstellen oder bearbeiten Sie die Datei :file:`/etc/postfix/smtp_auth`."
+
+#: ../../system-administration/mail/server.rst:76
+msgid ""
+"The authentication files contain credentials. Before you enter the "
+"credentials, ensure that :file:`/etc/postfix/smtp_auth` is owned by "
+"``root`` and has permissions ``0600``."
+msgstr ""
+"Die Authentifizierungsdateien enthalten Zugangsdaten. Stellen Sie vor der"
+" Eingabe der Zugangsdaten sicher, dass :file:`/etc/postfix/smtp_auth` dem"
+" Benutzer ``root`` gehört und die Berechtigungen ``0600`` hat."
+
+#: ../../system-administration/mail/server.rst:81
+msgid ""
+"After you run :command:`postmap` as described in the following steps, "
+"ensure that :file:`/etc/postfix/smtp_auth.db` is owned by ``root`` and "
+"has permissions ``0600``."
+msgstr ""
+"Nachdem Sie :command:`postmap` wie in den folgenden Schritten beschrieben"
+" ausgeführt haben, stellen Sie sicher, dass "
+":file:`/etc/postfix/smtp_auth.db` dem Benutzer ``root`` gehört und die "
+"Berechtigungen ``0600`` hat."
+
+#: ../../system-administration/mail/server.rst:85
+#, python-brace-format
+msgid ""
+"Enter the relay server FQDN, username, and password on one line using the"
+" format :samp:`{FQDN relay host} {username}:{password}`. The :samp:`{FQDN"
+" relay host}` entry must exactly match the value of "
+":envvar:`mail/relayhost`."
+msgstr ""
+"Geben Sie den FQDN des Relay-Servers, den Benutzernamen und das Passwort "
+"in einer Zeile im Format :samp:`{FQDN relay host} {username}:{password}` "
+"ein. Der Eintrag :samp:`{FQDN relay host}` muss genau mit dem Wert von "
+":envvar:`mail/relayhost` übereinstimmen."
+
+#: ../../system-administration/mail/server.rst:90
+msgid "The following examples show entries for a relay server:"
+msgstr "Die folgenden Beispiele zeigen Einträge für einen Relay-Server:"
+
+#: ../../system-administration/mail/server.rst:92
+msgid "``mx01.example.com:587 outgoing-username@example.com:verySecretPassword``"
+msgstr "``mx01.example.com:587 outgoing-username@example.com:verySecretPassword``"
+
+#: ../../system-administration/mail/server.rst:94
+msgid ""
+"``[mx01.example.com]:587 outgoing-"
+"username@example.com:verySecretPassword``"
+msgstr ""
+"``[mx01.example.com]:587 outgoing-"
+"username@example.com:verySecretPassword``"
+
+#: ../../system-administration/mail/server.rst:96
+msgid ""
+"To turn off MX lookup for the relay server, enclose the host in brackets "
+"in both :envvar:`mail/relayhost` and this entry."
+msgstr ""
+"Um die MX-Abfrage für den Relay-Server auszuschalten, setzen Sie den "
+"Server sowohl in :envvar:`mail/relayhost` als auch in diesem Eintrag in "
+"Klammern."
+
+#: ../../system-administration/mail/server.rst:99
+msgid "To apply the changes in :program:`Postfix`, run the following commands:"
+msgstr ""
+"Um die Änderungen in :program:`Postfix` anzuwenden, führen Sie die "
+"folgenden Befehle aus:"
+
+#: ../../system-administration/mail/server.rst:101
+msgid ""
+"Update the authentication mapping with the command in :numref:`system-"
+"administration-mail-relay-auth-postmap-listing`."
+msgstr ""
+"Aktualisieren Sie die Zuordnung für die Authentifizierung mit dem Befehl "
+"in :numref:`system-administration-mail-relay-auth-postmap-listing`."
+
+#: ../../system-administration/mail/server.rst:104
+msgid "Update the relay authentication mapping"
+msgstr "Zuordnung für die Relay-Authentifizierung aktualisieren"
+
+#: ../../system-administration/mail/server.rst:104
+msgid "$ postmap /etc/postfix/smtp_auth"
+msgstr "$ postmap /etc/postfix/smtp_auth"
+
+#: ../../system-administration/mail/server.rst:110
+msgid ""
+"If you changed :envvar:`mail/relayauth`, update the TLS policy mapping "
+"file with the command in :numref:`system-administration-mail-relay-tls-"
+"map-listing`."
+msgstr ""
+"Wenn Sie :envvar:`mail/relayauth` geändert haben, aktualisieren Sie die "
+"Zuordnungsdatei für die TLS-Richtlinie mit dem Befehl in :numref:`system-"
+"administration-mail-relay-tls-map-listing`."
+
+#: ../../system-administration/mail/server.rst:114
+msgid "Update the relay TLS policy mapping"
+msgstr "Zuordnung der TLS-Richtlinie für den Relay-Host aktualisieren"
+
+#: ../../system-administration/mail/server.rst:114
+msgid "$ postmap /etc/postfix/tls_policy"
+msgstr "$ postmap /etc/postfix/tls_policy"
+
+#: ../../system-administration/mail/server.rst:120
+msgid ""
+"If you changed :envvar:`mail/relayhost`, reload Postfix with the command "
+"in :numref:`system-administration-mail-relay-reload-listing`."
+msgstr ""
+"Wenn Sie :envvar:`mail/relayhost` geändert haben, laden Sie Postfix mit "
+"dem Befehl in :numref:`system-administration-mail-relay-reload-listing` "
+"neu."
+
+#: ../../system-administration/mail/server.rst:123
+msgid "Reload Postfix after changing the relay host"
+msgstr "Postfix nach Änderung des Relay-Hosts neu laden"
+
+#: ../../system-administration/mail/server.rst:123
+msgid "$ service postfix reload"
+msgstr "$ service postfix reload"
+
+#: ../../system-administration/mail/server.rst:131
+msgid ""
+"To require TLS encryption for the relay server, configure an ``encrypt`` "
+"policy for it in the TLS policy map that :program:`Postfix` uses. The "
+"policy entry must match the value of :envvar:`mail/relayhost`, including "
+"any brackets and port."
+msgstr ""
+"Um TLS-Verschlüsselung für den Relay-Server vorzuschreiben, konfigurieren"
+" Sie für ihn eine ``encrypt``-Richtlinie in der TLS-Richtlinienzuordnung,"
+" die :program:`Postfix` verwendet. Der Richtlinieneintrag muss "
+"einschließlich eventueller Klammern und Port mit dem Wert von "
+":envvar:`mail/relayhost` übereinstimmen."
+
+#: ../../system-administration/mail/server.rst:137
+msgid ""
+"If :envvar:`mail/relayhost` has a value and you set "
+":envvar:`mail/relayauth` to ``yes``, Nubus for UCS checks for an existing"
+" policy for the relay server. If no policy exists, Nubus for UCS adds an "
+"``encrypt`` entry for the host to :file:`/etc/postfix/tls_policy`."
+msgstr ""
+"Wenn :envvar:`mail/relayhost` einen Wert hat und Sie "
+":envvar:`mail/relayauth` auf ``yes`` setzen, prüft Nubus für UCS, ob eine"
+" Richtlinie für den Relay-Server existiert. Falls nicht, fügt Nubus für "
+"UCS einen ``encrypt``-Eintrag für den Server in "
+":file:`/etc/postfix/tls_policy` ein."
+
+#: ../../system-administration/mail/server.rst:144
+msgid ""
+"By default, :program:`Postfix` uses the map for "
+":file:`/etc/postfix/tls_policy`. You can configure a different map with "
+":envvar:`mail/postfix/tls/policy/maps`. The UCR variables "
+"``mail/postfix/tls/client/policy/*`` configure entries in "
+":file:`/etc/postfix/tls_policy`."
+msgstr ""
+"Standardmäßig verwendet :program:`Postfix` die Zuordnung für "
+":file:`/etc/postfix/tls_policy`. Mit "
+":envvar:`mail/postfix/tls/policy/maps` können Sie eine andere Zuordnung "
+"konfigurieren. Die UCR-Variablen ``mail/postfix/tls/client/policy/*`` "
+"konfigurieren Einträge in :file:`/etc/postfix/tls_policy`."
+
+#: ../../system-administration/mail/server.rst:153
+msgid ""
+"The `postconf(5) "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html>`_ "
+"manual page documents the `relayhost "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#relayhost_(default:_empty)>`__"
+" and `smtp_sasl_password_maps "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#smtp_sasl_password_maps_(default:_empty)>`__"
+" configuration parameters."
+msgstr ""
+"Die Handbuchseite `postconf(5) "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html>`_ "
+"dokumentiert die Konfigurationsparameter `relayhost "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#relayhost_(default:_empty)>`__"
+" und `smtp_sasl_password_maps "
+"<https://manpages.debian.org/bookworm/postfix/postconf.5.en.html#smtp_sasl_password_maps_(default:_empty)>`__."
+
+#: ../../system-administration/mail/server.rst:161
+msgid "Set the maximum email size"
+msgstr "Die maximale E-Mail-Größe festlegen"
+
+#: ../../system-administration/mail/server.rst:163
+msgid ""
+"Use the :term:`UCR variable` :envvar:`mail/messagesizelimit` to set the "
+"maximum size in bytes for incoming and outgoing emails. Restart Postfix "
+"after you change the setting, as described in :ref:`system-"
+"administration-mail-server-restart`. The default maximum size is "
+"``10240000`` bytes. If you set the value to ``0``, you effectively remove"
+" the limit. Base64 encoding increases the size of email attachments by "
+"approximately one third."
+msgstr ""
+"Legen Sie mit der :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/messagesizelimit` die maximale Größe für ein- und "
+"ausgehende E-Mails in Byte fest. Starten Sie Postfix nach der Änderung "
+"wie in :ref:`system-administration-mail-server-restart` beschrieben neu. "
+"Die maximale Größe beträgt standardmäßig ``10240000`` Byte. Wenn Sie den "
+"Wert auf ``0`` setzen, heben Sie die Begrenzung praktisch auf. Die "
+"Base64-Kodierung vergrößert E-Mailanhänge um etwa ein Drittel."
+
+#: ../../system-administration/mail/server.rst:174
+msgid "Send copies of emails to an archive address"
+msgstr "Kopien von E-Mails an eine Archivadresse senden"
+
+#: ../../system-administration/mail/server.rst:176
+msgid ""
+"If you set the :term:`UCR variable` :envvar:`mail/archivefolder` to an "
+"email address, Postfix sends a blind carbon copy of all incoming and "
+"outgoing emails to that address. The address must already exist. It can "
+"be the email address of a user registered in Nubus for UCS or an address "
+"associated with an account at an external email service. By default, the "
+"variable has no value."
+msgstr ""
+"Wenn Sie die :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/archivefolder` auf eine E-Mailadresse setzen, sendet "
+"Postfix eine Blindkopie aller ein- und ausgehenden E-Mails an diese "
+"Adresse. Die Adresse muss bereits existieren. Es kann die E-Mailadresse "
+"eines in Nubus für UCS registrierten Benutzers oder eine Adresse eines "
+"Kontos bei einem externen E-Maildienst sein. Standardmäßig hat die "
+"Variable keinen Wert."
+
+#: ../../system-administration/mail/server.rst:183
+msgid ""
+"Then restart Postfix, as described in :ref:`system-administration-mail-"
+"server-restart`."
+msgstr ""
+"Starten Sie anschließend Postfix wie in :ref:`system-administration-mail-"
+"server-restart` beschrieben neu."
+
+#: ../../system-administration/mail/server.rst:188
+msgid "Enable soft bounces"
+msgstr "Soft Bounces aktivieren"
+
+#: ../../system-administration/mail/server.rst:190
+msgid ""
+"Delivery errors, such as a non-existent recipient, can result in a mail "
+"bounce. In that case, the mail server returns the undeliverable email to "
+"the sender."
+msgstr ""
+"Zustellfehler, etwa ein nicht existierender Empfänger, können zu einer "
+"Unzustellbarkeitsmeldung führen. In diesem Fall sendet der Mailserver die"
+" unzustellbare E-Mail an den Absender zurück."
+
+#: ../../system-administration/mail/server.rst:193
+msgid ""
+"If you set the :term:`UCR variable` :envvar:`mail/postfix/softbounce` to "
+"``yes``, Postfix deactivates locally generated bounces. It also changes "
+"permanent SMTP rejection responses into temporary responses. This setting"
+" helps keep email in the queue during mail server configuration. The "
+"Postfix ``maximal_queue_lifetime`` setting determines when Postfix "
+"considers an email undeliverable after temporary delivery errors."
+msgstr ""
+"Wenn Sie die :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/postfix/softbounce` auf ``yes`` setzen, deaktiviert Postfix"
+" lokal erzeugte Unzustellbarkeitsmeldungen. Außerdem wandelt es "
+"permanente SMTP-Ablehnungen in temporäre Antworten um. Diese Einstellung "
+"hilft dabei, E-Mails während der Konfiguration des Mailservers in der "
+"Warteschlange zu halten. Die Postfix-Einstellung "
+"``maximal_queue_lifetime`` bestimmt, wann Postfix eine E-Mail nach "
+"temporären Zustellfehlern als unzustellbar betrachtet."
+
+#: ../../system-administration/mail/server.rst:203
+msgid "SMTP ports and email submission"
+msgstr "SMTP-Ports und Einlieferung von E-Mails"
+
+#: ../../system-administration/mail/server.rst:205
+msgid ""
+"By default, Postfix on a Nubus for UCS mail server listens for "
+"connections on three ports:"
+msgstr ""
+"Standardmäßig nimmt Postfix auf einem Mailserver mit Nubus für UCS "
+"Verbindungen auf drei Ports entgegen:"
+
+#: ../../system-administration/mail/server.rst:208
+msgid "Port 25 - SMTP"
+msgstr "Port 25 - SMTP"
+
+#: ../../system-administration/mail/server.rst:209
+msgid ""
+"Reserve port 25 (``SMTP``) for other mail servers. By default, Postfix "
+"doesn't enable authentication on port 25. To allow users to submit email "
+"on port 25, you can enable authentication by setting the :term:`UCR "
+"variable` "
+":envvar:`mail/postfix/mastercf/options/smtp/smtpd_sasl_auth_enable` to "
+"``yes``."
+msgstr ""
+"Reservieren Sie Port 25 (``SMTP``) für andere Mailserver. Standardmäßig "
+"aktiviert Postfix die Authentifizierung auf Port 25 nicht. Um Benutzern "
+"die Einlieferung von E-Mails über Port 25 zu erlauben, können Sie die "
+"Authentifizierung aktivieren, indem Sie die :term:`UCR-Variable <UCR "
+"variable>` "
+":envvar:`mail/postfix/mastercf/options/smtp/smtpd_sasl_auth_enable` auf "
+"``yes`` setzen."
+
+#: ../../system-administration/mail/server.rst:216
+msgid "Port 465 - SMTPS"
+msgstr "Port 465 - SMTPS"
+
+#: ../../system-administration/mail/server.rst:217
+msgid ""
+"Port 465 (``SMTPS``) allows authentication and email submission through a"
+" connection that uses implicit TLS."
+msgstr ""
+"Port 465 (``SMTPS``) erlaubt die Authentifizierung und Einlieferung von "
+"E-Mails über eine Verbindung mit implizitem TLS."
+
+#: ../../system-administration/mail/server.rst:220
+msgid "Port 587 - Submission"
+msgstr "Port 587 - Submission"
+
+#: ../../system-administration/mail/server.rst:221
+msgid ""
+"Port 587 (``Submission``) allows authentication and email submission "
+"through a TLS-encrypted connection. The server requires ``STARTTLS``."
+msgstr ""
+"Port 587 (``Submission``) erlaubt die Authentifizierung und Einlieferung "
+"von E-Mails über eine TLS-verschlüsselte Verbindung. Der Server verlangt "
+"``STARTTLS``."
+
+#: ../../system-administration/mail/server.rst:227
+msgid "For email submission from clients, use port 465 or port 587."
+msgstr ""
+"Verwenden Sie für die Einlieferung von E-Mails durch Clients Port 465 "
+"oder Port 587."
+
+#: ../../system-administration/mail/server.rst:232
+msgid "Check incoming SMTP connections with postscreen"
+msgstr "Eingehende SMTP-Verbindungen mit postscreen prüfen"
+
+#: ../../system-administration/mail/server.rst:234
+msgid ""
+"A mail server that's directly accessible from the internet can receive "
+"unwanted email from spam senders, spambots, or malfunctioning mail "
+"servers."
+msgstr ""
+"Ein direkt aus dem Internet erreichbarer Mailserver kann unerwünschte "
+"E-Mails von Spam-Versendern, Spambots oder fehlerhaft arbeitenden "
+"Mailservern empfangen."
+
+#: ../../system-administration/mail/server.rst:237
+msgid ""
+"To reduce the load on the mail server, Postfix provides the "
+":program:`postscreen` service. It accepts incoming SMTP connections and "
+"performs lightweight tests. Depending on the test results and "
+"configuration, :program:`postscreen` passes connections to Postfix or "
+"terminates them."
+msgstr ""
+"Um die Last auf dem Mailserver zu reduzieren, stellt Postfix den Dienst "
+":program:`postscreen` bereit. Er nimmt eingehende SMTP-Verbindungen an "
+"und führt einfache Tests durch. Abhängig von den Testergebnissen und der "
+"Konfiguration leitet :program:`postscreen` Verbindungen an Postfix weiter"
+" oder beendet sie."
+
+#: ../../system-administration/mail/server.rst:243
+msgid ""
+"By default, :program:`postscreen` isn't active. To activate it, set the "
+":term:`UCR variable` :envvar:`mail/postfix/postscreen/enabled` to "
+"``yes``."
+msgstr ""
+"Standardmäßig ist :program:`postscreen` nicht aktiv. Um den Dienst zu "
+"aktivieren, setzen Sie die :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/postfix/postscreen/enabled` auf ``yes``."
+
+#: ../../system-administration/mail/server.rst:247
+msgid ""
+"You can configure :program:`postscreen` with UCR variables that have the "
+"prefix :envvar:`mail/postfix/postscreen/`. To list these variables and "
+"their descriptions, run the command in :numref:`system-administration-"
+"mail-postscreen-variables-listing`."
+msgstr ""
+"Sie können :program:`postscreen` mit UCR-Variablen konfigurieren, die das"
+" Präfix :envvar:`mail/postfix/postscreen/` haben. Um diese Variablen und "
+"ihre Beschreibungen aufzulisten, führen Sie den Befehl in :numref"
+":`system-administration-mail-postscreen-variables-listing` aus."
+
+#: ../../system-administration/mail/server.rst:252
+msgid "List postscreen UCR variables"
+msgstr "UCR-Variablen für postscreen auflisten"
+
+#: ../../system-administration/mail/server.rst:252
+msgid "$ ucr search --verbose mail/postfix/postscreen/"
+msgstr "$ ucr search --verbose mail/postfix/postscreen/"
+
+#: ../../system-administration/mail/server.rst:260
+msgid ""
+"After you change a UCR variable for :program:`postscreen`, reload the "
+"Postfix configuration with :command:`systemctl reload postfix`."
+msgstr ""
+"Nachdem Sie eine UCR-Variable für :program:`postscreen` geändert haben, "
+"laden Sie die Postfix-Konfiguration mit :command:`systemctl reload "
+"postfix` neu."
+
+#: ../../system-administration/mail/server.rst:266
+msgid "Add custom Postfix settings"
+msgstr "Benutzerdefinierte Postfix-Einstellungen hinzufügen"
+
+#: ../../system-administration/mail/server.rst:268
+msgid ""
+"You can modify the Postfix configuration in :file:`/etc/postfix/main.cf` "
+"beyond the settings available through UCR variables."
+msgstr ""
+"Sie können die Postfix-Konfiguration in :file:`/etc/postfix/main.cf` über"
+" die durch UCR-Variablen verfügbaren Einstellungen hinaus ändern."
+
+#: ../../system-administration/mail/server.rst:271
+msgid ""
+"If :file:`/etc/postfix/main.cf.local` exists, UCR appends its content to "
+":file:`main.cf`. To transfer changes from :file:`main.cf.local` to "
+":file:`main.cf`, run the command in :numref:`system-administration-mail-"
+"postfix-commit-listing`."
+msgstr ""
+"Wenn :file:`/etc/postfix/main.cf.local` existiert, hängt UCR deren Inhalt"
+" an :file:`main.cf` an. Um Änderungen aus :file:`main.cf.local` nach "
+":file:`main.cf` zu übertragen, führen Sie den Befehl in :numref:`system-"
+"administration-mail-postfix-commit-listing` aus."
+
+#: ../../system-administration/mail/server.rst:276
+msgid "Apply the local Postfix configuration"
+msgstr "Die lokale Postfix-Konfiguration anwenden"
+
+#: ../../system-administration/mail/server.rst:276
+msgid "$ ucr commit /etc/postfix/main.cf"
+msgstr "$ ucr commit /etc/postfix/main.cf"
+
+#: ../../system-administration/mail/server.rst:283
+msgid ""
+"To apply the changes, reload Postfix with the command in :numref:`system-"
+"administration-mail-postfix-reload-listing`."
+msgstr ""
+"Um die Änderungen anzuwenden, laden Sie Postfix mit dem Befehl in :numref"
+":`system-administration-mail-postfix-reload-listing` neu."
+
+#: ../../system-administration/mail/server.rst:286
+msgid "Reload Postfix"
+msgstr "Postfix neu laden"
+
+#: ../../system-administration/mail/server.rst:286
+msgid "$ systemctl reload postfix"
+msgstr "$ systemctl reload postfix"
+
+#: ../../system-administration/mail/server.rst:293
+msgid ""
+"If you set a Postfix variable in :file:`main.cf.local` that already has a"
+" setting in :file:`main.cf`, Postfix writes a warning to the "
+":file:`/var/log/mail.log` file."
+msgstr ""
+"Wenn Sie in :file:`main.cf.local` eine Postfix-Variable setzen, für die "
+"bereits eine Einstellung in :file:`main.cf` existiert, schreibt Postfix "
+"eine Warnung in die Datei :file:`/var/log/mail.log`."
+
+#: ../../system-administration/mail/server.rst:299
+msgid ""
+"If Postfix doesn't behave as expected, first deactivate the settings in "
+":file:`main.cf.local`. Rename the file or comment out its content. Then "
+"run :command:`ucr commit /etc/postfix/main.cf` and :command:`systemctl "
+"reload postfix`. This removes the local settings from the active Postfix "
+"configuration. Other UCR settings continue to affect the configuration."
+msgstr ""
+"Wenn sich Postfix nicht wie erwartet verhält, deaktivieren Sie zunächst "
+"die Einstellungen in :file:`main.cf.local`. Benennen Sie die Datei um "
+"oder kommentieren Sie ihren Inhalt aus. Führen Sie anschließend "
+":command:`ucr commit /etc/postfix/main.cf` und :command:`systemctl reload"
+" postfix` aus. Dadurch werden die lokalen Einstellungen aus der aktiven "
+"Postfix-Konfiguration entfernt. Andere UCR-Einstellungen wirken sich "
+"weiterhin auf die Konfiguration aus."
+
+#: ../../system-administration/mail/server.rst:310
+msgid "Configure the alias expansion limit"
+msgstr "Die Grenze für die Alias-Erweiterung konfigurieren"
+
+#: ../../system-administration/mail/server.rst:312
+msgid ""
+"When you send email to a group that contains nested groups, Postfix may "
+"fail to deliver it if the virtual alias expansion exceeds its limit. By "
+"default, Postfix limits the number of addresses that virtual alias "
+"expansion produces to ``1000`` per original recipient."
+msgstr ""
+"Wenn Sie eine E-Mail an eine Gruppe mit verschachtelten Gruppen senden, "
+"kann die Zustellung durch Postfix fehlschlagen, falls die virtuelle "
+"Alias-Erweiterung ihre Grenze überschreitet. Standardmäßig begrenzt "
+"Postfix die Anzahl der durch virtuelle Alias-Erweiterung erzeugten "
+"Adressen auf ``1000`` pro ursprünglichem Empfänger."
+
+#: ../../system-administration/mail/server.rst:317
+msgid ""
+"For example, to increase the limit to ``5000`` addresses, follow these "
+"steps:"
+msgstr ""
+"Um die Grenze zum Beispiel auf ``5000`` Adressen zu erhöhen, führen Sie "
+"diese Schritte aus:"
+
+#: ../../system-administration/mail/server.rst:319
+msgid ""
+"Add or edit the line in :numref:`system-administration-mail-alias-limit-"
+"listing` in :file:`/etc/postfix/main.cf.local`."
+msgstr ""
+"Fügen Sie die Zeile aus :numref:`system-administration-mail-alias-limit-"
+"listing` in :file:`/etc/postfix/main.cf.local` hinzu oder bearbeiten Sie "
+"sie."
+
+#: ../../system-administration/mail/server.rst:322
+msgid ""
+"Apply the change as described in :ref:`system-administration-mail-server-"
+"maincf-local`."
+msgstr ""
+"Wenden Sie die Änderung wie in :ref:`system-administration-mail-server-"
+"maincf-local` beschrieben an."
+
+#: ../../system-administration/mail/server.rst:324
+msgid ""
+"Restart Postfix as described in :ref:`system-administration-mail-server-"
+"restart`."
+msgstr ""
+"Starten Sie Postfix wie in :ref:`system-administration-mail-server-"
+"restart` beschrieben neu."
+
+#: ../../system-administration/mail/server.rst:326
+msgid "Set the virtual alias expansion limit"
+msgstr "Die Grenze für die virtuelle Alias-Erweiterung festlegen"
+
+#: ../../system-administration/mail/server.rst:326
+msgid "virtual_alias_expansion_limit = 5000"
+msgstr "virtual_alias_expansion_limit = 5000"
+
+#: ../../system-administration/mail/server.rst:335
+msgid "Mailboxes after email address changes and user account deletion"
+msgstr ""
+"Postfächer nach Änderungen der E-Mailadresse und Löschung von "
+"Benutzerkonten"
+
+#: ../../system-administration/mail/server.rst:337
+msgid ""
+"The primary email address determines a user's mailbox, not the username. "
+"The :term:`UCR variable` :envvar:`mail/dovecot/mailbox/rename` controls "
+"what happens to the mailbox when the primary email address changes:"
+msgstr ""
+"Die primäre E-Mailadresse bestimmt das Postfach eines Benutzers, nicht "
+"der Benutzername. Die :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/dovecot/mailbox/rename` steuert, was mit dem Postfach "
+"geschieht, wenn sich die primäre E-Mailadresse ändert:"
+
+#: ../../system-administration/mail/server.rst:341
+msgid ""
+"If you set the variable to ``yes``, the system renames the user's IMAP "
+"mailbox."
+msgstr ""
+"Wenn Sie die Variable auf ``yes`` setzen, benennt das System das IMAP-"
+"Postfach des Benutzers um."
+
+#: ../../system-administration/mail/server.rst:343
+msgid ""
+"If you set the variable to ``no``, the user can't read previous emails "
+"through the new address."
+msgstr ""
+"Wenn Sie die Variable auf ``no`` setzen, kann der Benutzer frühere "
+"E-Mails nicht über die neue Adresse lesen."
+
+#: ../../system-administration/mail/server.rst:346
+msgid ""
+"If the system retains the old mailbox and you assign its address to "
+"another user, that user gains access to the old mailbox. Whether the "
+"system retains the mailbox depends on "
+":envvar:`mail/dovecot/mailbox/delete`."
+msgstr ""
+"Wenn das System das alte Postfach behält und Sie dessen Adresse einem "
+"anderen Benutzer zuweisen, erhält dieser Zugriff auf das alte Postfach. "
+"Ob das System das Postfach behält, hängt von "
+":envvar:`mail/dovecot/mailbox/delete` ab."
+
+#: ../../system-administration/mail/server.rst:351
+msgid ""
+"The UCR variable :envvar:`mail/dovecot/mailbox/delete` controls whether "
+"the system deletes the corresponding IMAP mailbox. If you set the "
+"variable to ``yes``, the system deletes the mailbox when you perform one "
+"of the following actions:"
+msgstr ""
+"Die UCR-Variable :envvar:`mail/dovecot/mailbox/delete` steuert, ob das "
+"System das zugehörige IMAP-Postfach löscht. Wenn Sie die Variable auf "
+"``yes`` setzen, löscht das System das Postfach, wenn Sie eine der "
+"folgenden Aktionen ausführen:"
+
+#: ../../system-administration/mail/server.rst:356
+msgid "Delete the user account."
+msgstr "Das Benutzerkonto löschen."
+
+#: ../../system-administration/mail/server.rst:358
+msgid "Remove the primary email address from the user account."
+msgstr "Die primäre E-Mailadresse aus dem Benutzerkonto entfernen."
+
+#: ../../system-administration/mail/server.rst:360
+msgid "Change the user's mail home server to another system."
+msgstr "Den Mail-Home Server des Benutzers auf ein anderes System ändern."
+
+#: ../../system-administration/mail/server.rst:362
+msgid ""
+"By default, the value is ``no``, and the system retains the mailbox when "
+"you perform one of these actions."
+msgstr ""
+"Standardmäßig ist der Wert ``no`` und das System behält das Postfach, "
+"wenn Sie eine dieser Aktionen ausführen."
+
+#: ../../system-administration/mail/server.rst:365
+msgid ""
+":numref:`system-administration-mail-server-renamed-users-table` shows the"
+" effects of both variables ``mail/dovecot/mail/*`` when you change an "
+"email address."
+msgstr ""
+":numref:`system-administration-mail-server-renamed-users-table` zeigt die"
+" Auswirkungen beider Variablen ``mail/dovecot/mail/*`` bei einer Änderung"
+" der E-Mailadresse."
+
+#: ../../system-administration/mail/server.rst:371
+msgid "Renaming of email addresses"
+msgstr "Umbenennung von E-Mailadressen"
+
+#: ../../system-administration/mail/server.rst:375
+msgid "``…rename``"
+msgstr "``…rename``"
+
+#: ../../system-administration/mail/server.rst:376
+msgid "``…delete``"
+msgstr "``…delete``"
+
+#: ../../system-administration/mail/server.rst:377
+msgid "Meaning"
+msgstr "Bedeutung"
+
+#: ../../system-administration/mail/server.rst:379
+#: ../../system-administration/mail/server.rst:384
+#: ../../system-administration/mail/server.rst:385
+#: ../../system-administration/mail/server.rst:398
+msgid "``yes``"
+msgstr "``yes``"
+
+#: ../../system-administration/mail/server.rst:380
+#: ../../system-administration/mail/server.rst:389
+#: ../../system-administration/mail/server.rst:390
+#: ../../system-administration/mail/server.rst:397
+msgid "``no``"
+msgstr "``no``"
+
+#: ../../system-administration/mail/server.rst:381
+#: ../../system-administration/mail/server.rst:386
+msgid ""
+"The system renames the existing mailbox and preserves its emails. The "
+"user can access them at the new address."
+msgstr ""
+"Das System benennt das vorhandene Postfach um und behält die darin "
+"enthaltenen E-Mails. Der Benutzer kann über die neue Adresse darauf "
+"zugreifen."
+
+#: ../../system-administration/mail/server.rst:391
+msgid ""
+"The system creates a new, empty mailbox and retains the old mailbox on "
+"disk under its old name. The user can't access the old mailbox through "
+"the new address. If you assign the old address to another user, that user"
+" can access the retained mailbox."
+msgstr ""
+"Das System erstellt ein neues, leeres Postfach und behält das alte "
+"Postfach unter seinem alten Namen auf dem Datenträger. Der Benutzer kann "
+"über die neue Adresse nicht auf das alte Postfach zugreifen. Wenn Sie die"
+" alte Adresse einem anderen Benutzer zuweisen, kann dieser auf das "
+"beibehaltene Postfach zugreifen."
+
+#: ../../system-administration/mail/server.rst:399
+msgid ""
+"The system creates a new, empty mailbox and deletes the old mailbox from "
+"disk."
+msgstr ""
+"Das System erstellt ein neues, leeres Postfach und löscht das alte "
+"Postfach vom Datenträger."
+
+#: ../../system-administration/mail/server.rst:405
+msgid "Mail home servers and user distribution"
+msgstr "Mail-Home Server und Benutzerverteilung"
+
+#: ../../system-administration/mail/server.rst:407
+msgid ""
+"The Nubus for UCS mail system can distribute users across multiple mail "
+"servers. Each user has a mail home server that stores their mail data. "
+"For email delivery, the system determines the responsible mail home "
+"server from the LDAP directory."
+msgstr ""
+"Das Mail-System von Nubus für UCS kann Benutzer auf mehrere Mailserver "
+"verteilen. Jeder Benutzer hat einen Mail-Home Server, der seine Mail-"
+"Daten speichert. Für die Zustellung von E-Mails ermittelt das System den "
+"zuständigen Mail-Home Server aus dem LDAP-Verzeichnis."
+
+#: ../../system-administration/mail/server.rst:412
+msgid ""
+"Global IMAP folders also have an assigned mail home server. For more "
+"information, :external+uv-nubus-manual:ref:`nubus-domain-mail-shared-"
+"folders` in :cite:t:`uv-nubus-manual`."
+msgstr ""
+"Auch globalen IMAP-Ordnern ist ein Mail-Home Server zugewiesen. Weitere "
+"Informationen finden Sie unter :external+uv-nubus-manual:ref:`nubus-"
+"domain-mail-shared-folders` im :cite:t:`uv-nubus-manual`."
+
+#: ../../system-administration/mail/server.rst:419
+msgid ""
+"If you change a user's mail home server, the system doesn't automatically"
+" move the user's mail data to the new server. Depending on "
+":envvar:`mail/dovecot/mailbox/delete`, the system can delete the mailbox "
+"on the original server. For details, see :ref:`system-administration-"
+"mail-server-renamed-users`."
+msgstr ""
+"Wenn Sie den Mail-Home Server eines Benutzers ändern, verschiebt das "
+"System dessen Mail-Daten nicht automatisch auf den neuen Server. Abhängig"
+" von :envvar:`mail/dovecot/mailbox/delete` kann das System das Postfach "
+"auf dem ursprünglichen Server löschen. Einzelheiten finden Sie unter :ref"
+":`system-administration-mail-server-renamed-users`."
+
+#: ../../system-administration/mail/server.rst:428
+msgid "Configure Dovecot for mail storage on NFS"
+msgstr "Dovecot für die Mail-Speicherung auf NFS konfigurieren"
+
+#: ../../system-administration/mail/server.rst:430
+msgid ""
+"Dovecot supports storing emails and index files on cluster file systems "
+"and on NFS. Some settings are necessary to prevent data loss in certain "
+"situations."
+msgstr ""
+"Dovecot unterstützt die Speicherung von E-Mails und Indexdateien auf "
+"Cluster-Dateisystemen und auf NFS. Einige Einstellungen sind "
+"erforderlich, um in bestimmten Situationen Datenverlust zu verhindern."
+
+#: ../../system-administration/mail/server.rst:433
+msgid ""
+"Each user has a configured mail home server. The following settings "
+"assume that multiple servers don't access a mailbox at the same time."
+msgstr ""
+"Für jeden Benutzer ist ein Mail-Home Server konfiguriert. Die folgenden "
+"Einstellungen setzen voraus, dass nicht mehrere Server gleichzeitig auf "
+"ein Postfach zugreifen."
+
+#: ../../system-administration/mail/server.rst:437
+msgid ""
+"Set the following UCR variables to the specified values. For information "
+"about setting UCR variables, see :ref:`system-administration-ucr-command-"
+"line-set`."
+msgstr ""
+"Setzen Sie die folgenden UCR-Variablen auf die angegebenen Werte. "
+"Informationen zum Setzen von UCR-Variablen finden Sie unter :ref:`system-"
+"administration-ucr-command-line-set`."
+
+#: ../../system-administration/mail/server.rst:440
+msgid ":envvar:`mail/dovecot/process/mmap_disable` with value ``yes``"
+msgstr ":envvar:`mail/dovecot/process/mmap_disable` mit dem Wert ``yes``"
+
+#: ../../system-administration/mail/server.rst:442
+msgid ":envvar:`mail/dovecot/process/dotlock_use_excl` with value ``yes``"
+msgstr ":envvar:`mail/dovecot/process/dotlock_use_excl` mit dem Wert ``yes``"
+
+#: ../../system-administration/mail/server.rst:444
+msgid ":envvar:`mail/dovecot/process/mail_fsync` with value ``always``"
+msgstr ":envvar:`mail/dovecot/process/mail_fsync` mit dem Wert ``always``"
+
+#: ../../system-administration/mail/server.rst:446
+msgid ""
+"To improve performance, you can keep index files on the local server's "
+"disk instead of storing them with the messages on NFS. The index files "
+"are then available at :file:`/var/lib/dovecot/index/`. To activate this "
+"option, set the :term:`UCR variable` "
+":envvar:`mail/dovecot/location/separate_index` to ``yes``."
+msgstr ""
+"Um die Leistung zu verbessern, können Sie Indexdateien auf dem "
+"Datenträger des lokalen Servers halten, statt sie zusammen mit den "
+"Nachrichten auf NFS zu speichern. Die Indexdateien sind dann unter "
+":file:`/var/lib/dovecot/index/` verfügbar. Um diese Option zu aktivieren,"
+" setzen Sie die :term:`UCR-Variable <UCR variable>` "
+":envvar:`mail/dovecot/location/separate_index` auf ``yes``."
+
+#: ../../system-administration/mail/server.rst:452
+msgid ""
+"NFS client and server configurations differ. If you encounter problems, "
+"the following notes may help:"
+msgstr ""
+"Die Konfigurationen von NFS-Clients und -Servern unterscheiden sich. Wenn"
+" Probleme auftreten, können die folgenden Hinweise helfen:"
+
+#: ../../system-administration/mail/server.rst:455
+msgid ""
+"If you use NFSv2, set :envvar:`mail/dovecot/process/dotlock_use_excl` to "
+"``no``. A Nubus for UCS NFS server doesn't use NFSv2."
+msgstr ""
+"Wenn Sie NFSv2 verwenden, setzen Sie "
+":envvar:`mail/dovecot/process/dotlock_use_excl` auf ``no``. Ein NFS-"
+"Server mit Nubus für UCS verwendet kein NFSv2."
+
+#: ../../system-administration/mail/server.rst:459
+msgid ""
+"If you don't use *lockd*, or if locking errors occur despite using "
+"*lockd*, set :envvar:`mail/dovecot/process/lock_method` to ``dotlock``. "
+"Nubus for UCS systems use *lockd*. This setting reduces performance but "
+"solves most locking-related errors."
+msgstr ""
+"Wenn Sie *lockd* nicht verwenden oder trotz Verwendung von *lockd* "
+"Sperrfehler auftreten, setzen Sie "
+":envvar:`mail/dovecot/process/lock_method` auf ``dotlock``. Systeme mit "
+"Nubus für UCS verwenden *lockd*. Diese Einstellung verringert die "
+"Leistung, behebt aber die meisten Sperrfehler."
+
+#: ../../system-administration/mail/server.rst:464
+msgid ""
+"If you set :envvar:`mail/dovecot/process/mail_nfs_storage` to ``yes``, "
+"Dovecot flushes NFS caches when needed. If you set "
+":envvar:`mail/dovecot/process/mail_nfs_index` to ``yes``, Dovecot flushes"
+" NFS caches after writing index files. These cache flushes don't always "
+"prevent errors."
+msgstr ""
+"Wenn Sie :envvar:`mail/dovecot/process/mail_nfs_storage` auf ``yes`` "
+"setzen, leert Dovecot bei Bedarf NFS-Caches. Wenn Sie "
+":envvar:`mail/dovecot/process/mail_nfs_index` auf ``yes`` setzen, leert "
+"Dovecot NFS-Caches nach dem Schreiben von Indexdateien. Das Leeren der "
+"Caches verhindert nicht immer Fehler."
+
+#: ../../system-administration/mail/server.rst:472
+msgid ""
+"For more information, see the following resources in the Dovecot "
+"documentation:"
+msgstr ""
+"Für weitere Informationen siehe die folgenden Quellen in der Dovecot "
+"Dokumentation:"
+
+#: ../../system-administration/mail/server.rst:474
+msgid ""
+"`Mail Location Settings "
+"<https://doc.dovecot.org/2.3/configuration_manual/mail_location/>`__"
+msgstr ""
+"`Mail Location Settings "
+"<https://doc.dovecot.org/2.3/configuration_manual/mail_location/>`__"
+
+#: ../../system-administration/mail/server.rst:475
+msgid "about mailbox locations."
+msgstr "zu Speicherorten von Postfächern."
+
+#: ../../system-administration/mail/server.rst:477
+msgid ""
+"`Shared mailboxes "
+"<https://doc.dovecot.org/2.3/configuration_manual/shared_mailboxes/>`__"
+msgstr ""
+"`Shared mailboxes "
+"<https://doc.dovecot.org/2.3/configuration_manual/shared_mailboxes/>`__"
+
+#: ../../system-administration/mail/server.rst:478
+msgid "about mailbox sharing."
+msgstr "zur Freigabe von Postfächern."
+
+#: ../../system-administration/mail/server.rst:480
+msgid "`NFS <https://doc.dovecot.org/2.3/configuration_manual/nfs/>`__"
+msgstr "`NFS <https://doc.dovecot.org/2.3/configuration_manual/nfs/>`__"
+
+#: ../../system-administration/mail/server.rst:481
+msgid "about using Dovecot with NFS."
+msgstr "zur Verwendung von Dovecot mit NFS."
+
+#: ../../system-administration/mail/server.rst:486
+msgid "Connection limits"
+msgstr "Verbindungsgrenzen"
+
+#: ../../system-administration/mail/server.rst:488
+msgid ""
+"In the default Nubus for UCS configuration, Dovecot allows ``400`` "
+"concurrent connections for IMAP and ``400`` for POP3."
+msgstr ""
+"In der Standardkonfiguration von Nubus für UCS erlaubt Dovecot ``400`` "
+"gleichzeitige Verbindungen für IMAP und ``400`` für POP3."
+
+#: ../../system-administration/mail/server.rst:491
+msgid "The number of IMAP connections per user depends on the clients they use:"
+msgstr ""
+"Die Anzahl der IMAP-Verbindungen pro Benutzer hängt von den verwendeten "
+"Clients ab:"
+
+#: ../../system-administration/mail/server.rst:493
+msgid ":spelling:word:`Webmail` opens a few short-lived connections."
+msgstr ":spelling:word:`Webmail` öffnet einige kurzlebige Verbindungen."
+
+#: ../../system-administration/mail/server.rst:495
+msgid "Desktop clients keep multiple connections open over a long period of time."
+msgstr ""
+"Desktop-Clients halten mehrere Verbindungen über einen langen Zeitraum "
+"offen."
+
+#: ../../system-administration/mail/server.rst:497
+msgid ""
+"Mobile clients keep a few connections open over a long period of time. "
+"They can leave connections open and consume resources."
+msgstr ""
+"Mobile Clients halten einige Verbindungen über einen langen Zeitraum "
+"offen. Sie können Verbindungen offen lassen und Ressourcen verbrauchen."
+
+#: ../../system-administration/mail/server.rst:500
+msgid ""
+"The limits help protect against denial-of-service attacks that open many "
+"connections and create many processes."
+msgstr ""
+"Die Grenzen helfen beim Schutz vor Denial-of-Service Angriffen, die viele"
+" Verbindungen öffnen und viele Prozesse erzeugen."
+
+#: ../../system-administration/mail/server.rst:506
+msgid "Inspect open connections"
+msgstr "Offene Verbindungen prüfen"
+
+#: ../../system-administration/mail/server.rst:508
+msgid ""
+"To list the open connections, run the command in :numref:`system-"
+"administration-mail-list-connections-listing`."
+msgstr ""
+"Um die offenen Verbindungen aufzulisten, führen Sie den Befehl in :numref"
+":`system-administration-mail-list-connections-listing` aus."
+
+#: ../../system-administration/mail/server.rst:511
+msgid "List open connections"
+msgstr "Offene Verbindungen auflisten"
+
+#: ../../system-administration/mail/server.rst:511
+msgid "$ doveadm who"
+msgstr "$ doveadm who"
+
+#: ../../system-administration/mail/server.rst:517
+msgid ""
+"To display the total number of open connections, run the command in "
+":numref:`system-administration-mail-count-connections-listing`."
+msgstr ""
+"Um die Gesamtzahl der offenen Verbindungen anzuzeigen, führen Sie den "
+"Befehl in :numref:`system-administration-mail-count-connections-listing` "
+"aus."
+
+#: ../../system-administration/mail/server.rst:520
+msgid "Count open connections"
+msgstr "Offene Verbindungen zählen"
+
+#: ../../system-administration/mail/server.rst:520
+msgid "$ doveadm who -1 | wc -l"
+msgstr "$ doveadm who -1 | wc -l"
+
+#: ../../system-administration/mail/server.rst:529
+msgid "Adjust connection and process limits"
+msgstr ":spelling:word:`Verbindungs`- und Prozessgrenzen anpassen"
+
+#: ../../system-administration/mail/server.rst:531
+msgid ""
+"You can modify the limits with the UCR variables "
+"``mail/dovecot/limits/*``. Some services use a default limit unless you "
+"configure a limit for the service. Other services, such as ``auth`` and "
+"``anvil``, have separate limits. When you change a default limit, check "
+"whether you also need to adjust the limits for individual services."
+msgstr ""
+"Sie können die Grenzen mit den UCR-Variablen ``mail/dovecot/limits/*`` "
+"ändern. Einige Dienste verwenden eine Standardgrenze, solange Sie keine "
+"Grenze für den Dienst konfigurieren. Andere Dienste wie ``auth`` und "
+"``anvil`` haben eigene Grenzen. Prüfen Sie beim Ändern einer "
+"Standardgrenze, ob Sie auch die Grenzen einzelner Dienste anpassen "
+"müssen."
+
+#: ../../system-administration/mail/server.rst:537
+msgid ""
+"For the meaning of each variable, see the `Service configuration "
+"<https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__"
+" in the Dovecot documentation."
+msgstr ""
+"Die Bedeutung der einzelnen Variablen finden Sie unter "
+"`Service configuration "
+"<https://doc.dovecot.org/2.3/configuration_manual/service_configuration/>`__ "
+"in der Dovecot Dokumentation."
+
+#: ../../system-administration/mail/server.rst:541
+msgid ""
+"Dovecot uses separate processes for login and email access. You can "
+"configure the limits for these processes separately. You can also "
+"configure the maximum number of concurrent connections to a service "
+"separately from the maximum number of processes for that service. For "
+"example, setting :envvar:`mail/dovecot/limits/default_client_limit` to "
+"``3000`` changes the connection limit for the IMAP and POP3 services but "
+"doesn't change the process limit. With the default Nubus for UCS "
+"settings, Dovecot runs in *\"High-security mode\"*: each connection uses "
+"a separate process. The default process limit is ``400``, so it also "
+"limits connections to 400."
+msgstr ""
+"Dovecot verwendet separate Prozesse für die Anmeldung und den Zugriff auf"
+" E-Mails. Sie können die Grenzen für diese Prozesse getrennt "
+"konfigurieren. Sie können auch die maximale Anzahl gleichzeitiger "
+"Verbindungen zu einem Dienst unabhängig von der maximalen Anzahl seiner "
+"Prozesse konfigurieren. Wenn Sie zum Beispiel "
+":envvar:`mail/dovecot/limits/default_client_limit` auf ``3000`` setzen, "
+"ändert sich die Verbindungsgrenze für die Dienste IMAP und POP3, nicht "
+"aber die Prozessgrenze. Mit den Standardeinstellungen von Nubus für UCS "
+"läuft Dovecot im *\"High-security mode\"*: Jede Verbindung verwendet "
+"einen eigenen Prozess. Die Standardgrenze von ``400`` Prozessen begrenzt "
+"daher auch die Anzahl der Verbindungen auf 400."
+
+#: ../../system-administration/mail/server.rst:552
+msgid ""
+"To allow 3000 clients to connect to their email, increase both the "
+"connection limit and the process limit as shown in :numref:`system-"
+"administration-mail-default-limits-listing`."
+msgstr ""
+"Um 3000 Clients den Zugriff auf ihre E-Mails zu ermöglichen, erhöhen Sie "
+"sowohl die :spelling:word:`Verbindungs`- als auch die Prozessgrenze wie "
+"in :numref:`system-administration-mail-default-limits-listing` gezeigt."
+
+#: ../../system-administration/mail/server.rst:556
+msgid "Increase the default connection and process limits"
+msgstr "Die Standardgrenzen für Verbindungen und Prozesse erhöhen"
+
+#: ../../system-administration/mail/server.rst:556
+msgid ""
+"$ ucr set mail/dovecot/limits/default_client_limit=3000\n"
+"$ ucr set mail/dovecot/limits/default_process_limit=3000\n"
+"$ doveadm reload"
+msgstr ""
+"$ ucr set mail/dovecot/limits/default_client_limit=3000\n"
+"$ ucr set mail/dovecot/limits/default_process_limit=3000\n"
+"$ doveadm reload"
+
+#: ../../system-administration/mail/server.rst:567
+msgid "Resolve limit warnings and verify connections"
+msgstr "Warnungen zu Grenzen beheben und Verbindungen überprüfen"
+
+#: ../../system-administration/mail/server.rst:569
+msgid ""
+"Inspect :file:`/var/log/dovecot.info` for warnings. For example, the log "
+"can contain the warnings in :numref:`system-administration-mail-limit-"
+"warnings-listing`."
+msgstr ""
+"Prüfen Sie :file:`/var/log/dovecot.info` auf Warnungen. Das Log kann zum "
+"Beispiel die Warnungen in :numref:`system-administration-mail-limit-"
+"warnings-listing` enthalten."
+
+#: ../../system-administration/mail/server.rst:572
+msgid "Example connection-limit warnings"
+msgstr "Beispiel für Warnungen zur Verbindungsgrenze"
+
+#: ../../system-administration/mail/server.rst:572
+#, python-brace-format
+msgid ""
+"config: Warning: service auth { client_limit=2000 } is lower than "
+"required under max. load (15000)\n"
+"config: Warning: service anvil { client_limit=1603 } is lower than "
+"required under max. load (12003)"
+msgstr ""
+"config: Warning: service auth { client_limit=2000 } is lower than "
+"required under max. load (15000)\n"
+"config: Warning: service anvil { client_limit=1603 } is lower than "
+"required under max. load (12003)"
+
+#: ../../system-administration/mail/server.rst:579
+msgid ""
+"The ``auth`` service handles login and SSL connections. The ``anvil`` "
+"service collects statistics. In this example, both services use their "
+"default limits. Although the configuration permits 3000 POP3 and IMAP "
+"connections and processes, the connection limits for ``auth`` and "
+"``anvil`` are too low. Insufficient connection limits can cause login "
+"failures."
+msgstr ""
+"Der Dienst ``auth`` behandelt Anmeldungen und SSL-Verbindungen. Der "
+"Dienst ``anvil`` sammelt Statistiken. In diesem Beispiel verwenden beide "
+"Dienste ihre Standardgrenzen. Obwohl die Konfiguration 3000 POP3- und "
+"IMAP-Verbindungen und -Prozesse erlaubt, sind die Verbindungsgrenzen für "
+"``auth`` und ``anvil`` zu niedrig. Unzureichende Verbindungsgrenzen "
+"können zu Anmeldefehlern führen."
+
+#: ../../system-administration/mail/server.rst:586
+msgid ""
+"The required values in the warnings are high because "
+"``default_client_limit`` and ``default_process_limit`` increase limits "
+"not only for IMAP and POP3, but also for services such as ``lmtp`` and "
+"``managesieve-login``. These services can start more processes that "
+"require monitoring and can make more authentication requests. This "
+"increases the possible number of concurrent connections to the ``auth`` "
+"and ``anvil`` services."
+msgstr ""
+"Die in den Warnungen genannten erforderlichen Werte sind hoch, weil "
+"``default_client_limit`` und ``default_process_limit`` die Grenzen nicht "
+"nur für IMAP und POP3, sondern auch für Dienste wie ``lmtp`` und "
+"``managesieve-login`` erhöhen. Diese Dienste können mehr Prozesse "
+"starten, die überwacht werden müssen, und mehr Authentifizierungsanfragen"
+" stellen. Dadurch steigt die mögliche Anzahl gleichzeitiger Verbindungen "
+"zu den Diensten ``auth`` und ``anvil``."
+
+#: ../../system-administration/mail/server.rst:595
+msgid ""
+"Adjust the service client limits using the values from your log file. For"
+" the example warnings, run the commands in :numref:`system-"
+"administration-mail-service-limits-listing`."
+msgstr ""
+"Passen Sie die Client-Grenzen der Dienste anhand der Werte aus Ihrer Log-"
+"Datei an. Führen Sie für die Beispielwarnungen die Befehle in :numref"
+":`system-administration-mail-service-limits-listing` aus."
+
+#: ../../system-administration/mail/server.rst:598
+msgid "Adjust service client limits"
+msgstr "Client-Grenzen der Dienste anpassen"
+
+#: ../../system-administration/mail/server.rst:598
+msgid ""
+"$ ucr set mail/dovecot/limits/auth/client_limit=15000\n"
+"$ ucr set mail/dovecot/limits/anvil/client_limit=12003\n"
+"$ doveadm reload"
+msgstr ""
+"$ ucr set mail/dovecot/limits/auth/client_limit=15000\n"
+"$ ucr set mail/dovecot/limits/anvil/client_limit=12003\n"
+"$ doveadm reload"
+
+#: ../../system-administration/mail/server.rst:606
+msgid ""
+"For example, :file:`/var/log/dovecot.info` can contain the warning in "
+":numref:`system-administration-mail-fd-warning-listing`."
+msgstr ""
+"Zum Beispiel kann :file:`/var/log/dovecot.info` die Warnung in :numref"
+":`system-administration-mail-fd-warning-listing` enthalten."
+
+#: ../../system-administration/mail/server.rst:609
+msgid "Example file-descriptor limit warning"
+msgstr "Beispiel für eine Warnung zur Dateideskriptorgrenze"
+
+#: ../../system-administration/mail/server.rst:609
+#, python-brace-format
+msgid ""
+"master: Warning: fd limit (ulimit -n) is lower than required under max. "
+"load (2000 < 15000),…\n"
+" because of service auth { client_limit }"
+msgstr ""
+"master: Warning: fd limit (ulimit -n) is lower than required under max. "
+"load (2000 < 15000),…\n"
+" because of service auth { client_limit }"
+
+#: ../../system-administration/mail/server.rst:616
+msgid ""
+"The warning indicates that Dovecot needs a higher file-descriptor limit "
+"under maximum load."
+msgstr ""
+"Die Warnung zeigt an, dass Dovecot unter maximaler Last eine höhere "
+"Dateideskriptorgrenze benötigt."
+
+#: ../../system-administration/mail/server.rst:619
+msgid "To check the effective file-descriptor limit, follow these steps:"
+msgstr ""
+"Um die wirksame Grenze für Dateideskriptoren zu prüfen, führen Sie diese "
+"Schritte aus:"
+
+#: ../../system-administration/mail/server.rst:622
+msgid ""
+"Identify the main process of the Dovecot service. Run the command in "
+":numref:`system-administration-mail-dovecot-main-pid-listing`. If the "
+"command reports ``MainPID=0``, the service has no main process that you "
+"can inspect. In that case, don't continue with the following steps."
+msgstr ""
+"Ermitteln Sie den Hauptprozess des Dovecot-Dienstes. Führen Sie den "
+"Befehl in :numref:`system-administration-mail-dovecot-main-pid-listing` "
+"aus. Wenn der Befehl ``MainPID=0`` meldet, hat der Dienst keinen "
+"Hauptprozess, den Sie prüfen können. Fahren Sie in diesem Fall nicht mit "
+"den folgenden Schritten fort."
+
+#: ../../system-administration/mail/server.rst:628
+msgid "Find the Dovecot service main process"
+msgstr "Den Hauptprozess des Dovecot-Dienstes finden"
+
+#: ../../system-administration/mail/server.rst:628
+msgid "$ systemctl show --property=MainPID dovecot.service"
+msgstr "$ systemctl show --property=MainPID dovecot.service"
+
+#: ../../system-administration/mail/server.rst:634
+msgid ""
+"Verify that the reported process is the Dovecot master process with the "
+"command in :numref:`system-administration-mail-dovecot-process-listing`. "
+"Replace ``MAIN_PID`` with the process ID reported by the first command."
+msgstr ""
+"Prüfen Sie mit dem Befehl in :numref:`system-administration-mail-dovecot-"
+"process-listing`, ob der gemeldete Prozess der Dovecot-Masterprozess ist."
+" Ersetzen Sie ``MAIN_PID`` durch die vom ersten Befehl gemeldete Prozess-"
+"ID."
+
+#: ../../system-administration/mail/server.rst:640
+msgid ""
+"If the reported process isn't the Dovecot master process, don't continue "
+"with the following step."
+msgstr ""
+"Wenn der gemeldete Prozess nicht der Dovecot-Masterprozess ist, fahren "
+"Sie nicht mit dem folgenden Schritt fort."
+
+#: ../../system-administration/mail/server.rst:643
+msgid "Identify the Dovecot service main process"
+msgstr "Den Hauptprozess des Dovecot-Dienstes identifizieren"
+
+#: ../../system-administration/mail/server.rst:643
+msgid "$ ps -p MAIN_PID -o args="
+msgstr "$ ps -p MAIN_PID -o args="
+
+#: ../../system-administration/mail/server.rst:649
+msgid ""
+"If the process is the Dovecot master process, inspect its limits with the"
+" command in :numref:`system-administration-mail-dovecot-process-limits-"
+"listing`. Replace ``MAIN_PID`` with the Dovecot master process ID. In the"
+" output, check the soft and hard values in the ``Max open files`` row. "
+"Compare the soft limit with the value required by the warning."
+msgstr ""
+"Wenn der Prozess der Dovecot-Masterprozess ist, prüfen Sie seine Grenzen "
+"mit dem Befehl in :numref:`system-administration-mail-dovecot-process-"
+"limits-listing`. Ersetzen Sie ``MAIN_PID`` durch die Prozess-ID des "
+"Dovecot-Masterprozesses. Prüfen Sie in der Ausgabe die Soft- und "
+":spelling:word:`Hard-Werte` in der Zeile ``Max open files``. Vergleichen "
+"Sie die Soft-Grenze mit dem in der Warnung geforderten Wert."
+
+#: ../../system-administration/mail/server.rst:656
+msgid "Inspect the Dovecot process limits"
+msgstr "Die Prozessgrenzen von Dovecot prüfen"
+
+#: ../../system-administration/mail/server.rst:656
+msgid "$ cat /proc/MAIN_PID/limits"
+msgstr "$ cat /proc/MAIN_PID/limits"
+
+#: ../../system-administration/mail/server.rst:662
+msgid ""
+"After changing the limit, restart Dovecot with the command in :numref"
+":`system-administration-mail-dovecot-restart-listing`. After the restart,"
+" repeat the commands in :numref:`system-administration-mail-dovecot-main-"
+"pid-listing`, :numref:`system-administration-mail-dovecot-process-"
+"listing`, and :numref:`system-administration-mail-dovecot-process-limits-"
+"listing` using the new process ID."
+msgstr ""
+"Starten Sie Dovecot nach der Änderung der Grenze mit dem Befehl in "
+":numref:`system-administration-mail-dovecot-restart-listing` neu. "
+"Wiederholen Sie nach dem Neustart die Befehle in :numref:`system-"
+"administration-mail-dovecot-main-pid-listing`, :numref:`system-"
+"administration-mail-dovecot-process-listing` und :numref:`system-"
+"administration-mail-dovecot-process-limits-listing` mit der neuen "
+"Prozess-ID."
+
+#: ../../system-administration/mail/server.rst:670
+msgid "Restart Dovecot"
+msgstr "Dovecot neu starten"
+
+#: ../../system-administration/mail/server.rst:670
+msgid "$ systemctl restart dovecot"
+msgstr "$ systemctl restart dovecot"
+
+#: ../../system-administration/mail/server.rst:676
+msgid ""
+"Inspect the log file for new connection-limit and file-descriptor "
+"warnings after the restart. Verify that the IMAP and POP3 services accept"
+" the required number of connections. In this example, the target is 3000 "
+"connections for each service."
+msgstr ""
+"Prüfen Sie die Log-Datei nach dem Neustart auf neue Warnungen zu "
+":spelling:word:`Verbindungs`- und Dateideskriptorgrenzen. Überprüfen Sie,"
+" ob die Dienste IMAP und POP3 die erforderliche Anzahl von Verbindungen "
+"annehmen. In diesem Beispiel beträgt der Zielwert 3000 Verbindungen pro "
+"Dienst."
+
+#: ../../system-administration/mail/server.rst:681
+msgid ""
+"By default, Nubus for UCS configures Dovecot to run in *\"High-security "
+"mode\"*. For installations with tens of thousands of users, Dovecot "
+"offers *\"High-performance mode\"*. For details about its configuration, "
+"see :cite:t:`ucs-performance-guide`."
+msgstr ""
+"Standardmäßig konfiguriert Nubus für UCS Dovecot für den Betrieb im "
+"*\"High-security mode\"*. Für Installationen mit Zehntausenden Benutzern "
+"bietet Dovecot den *\"High-performance mode\"*. Einzelheiten zu dessen "
+"Konfiguration finden Sie im :cite:t:`ucs-performance-guide`."
 
 #: ../../system-administration/mail/spam.rst:7
 msgid "Spam detection and filtering"
