@@ -132,6 +132,6 @@ def test_create_1000_users_with_extreme_blocklist_setup(mail_domain_name):
 
     duration = end - start
     if package_installed('univention-samba4'):
-        assert duration < 750  # 300  # FIXME: python implementaiton of univention-license re-do evaluation on exceeded license
+        assert duration < 300
     else:
-        assert duration < 700  # 250  # FIXME: python implementaiton of univention-license re-do evaluation on exceeded license
+        assert duration < 250
