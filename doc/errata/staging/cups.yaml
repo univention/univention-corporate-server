@@ -1,0 +1,48 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: cups
+fix: 2.2.10-6+deb10u13A~5.0.10.202612071611
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-34978 (CVSS score 6.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L).
+ * CVE-2026-34980 (CVSS score 6.4 -
+   CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:L).
+ * CVE-2026-55480 (CVSS score 5.7 -
+   CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:H).
+ * CVE-2026-34979 (CVSS score 5.3 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L).
+ * CVE-2026-61702 (CVSS score 5.3 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N).
+ * CVE-2026-107888 (CVSS score 5.1 -
+   CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-87875, CVE-2026-41079 (CVSS score 4.3 -
+   CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N).
+ * CVE-2026-39316, CVE-2026-39314 (CVSS score 4.0 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L).
+ * CVE-2026-55453 (CVSS score 3.3 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L).
+ * CVE-2026-107890 (CVSS score 3.3 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L).
+ * CVE-2026-105326 (CVSS score 2.5 -
+   CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N).
+ * CVE-2026-107886 (CVSS score 2.3 -
+   CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:L).
+bug: [60262]
+cve:
+- CVE-2026-34978
+- CVE-2026-34979
+- CVE-2026-34980
+- CVE-2026-39314
+- CVE-2026-39316
+- CVE-2026-41079
+- CVE-2026-55453
+- CVE-2026-55480
+- CVE-2026-61702
+- CVE-2026-87875
+- CVE-2026-105326
+- CVE-2026-107886
+- CVE-2026-107888
+- CVE-2026-107890
