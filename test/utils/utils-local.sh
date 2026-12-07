@@ -107,7 +107,7 @@ is-proxmox () { # succeed if the VMs are created on Proxmox
 
 install-ucs () { # <VNC-DISPLAY> <VMID> [vnc-install-ucs.py ARGS...]: install UCS from the ISO through VNC
 	local display="$1" vmid="$2" dir="${0%/*}/installation_test"
-	local -a language=()
+	local -a language=() repository=()
 	shift 2
 	if is-proxmox; then
 		"$dir/vnc-install-ucs.py" --proxmox-node "$PROXMOX_NODE" --proxmox-vmid "$vmid" "$@" || return
@@ -117,8 +117,10 @@ install-ucs () { # <VNC-DISPLAY> <VMID> [vnc-install-ucs.py ARGS...]: install UC
 			esac
 			shift
 		done
+		# Unreleased versions are only on the test mirror; the ISO points at the public one.
+		[ "${RELEASE_UPDATE:-}" = testing ] && repository=(--repository-server "https://updates-test.software-univention.de/")
 		# The ISO ships no qemu-guest-agent, without which ucs-proxmox-create cannot learn the IP address of the VM.
-		"$dir/bootstrap-guest-agent.py" --proxmox-node "$PROXMOX_NODE" --proxmox-vmid "$vmid" "${language[@]}"
+		"$dir/bootstrap-guest-agent.py" --proxmox-node "$PROXMOX_NODE" --proxmox-vmid "$vmid" "${language[@]}" "${repository[@]}"
 	else
 		"$dir/vnc-install-ucs.py" --vnc "$display" "$@"
 	fi
