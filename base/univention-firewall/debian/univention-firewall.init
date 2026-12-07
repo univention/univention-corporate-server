@@ -26,7 +26,7 @@ apply_docker_rules () {
 
 case "$1" in
     start)
-        if ! iptables --wait -t filter -L 2> /dev/null > /dev/null ; then
+        if ! iptables --wait -t filter -L -n 2> /dev/null > /dev/null ; then
             log_warning_msg "$NAME: iptables --wait seems to be unsupported."
         elif is_ucr_true security/packetfilter/disabled; then
             # Notice that only a proper "true" or "on" value switches firewall OFF.
@@ -44,7 +44,7 @@ case "$1" in
         fi
         ;;
     stop)
-        if ! iptables --wait -t filter -L 2> /dev/null > /dev/null ; then
+        if ! iptables --wait -t filter -L -n 2> /dev/null > /dev/null ; then
             log_warning_msg "$NAME: iptables --wait seems to be unsupported."
         elif is_ucr_true security/packetfilter/disabled; then
             log_warning_msg "$DESC has been disabled.\nUse 'service univention-firewall flush' to remove existing iptable chains."
@@ -54,7 +54,7 @@ case "$1" in
         fi
         ;;
     restart|force-reload)
-        if ! iptables --wait -t filter -L 2> /dev/null > /dev/null ; then
+        if ! iptables --wait -t filter -L -n 2> /dev/null > /dev/null ; then
             log_warning_msg "$NAME: iptables --wait seems to be unsupported."
         else
             "$0" stop
@@ -62,7 +62,7 @@ case "$1" in
         fi
         ;;
     flush)
-        if ! iptables --wait -t filter -L 2> /dev/null > /dev/null ; then
+        if ! iptables --wait -t filter -L -n 2> /dev/null > /dev/null ; then
             log_warning_msg "$NAME: iptables --wait seems to be unsupported."
         else
             log_daemon_msg "Flushing all iptable chains"
