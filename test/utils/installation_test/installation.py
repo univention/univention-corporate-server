@@ -163,7 +163,6 @@ class VNCInstallation:
         self.setup_finish_sleep = 900
         self.translations = self.load_translation(self.args.language)
         self._client: ThreadedVNCClientProxy | None = None
-        self._stopping = False
         self._bridge: ProxmoxVNCBridge | None = None
         self._vnc_server, self._vnc_password = self._resolve_vnc_target(args)
 
@@ -225,39 +224,34 @@ class VNCInstallation:
 
     def run(self) -> None:
         # https://docs.twisted.org/en/stable/core/howto/threading.html#running-code-in-threads
-        reactor.addSystemEventTrigger("before", "shutdown", self._onShutdown)
         reactor.callInThread(self.runner)
         reactor.run()
 
-    def _onShutdown(self) -> None:
-        self._stopping = True
-
     def runner(self) -> None:
-        ret = 0
+        """Run :meth:`main` in a worker thread and always terminate the process with its exit code."""
+        ret = 1
+        tracing = not sys.gettrace()
+        if tracing:
+            sys.settrace(trace_calls)
         try:
-            tracing = not sys.gettrace()
-            if tracing:
-                sys.settrace(trace_calls)
             self.main()
+            ret = 0
         except SystemExit as ex:
             if isinstance(ex.code, int):
                 ret = ex.code
             elif ex.code is None:
                 ret = 0
-            else:
-                ret = 1
         except Exception as ex:
             log = logging.getLogger(__name__)
             log.fatal(ex, exc_info=True)
-            with suppress(VNCDoException):
+            # The VNC connection may be dead, so the screenshot itself can fail.
+            with suppress(Exception):
                 self.screenshot('error.png')
-            os._exit(1)
         finally:
             if tracing:
                 sys.settrace(None)
-            if not self._stopping:
-                reactor.callWhenRunning(reactor.stop)
-        os._exit(ret)
+            # Exit from here: an exception escaping this worker thread would leave reactor.run() hanging.
+            os._exit(ret)
 
     def main(self) -> None:
         raise NotImplementedError()
