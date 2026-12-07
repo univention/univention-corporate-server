@@ -14,7 +14,6 @@ import time
 import pytest
 import requests
 
-from univention.admin.rest.module import Application
 from univention.config_registry import ucr
 
 
@@ -76,26 +75,6 @@ def _wait_for_service_ready(path: str = '/udm/', timeout: int = 30):
             pass
         time.sleep(0.5)
     raise TimeoutError(f"Service not ready after {timeout} seconds")
-
-
-def test_root_path_normalization():
-    """Test that root_path is normalized correctly for various inputs."""
-    test_cases = [
-        ('', ''),
-        ('  ', ''),
-        ('api', '/api'),
-        ('/api', '/api'),
-        ('//api', '/api'),
-        ('api/', '/api'),
-        ('/api/', '/api'),
-        ('  /api/  ', '/api'),
-        ('univention', '/univention'),
-        ('/univention', '/univention'),
-    ]
-    for input_value, expected in test_cases:
-        root_path = input_value.strip().strip('/')
-        result = f'/{root_path}' if root_path else ''
-        assert result == expected, f"Input {input_value!r}: expected {expected!r}, got {result!r}"
 
 
 def test_root_path_default_direct_access(account):
@@ -169,38 +148,33 @@ def test_root_path_object_links_via_apache_proxy(account):
     assert '/univention/udm/relation/' in curies_href, f"Expected '/univention/udm/relation/' in {curies_href}"
 
 
-def test_application_root_path_attribute():
-    """Test that Application class correctly sets root_path from environment."""
-    import os
+@pytest.mark.parametrize('value,expected', [
+    (None, ''),
+    ('', ''),
+    ('  ', ''),
+    ('testapi', '/testapi'),
+    ('/testapi', '/testapi'),
+    ('//testapi', '/testapi'),
+    ('testapi/', '/testapi'),
+    ('/testapi/', '/testapi'),
+    ('  /testapi/  ', '/testapi'),
+])
+def test_application_root_path_attribute(value, expected):
+    env = os.environ.copy()
+    if value is None:
+        env.pop('UDM_REST_API_ROOT_PATH', None)
+    else:
+        env['UDM_REST_API_ROOT_PATH'] = value
 
-    original = os.environ.pop('UDM_REST_API_ROOT_PATH', None)
-    try:
-        app = Application()
-        assert app.root_path == '', f"Expected empty root_path, got {app.root_path!r}"
-    finally:
-        if original is not None:
-            os.environ['UDM_REST_API_ROOT_PATH'] = original
-
-    os.environ['UDM_REST_API_ROOT_PATH'] = '/testapi'
-    try:
-        app = Application()
-        assert app.root_path == '/testapi', f"Expected '/testapi', got {app.root_path!r}"
-    finally:
-        del os.environ['UDM_REST_API_ROOT_PATH']
-
-    os.environ['UDM_REST_API_ROOT_PATH'] = 'testapi'
-    try:
-        app = Application()
-        assert app.root_path == '/testapi', f"Expected '/testapi', got {app.root_path!r}"
-    finally:
-        del os.environ['UDM_REST_API_ROOT_PATH']
-
-    os.environ['UDM_REST_API_ROOT_PATH'] = '/testapi/'
-    try:
-        app = Application()
-        assert app.root_path == '/testapi', f"Expected '/testapi', got {app.root_path!r}"
-    finally:
-        del os.environ['UDM_REST_API_ROOT_PATH']
+    subprocess.run(
+        [
+            'python3', '-c',
+            'import sys; from univention.admin.rest.module import Application; assert Application().root_path == sys.argv[1]',
+            expected,
+        ],
+        env=env,
+        check=True,
+    )
 
 
 @pytest.mark.slow

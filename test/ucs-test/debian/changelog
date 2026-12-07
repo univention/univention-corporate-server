@@ -1,3 +1,9 @@
+ucs-test (12.8.5) unstable; urgency=medium
+
+  * Bug #60194: fix useless unit test
+
+ -- Florian Best <best@univention.de>  Mon, 07 Dec 2026 16:41:27 +0100
+
 ucs-test (12.8.4) unstable; urgency=medium
 
   * Issue #0: disable LDAP fsync in blocklist performance test
