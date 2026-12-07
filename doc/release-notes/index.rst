@@ -116,6 +116,53 @@ do one of the following:
    for example, by using
    ``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``.
 
+.. _relnotes-update-memberof:
+
+Update of the ``memberOf`` attribute
+====================================
+
+Before UCS 5.2-0,
+the ``memberOf`` overlay of the OpenLDAP server was optional.
+On systems that ran without the overlay,
+existing LDAP objects never received the ``memberOf`` attribute,
+even after the overlay became active.
+
+After the update,
+the updater runs :command:`univention-update-memberof`
+on the |UCSPRIMARYDN|, |UCSBACKUPDN|, and |UCSREPLICADN|.
+The script compares the members of each group
+with their ``memberOf`` values in the local LDAP database
+and updates only the groups with missing values.
+On the |UCSPRIMARYDN|,
+each updated group creates a listener transaction,
+which all systems in the domain process.
+
+In an environment with about 20,000 groups and 200,000 user objects,
+this step can take up to 30 minutes.
+To skip it,
+set the |UCSUCRV| :envvar:`update52/skip/update_memberof` to ``true``
+before you start the update.
+You can then run the script manually at any time after the update:
+
+.. code-block:: console
+
+   $ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof
+
+To only list the group members with missing ``memberOf`` values,
+run the script with the option ``--check``.
+The script then changes nothing,
+and exits with a non-zero status if it finds missing values.
+If groups change while the check runs,
+it can report memberships that are being changed.
+
+.. warning::
+
+   If the update shows the warning
+   ``univention-update-memberof failed``,
+   check :file:`/var/log/univention/updater.log`,
+   fix the cause,
+   and run the script manually as shown above.
+
 .. _relnotes-sequence:
 
 Updating multiple UCS systems

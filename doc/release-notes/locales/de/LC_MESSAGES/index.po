@@ -269,6 +269,81 @@ msgstr ""
 "auszuschließen, beispielsweise mit "
 "``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``."
 
+#: ../../index.rst:121
+msgid "Update of the ``memberOf`` attribute"
+msgstr "Aktualisierung des Attributs ``memberOf``"
+
+#: ../../index.rst:124
+msgid ""
+"Before UCS 5.2-0, the ``memberOf`` overlay of the OpenLDAP server was "
+"optional. On systems that ran without the overlay, existing LDAP objects "
+"never received the ``memberOf`` attribute, even after the overlay became "
+"active."
+msgstr ""
+"Vor UCS 5.2-0 war das ``memberOf``-Overlay des OpenLDAP-Servers optional. "
+"Auf Systemen, die ohne das Overlay liefen, haben bestehende LDAP-Objekte "
+"das Attribut ``memberOf`` nie erhalten, auch nicht nach der Aktivierung "
+"des Overlay."
+
+#: ../../index.rst:130
+msgid ""
+"After the update, the updater runs :command:`univention-update-memberof` "
+"on the |UCSPRIMARYDN|, |UCSBACKUPDN|, and |UCSREPLICADN|. The script "
+"compares the members of each group with their ``memberOf`` values in the "
+"local LDAP database and updates only the groups with missing values. On "
+"the |UCSPRIMARYDN|, each updated group creates a listener transaction, "
+"which all systems in the domain process."
+msgstr ""
+"Nach dem Update führt der Updater auf dem |UCSPRIMARYDN|, |UCSBACKUPDN| "
+"und |UCSREPLICADN| :command:`univention-update-memberof` aus. Das Skript "
+"vergleicht die Mitglieder jeder Gruppe mit ihren ``memberOf``-Werten in "
+"der lokalen LDAP-Datenbank und aktualisiert nur die Gruppen mit fehlenden "
+"Werten. Auf dem |UCSPRIMARYDN| erzeugt jede aktualisierte Gruppe eine "
+"Listener-Transaktion, die alle Systeme der Domäne verarbeiten."
+
+#: ../../index.rst:140
+msgid ""
+"In an environment with about 20,000 groups and 200,000 user objects, this"
+" step can take up to 30 minutes. To skip it, set the |UCSUCRV| "
+":envvar:`update52/skip/update_memberof` to ``true`` before you start the "
+"update. You can then run the script manually at any time after the "
+"update:"
+msgstr ""
+"In einer Umgebung mit etwa 20.000 Gruppen und 200.000 Benutzerobjekten "
+"kann dieser Schritt bis zu 30 Minuten dauern. Um ihn zu überspringen, "
+"setzen Sie vor dem Start des Updates die "
+"|UCSUCRV| :envvar:`update52/skip/update_memberof` auf ``true``. Sie "
+"können das Skript dann jederzeit nach dem Update manuell ausführen:"
+
+#: ../../index.rst:149
+msgid ""
+"$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
+msgstr ""
+"$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
+
+#: ../../index.rst:151
+msgid ""
+"To only list the group members with missing ``memberOf`` values, run the "
+"script with the option ``--check``. The script then changes nothing, and "
+"exits with a non-zero status if it finds missing values. If groups change "
+"while the check runs, it can report memberships that are being changed."
+msgstr ""
+"Um nur die Gruppenmitglieder mit fehlenden ``memberOf``-Werten "
+"aufzulisten, führen Sie das Skript mit der Option ``--check`` aus. Das "
+"Skript ändert dann nichts und beendet sich mit einem Exitcode ungleich "
+"null, wenn es fehlende Werte findet. Ändern sich Gruppen während der "
+"Prüfung, kann sie Mitgliedschaften melden, die gerade geändert werden."
+
+#: ../../index.rst:160
+msgid ""
+"If the update shows the warning ``univention-update-memberof failed``, "
+"check :file:`/var/log/univention/updater.log`, fix the cause, and run the "
+"script manually as shown above."
+msgstr ""
+"Zeigt das Update die Warnung ``univention-update-memberof failed``, "
+"prüfen Sie :file:`/var/log/univention/updater.log`, beheben Sie die "
+"Ursache und führen Sie das Skript wie oben gezeigt manuell aus."
+
 #: ../../index.rst:122
 msgid "Updating multiple UCS systems"
 msgstr "Aktualisierung mehrerer UCS-Systeme"
