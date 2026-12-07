@@ -8,6 +8,6 @@ desc: |
  This update addresses the following issue:
  * CVE-2019-11037 (CVSS score 7.5 -
    CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
-bug: [60254]
+bug: [60256]
 cve:
 - CVE-2019-11037
