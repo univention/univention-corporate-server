@@ -5,7 +5,7 @@
 Release notes for the installation and update of Univention Corporate Server (UCS) |release|
 ############################################################################################
 
-Publication date of UCS |release|: 2026-09-22
+Publication date of UCS |release|: 2026-12-15
 
 .. _relnotes-highlights:
 
@@ -17,49 +17,7 @@ Release highlights
 It includes feature improvements, extensions, and bug fixes.
 The following overview highlights the most important changes:
 
-New RADIUS authentication helper:
-   WLAN authentication with username and password
-   through the Nubus RADIUS service uses an authentication helper plugin internally.
-   This helper has caused high CPU consumption in large environments.
-   A rewrite of the helper module in Rust reduces CPU consumption
-   and increases the number of authentications that each UCS installation can process.
-   For more information, see :uv:bug:`59042`.
 
-New Guardian backend based on :spelling:word:`Cerbos`:
-   The Nubus *Authorization Service*, called Guardian, now uses the open source solution
-   :program:`Cerbos` as its backend.
-   It replaces the Open Policy Agent (OPA) backend.
-   :program:`Cerbos` includes features that Guardian needs to make authorization decisions.
-   More information about the authorization decisions will become available
-   in the Univention public blog shortly after this release.
-   Besides the :program:`Cerbos` backend,
-   the *Authorization Service* is now available as a component of UCS,
-   packaged as a Debian package that contains a container.
-   This simplifies setup and maintenance compared with the former Docker Compose-based App Center app.
-
-Improved handling of password hashes and optional removal of weaker hashes:
-   In preparation for the removal of weaker password hashes,
-   UCS |release| integrates several improvements.
-   UDM now has more configuration options
-   to define which hashing algorithms to use during password storage.
-   These options let you remove weaker hashes that are still stored for compatibility reasons.
-   The Active Directory Connection now supports more configurations
-   in which Active Directory is configured with reduced encryption types.
-
-Keycloak Metrics:
-   The Keycloak app now lets you activate the integrated "Metrics Endpoint" in Keycloak.
-   Administrators can get detailed information about Keycloak usage and events
-   in their Prometheus and Grafana dashboards.
-   For more information, see :external+uv-keycloak-app:ref:`use-case-metrics-monitoring` in
-   :cite:t:`ucs-keycloak-doc`.
-
-Education Classes support in the Microsoft 365 Connector:
-   The *Microsoft 365 Connector* now lets you activate "educational classes"
-   in Microsoft 365.
-   Administrators of Nubus or UCS\@school can decide
-   which groups to activate automatically,
-   so that they don't need to administer the feature manually in Microsoft 365.
-   For more information, see :external+uv-manual:ref:`idmcloud-o365-education-classes` in :cite:t:`ucs-manual`.
 
 .. _relnotes-update:
 
