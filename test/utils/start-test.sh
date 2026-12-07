@@ -43,7 +43,7 @@ export TERMINATE="${TERMINATE:=$(_jenkins)}"
 export OS_CLOUD="${OS_CLOUD:=univention-development}"
 export PROXMOX_BRIDGE="${PROXMOX_BRIDGE:=Deploy - 10.150.12.0/22}" # e150012
 export PROXMOX_TEMPLATE_ID="${PROXMOX_TEMPLATE_ID:=182}" # template-generic-ucs-5.3-0-2026-10-16  2026-10-16 11:34:46  dev, template (packer)
-export PROXMOX_TEMPLATE_ID_OLD="${PROXMOX_TEMPLATE_ID:=900001}" # Proxmox VM ID
+export PROXMOX_TEMPLATE_ID_OLD="${PROXMOX_TEMPLATE_ID_OLD:=181}" # template-generic-ucs-5.2-7-e606  2026-10-16 11:34:26  dev, template (packer)
 export PROXMOX_UCS_ISO="${PROXMOX_UCS_ISO:=cephfs:iso/ucs_${release}-latest-amd64.iso}"
 image="${DIMAGE:-gitregistry.knut.univention.de/univention/infrastructure/ucs-ec2-tools:latest}"
 : "${DEBUG:=false}"
