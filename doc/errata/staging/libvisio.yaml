@@ -1,0 +1,12 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: libvisio
+fix: 0.1.6-1+deb10u1
+desc: |
+ This update addresses the following issue:
+ * CVE-2026-106535 (CVSS score unknown).
+bug: [60260]
+cve:
+- CVE-2026-106535
