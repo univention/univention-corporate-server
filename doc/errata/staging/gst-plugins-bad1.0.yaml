@@ -1,0 +1,28 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: gst-plugins-bad1.0
+fix: 1.10.4-1+deb9u8
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-52720 (CVSS score 8.8 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-19387 (CVSS score 7.6 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H).
+ * CVE-2026-59692 (CVSS score 7.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-59691 (CVSS score 7.1 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:H).
+ * CVE-2026-53702 (CVSS score 6.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H).
+ * CVE-2026-12892 (CVSS score 4.4 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L).
+bug: [60255]
+cve:
+- CVE-2026-12892
+- CVE-2026-19387
+- CVE-2026-52720
+- CVE-2026-53702
+- CVE-2026-59691
+- CVE-2026-59692
