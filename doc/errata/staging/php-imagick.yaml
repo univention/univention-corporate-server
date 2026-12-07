@@ -1,0 +1,13 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: php-imagick
+fix: 3.4.3-4.1~deb9u1
+desc: |
+ This update addresses the following issue:
+ * CVE-2019-11037 (CVSS score 7.5 -
+   CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+bug: [60254]
+cve:
+- CVE-2019-11037
