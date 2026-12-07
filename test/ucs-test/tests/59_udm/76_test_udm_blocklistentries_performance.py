@@ -18,7 +18,7 @@ import pytest
 
 from univention.admin import configRegistry, modules
 from univention.admin.uldap import getAdminConnection
-from univention.testing.utils import package_installed
+from univention.testing.utils import package_installed, restart_slapd
 
 
 CWD = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +57,19 @@ def create_user(new, username, maildom):
     new['password'] = 'univention'
     new.create()
     return new.dn
+
+
+@pytest.fixture
+def ldap_nosync(ucr, udm):
+    # Without fsync per LDAP write the test measures UDM instead of the storage latency of the test VM.
+    envflags = set(ucr.get('ldap/database/mdb/envflags', '').split()) | {'nosync'}
+    ucr.handler_set([f'ldap/database/mdb/envflags={" ".join(sorted(envflags))}'])
+    restart_slapd()
+    udm.stop_cli_server()
+    yield
+    ucr.revert_to_original_registry()
+    restart_slapd()
+    udm.stop_cli_server()
 
 
 @pytest.fixture
@@ -106,7 +119,7 @@ def mail_domain_name(udm, random_name):
     return mail_domain_name
 
 
-@pytest.mark.usefixtures('blocklist_setup')
+@pytest.mark.usefixtures('ldap_nosync', 'blocklist_setup')
 def test_create_1000_users_with_extreme_blocklist_setup(mail_domain_name):
     number_of_users = 1000
     lo, position = getAdminConnection()
