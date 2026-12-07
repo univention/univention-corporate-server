@@ -227,7 +227,7 @@ update_check_univention_types () {
 	have univention-run-diagnostic-checks || return 0
 
 	local output
-	output="$(univention-run-diagnostic-checks -t 56_univention_types 2>&1)"
+	output="$(/usr/share/univention-directory-manager-tools/univention-object-type-migrate --verify --no-action 2>&1)"
 	if [ $? -eq 0 ]; then
 		return 0
 	fi
