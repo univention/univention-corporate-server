@@ -1,0 +1,13 @@
+product: ucs
+release: "5.2"
+version: [6, 7]
+scope: ucs_5.2-0-errata5.2-7
+src: nginx
+fix: 1.22.1-9+deb12u12
+desc: |
+ This update addresses the following issue:
+ * CVE-2026-132779 (CVSS score 5.3 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L).
+bug: [60266]
+cve:
+- CVE-2026-132779
