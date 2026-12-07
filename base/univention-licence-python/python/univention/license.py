@@ -121,7 +121,7 @@ class _License:
     @property
     def lo(self) -> univention.uldap.access:
         if self._lo is None:
-            self._lo = univention.uldap.getMachineConnection()
+            self._lo = univention.uldap.getMachineConnection(ldap_master=False)
 
         return self._lo
 
