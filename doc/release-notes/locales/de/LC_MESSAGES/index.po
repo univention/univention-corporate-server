@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UCS 5.2 Release Notes 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-22 08:28+0000\n"
+"POT-Creation-Date: 2026-12-07 07:18+0000\n"
 "PO-Revision-Date: 2026-09-22 10:28+0200\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../index.rst:6
 msgid ""
@@ -25,7 +25,7 @@ msgstr ""
 "Corporate Server (UCS) |release|"
 
 #: ../../index.rst:8
-msgid "Publication date of UCS |release|: 2026-09-22"
+msgid "Publication date of UCS |release|: 2026-12-15"
 msgstr "Veröffentlichungsdatum von UCS |release|: 2026-09-22"
 
 #: ../../index.rst:14
@@ -42,126 +42,11 @@ msgstr ""
 "Erweiterungen und Fehlerkorrekturen. Die folgende Übersicht hebt die "
 "wichtigsten Änderungen hervor:"
 
-#: ../../index.rst:20
-msgid "New RADIUS authentication helper:"
-msgstr "Neues RADIUS-Authentifizierungshilfsmodul:"
-
-#: ../../index.rst:21
-msgid ""
-"WLAN authentication with username and password through the Nubus RADIUS "
-"service uses an authentication helper plugin internally. This helper has "
-"caused high CPU consumption in large environments. A rewrite of the "
-"helper module in Rust reduces CPU consumption and increases the number of"
-" authentications that each UCS installation can process. For more "
-"information, see :uv:bug:`59042`."
-msgstr ""
-"Die WLAN-Authentifizierung mit Benutzername und Passwort über den Nubus "
-"RADIUS-Dienst verwendet intern ein "
-":spelling:word:`Authentifizierungshilfsmodul`. Dieses Hilfsmodul hat in "
-"großen Umgebungen eine hohe CPU-Auslastung verursacht. Eine "
-"Neuimplementierung des Hilfsmoduls in Rust verringert die CPU-Auslastung "
-"und erhöht die Anzahl der Authentifizierungen, die jede UCS-Installation "
-"verarbeiten kann. Weitere Informationen finden Sie in :uv:bug:`59042`."
-
-#: ../../index.rst:28
-msgid "New Guardian backend based on :spelling:word:`Cerbos`:"
-msgstr "Neues Guardian-Backend auf Basis von :spelling:word:`Cerbos`:"
-
-#: ../../index.rst:29
-msgid ""
-"The Nubus *Authorization Service*, called Guardian, now uses the open "
-"source solution :program:`Cerbos` as its backend. It replaces the Open "
-"Policy Agent (OPA) backend. :program:`Cerbos` includes features that "
-"Guardian needs to make authorization decisions. More information about "
-"the authorization decisions will become available in the Univention "
-"public blog shortly after this release. Besides the :program:`Cerbos` "
-"backend, the *Authorization Service* is now available as a component of "
-"UCS, packaged as a Debian package that contains a container. This "
-"simplifies setup and maintenance compared with the former Docker Compose-"
-"based App Center app."
-msgstr ""
-"Der Nubus *Autorisierungsdienst* Guardian verwendet jetzt die Open Source"
-" Lösung :program:`Cerbos` als Backend. Es ersetzt das Open Policy Agent "
-"(OPA)-Backend. :program:`Cerbos` enthält Funktionen, die Guardian für "
-"Autorisierungsentscheidungen benötigt. Weitere Informationen über die "
-"Autorisierungsentscheidungen werden kurz nach diesem Release im "
-"öffentlichen :spelling:word:`Univention-Blog` verfügbar sein. Neben dem "
-":program:`Cerbos`-Backend ist der *Autorisierungsdienst* jetzt als "
-"Komponente von UCS verfügbar, die als Debian-Paket gepackt ist und einen "
-"Container enthält. Dies vereinfacht die Einrichtung und Wartung gegenüber"
-" der bisherigen Docker :spelling:word:`Compose` basierten App Center App."
-
-#: ../../index.rst:40
-msgid ""
-"Improved handling of password hashes and optional removal of weaker "
-"hashes:"
-msgstr ""
-"Verbesserte Behandlung von Passwort-Hashes und optionales Entfernen "
-"schwächerer Hashes:"
-
-#: ../../index.rst:41
-msgid ""
-"In preparation for the removal of weaker password hashes, UCS |release| "
-"integrates several improvements. UDM now has more configuration options "
-"to define which hashing algorithms to use during password storage. These "
-"options let you remove weaker hashes that are still stored for "
-"compatibility reasons. The Active Directory Connection now supports more "
-"configurations in which Active Directory is configured with reduced "
-"encryption types."
-msgstr ""
-"Zur Vorbereitung auf die Entfernung schwächerer Passwort-Hashes enthält "
-"UCS |release| mehrere Verbesserungen. UDM bietet jetzt mehr "
-"Konfigurationsoptionen, um festzulegen, welche Hash-Algorithmen beim "
-"Speichern von Passwörtern verwendet werden. Mit diesen Optionen können "
-"Sie schwächere Hashes entfernen, die aus Kompatibilitätsgründen weiterhin"
-" gespeichert werden. Die Active Directory Verbindung unterstützt jetzt "
-"mehr Konfigurationen, bei denen Active Directory mit reduzierten "
-"Verschlüsselungstypen konfiguriert ist."
-
-#: ../../index.rst:49
-msgid "Keycloak Metrics:"
-msgstr "Keycloak-Metriken:"
-
-#: ../../index.rst:50
-msgid ""
-"The Keycloak app now lets you activate the integrated \"Metrics "
-"Endpoint\" in Keycloak. Administrators can get detailed information about"
-" Keycloak usage and events in their Prometheus and Grafana dashboards. "
-"For more information, see :external+uv-keycloak-app:ref:`use-case-"
-"metrics-monitoring` in :cite:t:`ucs-keycloak-doc`."
-msgstr ""
-"Die Keycloak App ermöglicht jetzt die Aktivierung des integrierten "
-"\"Metrics Endpoint\" in Keycloak. Administratoren erhalten detaillierte "
-"Informationen über die Nutzung von Keycloak und Ereignisse in ihren "
-"Prometheus- und Grafana-Dashboards. Weitere Informationen finden Sie in "
-":external+uv-keycloak-app:ref:`use-case-metrics-monitoring` in :cite:t"
-":`ucs-keycloak-doc`."
-
-#: ../../index.rst:56
-msgid "Education Classes support in the Microsoft 365 Connector:"
-msgstr "Unterstützung für Bildungsklassen im Microsoft 365 Connector:"
-
-#: ../../index.rst:57
-msgid ""
-"The *Microsoft 365 Connector* now lets you activate \"educational "
-"classes\" in Microsoft 365. Administrators of Nubus or UCS\\@school can "
-"decide which groups to activate automatically, so that they don't need to"
-" administer the feature manually in Microsoft 365. For more information, "
-"see :external+uv-manual:ref:`idmcloud-o365-education-classes` in :cite:t"
-":`ucs-manual`."
-msgstr ""
-"Der *Microsoft 365 Connector* ermöglicht jetzt die Aktivierung von "
-"\"Bildungsklassen\" in Microsoft 365. Administratoren von Nubus oder "
-"UCS\\@school können festlegen, welche Gruppen automatisch aktiviert "
-"werden, sodass sie die Funktion nicht manuell in Microsoft 365 verwalten "
-"müssen. Weitere Informationen finden Sie in :external+uv-"
-"manual:ref:`idmcloud-o365-education-classes` im :cite:t:`ucs-manual`."
-
-#: ../../index.rst:68
+#: ../../index.rst:26
 msgid "Notes about the update"
 msgstr "Hinweise zum Update"
 
-#: ../../index.rst:70
+#: ../../index.rst:28
 msgid ""
 "Before updating, test the update in a separate test environment that's "
 "identical to your production environment. Run the update in a maintenance"
@@ -173,7 +58,7 @@ msgstr ""
 " das Update in einem Wartungsfenster durch, da einige Dienste in der "
 "Domäne vorübergehend nicht verfügbar sein können."
 
-#: ../../index.rst:76
+#: ../../index.rst:34
 msgid ""
 "The update can take anywhere from 30 minutes to several hours, depending "
 "on system performance, network connection, and installed software. For "
@@ -184,11 +69,11 @@ msgstr ""
 "Für große Umgebungen konsultieren Sie bitte den :cite:t:`ucs-performance-"
 "guide`."
 
-#: ../../index.rst:84
+#: ../../index.rst:42
 msgid "Password authentication for deactivated accounts"
 msgstr "Passwortauthentifizierung für deaktivierte Konten"
 
-#: ../../index.rst:86
+#: ../../index.rst:44
 msgid ""
 "As of UCS |release|, deactivating a user account no longer invalidates "
 "its password hash. UCS enforces account deactivation during an LDAP bind."
@@ -199,7 +84,7 @@ msgstr ""
 "während eines LDAP-Binds durch. Eine serverseitige Prüfung weist "
 "deaktivierte Konten zurück."
 
-#: ../../index.rst:93
+#: ../../index.rst:51
 msgid ""
 "Services that use password-lookup mode can still authenticate deactivated"
 " accounts. To prevent access, update their authentication configuration."
@@ -208,7 +93,33 @@ msgstr ""
 " weiterhin authentifizieren. Aktualisieren Sie ihre "
 "Authentifizierungskonfiguration, um den Zugriff zu verhindern."
 
-#: ../../index.rst:96
+#: ../../index.rst:54
+msgid ""
+"The following UCS-supported services and apps aren't affected and require"
+" no operator changes:"
+msgstr ""
+"Die folgenden von UCS unterstützten Dienste und Apps sind nicht betroffen"
+" und erfordern keine Änderungen durch den Betreiber:"
+
+#: ../../index.rst:57
+msgid "Services that authenticate through an LDAP bind."
+msgstr "Dienste, die sich über einen LDAP-Bind authentifizieren."
+
+#: ../../index.rst:58
+msgid "Services that use token- or OIDC-based authentication."
+msgstr ""
+"Dienste, die :spelling:word:`token`- oder OIDC-basierte Authentifizierung"
+" verwenden."
+
+#: ../../index.rst:59
+msgid "OX App Suite on UCS."
+msgstr "OX App Suite auf UCS."
+
+#: ../../index.rst:60
+msgid "Standard UCS mail services."
+msgstr "Standard UCS-Maildienste."
+
+#: ../../index.rst:62
 msgid ""
 "Password-lookup services read the ``userPassword`` hash and verify it "
 "locally instead of performing a user bind. For example, Dovecot uses "
@@ -218,33 +129,7 @@ msgstr ""
 "ihn lokal, anstatt einen Benutzer-Bind durchzuführen. Beispielsweise "
 "verwendet Dovecot den Passwortabrufmodus ohne ``auth_bind = yes``."
 
-#: ../../index.rst:101
-msgid ""
-"The following UCS-supported services and apps aren't affected and require"
-" no operator changes:"
-msgstr ""
-"Die folgenden von UCS unterstützten Dienste und Apps sind nicht betroffen"
-" und erfordern keine Änderungen durch den Betreiber:"
-
-#: ../../index.rst:104
-msgid "Services that authenticate through an LDAP bind."
-msgstr "Dienste, die sich über einen LDAP-Bind authentifizieren."
-
-#: ../../index.rst:105
-msgid "Services that use token- or OIDC-based authentication."
-msgstr ""
-"Dienste, die :spelling:word:`token`- oder OIDC-basierte Authentifizierung"
-" verwenden."
-
-#: ../../index.rst:106
-msgid "OX App Suite on UCS."
-msgstr "OX App Suite auf UCS."
-
-#: ../../index.rst:107
-msgid "Standard UCS mail services."
-msgstr "Standard UCS-Maildienste."
-
-#: ../../index.rst:109
+#: ../../index.rst:67
 msgid ""
 "If you operate a service that uses password-lookup mode, do one of the "
 "following:"
@@ -252,15 +137,15 @@ msgstr ""
 "Wenn Sie einen Dienst betreiben, der den Passwortabrufmodus verwendet, "
 "führen Sie einen der folgenden Schritte durch:"
 
-#: ../../index.rst:112
+#: ../../index.rst:70
 msgid ""
 "Switch to LDAP bind authentication. For example for Dovecot, set "
 "``auth_bind = yes``."
 msgstr ""
-"Wechseln Sie zur LDAP-Bind-Authentifizierung. Zum Beispiel für Dovecot, setzen Sie "
-"``auth_bind = yes``."
+"Wechseln Sie zur LDAP-Bind-Authentifizierung. Zum Beispiel für Dovecot, "
+"setzen Sie ``auth_bind = yes``."
 
-#: ../../index.rst:115
+#: ../../index.rst:73
 msgid ""
 "Update the LDAP lookup filter to exclude deactivated accounts, for "
 "example, by using ``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``."
@@ -348,7 +233,7 @@ msgstr ""
 msgid "Updating multiple UCS systems"
 msgstr "Aktualisierung mehrerer UCS-Systeme"
 
-#: ../../index.rst:124
+#: ../../index.rst:82
 msgid ""
 "In environments with multiple UCS systems, the |UCSPRIMARYDN| must always"
 " be the first system in the update order during a release update."
@@ -357,7 +242,7 @@ msgstr ""
 " Release-Update immer das erste System in der Aktualisierungsreihenfolge "
 "sein."
 
-#: ../../index.rst:128
+#: ../../index.rst:86
 msgid ""
 "For more information about planning updates in multi server environments,"
 " see :external+uv-ucs-operation:ref:`lifecycle-update-strategies-"
@@ -368,11 +253,11 @@ msgstr ""
 "ucs-operation:ref:`lifecycle-update-strategies-multiple-systems-"
 "environments` im :cite:t:`uv-ucs-operation`."
 
-#: ../../index.rst:136
+#: ../../index.rst:94
 msgid "Simultaneous operation of UCS and Debian on UEFI systems"
 msgstr "Gleichzeitiger Betrieb von UCS und Debian auf UEFI Systemen"
 
-#: ../../index.rst:138
+#: ../../index.rst:96
 msgid ""
 "Simultaneous operation of UCS and Debian GNU/Linux on UEFI systems isn't "
 "supported in UCS 5.0 and later."
@@ -380,7 +265,7 @@ msgstr ""
 "Der gleichzeitige Betrieb von UCS und Debian GNU/Linux auf UEFI-Systemen "
 "wird seit UCS 5.0 nicht mehr unterstützt."
 
-#: ../../index.rst:141
+#: ../../index.rst:99
 msgid ""
 "The GRUB boot loader of |UCSUCS| uses the same configuration files as "
 "Debian. If Debian is already installed, UCS can't boot after you install "
@@ -393,23 +278,23 @@ msgstr ""
 " Umgekehrt verhindert die Installation von Debian nach der Installation "
 "von UCS 5.0, dass UCS startet."
 
-#: ../../index.rst:148
+#: ../../index.rst:106
 msgid "For more information, refer to :uv:kb:`17768`."
 msgstr "Weitere Informationen finden Sie in :uv:kb:`17768`."
 
-#: ../../index.rst:155
+#: ../../index.rst:113
 msgid "Prepare for an update"
 msgstr "Vorbereitung auf ein Update"
 
-#: ../../index.rst:157
+#: ../../index.rst:115
 msgid "This section covers important considerations before you update."
 msgstr "In diesem Abschnitt finden Sie wichtige Überlegungen vor dem Update."
 
-#: ../../index.rst:162
+#: ../../index.rst:120
 msgid "Sufficient disk space"
 msgstr "Ausreichender Festplattenplatz"
 
-#: ../../index.rst:164
+#: ../../index.rst:122
 msgid ""
 "Ensure you have sufficient disk space for the update. A standard "
 "installation requires 6 to 10 GB. The update process requires an "
@@ -421,11 +306,11 @@ msgstr ""
 " benötigt zusätzlich 1 bis 2 GB, um Pakete herunterzuladen und zu "
 "installieren, abhängig von der Größe Ihrer vorhandenen Installation."
 
-#: ../../index.rst:173
+#: ../../index.rst:131
 msgid "Console usage for update"
 msgstr "Nutzung der Konsole für das Update"
 
-#: ../../index.rst:175
+#: ../../index.rst:133
 msgid ""
 "Sign in to the system's local console as ``root`` and run the update. "
 "Alternatively, you can run the update using |UCSUMC|."
@@ -434,7 +319,7 @@ msgstr ""
 "dem Benutzer ``root`` an und starten Sie das Update dort. Alternativ "
 "können Sie das Update über |UCSUMC| durchführen."
 
-#: ../../index.rst:180
+#: ../../index.rst:138
 msgid ""
 "If you run the update over a network connection, take steps to ensure "
 "that the update continues if the connection is interrupted. Network "
@@ -445,7 +330,7 @@ msgstr ""
 "Verbindung weiterläuft. Netzwerkunterbrechungen können das Update "
 "abbrechen, was das System erheblich beeinträchtigt."
 
-#: ../../index.rst:185
+#: ../../index.rst:143
 msgid ""
 "Use tools such as :command:`tmux`, :command:`screen`, or :command:`at` to"
 " keep the update running through network interruptions. All UCS system "
@@ -456,11 +341,11 @@ msgstr ""
 "weiterläuft. Alle UCS-Systemrollen haben diese Tools standardmäßig "
 "installiert."
 
-#: ../../index.rst:192
+#: ../../index.rst:150
 msgid "Script to check for known update issues"
 msgstr "Skript zur Prüfung auf bekannte Update-Probleme"
 
-#: ../../index.rst:194
+#: ../../index.rst:152
 msgid ""
 "Univention provides a script that checks for problems that could prevent "
 "a successful update. You can download the script before the update and "
@@ -471,7 +356,7 @@ msgstr ""
 "Sie können das Skript vor dem Update manuell auf das System herunterladen"
 " und ausführen:"
 
-#: ../../index.rst:200
+#: ../../index.rst:158
 #, python-brace-format
 msgid ""
 "# download\n"
@@ -516,11 +401,11 @@ msgstr ""
 "Checking ldap_schema ...                          OK\n"
 "..."
 
-#: ../../index.rst:226
+#: ../../index.rst:184
 msgid "Post processing of the update"
 msgstr "Nachbereitung des Updates"
 
-#: ../../index.rst:228
+#: ../../index.rst:186
 msgid ""
 "After the update, run new or updated join scripts. Either use the "
 ":guilabel:`Domain join` management module in the *Management UI* or run "
@@ -531,7 +416,7 @@ msgstr ""
 "in der *Management UI* oder führen Sie :command:`univention-run-join-"
 "scripts` als ``root`` aus."
 
-#: ../../index.rst:233
+#: ../../index.rst:191
 msgid ""
 "Verify that the join scripts completed successfully. Then restart the UCS"
 " system."
@@ -539,21 +424,21 @@ msgstr ""
 "Prüfen Sie, ob die Join-Skripte erfolgreich abgeschlossen wurden. Starten"
 " Sie dann das UCS-System neu."
 
-#: ../../index.rst:240
+#: ../../index.rst:198
 msgid "Notes on selected packages"
 msgstr "Hinweise zum Einsatz einzelner Pakete"
 
-#: ../../index.rst:242
+#: ../../index.rst:200
 msgid "The following sections cover selected packages for this update."
 msgstr ""
 "Die folgenden Abschnitte informieren über ausgewählte Pakete dieses "
 "Updates."
 
-#: ../../index.rst:247
+#: ../../index.rst:205
 msgid "Collection of usage statistics"
 msgstr "Erfassung von Nutzungsstatistiken"
 
-#: ../../index.rst:249
+#: ../../index.rst:207
 msgid ""
 "When you use UCS Core Edition, UCS collects anonymous usage statistics "
 "for |UCSUMC|. The system logs which modules you open to a *Matomo* "
@@ -566,7 +451,7 @@ msgstr ""
 "Univention, die Entwicklung von |UCSUMC| anhand der Kundenanforderungen "
 "zu verbessern."
 
-#: ../../index.rst:257
+#: ../../index.rst:215
 msgid ""
 "You can verify the license status through the menu entry "
 ":menuselection:`License --> License information` in the user menu of "
@@ -578,7 +463,7 @@ msgstr ""
 "die *Lizenzinformationen* unter *Lizenztyp* ``UCS Core Edition`` "
 "aufführen, verwendet Ihr UCS-System die UCS Core Edition."
 
-#: ../../index.rst:264
+#: ../../index.rst:222
 msgid ""
 "UCS doesn't collect usage statistics if you use an `Enterprise "
 "Subscription <https://www.univention.com/products/prices-and-"
@@ -590,7 +475,7 @@ msgstr ""
 "subscriptions/>`_-Lizenz wie *UCS Base Subscription* oder *UCS Standard "
 "Subscription* nutzen."
 
-#: ../../index.rst:268
+#: ../../index.rst:226
 msgid ""
 "To deactivate usage statistics collection, set the |UCSUCRV| "
 ":envvar:`umc/web/piwik` to ``false``."
@@ -599,11 +484,11 @@ msgstr ""
 "Nutzungsstatistiken deaktivieren, indem Sie die |UCSUCRV| "
 ":envvar:`umc/web/piwik` auf ``false`` setzen."
 
-#: ../../index.rst:274
+#: ../../index.rst:232
 msgid "Recommended browsers for |UCSUMC|"
 msgstr "Empfohlene Browser für den Zugriff auf |UCSUMC|"
 
-#: ../../index.rst:276
+#: ../../index.rst:234
 msgid ""
 "|UCSUMC| uses JavaScript and CSS features to display the web interface. "
 "Your web browser must support cookies. |UCSUMC| requires one of the "
@@ -613,23 +498,23 @@ msgstr ""
 "darzustellen. Ihr Webbrowser muss Cookies unterstützen. |UCSUMC| benötigt"
 " einen der folgenden Browser:"
 
-#: ../../index.rst:280
+#: ../../index.rst:238
 msgid "Chrome version 131 and later"
 msgstr "Chrome Version 131 und höher"
 
-#: ../../index.rst:282
+#: ../../index.rst:240
 msgid "Firefox version 128 and later"
 msgstr "Firefox Version 128 und höher"
 
-#: ../../index.rst:284
+#: ../../index.rst:242
 msgid "Safari and Safari Mobile version 18 and later"
 msgstr "Safari und Safari Mobile Version 18 und höher"
 
-#: ../../index.rst:286
+#: ../../index.rst:244
 msgid "Microsoft Edge version 128 and later"
 msgstr "Microsoft Edge Version 128 und höher"
 
-#: ../../index.rst:288
+#: ../../index.rst:246
 msgid ""
 "Older browsers can display the web interface incorrectly or cause "
 "functionality issues."
@@ -637,11 +522,11 @@ msgstr ""
 "Ältere Browser können die Web-Oberfläche fehlerhaft darstellen oder "
 "Funktionsstörungen verursachen."
 
-#: ../../index.rst:294
+#: ../../index.rst:252
 msgid "Changelog"
 msgstr "Changelog"
 
-#: ../../index.rst:296
+#: ../../index.rst:254
 msgid ""
 "You can find the changes since UCS 5.2-7 in :external+uv-"
 "changelog-5.2-8:doc:`index`."
@@ -649,7 +534,7 @@ msgstr ""
 "Die Änderungen seit UCS 5.2-7 finden Sie in :external+uv-"
 "changelog-5.2-8:doc:`index`."
 
-#: ../../index.rst:303
+#: ../../index.rst:261
 msgid "Bibliography"
 msgstr "Literaturverzeichnis"
 
@@ -670,4 +555,160 @@ msgstr "Literaturverzeichnis"
 #~ msgstr ""
 #~ "Andernfalls behalten deaktivierte Konten über"
 #~ " diese Dienste weiterhin Zugriff."
+
+#~ msgid "New RADIUS authentication helper:"
+#~ msgstr "Neues RADIUS-Authentifizierungshilfsmodul:"
+
+#~ msgid ""
+#~ "WLAN authentication with username and "
+#~ "password through the Nubus RADIUS "
+#~ "service uses an authentication helper "
+#~ "plugin internally. This helper has "
+#~ "caused high CPU consumption in large "
+#~ "environments. A rewrite of the helper"
+#~ " module in Rust reduces CPU "
+#~ "consumption and increases the number of"
+#~ " authentications that each UCS installation"
+#~ " can process. For more information, "
+#~ "see :uv:bug:`59042`."
+#~ msgstr ""
+#~ "Die WLAN-Authentifizierung mit Benutzername"
+#~ " und Passwort über den Nubus "
+#~ "RADIUS-Dienst verwendet intern ein "
+#~ ":spelling:word:`Authentifizierungshilfsmodul`. Dieses "
+#~ "Hilfsmodul hat in großen Umgebungen eine"
+#~ " hohe CPU-Auslastung verursacht. Eine "
+#~ "Neuimplementierung des Hilfsmoduls in Rust "
+#~ "verringert die CPU-Auslastung und erhöht"
+#~ " die Anzahl der Authentifizierungen, die"
+#~ " jede UCS-Installation verarbeiten kann."
+#~ " Weitere Informationen finden Sie in "
+#~ ":uv:bug:`59042`."
+
+#~ msgid "New Guardian backend based on :spelling:word:`Cerbos`:"
+#~ msgstr "Neues Guardian-Backend auf Basis von :spelling:word:`Cerbos`:"
+
+#~ msgid ""
+#~ "The Nubus *Authorization Service*, called "
+#~ "Guardian, now uses the open source "
+#~ "solution :program:`Cerbos` as its backend. "
+#~ "It replaces the Open Policy Agent "
+#~ "(OPA) backend. :program:`Cerbos` includes "
+#~ "features that Guardian needs to make "
+#~ "authorization decisions. More information "
+#~ "about the authorization decisions will "
+#~ "become available in the Univention "
+#~ "public blog shortly after this release."
+#~ " Besides the :program:`Cerbos` backend, the"
+#~ " *Authorization Service* is now available"
+#~ " as a component of UCS, packaged "
+#~ "as a Debian package that contains "
+#~ "a container. This simplifies setup and"
+#~ " maintenance compared with the former "
+#~ "Docker Compose-based App Center app."
+#~ msgstr ""
+#~ "Der Nubus *Autorisierungsdienst* Guardian "
+#~ "verwendet jetzt die Open Source Lösung"
+#~ " :program:`Cerbos` als Backend. Es ersetzt"
+#~ " das Open Policy Agent (OPA)-Backend. "
+#~ ":program:`Cerbos` enthält Funktionen, die "
+#~ "Guardian für Autorisierungsentscheidungen benötigt."
+#~ " Weitere Informationen über die "
+#~ "Autorisierungsentscheidungen werden kurz nach "
+#~ "diesem Release im öffentlichen :spelling:word"
+#~ ":`Univention-Blog` verfügbar sein. Neben "
+#~ "dem :program:`Cerbos`-Backend ist der "
+#~ "*Autorisierungsdienst* jetzt als Komponente "
+#~ "von UCS verfügbar, die als Debian-"
+#~ "Paket gepackt ist und einen Container"
+#~ " enthält. Dies vereinfacht die Einrichtung"
+#~ " und Wartung gegenüber der bisherigen "
+#~ "Docker :spelling:word:`Compose` basierten App "
+#~ "Center App."
+
+#~ msgid ""
+#~ "Improved handling of password hashes and"
+#~ " optional removal of weaker hashes:"
+#~ msgstr ""
+#~ "Verbesserte Behandlung von Passwort-Hashes "
+#~ "und optionales Entfernen schwächerer Hashes:"
+
+#~ msgid ""
+#~ "In preparation for the removal of "
+#~ "weaker password hashes, UCS |release| "
+#~ "integrates several improvements. UDM now "
+#~ "has more configuration options to define"
+#~ " which hashing algorithms to use "
+#~ "during password storage. These options "
+#~ "let you remove weaker hashes that "
+#~ "are still stored for compatibility "
+#~ "reasons. The Active Directory Connection "
+#~ "now supports more configurations in "
+#~ "which Active Directory is configured "
+#~ "with reduced encryption types."
+#~ msgstr ""
+#~ "Zur Vorbereitung auf die Entfernung "
+#~ "schwächerer Passwort-Hashes enthält UCS "
+#~ "|release| mehrere Verbesserungen. UDM bietet"
+#~ " jetzt mehr Konfigurationsoptionen, um "
+#~ "festzulegen, welche Hash-Algorithmen beim "
+#~ "Speichern von Passwörtern verwendet werden."
+#~ " Mit diesen Optionen können Sie "
+#~ "schwächere Hashes entfernen, die aus "
+#~ "Kompatibilitätsgründen weiterhin gespeichert werden."
+#~ " Die Active Directory Verbindung "
+#~ "unterstützt jetzt mehr Konfigurationen, bei"
+#~ " denen Active Directory mit reduzierten "
+#~ "Verschlüsselungstypen konfiguriert ist."
+
+#~ msgid "Keycloak Metrics:"
+#~ msgstr "Keycloak-Metriken:"
+
+#~ msgid ""
+#~ "The Keycloak app now lets you "
+#~ "activate the integrated \"Metrics Endpoint\""
+#~ " in Keycloak. Administrators can get "
+#~ "detailed information about Keycloak usage "
+#~ "and events in their Prometheus and "
+#~ "Grafana dashboards. For more information, "
+#~ "see :external+uv-keycloak-app:ref:`use-"
+#~ "case-metrics-monitoring` in :cite:t:`ucs-"
+#~ "keycloak-doc`."
+#~ msgstr ""
+#~ "Die Keycloak App ermöglicht jetzt die"
+#~ " Aktivierung des integrierten \"Metrics "
+#~ "Endpoint\" in Keycloak. Administratoren "
+#~ "erhalten detaillierte Informationen über die"
+#~ " Nutzung von Keycloak und Ereignisse "
+#~ "in ihren Prometheus- und Grafana-"
+#~ "Dashboards. Weitere Informationen finden Sie"
+#~ " in :external+uv-keycloak-app:ref:`use-"
+#~ "case-metrics-monitoring` in :cite:t:`ucs-"
+#~ "keycloak-doc`."
+
+#~ msgid "Education Classes support in the Microsoft 365 Connector:"
+#~ msgstr "Unterstützung für Bildungsklassen im Microsoft 365 Connector:"
+
+#~ msgid ""
+#~ "The *Microsoft 365 Connector* now lets"
+#~ " you activate \"educational classes\" in"
+#~ " Microsoft 365. Administrators of Nubus "
+#~ "or UCS\\@school can decide which groups"
+#~ " to activate automatically, so that "
+#~ "they don't need to administer the "
+#~ "feature manually in Microsoft 365. For"
+#~ " more information, see :external+uv-"
+#~ "manual:ref:`idmcloud-o365-education-classes` in "
+#~ ":cite:t:`ucs-manual`."
+#~ msgstr ""
+#~ "Der *Microsoft 365 Connector* ermöglicht "
+#~ "jetzt die Aktivierung von \"Bildungsklassen\""
+#~ " in Microsoft 365. Administratoren von "
+#~ "Nubus oder UCS\\@school können festlegen, "
+#~ "welche Gruppen automatisch aktiviert werden,"
+#~ " sodass sie die Funktion nicht "
+#~ "manuell in Microsoft 365 verwalten "
+#~ "müssen. Weitere Informationen finden Sie "
+#~ "in :external+uv-manual:ref:`idmcloud-o365-education-"
+#~ "classes` im :cite:t:`ucs-manual`."
 
