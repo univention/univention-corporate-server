@@ -121,7 +121,7 @@ class _License:
     @property
     def lo(self) -> univention.uldap.access:
         if self._lo is None:
-            self._lo = univention.uldap.getMachineConnection()
+            self._lo = univention.uldap.getMachineConnection(ldap_master=False)
 
         return self._lo
 
@@ -320,7 +320,7 @@ class _License:
             for value in values
             if key.startswith(_ATTR_PREFIX) and key != 'univentionLicenseSignature'
         ], key=operator.itemgetter(0, 1))
-        payload = b''.join(b'%s\n' % (value,) for key, value in parts)
+        payload = b''.join(value + b'\n' for key, value in parts)
 
         ok = _key_store.verify(payload, signature)
         if not ok:
