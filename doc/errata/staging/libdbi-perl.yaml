@@ -1,0 +1,16 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: libdbi-perl
+fix: 1.636-1+deb9u6
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-111879 (CVSS score 6.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N).
+ * CVE-2026-108518 (CVSS score 2.9 -
+   CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L).
+bug: [60251]
+cve:
+- CVE-2026-108518
+- CVE-2026-111879
