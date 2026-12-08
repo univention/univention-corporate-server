@@ -21,9 +21,11 @@ import sys
 import tempfile
 import urllib.error
 import urllib.request
+from dataclasses import replace
 from http import client as httplib
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, Any, Literal
+from urllib.parse import urlsplit
 
 from univention.config_registry import ConfigRegistry
 from univention.lib.ucs import UCS_Version
@@ -40,7 +42,7 @@ from .errors import (
     RequiredComponentError, UnmetDependencyError, VerificationError,
 )
 from .repo_url import UcsRepoUrl
-from .sources import FN_APTSOURCES_COMPONENT, SourcesEntry, iter_entries
+from .sources import FN_APTSOURCES_COMPONENT, FN_KEYRING, SourcesEntry, iter_all_entries, iter_entries
 
 
 if TYPE_CHECKING:
@@ -1110,7 +1112,7 @@ class Component:
         for line in self.repositories(start, end, failed=failed):
             entry = SourcesEntry.parse_line(line)
             assert entry is not None
-            yield entry
+            yield self.updater.signed_by(entry)
 
     def status(self) -> str:
         """
@@ -1379,12 +1381,35 @@ class UniventionUpdater:
         :returns: The APT repository stanza.
         """
         pool = UCSRepoPool5(version)
-        return SourcesEntry(
+        return self.signed_by(SourcesEntry(
             types=("deb", "deb-src") if self.sources else ("deb",),
             uris=(str(self.server),),
             suites=(pool._suite, UCSRepoPool5(version, errata=True)._suite),
             components=("main",),
-        )
+        ))
+
+    def signed_by(self, entry: SourcesEntry) -> SourcesEntry:
+        """
+        Add the UCS archive keyring as `Signed-By` to a stanza of the UCS repository or App Center server.
+
+        The stanza stays unchanged if it is `Trusted`, has its own `Signed-By`,
+        or if another package source sets a different `Signed-By` for the same URI, which :program:`apt` refuses.
+
+        :param entry: The APT repository stanza.
+        :returns: The APT repository stanza.
+        """
+        hosts = {urlsplit(str(self.server)).hostname, self.configRegistry.get('repository/app_center/server')}
+        if any(key in ('Trusted', 'Signed-By') for key, _value in entry.options):
+            return entry
+        if any(urlsplit(uri).hostname not in hosts for uri in entry.uris):
+            return entry
+
+        uris = {uri.rstrip('/') for uri in entry.uris}
+        for other in iter_all_entries():
+            if uris & {uri.rstrip('/') for uri in other.uris} and dict(other.options).get('Signed-By', FN_KEYRING) != FN_KEYRING:
+                return entry
+
+        return replace(entry, options=(*entry.options, ('Signed-By', FN_KEYRING)))
 
     def release_update_temporary_sources_list(self, version: UCS_Version) -> list[SourcesEntry]:
         """
@@ -1393,7 +1418,7 @@ class UniventionUpdater:
         :param version: The UCS release.
         :returns: A list of DEB822 stanzas.
         """
-        result = [UCSRepoPool5(version).entry(self.server)]
+        result = [self.signed_by(UCSRepoPool5(version).entry(self.server))]
         for comp in self.get_components():
             try:
                 result += list(comp.sources(version, version, failed=set()))

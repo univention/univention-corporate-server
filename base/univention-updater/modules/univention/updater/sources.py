@@ -10,6 +10,7 @@ The one-line format is still used for :file:`/etc/apt/mirror.list`, because :pro
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import shutil
@@ -28,6 +29,7 @@ FN_APTSOURCES_VERSION = os.path.join(SOURCES_DIR, '15_ucs-online-version.sources
 FN_APTSOURCES_COMPONENT = os.path.join(SOURCES_DIR, '20_ucs-online-component.sources')
 FN_SOURCES_LIST = '/etc/apt/sources.list'
 FN_MOVED_FROM_MAIN = os.path.join(SOURCES_DIR, 'moved-from-main.sources')
+FN_KEYRING = '/usr/share/keyrings/univention-archive-keyring.gpg'
 
 # one-line option -> DEB822 field, see sources.list(5)
 OPTIONS = {
@@ -219,6 +221,27 @@ def iter_entries(fp: IO[str], enabled_only: bool = True) -> Iterator[SourcesEntr
         if enabled_only and paragraph.get('Enabled', 'yes').lower() == 'no':
             continue
         yield SourcesEntry.from_deb822(paragraph)
+
+
+def iter_all_entries() -> Iterator[SourcesEntry]:
+    """Parse all APT package sources, the :file:`.list` files and the DEB822 :file:`.sources` files."""
+    for path in [FN_SOURCES_LIST, *sorted(glob.glob(os.path.join(SOURCES_DIR, '*.list')))]:
+        try:
+            with open(path) as fp:
+                lines = fp.readlines()
+        except FileNotFoundError:
+            continue
+        for line in lines:
+            try:
+                entry = SourcesEntry.parse_line(line)
+            except ValueError:
+                continue
+            if entry:
+                yield entry
+
+    for path in sorted(glob.glob(os.path.join(SOURCES_DIR, '*.sources'))):
+        with open(path) as fp:
+            yield from iter_entries(fp)
 
 
 def migrate_sources_list(source: str = FN_SOURCES_LIST, target: str = FN_MOVED_FROM_MAIN, backup: str | None = None) -> int:

@@ -7,7 +7,7 @@
 import pytest
 
 import univention.updater.scripts.updater as updater_script
-from univention.updater.sources import SourcesEntry, iter_entries, main, migrate_sources_list
+from univention.updater.sources import SourcesEntry, iter_all_entries, iter_entries, main, migrate_sources_list
 
 
 ENTRY = SourcesEntry(types=('deb',), uris=('https://updates.software-univention.de/',), suites=('ucs530',), components=('main',))
@@ -101,3 +101,10 @@ class TestMigrateSourcesList:
         assert main(['--migrate', '--source', str(source), '--target', str(target), '--backup', str(backup)]) == 0
         assert 'Moved 1 entries' in capsys.readouterr().out
         assert target.exists()
+
+
+def test_iter_all_entries(apt_sources):
+    (apt_sources.parent / 'sources.list').write_text('deb http://a/ ./\ndeb [foo=bar] http://x/ ./\n')
+    (apt_sources / 'b.list').write_text('# deb http://x/ ./\ndeb http://b/ ./\n')
+    (apt_sources / 'c.sources').write_text('Types: deb\nURIs: http://c/\nSuites: ./\n')
+    assert [e.uris for e in iter_all_entries()] == [('http://a/',), ('http://b/',), ('http://c/',)]

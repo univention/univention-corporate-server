@@ -14,6 +14,7 @@ from lazy_object_proxy import Proxy
 from mockups import ARCH, DATA, ERRAT, MAJOR, MINOR, PATCH, RJSON, gen_releases
 
 import univention.updater.tools as U
+from univention.updater.sources import FN_KEYRING, SourcesEntry
 
 
 UU = U.UniventionUpdater
@@ -186,9 +187,9 @@ class TestUniventionUpdater:
         })
         tmp = u.release_update_temporary_sources_list(U.UCS_Version((MAJOR, MINOR + 1, 0)))
         assert {
-            'deb https://updates.software-univention.de/ ucs%d%d%d main' % (MAJOR, MINOR + 1, 0),
-            'deb https://updates.software-univention.de/%d.%d/maintained/component/ %s/%s/' % (MAJOR, MINOR + 1, 'a', 'all'),
-            'deb https://updates.software-univention.de/%d.%d/maintained/component/ %s/%s/' % (MAJOR, MINOR + 1, 'a', ARCH),
+            'deb [signed-by=%s] https://updates.software-univention.de/ ucs%d%d%d main' % (FN_KEYRING, MAJOR, MINOR + 1, 0),
+            'deb [signed-by=%s] https://updates.software-univention.de/%d.%d/maintained/component/ %s/%s/' % (FN_KEYRING, MAJOR, MINOR + 1, 'a', 'all'),
+            'deb [signed-by=%s] https://updates.software-univention.de/%d.%d/maintained/component/ %s/%s/' % (FN_KEYRING, MAJOR, MINOR + 1, 'a', ARCH),
         } == {line for entry in tmp for line in entry.lines()}
 
     @pytest.mark.parametrize("sources,types", [
@@ -204,8 +205,34 @@ class TestUniventionUpdater:
             'Types: %s\n'
             'URIs: https://updates.software-univention.de/\n'
             'Suites: ucs%d%d%d errata%d%d%d\n'
-            'Components: main'
-        ) % (types, MAJOR, MINOR, PATCH, MAJOR, MINOR, PATCH)
+            'Components: main\n'
+            'Signed-By: %s'
+        ) % (types, MAJOR, MINOR, PATCH, MAJOR, MINOR, PATCH, FN_KEYRING)
+
+    @pytest.mark.parametrize("uri,options,signed", [
+        ("https://updates.software-univention.de/", (), True),
+        ("https://appcenter.software-univention.de/univention-repository/", (), True),
+        ("https://example.com/", (), False),
+        ("https://updates.software-univention.de/", (("Trusted", "yes"),), False),
+        ("https://updates.software-univention.de/", (("Signed-By", "/k.gpg"),), False),
+    ])
+    def test_signed_by(self, ucr, u, uri, options, signed):
+        """Test Signed-By only for the UCS repository and App Center server."""
+        ucr({'repository/app_center/server': 'appcenter.software-univention.de'})
+        u.ucr_reinit()
+        entry = SourcesEntry(types=("deb",), uris=(uri,), suites=("./",), options=options)
+        assert (("Signed-By", FN_KEYRING) in u.signed_by(entry).options) == signed
+
+    @pytest.mark.parametrize("other,signed", [
+        ("deb https://updates.software-univention.de/ ucs301 main\n", True),
+        ("deb [signed-by=%s] https://updates.software-univention.de ucs301 main\n" % FN_KEYRING, True),
+        ("deb [signed-by=/k.gpg] https://updates.software-univention.de ucs301 main\n", False),
+    ])
+    def test_signed_by_conflict(self, u, apt_sources, other, signed):
+        """Test no Signed-By if another source sets a different one for the same URI."""
+        (apt_sources / 'other.list').write_text(other)
+        entry = SourcesEntry(types=("deb",), uris=("https://updates.software-univention.de/",), suites=("ucs301",))
+        assert (("Signed-By", FN_KEYRING) in u.signed_by(entry).options) == signed
 
     def test_current_version(self, u):
         """Test current version property."""

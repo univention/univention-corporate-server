@@ -63,6 +63,7 @@ Depends:
  python3-univention-admin-diary,
  python3-univention-config-registry,
  sqv,
+ univention-archive-key (>= 13.0.1),
  ${misc:Depends},
  ${python3:Depends},
 Description: UCS Updater Python 3 modules

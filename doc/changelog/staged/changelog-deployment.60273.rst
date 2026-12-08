@@ -1,0 +1,1 @@
+The package sources of UCS and of App Center components now set ``Signed-By`` to the new keyring :file:`/usr/share/keyrings/univention-archive-keyring.gpg`, so :program:`apt` no longer shows the notice ``Missing Signed-By``.

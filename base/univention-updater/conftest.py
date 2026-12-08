@@ -60,6 +60,17 @@ def ucr(monkeypatch, tmpdir):
     return extra
 
 
+@pytest.fixture(autouse=True)
+def apt_sources(monkeypatch, tmp_path):
+    """Use an empty directory for the APT package sources."""
+    import univention.updater.sources as S
+    sources_dir = tmp_path / 'sources.list.d'
+    sources_dir.mkdir()
+    monkeypatch.setattr(S, 'SOURCES_DIR', str(sources_dir))
+    monkeypatch.setattr(S, 'FN_SOURCES_LIST', str(tmp_path / 'sources.list'))
+    return sources_dir
+
+
 @pytest.fixture
 def http(mocker):
     """Mock HTTP requests via py3:urllib.requests"""
