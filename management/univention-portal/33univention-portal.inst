@@ -7,7 +7,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 ## joinscript api: bindpwdfile
 
-VERSION=39
+VERSION=40
 
 . /usr/share/univention-join/joinscripthelper.lib
 . /usr/share/univention-lib/umc.sh
