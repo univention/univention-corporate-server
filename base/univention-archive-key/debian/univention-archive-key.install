@@ -4,3 +4,4 @@ univention-archive-key-ucs-53x.gpg	etc/apt/trusted.gpg.d/
 univention-archive-key-ucs-53x.gpg	usr/share/keyrings/
 univention-archive-key-ucs-?x.gpg	etc/apt/trusted.gpg.d/
 univention-archive-key-ucs-?x.gpg	usr/share/keyrings/
+univention-archive-keyring.gpg	usr/share/keyrings/

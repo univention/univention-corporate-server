@@ -7,3 +7,6 @@
 
 %:
 	dh $@
+
+override_dh_auto_build:
+	cat univention-archive-key-ucs-5x.gpg univention-archive-key-ucs-52x.gpg univention-archive-key-ucs-53x.gpg >univention-archive-keyring.gpg
