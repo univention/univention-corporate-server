@@ -340,8 +340,10 @@ Older browsers can display the web interface incorrectly or cause functionality 
 Changelog
 *********
 
-You can find the changes since UCS 5.2-6 in
-:external+uv-changelog-5.2-7:doc:`index`.
+.. TODO: enable and update once this exists
+
+   You can find the changes since UCS 5.2-6 in
+   :external+uv-changelog-5.2-7:doc:`index`.
 
 .. _biblio:
 
