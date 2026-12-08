@@ -1,0 +1,65 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+[build-system]
+requires = ["setuptools >= 64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# Empty, but its presence turns on setuptools-scm.
+
+[project]
+name = "generate-appliance"
+dynamic = ["version"]
+description = "Create virtual appliances for various virtualization systems"
+license = { text = "AGPL-3.0-only" }
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Packaging",
+]
+requires-python = ">= 3.5"
+dependencies = [
+    "boto3",
+    "importlib_metadata; python_version < '3.8'",
+    "lxml",
+]
+authors = [
+    { name = "Univention GmbH", email = "packages@univention.de" },
+]
+maintainers = [
+    { name = "Univention GmbH", email = "packages@univention.de" },
+]
+
+[project.urls]
+Homepage = "https://www.univention.de/"
+Repository = "https://github.com/univention/univention-corporate-server/"
+Issues = "https://forge.univention.org/bugzilla/"
+
+[project.scripts]
+generate_appliance = "generate_appliance.main:main"
+
+[project.entry-points."generate_appliance.targets"]
+docker = "generate_appliance.target.docker:Docker"
+ec2_ebs = "generate_appliance.target.ec2_ebs:EC2_EBS"
+hyperv = "generate_appliance.target.hyperv:HyperV"
+ova_esxi = "generate_appliance.target.ova_esxi:OVA_ESXi"
+ova_virtualbox = "generate_appliance.target.ova_virtualbox:OVA_Virtualbox"
+vmware = "generate_appliance.target.vmware:VMware"
+
+[dependency-groups]
+test = [
+    "mypy",
+    "boto3-stubs[s3,ec2]",
+]
+
+[tool.setuptools]
+platforms = ["any"]
+license-files = ["debian/copyright"]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["generate_appliance*"]

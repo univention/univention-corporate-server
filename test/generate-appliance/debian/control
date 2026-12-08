@@ -6,10 +6,12 @@ Standards-Version: 3.9.8
 Build-Depends:
  debhelper-compat (=13),
  dh-python,
+ pybuild-plugin-pyproject,
  python3,
  python3-boto3,
  python3-lxml,
  python3-setuptools,
+ python3-setuptools-scm,
 
 Package: generate-appliance
 Architecture: all
