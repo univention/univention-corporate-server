@@ -85,8 +85,11 @@ def main() -> int:
         return 1
 
     logger.info("Updating univentionObjectIdentifier with entryUUID values.")
+    ret = update_univention_object_identifier(args, lo)
 
-    return update_univention_object_identifier(args, lo)
+    logger.info("Updating univentionObjectIdentifier with entryUUID values for cn=internal.")
+    lo.base = 'cn=internal'
+    return max([ret, update_univention_object_identifier(args, lo)])
 
 
 if __name__ == "__main__":
