@@ -1,8 +1,12 @@
-univention-radius (9.8.0) UNRELEASED; urgency=medium
+univention-radius (9.8.1) unstable; urgency=medium
 
+  [ Ivan Barbecho Delgado ]
   * Bug #60226: UCS 5.2-8 version bump
 
- -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 03 Dec 2026 09:46:55 +0100
+  [ Florian Best ]
+  * Bug #60185: increase joinscript version to apply new LDAP ACLs
+
+ -- Florian Best <best@univention.de>  Tue, 08 Dec 2026 14:33:20 +0100
 
 univention-radius (9.7.3) unstable; urgency=medium
 
