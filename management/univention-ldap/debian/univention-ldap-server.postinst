@@ -105,11 +105,15 @@ if [ "$1" = "configure" ]; then
 		## See block below.
 		/usr/share/univention-ldap/ldap_setup_index --add-defaults
 		start_slapd
-	elif dpkg --compare-versions "$2" lt-nl 18.2.3; then
+	elif dpkg --compare-versions "$2" lt-nl 18.8.1; then
 		stop_slapd
-		/usr/share/univention-ldap/ldap_setup_index --add-defaults --only-update-ucr
-		output=$(/usr/sbin/slapindex -f /etc/ldap/slapd.conf univentionObjectIdentifier 2>&1) ||
-			echo "$output"
+		if dpkg --compare-versions "$2" lt-nl 18.2.3; then
+			/usr/share/univention-ldap/ldap_setup_index --add-defaults --only-update-ucr
+			output=$(/usr/sbin/slapindex -f /etc/ldap/slapd.conf univentionObjectIdentifier 2>&1) || echo "$output"
+		fi
+		if [ -f /var/lib/univention-ldap/internal/data.mdb ]; then
+			output=$(/usr/sbin/slapindex -f /etc/ldap/slapd.conf -b cn=internal univentionObjectIdentifier 2>&1) || echo "$output"
+		fi
 		start_slapd
 	fi
 fi
