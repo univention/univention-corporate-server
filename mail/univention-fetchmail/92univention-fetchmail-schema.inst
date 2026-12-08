@@ -8,7 +8,7 @@
 
 ## joinscript api: bindpwdfile
 
-VERSION=20
+VERSION=21
 
 . /usr/share/univention-lib/base.sh
 . /usr/share/univention-lib/ldap.sh
