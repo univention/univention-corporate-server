@@ -2657,9 +2657,9 @@ OpenLDAP
   ``shadowLastChange`` set to ``0``. According to the semantics of the shadow
   password attributes, a value of ``shadowLastChange=0`` indicates that the
   password must be changed before it can be used for further authentication.
-  The shadowbind overlay only rejected authentication when ``shadowMax +
+  The ``shadowbind`` overlay only rejected authentication when ``shadowMax +
   shadowLastChange`` had expired and therefore allowed LDAP binds with the
-  existing password. The shadowbind overlay has been adjusted to reject LDAP
+  existing password. The ``shadowbind`` overlay has been adjusted to reject LDAP
   binds when ``shadowLastChange`` is ``0`` (:uv:bug:`47516`).
 
 * A change introduced with UCS 5.2-7 caused disabled user accounts with a
@@ -2735,8 +2735,9 @@ Univention Portal
   sidebar. With this entry, users can register a passkey and use it to sign in
   to Nubus instead of their password. The entry is deactivated by default. To
   activate passkey authentication and the entry, see the section ``Passkey
-  authentication`` in the Keycloak app manual at https://docs.software-
-  univention.de/keycloak-app/latest/configuration.html (:uv:bug:`60124`).
+  authentication`` in the Keycloak app manual at
+  https://docs.software-univention.de/keycloak-app/latest/configuration.html
+  (:uv:bug:`60124`).
 
 * The Self Service now shows an error message if it can't save the changes of
   the user profile, for example if the malware scan rejects an uploaded profile
@@ -2753,7 +2754,7 @@ Univention Portal
 Univention Management Console server
 ====================================
 
-* The security protections for the HTTP Referer header now also check the host
+* The security protections for the HTTP ``Referer`` header now also check the host
   name. To not break existing setups which access UMC through a reverse proxy,
   requests with a non-matching host name are only rejected if the new UCR
   variable ``umc/http/referer/check-host`` is set to ``true``, which is the default
@@ -2827,7 +2828,7 @@ System diagnostic module
 * A new System Diagnostic module checks configured UDM UID/GID ranges against
   the applicable Samba idmap configuration. On Member Servers, it checks the
   configured Samba idmap ranges. On AD DCs, it reads the actual allocation
-  range from idmap.ldb and reports overlapping or invalid ranges
+  range from ``idmap.ldb`` and reports overlapping or invalid ranges
   (:uv:bug:`58779`).
 
 * The LDAP object migration diagnostic now assigns a missing
@@ -3034,7 +3035,7 @@ Univention S4 Connector
   over ``s4_members_from_ucs`` (which only contains lower-cased DNs) and then
   tested membership against that same set, so the condition was always false
   and the reconciliation block was never reached. The function now iterates the
-  raw ``s4_members`` list instead, restoring the intended behaviour
+  raw ``s4_members`` list instead, restoring the intended behavior
   (:uv:bug:`60029`).
 
 .. _changelog-win-adc:
@@ -3069,7 +3070,7 @@ Other changes
 
 * Avoid memory corruption after failing ``pthread_key_create`` (:uv:bug:`60135`).
 
-* Colour mode selection was not persisted correctly across restarts
+* Color mode selection was not persisted correctly across restarts
   (``OpenPrinting/cups/pull/687``, :uv:bug:`60135`).
 
 * A patch to filter out duplicate jobs is applied again (:uv:bug:`53647`,
