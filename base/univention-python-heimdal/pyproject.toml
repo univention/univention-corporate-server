@@ -36,3 +36,4 @@ Issues = "https://forge.univention.org/bugzilla/"
 [tool.setuptools]
 platforms = ["Univention Corporate Server"]
 license-files = ["debian/copyright"]
+packages = []
