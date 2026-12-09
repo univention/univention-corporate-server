@@ -14,3 +14,6 @@ bug: [60251]
 cve:
 - CVE-2026-108518
 - CVE-2026-111879
+erratum: 1925
+announced: 2026-12-09
+support: lts
