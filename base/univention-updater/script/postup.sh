@@ -109,6 +109,17 @@ esac
 # Bug #52971: fix __pycache__ directory permissions
 find /usr/lib/python3/dist-packages/ -type d -not -perm 755 -name __pycache__ -exec chmod 755 {} +
 
+# Bug #59959: remove libpam-univentionmailcyrus
+if is_installed libpam-univentionmailcyrus 2>/dev/null; then
+	if grep -rqsE '^[^#]*pam_univentionmailcyrus' /etc/pam.d/; then
+		echo "libpam-univentionmailcyrus kept: still used in /etc/pam.d" >&3
+	elif ! dpkg --no-act --purge libpam-univentionmailcyrus >/dev/null 2>&1; then
+		echo "libpam-univentionmailcyrus kept: other packages depend on it" >&3
+	else
+		dpkg --purge libpam-univentionmailcyrus >&3 2>&3
+	fi
+fi
+
 # Bug #52923 #57296: switch back to old fetchmail/autostart status
 if [ -n "$(ucr search "^fetchmail/autostart/update522$")" ] ; then
 	eval "$(ucr shell fetchmail/autostart/update522)"

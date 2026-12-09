@@ -93,7 +93,7 @@ Parent sections are valid where no more specific subsection fits.
 | `changelog-service-ssl` | ↳ SSL/TLS | `ca-certificates`, `univention-ssl` |
 | `changelog-service-celery` | ↳ Celery services | `univention-celery` |
 | `changelog-service-dhcp` | ↳ DHCP services | `univention-dhcp`, `univention-net-installer`, `univention-tftp` |
-| `changelog-service-pam` | ↳ PAM / Local group cache | `pam`, `pam-runasroot`, `pam-univentionmailcyrus`, `univention-group-membership-cache`, `univention-pam`, `univention-sasl`, `univention-skel`, `univention-sudo` |
+| `changelog-service-pam` | ↳ PAM / Local group cache | `pam`, `pam-runasroot`, `univention-group-membership-cache`, `univention-pam`, `univention-sasl`, `univention-skel`, `univention-sudo` |
 | `changelog-service-nfs` | ↳ NFS | `univention-home-mounter`, `univention-nfs` |
 | `changelog-service-backup` | ↳ Bacula and Backup | `univention-bacula`, `univention-remote-backup` |
 | `changelog-service-network` | ↳ Networking services | `univention-firewall`, `univention-ftp`, `univention-ipcalc`, `univention-network-manager` |

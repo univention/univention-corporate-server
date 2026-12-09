@@ -5,7 +5,6 @@
 
 # /base/
 # /base/pam-runasroot/
-/base/pam-univentionmailcyrus/ @dtroeder @sschwardt
 /base/univention-archive-key/ @phahn
 /base/univention-base-files/ @phahn
 # /base/univention-bootsplash/

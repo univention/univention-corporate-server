@@ -40,7 +40,6 @@ mapping = {
     'crudesaml': 'crudesaml',
     'generate-appliance': 'generate-appliance',
     'pam-runasroot': 'pam',
-    'pam-univentionmailcyrus': 'pam',
     'ucslint': 'ucslint',
     'ucs-test': 'ucs-test',
     'ucs-test-tools': 'ucs-test-tools',
