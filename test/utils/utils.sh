@@ -1480,6 +1480,11 @@ prepare_domain_for_ucs50_postup () {
 
 prepare_domain_for_ucs52_postup () {
 	postgres_update '11' '15'
+
+	# ensure univention-object-identifier on all objects
+	if [ "$(ucr get server/role)" = "domaincontroller_master" ]; then
+		/usr/share/univention-ldap/univention-update-univention-object-identifier
+	fi
 }
 
 postgres_update () {
