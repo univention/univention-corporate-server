@@ -1,4 +1,4 @@
-univention-s4-connector (16.8.2) unstable; urgency=medium
+univention-s4-connector (16.8.4) unstable; urgency=medium
 
   * Bug #56886: Add identities S-1-18-*
 
