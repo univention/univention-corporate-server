@@ -26,3 +26,6 @@ cve:
 - CVE-2026-34979
 - CVE-2026-107890
 - CVE-2026-34990
+erratum: 740
+announced: 2026-12-09
+support: core
