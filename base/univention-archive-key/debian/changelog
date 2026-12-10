@@ -1,8 +1,9 @@
-univention-archive-key (10.0.5-1) UNRELEASED; urgency=medium
+univention-archive-key (10.0.5-1) unstable; urgency=medium
 
   * Bug #58002 UCS 5.0-10 version bump
+  * Bug #60280: Extend univention-archive-key-ucs-5x.gpg until 2031-05-21
 
- -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Tue, 04 Mar 2025 07:58:59 +0100
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 10 Dec 2026 12:27:16 +0100
 
 univention-archive-key (10.0.4-1) UNRELEASED; urgency=medium
 
