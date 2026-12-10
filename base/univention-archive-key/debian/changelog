@@ -1,3 +1,9 @@
+univention-archive-key (9.0.0-6) unstable; urgency=low
+
+  * Bug #60279: Extend univention-archive-key-ucs-5x.gpg until 2031-05-21
+
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 10 Dec 2026 12:26:13 +0100
+
 univention-archive-key (9.0.0-5) unstable; urgency=low
 
   * Bug #59644: Add univention-archive-key-ucs-52x.gpg
