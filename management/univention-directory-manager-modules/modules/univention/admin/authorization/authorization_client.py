@@ -71,10 +71,9 @@ class CerbosAuthorizationClient:
 
         try:
             response = self.client.check_resources(principal=principal, resources=batch_resources)
-        except httpx.ConnectError:
-            raise CerbosError('Connection refused')
-        except httpx.ReadTimeout:
-            raise CerbosError('Read timeout')
+        except (httpx.ConnectError, httpx.ReadTimeout, httpx.WriteError) as exc:
+            raise CerbosError(f'{type(exc).__name__}: {exc}') from exc
+
         return CerbosCheckResult(resource.id, frozenset(self._allowed_actions(response, resource, actions)))
 
     def check_actions_bulk(self, principal: Principal, resources: Iterable[Resource], actions: Iterable[str]) -> list[CerbosCheckResult]:
@@ -90,10 +89,9 @@ class CerbosAuthorizationClient:
 
         try:
             response = self.client.check_resources(principal=principal, resources=batch_resources)
-        except httpx.ConnectError:
-            raise CerbosError('Connection refused')
-        except httpx.ReadTimeout:
-            raise CerbosError('Read timeout')
+        except (httpx.ConnectError, httpx.ReadTimeout, httpx.WriteError) as exc:
+            raise CerbosError(f'{type(exc).__name__}: {exc}') from exc
+
         return [
             CerbosCheckResult(resource.id, frozenset(self._allowed_actions(response, resource, actions)))
             for resource in resources
