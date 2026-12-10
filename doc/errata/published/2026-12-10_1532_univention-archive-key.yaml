@@ -9,3 +9,6 @@ desc: |
  * The expiry date of the UCS 5.x archive signing key has been extended until
    2031-05-21.
 bug: [60280]
+erratum: 1532
+announced: 2026-12-10
+support: lts
