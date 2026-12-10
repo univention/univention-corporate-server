@@ -462,15 +462,15 @@ class UDMAuthorizationConfig:
     def compose(self):
         return _DSLTransformer.compose(copy.deepcopy(self.parsed))
 
-    def to_yaml(self, *, engine='ruamel' if RuamelYAML is not None else 'pyyaml', comments=RuamelYAML is not None):
+    def to_yaml(self, *, comments=True):
         """Return all generated Cerbos role policies as a multi-document YAML stream."""
-        data = self.to_policy_data(commented=comments and engine == 'ruamel')
+        data = self.to_policy_data(commented=comments)
         documents = [
-            self._role_policy_document(role, rules, commented=comments and engine == 'ruamel')
+            self._role_policy_document(role, rules, commented=comments)
             for role, rules in data['roles'].items()
         ]
         return '\n---\n'.join(
-            document.to_yaml(engine=engine, comments=comments).rstrip()
+            document.to_yaml(comments=comments).rstrip()
             for document in documents
         ) + ('\n' if documents else '')
 
@@ -483,8 +483,7 @@ class UDMAuthorizationConfig:
         data = self.to_policy_data(commented=True)
         for role, rules in data['roles'].items():
             path = role_dir / f'{sanitize_filename(role)}.yaml'
-            engine = 'ruamel' if RuamelYAML is not None else 'pyyaml'
-            self._role_policy_document(role, rules, commented=engine == 'ruamel').write(path, engine=engine, comments=engine == 'ruamel')
+            self._role_policy_document(role, rules, commented=True).write(path, comments=True)
             paths.append(path)
         return paths
 

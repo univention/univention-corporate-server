@@ -32,20 +32,16 @@ class CerbosPolicy:
     def to_dict(self) -> dict[str, Any]:
         raise NotImplementedError
 
-    def to_yaml(self, *, engine: str = 'pyyaml', comments: bool = False) -> str:
-        if engine not in {'pyyaml', 'ruamel'}:
-            raise ValueError(f'Unsupported YAML engine: {engine}')
-        if engine == 'ruamel' and YAML is None:
+    def to_yaml(self, *, comments: bool = True) -> str:
+        if comments and YAML is None:
             raise RuntimeError('The ruamel YAML engine was selected but ruamel.yaml is unavailable')
-        if comments and engine != 'ruamel':
-            raise ValueError('YAML comments require the ruamel engine')
 
         data = self.to_dict()
-        if engine == 'ruamel':
+        if comments:
             data = self._commented(data, ())
             writer = YAML()
             writer.default_flow_style = False
-            writer.indent(mapping=2, sequence=4, offset=2)
+            writer.indent(mapping=2, sequence=2, offset=0)
             stream = io.StringIO()
             writer.dump(data, stream)
             body = stream.getvalue()
@@ -53,9 +49,9 @@ class CerbosPolicy:
             body = yaml.dump(data, Dumper=_NoAliasDumper, sort_keys=False, allow_unicode=True)
         return f'# yaml-language-server: $schema={self.schema}\n\n{body}'
 
-    def write(self, filename: str | Path, *, engine: str = 'pyyaml', comments: bool = False) -> Path:
+    def write(self, filename: str | Path, *, comments: bool = True) -> Path:
         path = Path(filename)
-        path.write_text(self.to_yaml(engine=engine, comments=comments))
+        path.write_text(self.to_yaml(comments=comments))
         return path
 
     def _commented(self, value, path):
@@ -178,6 +174,26 @@ class DerivedRoles(CerbosPolicy):
             'description': self.description,
             'derivedRoles': {'name': self.name, 'definitions': self.definitions},
             'metadata': {'sourceFile': self.source_file, 'annotations': {}},
+        }
+
+
+@dataclass
+class Variables(CerbosPolicy):
+    schema: ClassVar[str] = 'https://api.cerbos.dev/latest/cerbos/policy/v1/Policy.schema.json'
+
+    definitions: dict[str, str]
+    comments: dict[tuple[str | int, ...], str] = field(default_factory=dict)
+
+    def to_dict(self):
+        return {
+            'apiVersion': 'api.cerbos.dev/v1',
+            # PlanResources resolves the role check and returns an OR of the matching contexts only
+            # if role and resource are checked in one exists per role; udm_assignments must not use
+            # R, or the plan contains the whole context_roles list with filter and lambda operators.
+            'exportVariables': {
+                'name': 'udm_variables',
+                'definitions': self.definitions,
+            },
         }
 
 

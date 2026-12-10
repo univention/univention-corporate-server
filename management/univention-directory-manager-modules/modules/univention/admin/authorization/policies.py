@@ -31,7 +31,7 @@ import yaml
 import univention.admin.modules
 # import univention.admin.uldap
 import univention.logging
-from univention.admin.authorization.cerbos_policy import ResourcePolicy, RolePolicy
+from univention.admin.authorization.cerbos_policy import ResourcePolicy, RolePolicy, Variables
 from univention.admin.authorization.config import ROLE_POLICY_PARENT, UDMAuthorizationConfig
 from univention.admin.authorization.utils import udm_object_action, udm_property_action_wildcards, udm_resource_kind
 from univention.config_registry import ucr
@@ -236,8 +236,8 @@ class UniventionDirectoryManagerPolicies:
         subparser.set_defaults(local=False)
         subparser.add_argument('--strict', dest='strict', action='store_true', default=True)
         subparser.add_argument('--unstrict', dest='strict', action='store_false')
-        subparser.add_argument('--yaml-engine', choices=('pyyaml', 'ruamel'), default='pyyaml', help='YAML writer used for generated Cerbos documents')
-        subparser.add_argument('--comments', action='store_true', help='Write DSL rule comments (requires --yaml-engine=ruamel)')
+        subparser.add_argument('--no-comments', dest='comments', action='store_false', help='Omit comments from generated YAML')
+        subparser.set_defaults(comments=True)
         subparser.add_argument('--exclude-tests', action='store_true', help='Do not include installed-policy test suites in the generated bundle')
         subparser.add_argument('--test-dir', type=Path, default=TEST_ROOT, help='Directory containing packaged Cerbos test suites')
 
@@ -251,8 +251,8 @@ class UniventionDirectoryManagerPolicies:
         subparser.add_argument('--test-dir', type=Path, default=TEST_ROOT)
         subparser.add_argument('--strict', dest='strict', action='store_true', default=True)
         subparser.add_argument('--unstrict', dest='strict', action='store_false', help='Disable Cerbos strict evaluation and DSL strict checking')
-        subparser.add_argument('--yaml-engine', choices=('pyyaml', 'ruamel'), default='pyyaml', help='YAML writer used for generated Cerbos documents')
-        subparser.add_argument('--comments', action='store_true', help='Write DSL rule comments (requires --yaml-engine=ruamel)')
+        subparser.add_argument('--no-comments', dest='comments', action='store_false', help='Omit comments from generated YAML')
+        subparser.set_defaults(comments=True)
         subparser.add_argument('--runner', choices=('docker', 'local'), default='docker', help='Run Cerbos via Docker (default) or a local binary')
         subparser.add_argument('--image', help='Docker image containing the Cerbos ldapDN extension')
         subparser.add_argument('--cerbos-binary', default='cerbos', help='Local Cerbos binary for --runner=local')
@@ -447,7 +447,7 @@ class UniventionDirectoryManagerPolicies:
         for config in sorted(Path(self.args.config_dir).glob('*.policy')):
             conf = UDMAuthorizationConfig(config, strict=self.args.strict)
             conf.parse()
-            data = conf.to_policy_data(commented=self.args.comments and self.args.yaml_engine == 'ruamel')
+            data = conf.to_policy_data(commented=self.args.comments)
 
             for name, expr in data['variables'].items():
                 if name in variables and variables[name] != expr:
@@ -466,7 +466,7 @@ class UniventionDirectoryManagerPolicies:
             if data['derivedRoles']:
                 document = conf._derived_roles_document(data['derivedRoles'])
                 path = derived_dir / f'{sanitize_filename(data["derivedRoleSet"])}.yaml'
-                document.write(path, engine=self.args.yaml_engine, comments=self.args.comments)
+                document.write(path, comments=self.args.comments)
                 self._log_written('derived roles', path)
 
             for resource, rules in data['resources'].items():
@@ -490,7 +490,7 @@ class UniventionDirectoryManagerPolicies:
                 source_file=', '.join(dict.fromkeys(role_sources[role])),
             )
             path = self.output_root / 'role_policies' / f'{sanitize_filename(role)}.yaml'
-            document.write(path, engine=self.args.yaml_engine, comments=self.args.comments)
+            document.write(path, comments=self.args.comments)
             self._log_written('role policy', path)
 
         return compiled
@@ -572,32 +572,18 @@ class UniventionDirectoryManagerPolicies:
         )
         path = self.output_root / 'role_policies' / f'{sanitize_filename(DOMAIN_ADMIN_ROLE)}.yaml'
         path.parent.mkdir(parents=True, exist_ok=True)
-        document.write(path, engine=self.args.yaml_engine, comments=self.args.comments)
+        document.write(path, comments=self.args.comments)
         self._log_written('domain administrator role policy', path)
         return path
 
     def generate_variables(self, variable_definitions):
-        variables = self._generate_position_variables(variable_definitions)
-        with (self.output_root / 'variables' / 'udm_variables.yaml').open('w') as fd:
-            yaml.safe_dump(variables, fd, sort_keys=False)
-
-    def _generate_position_variables(self, variable_definitions):
         definitions = {
             'udm_assignments': ('has(P.attr.context_roles) ? P.attr.context_roles.filter(a, has(a.position)) : []'),
         }
 
         definitions.update(variable_definitions)
-
-        return {
-            'apiVersion': 'api.cerbos.dev/v1',
-            # PlanResources resolves the role check and returns an OR of the matching contexts only
-            # if role and resource are checked in one exists per role; udm_assignments must not use
-            # R, or the plan contains the whole context_roles list with filter and lambda operators.
-            'exportVariables': {
-                'name': 'udm_variables',
-                'definitions': definitions,
-            },
-        }
+        variables = Variables(definitions)
+        variables.write(self.output_root / 'variables' / 'udm_variables.yaml', comments=self.args.comments)
 
     def generate_resource_policies(self, compiled):
         # derived_roles/common_roles.yaml
@@ -637,7 +623,7 @@ class UniventionDirectoryManagerPolicies:
             policy = self._resource_policy(modname, module, imported_derived_roles, resource_rules, compiled['configs'])
 
             path = resource_dir / f'{sanitize_filename(modname)}.yaml'
-            document = policy.to_yaml(engine=self.args.yaml_engine, comments=self.args.comments)
+            document = policy.to_yaml(comments=self.args.comments)
             schema, _, body = document.partition('\n\n')
             path.write_text(
                 schema + '\n\n' + self._resource_policy_comments(modname, module) + body,
