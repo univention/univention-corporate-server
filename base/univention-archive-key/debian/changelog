@@ -1,8 +1,9 @@
-univention-archive-key (12.7.0) UNRELEASED; urgency=medium
+univention-archive-key (12.7.0) unstable; urgency=medium
 
   * Bug #59722: UCS 5.2-7 version bump
+  * Bug #60281: Extend univention-archive-key-ucs-5x.gpg until 2031-05-21
 
- -- Rehema Owino <rehema.owino@univention.de>  Thu, 10 Sep 2026 16:45:57 +0300
+ -- Ivan Barbecho Delgado <ivan.delgado@univention.de>  Thu, 10 Dec 2026 12:27:16 +0100
 
 univention-archive-key (12.6.0) unstable; urgency=medium
 

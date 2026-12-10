@@ -1,0 +1,11 @@
+product: ucs
+release: "5.2"
+version: [7]
+scope: ucs_5.2-0-errata5.2-7
+src: univention-archive-key
+fix: 12.7.0
+desc: |
+ This update addresses the following issue:
+ * The expiry date of the UCS 5.x archive signing key has been extended until
+   2031-05-21.
+bug: [60281]
