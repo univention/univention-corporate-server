@@ -1,0 +1,17 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: samba
+fix: 2:4.10.18-1A~4.4.0.202607292009
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-120972
+   (CVSS score 9.8 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-110538
+   (CVSS score 8.8 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+bug: [60278]
+cve:
+ - CVE-2026-120972
+ - CVE-2026-110538
+
