@@ -2517,6 +2517,7 @@ General
 
 * |UCSUCS| |release| includes the following updated packages from Debian 12.15:
 
+  :program:`aegisub`
   :program:`aide`
   :program:`anope`
   :program:`antiword`
@@ -2524,11 +2525,14 @@ General
   :program:`caddy`
   :program:`chromium`
   :program:`cjose`
+  :program:`corosync-qdevice`
+  :program:`cups-pdf`
   :program:`electrum`
   :program:`eog`
   :program:`evolution-data-server`
   :program:`freecad`
   :program:`freedombox`
+  :program:`freerdp2`
   :program:`git-lfs`
   :program:`glance`
   :program:`gnocchi`
@@ -2565,6 +2569,9 @@ General
   :program:`node-shell-quote`
   :program:`nova`
   :program:`octavia`
+  :program:`opensaml`
+  :program:`opensc`
+  :program:`openvpn`
   :program:`pam-mysql`
   :program:`pgextwlist`
   :program:`pg-repack`
@@ -2587,6 +2594,7 @@ General
   :program:`ruby-oauth2`
   :program:`ruby-oj`
   :program:`ruby-rmagick`
+  :program:`shibboleth-sp`
   :program:`sogo`
   :program:`srt`
   :program:`strongswan`
@@ -2605,6 +2613,7 @@ General
   :program:`watcher`
   :program:`wireless-regdb`
   :program:`xdg-dbus-proxy`
+  :program:`xmltooling`
   :program:`zaqar`
   :program:`znc`
 
