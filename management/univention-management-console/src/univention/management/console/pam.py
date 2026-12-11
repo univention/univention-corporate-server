@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from re import Pattern
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from univention.lib.i18n import I18N_Error, Translation
 from univention.management.console.config import ucr
@@ -194,12 +194,12 @@ class PamAuth:
             ucr.get('umc/login/password-complexity-message/en', ''),
         )
 
-    def authenticate(self, username: str, password: str, **answers: Any) -> None:
-        answers.update({
-            PAM_TEXT_INFO: '',
-            PAM_ERROR_MSG: '',
-            PAM_PROMPT_ECHO_ON: username,
-            PAM_PROMPT_ECHO_OFF: password,
+    def authenticate(self, username: str, password: str, **answers: bytes | list[bytes]) -> None:
+        cast('dict[str | int, bytes | list[bytes]]', answers).update({
+            PAM_TEXT_INFO: b'',
+            PAM_ERROR_MSG: b'',
+            PAM_PROMPT_ECHO_ON: username.encode('UTF-8'),
+            PAM_PROMPT_ECHO_OFF: password.encode('UTF-8'),
         })
         missing: list = []
         self.start(username, (answers, [], missing))
@@ -221,19 +221,19 @@ class PamAuth:
 
     def change_password(self, username: str, old_password: str, new_password: str) -> None:
         answers = {
-            PAM_TEXT_INFO: '',
-            PAM_ERROR_MSG: '',
-            PAM_PROMPT_ECHO_ON: username,
-            PAM_PROMPT_ECHO_OFF: [old_password, new_password, new_password],
+            PAM_TEXT_INFO: b'',
+            PAM_ERROR_MSG: b'',
+            PAM_PROMPT_ECHO_ON: username.encode('UTF-8'),
+            PAM_PROMPT_ECHO_OFF: [old_password.encode('UTF-8'), new_password.encode('UTF-8'), new_password.encode('UTF-8')],
             # pam_kerberos asks for the old password first and then twice for the new password.
             # 'Current Kerberos password: ', 'New password: ', 'Retype new password: '
         }
-        prompts: list = []
+        prompts: list[tuple[bytes, int]] = []
         self.start(username, (answers, prompts, []))
         # we are parsing error messages. Best to get the english version. Unfortionately not all pam modules evaluate these variables
-        self.pam.putenv('LC_ALL=en_US.UTF-8')
-        self.pam.putenv('LC_MESSAGES=en_US.UTF-8')
-        self.pam.putenv('LANG=en_US.UTF-8')
+        self.pam.putenv(b'LC_ALL=en_US.UTF-8')
+        self.pam.putenv(b'LC_MESSAGES=en_US.UTF-8')
+        self.pam.putenv(b'LANG=en_US.UTF-8')
 
         try:
             self.pam.chauthtok()
@@ -256,25 +256,25 @@ class PamAuth:
 
     def end(self) -> None:
         # TODO: call pam_end() instead
-        self.pam.set_item(PAM_CONV, lambda a, b, c: None)  # free self.conversation leaking
+        self.pam.set_item(PAM_CONV, lambda _auth, queries, _data: [(b'', 0) for _ in queries])  # free self.conversation leaking
         del self.pam  # causes pam_end() to be called to free ldap connections
 
-    def conversation(self, auth: Any, query_list: Any, data: Any) -> list:
+    def conversation(self, auth: PAM, query_list: list[tuple[bytes | None, int]], data: object) -> list[tuple[bytes, int]]:
         try:
             return list(self._conversation(auth, query_list, data))
         except BaseException:
             AUTH.exception('Unexpected error during PAM conversation')
             raise
 
-    def _conversation(self, auth: Any, query_list: list[tuple[Any, Any]], data: Any) -> Iterator[tuple[str, int]]:
+    def _conversation(self, auth: Any, query_list: list[tuple[Any, Any]], data: Any) -> Iterator[tuple[bytes, int]]:
         answers, prompts, missing = data
         prompts.extend(query_list)
         for query, qt in query_list:
             prompt = qt
-            if qt == PAM_PROMPT_ECHO_OFF and query.strip(':\t ') in self.custom_prompts:
+            if qt == PAM_PROMPT_ECHO_OFF and query.decode('UTF-8', 'replace').strip(':\t ') in self.custom_prompts:
                 prompt = query
 
-            response = ''
+            response = b''
             try:
                 response = answers[prompt]
                 if isinstance(response, list):
@@ -290,7 +290,7 @@ class PamAuth:
             # AUTH.error('# PAM(%d) %s: answer=%r, qt, repr(query).strip("':\" "), response)
             yield (response, 0)
 
-    def _parse_error_message_from(self, pam_err: tuple[Any, int], prompts: Sequence[tuple[str, int]]) -> str:
+    def _parse_error_message_from(self, pam_err: tuple[Any, int], prompts: Sequence[tuple[bytes, int]]) -> str:
         # okay, check prompts, maybe they have a hint why it failed?
         # most often the last prompt contains a error message
         # prompts are localised, i.e. if the operating system uses German, the prompts are German!
@@ -301,6 +301,7 @@ class PamAuth:
             return self.error_message(pam_err)
         messages = []
         for prompt, errno in prompts[::-1]:
+            prompt = prompt.decode('UTF-8', 'replace')
             error_message = self._parse_password_change_fail_reason(prompt)
             if error_message:
                 return error_message
@@ -324,7 +325,7 @@ class PamAuth:
         }
         return errors.get(pam_err[1], self._(str(pam_err[0])))
 
-    def _parse_password_change_fail_reason(self, prompt: str | bytes) -> str:
+    def _parse_password_change_fail_reason(self, prompt: str) -> str | None:
         if prompt in self.known_errors:
             return self._(self.known_errors[prompt])
         for pattern, error_message in self.known_errors.items():

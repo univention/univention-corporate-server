@@ -1,10 +1,17 @@
 # SPDX-FileCopyrightText: 2020-2026 Florian Best
 # SPDX-License-Identifier: MIT
 
-from ctypes import CDLL, POINTER, Structure, CFUNCTYPE, cast, byref, sizeof
-from ctypes import c_void_p, c_size_t, c_char_p, c_char, c_int
-from ctypes import memmove
+from __future__ import annotations
+
+from collections.abc import Callable
+from ctypes import (
+    CDLL, CFUNCTYPE, POINTER, Structure, _Pointer, byref, c_char, c_char_p, c_int, c_size_t, c_void_p, cast, memmove,
+    sizeof,
+)
 from ctypes.util import find_library
+from enum import IntEnum
+from typing import Literal, cast as typing_cast, overload
+
 
 __all__ = (
     'PAM_ABORT',
@@ -56,6 +63,7 @@ __all__ = (
     'PAM_USER',
     'PAM_USER_PROMPT',
     'PAM_USER_UNKNOWN',
+    'PAM_XDISPLAY',
     'error',
     'pam',
 )
@@ -66,7 +74,7 @@ class PamHandle(Structure):
 
     _fields_ = [('handle', c_void_p)]
 
-    def __init__(self):
+    def __init__(self) -> None:
         Structure.__init__(self)
         self.handle = 0
 
@@ -76,7 +84,7 @@ class PamMessage(Structure):
 
     _fields_ = [('msg_style', c_int), ('msg', c_char_p)]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "<PamMessage %i '%s'>" % (self.msg_style, self.msg)
 
 
@@ -85,11 +93,12 @@ class PamResponse(Structure):
 
     _fields_ = [('resp', c_char_p), ('resp_retcode', c_int)]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "<PamResponse %i '%s'>" % (self.resp_retcode, self.resp)
 
 
 conv_func = CFUNCTYPE(c_int, c_int, POINTER(POINTER(PamMessage)), POINTER(POINTER(PamResponse)), c_void_p)
+_Conversation = Callable[['pam', list[tuple[bytes | None, int]], object], list[tuple[bytes, int]]]
 
 
 class PamConv(Structure):
@@ -166,7 +175,12 @@ pam_getenvlist = libpam.pam_getenvlist
 pam_getenvlist.restype = POINTER(c_char_p)
 pam_getenvlist.argtypes = [PamHandle]
 
-if libpam_misc._name:
+if find_library('pam_misc'):
+    libpam_misc = CDLL(find_library('pam_misc'))
+else:
+    libpam_misc = None
+
+if libpam_misc is not None and getattr(libpam_misc, '_name', None):
     pam_misc_setenv = libpam_misc.pam_misc_setenv
     pam_misc_setenv.restype = c_int
     pam_misc_setenv.argtypes = [PamHandle, c_char_p, c_char_p, c_int]
@@ -225,16 +239,40 @@ PAM_USER_UNKNOWN = 10
 PAM_XDISPLAY = 11
 
 
+class _PamItem(IntEnum):
+    SERVICE = PAM_SERVICE
+    USER = PAM_USER
+    TTY = PAM_TTY
+    CONV = PAM_CONV
+    XDISPLAY = PAM_XDISPLAY
+
+
+PAM_SERVICE = _PamItem.SERVICE
+PAM_USER = _PamItem.USER
+PAM_TTY = _PamItem.TTY
+PAM_CONV = _PamItem.CONV
+PAM_XDISPLAY = _PamItem.XDISPLAY
+
+if libpam_misc is not None and getattr(libpam_misc, '_name', None):
+    pam_misc_setenv = libpam_misc.pam_misc_setenv
+    pam_misc_setenv.restype = c_int
+    pam_misc_setenv.argtypes = [PamHandle, c_char_p, c_char_p, c_int]
+else:
+    pam_misc_setenv = None
+
+
 class error(Exception):  # noqa: N801
-    def __init__(self, pam, errno):
+    def __init__(self, pam: pam, errno: int, reason: bytes | str | None = None) -> None:
         self.errno = errno
-        super().__init__(pam_strerror(pam.pamh, errno), errno)
+        if reason is None:
+            reason = pam_strerror(pam.pamh, errno)
+        super().__init__(reason, errno)
 
 
-class pam(object):  # noqa: N801
+class pam:  # noqa: N801
     __slots__ = ('callback', 'conv', 'pamh', 'service', 'user', 'user_data')
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.pamh = PamHandle()
         self.conv = None
         self.callback = None
@@ -243,24 +281,31 @@ class pam(object):  # noqa: N801
         self.user_data = None
         self.__set_conversation(None)
 
-    def start(self, service=None, user=None, callback=None):
-        if service:
+    def start(self, service: str | bytes | None = None, user: str | bytes | None = None, callback: _Conversation | None = None) -> None:
+        if service is not None:
             self.service = self.__securestring(service)
-        if user:
+        if user is not None:
             self.user = self.__securestring(user)
-        if callback:
+        if callback is not None:
             self.__set_conversation(callback)
 
+        assert self.callback is not None
+        assert self.pamh is not None
         retval = pam_start(self.service, self.user, byref(self.callback), byref(self.pamh))
         if retval != PAM_SUCCESS:
-            raise error(self, retval)
+            raise error(self, retval, b'pam_start() failed')
 
-    def __set_conversation(self, conv):
+    def __set_conversation(self, conv: _Conversation | None) -> None:
         self.conv = conv
 
         @conv_func
-        def callback(n_messages, messages, p_response, app_data):
-            messages = [messages[i] for i in range(n_messages)]
+        def callback(
+            n_messages: int,
+            messages: _Pointer[_Pointer[PamMessage]],
+            p_response: _Pointer[_Pointer[PamResponse]],
+            app_data: c_void_p,
+        ) -> int:
+            message_array = [messages[i] for i in range(n_messages)]
             # Create an array of n_messages response objects
             addr = calloc(n_messages, sizeof(PamResponse))
             response = cast(addr, POINTER(PamResponse))
@@ -269,13 +314,13 @@ class pam(object):  # noqa: N801
             if conv is None:
                 return PAM_CONV_ERR
 
-            query_list = [(x.contents.msg, x.contents.msg_style) for x in messages]
+            query_list = [(x.contents.msg, x.contents.msg_style) for x in message_array]
             try:
                 result_list = conv(self, query_list, self.user_data)
             except BaseException as exc:
                 import traceback
 
-                print('ExC', exc, traceback.format_exc())
+                print('EXC', exc, traceback.format_exc())  # TODO: drop me? logging?
                 return PAM_CONV_ERR
 
             if not isinstance(result_list, list):
@@ -284,12 +329,15 @@ class pam(object):  # noqa: N801
             if len(result_list) != n_messages:
                 return PAM_CONV_ERR
 
-            for result, message, resp in zip(result_list, messages, response):
+            for index, result in enumerate(result_list):
+                resp = response[index]
                 if not isinstance(result, tuple) or len(result) != 2:
                     return PAM_CONV_ERR
+
                 answer, retcode = result
                 if not isinstance(answer, bytes) or b'\x00' in answer or not isinstance(retcode, int):
                     return PAM_CONV_ERR
+
                 # if message.contents.msg_style == PAM_PROMPT_ECHO_OFF or 0:
                 dst = calloc(len(answer) + 1, sizeof(c_char))
                 memmove(dst, c_char_p(answer), len(answer))
@@ -300,65 +348,81 @@ class pam(object):  # noqa: N801
 
         self.callback = PamConv(callback, 0)
 
-    def authenticate(self, flags=0):
+    def authenticate(self, flags: int = 0) -> None:
         retval = pam_authenticate(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def setcred(self, flags=0):  # flags=PAM_REINITIALIZE_CRED ?
+    def setcred(self, flags: int = 0) -> None:  # flags=PAM_REINITIALIZE_CRED ?
         retval = pam_setcred(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def acct_mgmt(self, flags=0):
+    def acct_mgmt(self, flags: int = 0) -> None:
         retval = pam_acct_mgmt(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def chauthtok(self, flags=0):
+    def chauthtok(self, flags: int = 0) -> None:
         retval = pam_chauthtok(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def open_session(self, flags=0):
+    def open_session(self, flags: int = 0) -> None:
         retval = pam_open_session(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def close_session(self, flags=0):
+    def close_session(self, flags: int = 0) -> None:
         retval = pam_close_session(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def set_item(self, item_type, item):
+    @overload
+    def set_item(self, item_type: Literal[_PamItem.CONV], item: _Conversation) -> None:
+        ...
+
+    @overload
+    def set_item(self, item_type: _PamItem, item: str | bytes) -> None:
+        ...
+
+    def set_item(self, item_type: int, item: _Conversation | str | bytes) -> None:
         if item_type == PAM_CONV:
             if not callable(item):
                 raise TypeError('parameter must be a function')
-            self.__set_conversation(item)
-            item = byref(self.callback)
+
+            self.__set_conversation(typing_cast(_Conversation, item))
+            assert self.callback is not None
+            native_item = cast(byref(self.callback), c_void_p)
         else:
+            if not isinstance(item, (str, bytes)):
+                raise TypeError('parameter must be a string')
+
             if item_type == PAM_USER:
-                self.user = item
+                self.user = self.__securestring(item)
             elif item_type == PAM_SERVICE:
-                self.service = item
+                self.service = self.__securestring(item)
             elif item_type not in (PAM_TTY, PAM_XDISPLAY):
                 raise TypeError('bad parameter')
-            item = c_char_p(self.__securestring(item))
-        retval = pam_set_item(self.pamh, int(item_type), cast(item, c_void_p))
+
+            native_item = cast(c_char_p(self.__securestring(item)), c_void_p)
+
+        assert self.pamh is not None
+        retval = pam_set_item(self.pamh, int(item_type), native_item)
 
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def get_item(self, item_type):
+    def get_item(self, item_type: int) -> bytes | Callable[..., int] | None:
         item = byref(c_void_p())
         retval = pam_get_item(self.pamh, int(item_type), item)
         if retval != PAM_SUCCESS:
             raise error(self, retval)
         if item_type == PAM_CONV:
-            return cast(item, POINTER(PamConv)).contents.conv
+            return typing_cast(Callable[..., int], cast(item, POINTER(PamConv)).contents.conv)
         return cast(item, POINTER(c_char_p)).contents.value
 
-    def putenv(self, value):
+    def putenv(self, value: bytes) -> None:
         if not isinstance(value, bytes) or b'\x00' in value:
             raise TypeError('parameter must be a string')
 
@@ -366,21 +430,31 @@ class pam(object):  # noqa: N801
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def getenv(self, env):
+    def getenv(self, env: bytes) -> bytes | None:
         return pam_getenv(self.pamh, env)
 
-    def getenvlist(self):
-        env = []
+    def getenvlist(self) -> list[bytes]:
+        env: list[bytes] = []
         for x in pam_getenvlist(self.pamh):
             if x is None:
                 break
             env.append(x)
         return env
 
-    def setUserData(self, data):  # noqa: N802
+    def setUserData(self, data: object) -> None:  # noqa: N802
         self.user_data = data
 
-    def __securestring(self, string):
+    def misc_setenv(self, name: str | bytes, value: str | bytes, readonly: bool | int) -> None:
+        if pam_misc_setenv is None:
+            raise error(self, PAM_SYSTEM_ERR)
+
+        retval = pam_misc_setenv(self.pamh, self.__securestring(name), self.__securestring(value), int(readonly))
+        if retval != PAM_SUCCESS:
+            raise error(self, retval)
+
+    def __securestring(self, string: str | bytes) -> bytes:
+        if isinstance(string, str):
+            string = string.encode('UTF-8')
         if not isinstance(string, bytes):
             raise TypeError('parameter must be a string')
         if b'\x00' in string:
@@ -388,19 +462,14 @@ class pam(object):  # noqa: N801
 
         return string
 
-    def end(self):
+    def end(self) -> None:
         if pam_end is not None:
             pam_end(self.pamh, PAM_SUCCESS)
             self.pamh = None
 
-    def misc_setenv(self, name, value, readonly):
-        retval = pam_misc_setenv(self.pamh, self.__securestring(name), self.__securestring(value), int(readonly))
-        if retval != PAM_SUCCESS:
-            raise error(self, retval)
-
-    def __del__(self):
+    def __del__(self) -> None:
         if self.pamh:
             self.end()
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return '<pam object, service="%s", user="%s", conv=0x%x, pamh=0x%x>' % (self.service, self.user, id(self.callback), id(self.pamh))

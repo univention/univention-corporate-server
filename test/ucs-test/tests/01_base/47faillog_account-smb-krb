@@ -43,11 +43,11 @@ posix_login () {
 	python3 -c '
 import sys
 import os
-import PAM
+from univention.management.console import PAM
 
 service = "ucstest"
-name = sys.argv[1]
-passwd = sys.stdin.readline().rstrip()
+name = sys.argv[1].encode()
+passwd = sys.stdin.readline().rstrip().encode()
 conf = "/etc/pam.d/%s" % service
 
 def pam_conv(auth, query_list, userData):
