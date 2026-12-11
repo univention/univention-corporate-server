@@ -17,7 +17,40 @@ Release highlights
 It includes feature improvements, extensions, and bug fixes.
 The following overview highlights the most important changes:
 
+Passkey support as an alternative to passwords and OTP
+   Nubus lets administrators enable passkey support in Keycloak
+   and allows end users to enroll their own passkeys.
+   Passkeys secure sign-in on mobile devices.
+   They offer a better user experience than passwords and an OTP second factor.
+   The integration ensures that the account status, such as *deactivated*,
+   also applies during passkey authentication.
 
+Support for additional Active Directory functional levels
+   The Samba Active Directory Domain Controller integration of Nubus for UCS
+   supports additional *functional levels* for Active Directory domains.
+   This enables the in-place migration of existing Active Directory domains
+   with higher functional levels to Nubus for UCS.
+
+OX Connector with Nubus Provisioning API and new account deletion options
+   The OX Connector implementations for UCS and Kubernetes now both use the Nubus *Provisioning Service*.
+   This standardizes the functionality, behavior, and documentation for both platforms
+   and brings the additional flexibility of the *Provisioning Service* to Nubus for UCS.
+   The OX Connector now also synchronizes the *deactivated* state of users to OX App Suite.
+   When a user account deletion occurs in Nubus,
+   a new configuration option deactivates the corresponding OX App Suite user
+   instead of deleting the user.
+   Keeping the deactivated account makes it easier to restore
+   after an unintended user deletion.
+
+Preview of Guardian-based delegated administration in the Management UI
+   The delegated administration preview now supports processing roles and rights
+   with the Univention Guardian backend,
+   a flexible authorization API based on the open source solution :program:`Cerbos`.
+   The implementation adds options for defining roles
+   that delegate permissions in Univention Directory Manager
+   and simplifies the distribution of these roles in the UCS domain.
+   Administrators can start preparing their own configuration based on the preview,
+   because only minor changes are likely in the stable release.
 
 .. _relnotes-update:
 
@@ -29,7 +62,7 @@ Before updating,
 test the update in a separate test environment
 that's identical to your production environment.
 Run the update in a maintenance window,
-because some services in the domain can be unavailable temporarily.
+because some services in the domain can be temporarily unavailable.
 
 The update can take anywhere from 30 minutes to several hours,
 depending on system performance, network connection, and installed software.
@@ -43,7 +76,7 @@ Password authentication for deactivated accounts
 
 As of UCS |release|,
 deactivating a user account no longer invalidates its password hash.
-UCS enforces account deactivation during an LDAP bind.
+Nubus for UCS enforces account deactivation during an LDAP bind.
 A server-side check rejects deactivated accounts.
 
 .. warning::
@@ -51,13 +84,13 @@ A server-side check rejects deactivated accounts.
    Services that use password-lookup mode can still authenticate deactivated accounts.
    To prevent access, update their authentication configuration.
 
-The following UCS-supported services and apps aren't affected
-and require no operator changes:
+The following UCS-supported services and apps aren't affected.
+They require no changes from operators:
 
 * Services that authenticate through an LDAP bind.
 * Services that use token- or OIDC-based authentication.
-* OX App Suite on UCS.
-* Standard UCS mail services.
+* OX App Suite on Nubus for UCS.
+* Standard Nubus for UCS email services.
 
 Password-lookup services read the ``userPassword`` hash
 and verify it locally instead of performing a user bind.
@@ -67,10 +100,10 @@ without ``auth_bind = yes``.
 If you operate a service that uses password-lookup mode,
 do one of the following:
 
-#. Switch to LDAP bind authentication.
-   For example for Dovecot, set ``auth_bind = yes``.
+A. Switch to LDAP bind authentication.
+   For example, for Dovecot, set ``auth_bind = yes``.
 
-#. Update the LDAP lookup filter to exclude deactivated accounts,
+B. Update the LDAP lookup filter to exclude deactivated accounts,
    for example, by using
    ``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``.
 
@@ -108,7 +141,7 @@ You can then run the script manually at any time after the update:
 
 To only list the group members with missing ``memberOf`` values,
 run the script with the option ``--check``.
-The script then changes nothing,
+The script then changes nothing
 and exits with a non-zero status if it finds missing values.
 If groups change while the check runs,
 it can report memberships that are being changed.
@@ -117,20 +150,20 @@ it can report memberships that are being changed.
 
    If the update shows the warning
    ``univention-update-memberof failed``,
-   check :file:`/var/log/univention/updater.log`,
+   read :file:`/var/log/univention/updater.log`,
    fix the cause,
-   and run the script manually as shown above.
+   and run the script manually using the command shown earlier in this section.
 
 .. _relnotes-sequence:
 
-Updating multiple UCS systems
-=============================
+Update multiple UCS systems
+===========================
 
 In environments with multiple UCS systems,
 the |UCSPRIMARYDN| must always be the first system in the update order
 during a release update.
 
-For more information about planning updates in multi server environments,
+For more information about planning updates in multi-server environments,
 see :external+uv-ucs-operation:ref:`lifecycle-update-strategies-multiple-systems-environments`
 in :cite:t:`uv-ucs-operation`.
 
@@ -159,14 +192,14 @@ refer to :uv:kb:`17768`.
 Prepare for an update
 *********************
 
-This section covers important considerations before you update.
+This section describes what to consider before you update.
 
 .. _relnotes-sufficient-disc-space:
 
 Sufficient disk space
 =====================
 
-Ensure you have sufficient disk space for the update.
+Ensure you have enough disk space for the update.
 A standard installation requires 6 to 10 GB.
 The update process requires an additional 1 to 2 GB
 to download and install packages,
@@ -183,7 +216,7 @@ Alternatively,
 you can run the update using |UCSUMC|.
 
 If you run the update over a network connection,
-take steps to ensure that the update continues if the connection is interrupted.
+take steps to ensure that the update continues if a network interruption occurs.
 Network interruptions can cancel the update,
 which severely affects the system.
 
@@ -198,7 +231,7 @@ Script to check for known update issues
 
 Univention provides a script
 that checks for problems
-that could prevent a successful update.
+that can prevent a successful update.
 You can download the script before the update
 and run it on the UCS system.
 
@@ -226,9 +259,9 @@ and run it on the UCS system.
 
 .. _relnotes-post:
 
-*****************************
-Post processing of the update
-*****************************
+*******************
+Complete the update
+*******************
 
 After the update,
 run new or updated join scripts.
@@ -236,7 +269,7 @@ Either use the :guilabel:`Domain join` management module in the *Management UI*
 or run :command:`univention-run-join-scripts` as ``root``.
 
 Verify that the join scripts completed successfully.
-Then restart the UCS system.
+Then restart the Nubus for UCS system.
 
 .. _relnotes-packages:
 
@@ -244,7 +277,7 @@ Then restart the UCS system.
 Notes on selected packages
 **************************
 
-The following sections cover selected packages for this update.
+The following sections describe selected packages in this update.
 
 .. _relnotes-usage:
 
@@ -252,21 +285,19 @@ Collection of usage statistics
 ==============================
 
 When you use UCS Core Edition,
-UCS collects anonymous usage statistics for |UCSUMC|.
+UCS collects anonymous usage statistics for |UCSUMC| (Management UI).
 The system logs which modules you open
 to a *Matomo* instance.
-These statistics help Univention
-improve |UCSUMC| development
-based on customer needs.
+These statistics help Univention develop |UCSUMC| based on customer needs.
 
 You can verify the license status through the menu entry
 :menuselection:`License --> License information`
 in the user menu of |UCSUMC|.
-If the *License information*
+If the *License information* dialog
 lists ``UCS Core Edition`` under *License type*,
 your UCS system is using UCS Core Edition.
 
-UCS doesn't collect usage statistics
+Nubus for UCS doesn't collect usage statistics
 if you use an `Enterprise Subscription <https://www.univention.com/products/prices-and-subscriptions/>`_
 license such as *UCS Base Subscription* or *UCS Standard Subscription*.
 
@@ -290,7 +321,8 @@ Your web browser must support cookies.
 
 * Microsoft Edge version 128 and later
 
-Older browsers can display the web interface incorrectly or cause functionality issues.
+Older browsers can display the web interface incorrectly.
+They can also cause features to malfunction.
 
 .. _relnotes-changelog:
 
