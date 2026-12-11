@@ -2725,6 +2725,19 @@ LDAP Directory Manager
 * The UDM REST API no longer crashes on a corrupted or concurrently-evicted
   entry in its internal authentication cache (:uv:bug:`59702`).
 
+* The delegative administration of Univention Directory Manager has been
+  extended with support for the Cerbos authorization service. Cerbos provides a
+  centralized, policy-based authorization mechanism for controlling access to
+  UDM objects and properties. The existing Local Guardian-based authorization
+  mechanism remains supported for backward compatibility until UCS 5.3. The
+  Cerbos-based implementation provides the foundation for future development of
+  delegative administration in UDM (:uv:bug:`60218`).
+
+* Profile pictures of users and contacts (``jpegPhoto``) are now only accepted
+  as JPEG, PNG or WebP images. Other formats, such as GIF, BMP or TIFF, are
+  rejected with an error message. This keeps the image decoders of other formats
+  away from uploaded data (:uv:bug:`60222`).
+
 .. _changelog-umc:
 
 *****************************
@@ -2757,6 +2770,9 @@ Univention Portal
   existing installations, the updated LDAP access control rules can be
   activated by manually re-running the ``33univention-portal`` join script
   (:uv:bug:`60001`).
+
+* The profile picture upload in the Self Service now also offers WebP images, in
+  addition to JPEG and PNG (:uv:bug:`60222`).
 
 .. _changelog-umc-server:
 
@@ -2950,6 +2966,9 @@ Nagios
   credentials instead of attempting root and anonymous logins. This avoids
   unnecessary authentication failures in the Samba logs (:uv:bug:`56092`).
 
+* The Samba monitoring plugin now has access to the machine account credentials
+  it needs to perform the :program:`smbd` check (:uv:bug:`60238`).
+
 .. _changelog-service-radius:
 
 RADIUS
@@ -3000,6 +3019,10 @@ PAM / Local group cache
   UCR variable ``saslauthd/autostart``, which is enabled by default
   (:uv:bug:`58791`).
 
+* The obsolete package :program:`libpam-univentionmailcyrus` is no longer
+  shipped and is removed during the update, unless a PAM configuration in
+  :file:`/etc/pam.d` still uses it (:uv:bug:`59959`).
+
 .. _changelog-win:
 
 ********************
@@ -3019,6 +3042,24 @@ Samba
 * Copying GPOs with Samba created multiple registry.pol files due to case-
   sensitivity issues. This lead to problems updating these GPOs
   (:uv:bug:`59940`).
+
+* The join script for :program:`univention-samba4` now creates hidden groups
+  ``Authentication authority asserted identity``, ``Service asserted identity``,
+  ``Fresh Public Key identity``, ``Key trust``, ``MFA key property``, ``Attested
+  key property`` to map the Well Known SIDs ``S-1-18-*`` via UDM to the Samba
+  ``idmap.ldb``, which makes the resolvable for Samba during ``sid2xid``
+  operations and ensures that the corresponding Posix IDs are domain wide
+  consistent. Additionally the joinscript adds those SIDs as
+  ``foreignSecurtiyPrincipal`` to the container ``CN=WellKnown Security
+  Principals`` in Samba/AD to match the behavior of MS AD 2019
+  (:uv:bug:`56886`).
+
+* The join script for :program:`univention-samba4` now creates two hidden groups
+  to map to the special SIDs ``COMPOUNDED_AUTHENTICATION``
+  (``S-1-5-21-0-0-0-496``) and ``CLAIMS_VALID`` (``S-1-5-21-0-0-0-497``). The
+  groups themselves have no meaning, but the mapping prevents rare failures
+  related to the ``CLAIMS_VALID`` SID, particularly after upgrades to UCS 5.2
+  (:uv:bug:`58445`).
 
 .. _changelog-win-takeover:
 
@@ -3046,6 +3087,13 @@ Univention S4 Connector
   and the reconciliation block was never reached. The function now iterates the
   raw ``s4_members`` list instead, restoring the intended behavior
   (:uv:bug:`60029`).
+
+* The S4-Connector by default ignores the special hidden groups introduced with
+  :program:`univention-samba4` 11.8.2 for the Well Known SIDs ``S-1-18-*``
+  (:uv:bug:`56886`).
+
+* The S4-Connector by default ignores two special hidden groups introduced with
+  :program:`univention-samba4` 11.8.0 (:uv:bug:`58445`).
 
 .. _changelog-win-adc:
 

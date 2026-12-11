@@ -1,1 +1,0 @@
-The join script for :program:`univention-samba4` now creates two hidden groups to map to the special SIDs ``COMPOUNDED_AUTHENTICATION`` (``S-1-5-21-0-0-0-496``) and ``CLAIMS_VALID`` (``S-1-5-21-0-0-0-497``). The groups themselves have no meaning, but the mapping prevents rare failures related to the ``CLAIMS_VALID`` SID, particularly after upgrades to UCS 5.2.
