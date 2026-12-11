@@ -17,7 +17,38 @@ Release highlights
 It includes feature improvements, extensions, and bug fixes.
 The following overview highlights the most important changes:
 
+Passkey support as alternative to passwords and OTP:
+   Nubus lets administrators enable Passkey support in Keycloak
+   and adds functionality for end users to enroll their own Passkey.
+   Passkeys secure the login on mobile devices
+   with a better user experience than passwords and an OTP second factor.
+   The integration ensures that the account status, such as *deactivated*,
+   also applies during Passkey authentication.
 
+Support for additional Active Directory functional levels:
+   The Samba Active Directory Domain Controller integration of UCS
+   extends the configurability to further *functional levels* of the Active Directory domain.
+   This unblocks the in-place migration of existing Active Directory domains
+   with higher functional levels to UCS.
+
+OX Connector with Nubus Provisioning API and new account deletion options:
+   The OX Connector implementations for UCS and Kubernetes now both use the Nubus Provisioning API.
+   This standardizes the functionality, behavior, and documentation for both platforms
+   and brings the additional flexibility of the Provisioning API to UCS.
+   The OX Connector now also synchronizes the *disabled* state of users to OX.
+   A new configuration option sets users in OX to *disabled*
+   instead of deleting them when they are deleted in Nubus.
+   This simplifies a later restore if the user deletion was unintended.
+
+Preview of Guardian based delegated administration in UDM:
+   The delegated administration preview can now switch the processing of roles and rights
+   to the Univention Guardian backend,
+   a flexible authorization API based on the open source solution :program:`Cerbos`.
+   The implementation adds more options to the definition of roles
+   that delegate permissions in Univention Directory Manager
+   and simplifies the distribution of these roles in the UCS domain.
+   Administrators can start to prepare their own configuration based on the preview,
+   because only minor changes are expected for the stable release.
 
 .. _relnotes-update:
 

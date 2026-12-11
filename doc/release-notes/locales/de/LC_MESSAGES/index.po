@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UCS 5.2 Release Notes 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 07:18+0000\n"
+"POT-Creation-Date: 2026-12-11 08:13+0000\n"
 "PO-Revision-Date: 2026-09-22 10:28+0200\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
@@ -42,11 +42,99 @@ msgstr ""
 "Erweiterungen und Fehlerkorrekturen. Die folgende Übersicht hebt die "
 "wichtigsten Änderungen hervor:"
 
-#: ../../index.rst:26
+#: ../../index.rst:20
+msgid "Passkey support as alternative to passwords and OTP:"
+msgstr "Passkey-Unterstützung als Alternative zu Passwörtern und OTP:"
+
+#: ../../index.rst:21
+msgid ""
+"Nubus lets administrators enable Passkey support in Keycloak and adds "
+"functionality for end users to enroll their own Passkey. Passkeys secure "
+"the login on mobile devices with a better user experience than passwords "
+"and an OTP second factor. The integration ensures that the account "
+"status, such as *deactivated*, also applies during Passkey "
+"authentication."
+msgstr ""
+"Nubus ermöglicht Administratoren, die Passkey-Unterstützung in Keycloak zu "
+"aktivieren, und bietet Endbenutzern die Möglichkeit, ihren eigenen Passkey "
+"zu registrieren. Passkeys sichern die Anmeldung auf mobilen Geräten mit "
+"einer besseren Benutzererfahrung als Passwörter und ein OTP als zweiter "
+"Faktor. Die Integration stellt sicher, dass der Kontostatus, wie "
+"beispielsweise *deaktiviert*, auch bei der Passkey-Authentifizierung gilt."
+
+#: ../../index.rst:28
+msgid "Support for additional Active Directory functional levels:"
+msgstr "Unterstützung für weitere Active Directory Funktionsebenen:"
+
+#: ../../index.rst:29
+msgid ""
+"The Samba Active Directory Domain Controller integration of UCS extends "
+"the configurability to further *functional levels* of the Active "
+"Directory domain. This unblocks the in-place migration of existing Active"
+" Directory domains with higher functional levels to UCS."
+msgstr ""
+"Die Integration des Samba Active Directory Domänencontrollers in UCS "
+"erweitert die Konfigurierbarkeit um weitere *Funktionsebenen* der Active "
+"Directory Domäne. Dies ermöglicht die direkte Migration bestehender Active "
+"Directory Domänen mit höheren Funktionsebenen zu UCS."
+
+#: ../../index.rst:34
+msgid "OX Connector with Nubus Provisioning API and new account deletion options:"
+msgstr ""
+"OX Connector mit Nubus Provisioning API und neuen Optionen zum Löschen von "
+"Konten:"
+
+#: ../../index.rst:35
+msgid ""
+"The OX Connector implementations for UCS and Kubernetes now both use the "
+"Nubus Provisioning API. This standardizes the functionality, behavior, "
+"and documentation for both platforms and brings the additional "
+"flexibility of the Provisioning API to UCS. The OX Connector now also "
+"synchronizes the *disabled* state of users to OX. A new configuration "
+"option sets users in OX to *disabled* instead of deleting them when they "
+"are deleted in Nubus. This simplifies a later restore if the user "
+"deletion was unintended."
+msgstr ""
+"Die Implementierungen des OX Connectors für UCS und Kubernetes nutzen jetzt"
+" beide die Nubus Provisioning API. Dies vereinheitlicht Funktionalität, "
+"Verhalten und Dokumentation für beide Plattformen und bringt die "
+"zusätzliche Flexibilität der Provisioning API nach UCS. Der OX Connector "
+"synchronisiert jetzt auch den Status *deaktiviert* von Benutzern nach OX. "
+"Eine neue Konfigurationsoption setzt Benutzer in OX auf *deaktiviert*, "
+"statt sie zu löschen, wenn sie in Nubus gelöscht werden. Das vereinfacht "
+"eine spätere Wiederherstellung, falls das Löschen des Benutzers "
+"unbeabsichtigt war."
+
+#: ../../index.rst:43
+msgid "Preview of Guardian based delegated administration in UDM:"
+msgstr "Vorschau der Guardian-basierten delegierten Administration in UDM:"
+
+#: ../../index.rst:44
+msgid ""
+"The delegated administration preview can now switch the processing of "
+"roles and rights to the Univention Guardian backend, a flexible "
+"authorization API based on the open source solution :program:`Cerbos`. "
+"The implementation adds more options to the definition of roles that "
+"delegate permissions in Univention Directory Manager and simplifies the "
+"distribution of these roles in the UCS domain. Administrators can start "
+"to prepare their own configuration based on the preview, because only "
+"minor changes are expected for the stable release."
+msgstr ""
+"Die Vorschau der delegierten Administration kann die Verarbeitung von "
+"Rollen und Rechten jetzt an das Univention Guardian-Backend übergeben, eine"
+" flexible Autorisierungs-API auf Basis der Open-Source-Lösung "
+":program:`Cerbos`. Die Implementierung bietet mehr Möglichkeiten bei der "
+"Definition von Rollen, die Berechtigungen in Univention Directory Manager "
+"delegieren, und vereinfacht die Verteilung dieser Rollen in der UCS-Domäne."
+" Administratoren können bereits jetzt auf Basis der Vorschau ihre eigene "
+"Konfiguration vorbereiten, da für das stabile Release nur geringe "
+"Änderungen zu erwarten sind."
+
+#: ../../index.rst:57
 msgid "Notes about the update"
 msgstr "Hinweise zum Update"
 
-#: ../../index.rst:28
+#: ../../index.rst:59
 msgid ""
 "Before updating, test the update in a separate test environment that's "
 "identical to your production environment. Run the update in a maintenance"
@@ -58,7 +146,7 @@ msgstr ""
 " das Update in einem Wartungsfenster durch, da einige Dienste in der "
 "Domäne vorübergehend nicht verfügbar sein können."
 
-#: ../../index.rst:34
+#: ../../index.rst:65
 msgid ""
 "The update can take anywhere from 30 minutes to several hours, depending "
 "on system performance, network connection, and installed software. For "
@@ -69,11 +157,11 @@ msgstr ""
 "Für große Umgebungen konsultieren Sie bitte den :cite:t:`ucs-performance-"
 "guide`."
 
-#: ../../index.rst:42
+#: ../../index.rst:73
 msgid "Password authentication for deactivated accounts"
 msgstr "Passwortauthentifizierung für deaktivierte Konten"
 
-#: ../../index.rst:44
+#: ../../index.rst:75
 msgid ""
 "As of UCS |release|, deactivating a user account no longer invalidates "
 "its password hash. UCS enforces account deactivation during an LDAP bind."
@@ -84,7 +172,7 @@ msgstr ""
 "während eines LDAP-Binds durch. Eine serverseitige Prüfung weist "
 "deaktivierte Konten zurück."
 
-#: ../../index.rst:51
+#: ../../index.rst:82
 msgid ""
 "Services that use password-lookup mode can still authenticate deactivated"
 " accounts. To prevent access, update their authentication configuration."
@@ -93,7 +181,7 @@ msgstr ""
 " weiterhin authentifizieren. Aktualisieren Sie ihre "
 "Authentifizierungskonfiguration, um den Zugriff zu verhindern."
 
-#: ../../index.rst:54
+#: ../../index.rst:85
 msgid ""
 "The following UCS-supported services and apps aren't affected and require"
 " no operator changes:"
@@ -101,25 +189,25 @@ msgstr ""
 "Die folgenden von UCS unterstützten Dienste und Apps sind nicht betroffen"
 " und erfordern keine Änderungen durch den Betreiber:"
 
-#: ../../index.rst:57
+#: ../../index.rst:88
 msgid "Services that authenticate through an LDAP bind."
 msgstr "Dienste, die sich über einen LDAP-Bind authentifizieren."
 
-#: ../../index.rst:58
+#: ../../index.rst:89
 msgid "Services that use token- or OIDC-based authentication."
 msgstr ""
 "Dienste, die :spelling:word:`token`- oder OIDC-basierte Authentifizierung"
 " verwenden."
 
-#: ../../index.rst:59
+#: ../../index.rst:90
 msgid "OX App Suite on UCS."
 msgstr "OX App Suite auf UCS."
 
-#: ../../index.rst:60
+#: ../../index.rst:91
 msgid "Standard UCS mail services."
 msgstr "Standard UCS-Maildienste."
 
-#: ../../index.rst:62
+#: ../../index.rst:93
 msgid ""
 "Password-lookup services read the ``userPassword`` hash and verify it "
 "locally instead of performing a user bind. For example, Dovecot uses "
@@ -129,7 +217,7 @@ msgstr ""
 "ihn lokal, anstatt einen Benutzer-Bind durchzuführen. Beispielsweise "
 "verwendet Dovecot den Passwortabrufmodus ohne ``auth_bind = yes``."
 
-#: ../../index.rst:67
+#: ../../index.rst:98
 msgid ""
 "If you operate a service that uses password-lookup mode, do one of the "
 "following:"
@@ -137,7 +225,7 @@ msgstr ""
 "Wenn Sie einen Dienst betreiben, der den Passwortabrufmodus verwendet, "
 "führen Sie einen der folgenden Schritte durch:"
 
-#: ../../index.rst:70
+#: ../../index.rst:101
 msgid ""
 "Switch to LDAP bind authentication. For example for Dovecot, set "
 "``auth_bind = yes``."
@@ -145,7 +233,7 @@ msgstr ""
 "Wechseln Sie zur LDAP-Bind-Authentifizierung. Zum Beispiel für Dovecot, "
 "setzen Sie ``auth_bind = yes``."
 
-#: ../../index.rst:73
+#: ../../index.rst:104
 msgid ""
 "Update the LDAP lookup filter to exclude deactivated accounts, for "
 "example, by using ``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``."
@@ -154,23 +242,23 @@ msgstr ""
 "auszuschließen, beispielsweise mit "
 "``(!(krb5KDCFlags:1.2.840.113556.1.4.803:=128))``."
 
-#: ../../index.rst:121
+#: ../../index.rst:111
 msgid "Update of the ``memberOf`` attribute"
 msgstr "Aktualisierung des Attributs ``memberOf``"
 
-#: ../../index.rst:124
+#: ../../index.rst:113
 msgid ""
 "Before UCS 5.2-0, the ``memberOf`` overlay of the OpenLDAP server was "
 "optional. On systems that ran without the overlay, existing LDAP objects "
 "never received the ``memberOf`` attribute, even after the overlay became "
 "active."
 msgstr ""
-"Vor UCS 5.2-0 war das ``memberOf``-Overlay des OpenLDAP-Servers optional. "
-"Auf Systemen, die ohne das Overlay liefen, haben bestehende LDAP-Objekte "
-"das Attribut ``memberOf`` nie erhalten, auch nicht nach der Aktivierung "
+"Vor UCS 5.2-0 war das ``memberOf``-Overlay des OpenLDAP-Servers optional."
+" Auf Systemen, die ohne das Overlay liefen, haben bestehende LDAP-Objekte"
+" das Attribut ``memberOf`` nie erhalten, auch nicht nach der Aktivierung "
 "des Overlay."
 
-#: ../../index.rst:130
+#: ../../index.rst:119
 msgid ""
 "After the update, the updater runs :command:`univention-update-memberof` "
 "on the |UCSPRIMARYDN|, |UCSBACKUPDN|, and |UCSREPLICADN|. The script "
@@ -182,11 +270,11 @@ msgstr ""
 "Nach dem Update führt der Updater auf dem |UCSPRIMARYDN|, |UCSBACKUPDN| "
 "und |UCSREPLICADN| :command:`univention-update-memberof` aus. Das Skript "
 "vergleicht die Mitglieder jeder Gruppe mit ihren ``memberOf``-Werten in "
-"der lokalen LDAP-Datenbank und aktualisiert nur die Gruppen mit fehlenden "
-"Werten. Auf dem |UCSPRIMARYDN| erzeugt jede aktualisierte Gruppe eine "
+"der lokalen LDAP-Datenbank und aktualisiert nur die Gruppen mit fehlenden"
+" Werten. Auf dem |UCSPRIMARYDN| erzeugt jede aktualisierte Gruppe eine "
 "Listener-Transaktion, die alle Systeme der Domäne verarbeiten."
 
-#: ../../index.rst:140
+#: ../../index.rst:129
 msgid ""
 "In an environment with about 20,000 groups and 200,000 user objects, this"
 " step can take up to 30 minutes. To skip it, set the |UCSUCRV| "
@@ -196,22 +284,20 @@ msgid ""
 msgstr ""
 "In einer Umgebung mit etwa 20.000 Gruppen und 200.000 Benutzerobjekten "
 "kann dieser Schritt bis zu 30 Minuten dauern. Um ihn zu überspringen, "
-"setzen Sie vor dem Start des Updates die "
-"|UCSUCRV| :envvar:`update52/skip/update_memberof` auf ``true``. Sie "
-"können das Skript dann jederzeit nach dem Update manuell ausführen:"
+"setzen Sie vor dem Start des Updates die |UCSUCRV| "
+":envvar:`update52/skip/update_memberof` auf ``true``. Sie können das "
+"Skript dann jederzeit nach dem Update manuell ausführen:"
 
-#: ../../index.rst:149
-msgid ""
-"$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
-msgstr ""
-"$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
+#: ../../index.rst:136
+msgid "$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
+msgstr "$ /usr/share/univention-ldap-overlay-memberof/univention-update-memberof"
 
-#: ../../index.rst:151
+#: ../../index.rst:140
 msgid ""
 "To only list the group members with missing ``memberOf`` values, run the "
 "script with the option ``--check``. The script then changes nothing, and "
-"exits with a non-zero status if it finds missing values. If groups change "
-"while the check runs, it can report memberships that are being changed."
+"exits with a non-zero status if it finds missing values. If groups change"
+" while the check runs, it can report memberships that are being changed."
 msgstr ""
 "Um nur die Gruppenmitglieder mit fehlenden ``memberOf``-Werten "
 "aufzulisten, führen Sie das Skript mit der Option ``--check`` aus. Das "
@@ -219,21 +305,21 @@ msgstr ""
 "null, wenn es fehlende Werte findet. Ändern sich Gruppen während der "
 "Prüfung, kann sie Mitgliedschaften melden, die gerade geändert werden."
 
-#: ../../index.rst:160
+#: ../../index.rst:149
 msgid ""
 "If the update shows the warning ``univention-update-memberof failed``, "
-"check :file:`/var/log/univention/updater.log`, fix the cause, and run the "
-"script manually as shown above."
+"check :file:`/var/log/univention/updater.log`, fix the cause, and run the"
+" script manually as shown above."
 msgstr ""
 "Zeigt das Update die Warnung ``univention-update-memberof failed``, "
 "prüfen Sie :file:`/var/log/univention/updater.log`, beheben Sie die "
 "Ursache und führen Sie das Skript wie oben gezeigt manuell aus."
 
-#: ../../index.rst:122
+#: ../../index.rst:158
 msgid "Updating multiple UCS systems"
 msgstr "Aktualisierung mehrerer UCS-Systeme"
 
-#: ../../index.rst:82
+#: ../../index.rst:160
 msgid ""
 "In environments with multiple UCS systems, the |UCSPRIMARYDN| must always"
 " be the first system in the update order during a release update."
@@ -242,7 +328,7 @@ msgstr ""
 " Release-Update immer das erste System in der Aktualisierungsreihenfolge "
 "sein."
 
-#: ../../index.rst:86
+#: ../../index.rst:164
 msgid ""
 "For more information about planning updates in multi server environments,"
 " see :external+uv-ucs-operation:ref:`lifecycle-update-strategies-"
@@ -253,11 +339,11 @@ msgstr ""
 "ucs-operation:ref:`lifecycle-update-strategies-multiple-systems-"
 "environments` im :cite:t:`uv-ucs-operation`."
 
-#: ../../index.rst:94
+#: ../../index.rst:172
 msgid "Simultaneous operation of UCS and Debian on UEFI systems"
 msgstr "Gleichzeitiger Betrieb von UCS und Debian auf UEFI Systemen"
 
-#: ../../index.rst:96
+#: ../../index.rst:174
 msgid ""
 "Simultaneous operation of UCS and Debian GNU/Linux on UEFI systems isn't "
 "supported in UCS 5.0 and later."
@@ -265,7 +351,7 @@ msgstr ""
 "Der gleichzeitige Betrieb von UCS und Debian GNU/Linux auf UEFI-Systemen "
 "wird seit UCS 5.0 nicht mehr unterstützt."
 
-#: ../../index.rst:99
+#: ../../index.rst:177
 msgid ""
 "The GRUB boot loader of |UCSUCS| uses the same configuration files as "
 "Debian. If Debian is already installed, UCS can't boot after you install "
@@ -278,23 +364,23 @@ msgstr ""
 " Umgekehrt verhindert die Installation von Debian nach der Installation "
 "von UCS 5.0, dass UCS startet."
 
-#: ../../index.rst:106
+#: ../../index.rst:184
 msgid "For more information, refer to :uv:kb:`17768`."
 msgstr "Weitere Informationen finden Sie in :uv:kb:`17768`."
 
-#: ../../index.rst:113
+#: ../../index.rst:191
 msgid "Prepare for an update"
 msgstr "Vorbereitung auf ein Update"
 
-#: ../../index.rst:115
+#: ../../index.rst:193
 msgid "This section covers important considerations before you update."
 msgstr "In diesem Abschnitt finden Sie wichtige Überlegungen vor dem Update."
 
-#: ../../index.rst:120
+#: ../../index.rst:198
 msgid "Sufficient disk space"
 msgstr "Ausreichender Festplattenplatz"
 
-#: ../../index.rst:122
+#: ../../index.rst:200
 msgid ""
 "Ensure you have sufficient disk space for the update. A standard "
 "installation requires 6 to 10 GB. The update process requires an "
@@ -306,11 +392,11 @@ msgstr ""
 " benötigt zusätzlich 1 bis 2 GB, um Pakete herunterzuladen und zu "
 "installieren, abhängig von der Größe Ihrer vorhandenen Installation."
 
-#: ../../index.rst:131
+#: ../../index.rst:209
 msgid "Console usage for update"
 msgstr "Nutzung der Konsole für das Update"
 
-#: ../../index.rst:133
+#: ../../index.rst:211
 msgid ""
 "Sign in to the system's local console as ``root`` and run the update. "
 "Alternatively, you can run the update using |UCSUMC|."
@@ -319,7 +405,7 @@ msgstr ""
 "dem Benutzer ``root`` an und starten Sie das Update dort. Alternativ "
 "können Sie das Update über |UCSUMC| durchführen."
 
-#: ../../index.rst:138
+#: ../../index.rst:216
 msgid ""
 "If you run the update over a network connection, take steps to ensure "
 "that the update continues if the connection is interrupted. Network "
@@ -330,7 +416,7 @@ msgstr ""
 "Verbindung weiterläuft. Netzwerkunterbrechungen können das Update "
 "abbrechen, was das System erheblich beeinträchtigt."
 
-#: ../../index.rst:143
+#: ../../index.rst:221
 msgid ""
 "Use tools such as :command:`tmux`, :command:`screen`, or :command:`at` to"
 " keep the update running through network interruptions. All UCS system "
@@ -341,11 +427,11 @@ msgstr ""
 "weiterläuft. Alle UCS-Systemrollen haben diese Tools standardmäßig "
 "installiert."
 
-#: ../../index.rst:150
+#: ../../index.rst:228
 msgid "Script to check for known update issues"
 msgstr "Skript zur Prüfung auf bekannte Update-Probleme"
 
-#: ../../index.rst:152
+#: ../../index.rst:230
 msgid ""
 "Univention provides a script that checks for problems that could prevent "
 "a successful update. You can download the script before the update and "
@@ -356,7 +442,7 @@ msgstr ""
 "Sie können das Skript vor dem Update manuell auf das System herunterladen"
 " und ausführen:"
 
-#: ../../index.rst:158
+#: ../../index.rst:236
 #, python-brace-format
 msgid ""
 "# download\n"
@@ -401,11 +487,11 @@ msgstr ""
 "Checking ldap_schema ...                          OK\n"
 "..."
 
-#: ../../index.rst:184
+#: ../../index.rst:262
 msgid "Post processing of the update"
 msgstr "Nachbereitung des Updates"
 
-#: ../../index.rst:186
+#: ../../index.rst:264
 msgid ""
 "After the update, run new or updated join scripts. Either use the "
 ":guilabel:`Domain join` management module in the *Management UI* or run "
@@ -416,7 +502,7 @@ msgstr ""
 "in der *Management UI* oder führen Sie :command:`univention-run-join-"
 "scripts` als ``root`` aus."
 
-#: ../../index.rst:191
+#: ../../index.rst:269
 msgid ""
 "Verify that the join scripts completed successfully. Then restart the UCS"
 " system."
@@ -424,21 +510,21 @@ msgstr ""
 "Prüfen Sie, ob die Join-Skripte erfolgreich abgeschlossen wurden. Starten"
 " Sie dann das UCS-System neu."
 
-#: ../../index.rst:198
+#: ../../index.rst:276
 msgid "Notes on selected packages"
 msgstr "Hinweise zum Einsatz einzelner Pakete"
 
-#: ../../index.rst:200
+#: ../../index.rst:278
 msgid "The following sections cover selected packages for this update."
 msgstr ""
 "Die folgenden Abschnitte informieren über ausgewählte Pakete dieses "
 "Updates."
 
-#: ../../index.rst:205
+#: ../../index.rst:283
 msgid "Collection of usage statistics"
 msgstr "Erfassung von Nutzungsstatistiken"
 
-#: ../../index.rst:207
+#: ../../index.rst:285
 msgid ""
 "When you use UCS Core Edition, UCS collects anonymous usage statistics "
 "for |UCSUMC|. The system logs which modules you open to a *Matomo* "
@@ -451,7 +537,7 @@ msgstr ""
 "Univention, die Entwicklung von |UCSUMC| anhand der Kundenanforderungen "
 "zu verbessern."
 
-#: ../../index.rst:215
+#: ../../index.rst:293
 msgid ""
 "You can verify the license status through the menu entry "
 ":menuselection:`License --> License information` in the user menu of "
@@ -463,7 +549,7 @@ msgstr ""
 "die *Lizenzinformationen* unter *Lizenztyp* ``UCS Core Edition`` "
 "aufführen, verwendet Ihr UCS-System die UCS Core Edition."
 
-#: ../../index.rst:222
+#: ../../index.rst:300
 msgid ""
 "UCS doesn't collect usage statistics if you use an `Enterprise "
 "Subscription <https://www.univention.com/products/prices-and-"
@@ -475,7 +561,7 @@ msgstr ""
 "subscriptions/>`_-Lizenz wie *UCS Base Subscription* oder *UCS Standard "
 "Subscription* nutzen."
 
-#: ../../index.rst:226
+#: ../../index.rst:304
 msgid ""
 "To deactivate usage statistics collection, set the |UCSUCRV| "
 ":envvar:`umc/web/piwik` to ``false``."
@@ -484,11 +570,11 @@ msgstr ""
 "Nutzungsstatistiken deaktivieren, indem Sie die |UCSUCRV| "
 ":envvar:`umc/web/piwik` auf ``false`` setzen."
 
-#: ../../index.rst:232
+#: ../../index.rst:310
 msgid "Recommended browsers for |UCSUMC|"
 msgstr "Empfohlene Browser für den Zugriff auf |UCSUMC|"
 
-#: ../../index.rst:234
+#: ../../index.rst:312
 msgid ""
 "|UCSUMC| uses JavaScript and CSS features to display the web interface. "
 "Your web browser must support cookies. |UCSUMC| requires one of the "
@@ -498,23 +584,23 @@ msgstr ""
 "darzustellen. Ihr Webbrowser muss Cookies unterstützen. |UCSUMC| benötigt"
 " einen der folgenden Browser:"
 
-#: ../../index.rst:238
+#: ../../index.rst:316
 msgid "Chrome version 131 and later"
 msgstr "Chrome Version 131 und höher"
 
-#: ../../index.rst:240
+#: ../../index.rst:318
 msgid "Firefox version 128 and later"
 msgstr "Firefox Version 128 und höher"
 
-#: ../../index.rst:242
+#: ../../index.rst:320
 msgid "Safari and Safari Mobile version 18 and later"
 msgstr "Safari und Safari Mobile Version 18 und höher"
 
-#: ../../index.rst:244
+#: ../../index.rst:322
 msgid "Microsoft Edge version 128 and later"
 msgstr "Microsoft Edge Version 128 und höher"
 
-#: ../../index.rst:246
+#: ../../index.rst:324
 msgid ""
 "Older browsers can display the web interface incorrectly or cause "
 "functionality issues."
@@ -522,11 +608,11 @@ msgstr ""
 "Ältere Browser können die Web-Oberfläche fehlerhaft darstellen oder "
 "Funktionsstörungen verursachen."
 
-#: ../../index.rst:252
+#: ../../index.rst:330
 msgid "Changelog"
 msgstr "Changelog"
 
-#: ../../index.rst:254
+#: ../../index.rst:332
 msgid ""
 "You can find the changes since UCS 5.2-7 in :external+uv-"
 "changelog-5.2-8:doc:`index`."
@@ -534,7 +620,7 @@ msgstr ""
 "Die Änderungen seit UCS 5.2-7 finden Sie in :external+uv-"
 "changelog-5.2-8:doc:`index`."
 
-#: ../../index.rst:261
+#: ../../index.rst:339
 msgid "Bibliography"
 msgstr "Literaturverzeichnis"
 
