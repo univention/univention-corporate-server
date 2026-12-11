@@ -14,4 +14,6 @@ bug: [60278]
 cve:
  - CVE-2026-120972
  - CVE-2026-110538
-
+erratum: 1931
+announced: 2026-12-11
+support: lts
