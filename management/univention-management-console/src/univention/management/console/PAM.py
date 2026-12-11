@@ -270,6 +270,7 @@ class pam(object):  # noqa: N801
                 return PAM_CONV_ERR
 
             query_list = [(x.contents.msg, x.contents.msg_style) for x in messages]
+            # print('QUERY', query_list)
             try:
                 result_list = conv(self, query_list, self.user_data)
             except BaseException as exc:
@@ -300,32 +301,32 @@ class pam(object):  # noqa: N801
 
         self.callback = PamConv(callback, 0)
 
-    def authenticate(self, flags=0):
+    def authenticate(self, flags: int = 0):
         retval = pam_authenticate(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def setcred(self, flags=0):  # flags=PAM_REINITIALIZE_CRED ?
+    def setcred(self, flags: int = 0):  # flags=PAM_REINITIALIZE_CRED ?
         retval = pam_setcred(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def acct_mgmt(self, flags=0):
+    def acct_mgmt(self, flags: int = 0):
         retval = pam_acct_mgmt(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def chauthtok(self, flags=0):
+    def chauthtok(self, flags: int = 0):
         retval = pam_chauthtok(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def open_session(self, flags=0):
+    def open_session(self, flags: int = 0):
         retval = pam_open_session(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
 
-    def close_session(self, flags=0):
+    def close_session(self, flags: int = 0):
         retval = pam_close_session(self.pamh, int(flags))
         if retval != PAM_SUCCESS:
             raise error(self, retval)
@@ -334,6 +335,7 @@ class pam(object):  # noqa: N801
         if item_type == PAM_CONV:
             if not callable(item):
                 raise TypeError('parameter must be a function')
+
             self.__set_conversation(item)
             item = byref(self.callback)
         else:
@@ -343,6 +345,7 @@ class pam(object):  # noqa: N801
                 self.service = item
             elif item_type not in (PAM_TTY, PAM_XDISPLAY):
                 raise TypeError('bad parameter')
+
             item = c_char_p(self.__securestring(item))
         retval = pam_set_item(self.pamh, int(item_type), cast(item, c_void_p))
 
@@ -381,6 +384,8 @@ class pam(object):  # noqa: N801
         self.user_data = data
 
     def __securestring(self, string):
+        if isinstance(string, str):
+            string = string.encode('UTF-8')
         if not isinstance(string, bytes):
             raise TypeError('parameter must be a string')
         if b'\x00' in string:

@@ -194,12 +194,12 @@ class PamAuth:
             ucr.get('umc/login/password-complexity-message/en', ''),
         )
 
-    def authenticate(self, username: str, password: str, **answers: Any) -> None:
+    def authenticate(self, username: str, password: str, **answers: dict[int, bytes]) -> None:
         answers.update({
-            PAM_TEXT_INFO: '',
-            PAM_ERROR_MSG: '',
-            PAM_PROMPT_ECHO_ON: username,
-            PAM_PROMPT_ECHO_OFF: password,
+            PAM_TEXT_INFO: b'',
+            PAM_ERROR_MSG: b'',
+            PAM_PROMPT_ECHO_ON: username.encode('UTF-8'),
+            PAM_PROMPT_ECHO_OFF: password.encode('UTF-8'),
         })
         missing: list = []
         self.start(username, (answers, [], missing))
@@ -221,19 +221,19 @@ class PamAuth:
 
     def change_password(self, username: str, old_password: str, new_password: str) -> None:
         answers = {
-            PAM_TEXT_INFO: '',
-            PAM_ERROR_MSG: '',
-            PAM_PROMPT_ECHO_ON: username,
-            PAM_PROMPT_ECHO_OFF: [old_password, new_password, new_password],
+            PAM_TEXT_INFO: b'',
+            PAM_ERROR_MSG: b'',
+            PAM_PROMPT_ECHO_ON: username.encode('UTF-8'),
+            PAM_PROMPT_ECHO_OFF: [old_password.encode('UTF-8'), new_password.encode('UTF-8'), new_password.encode('UTF-8')],
             # pam_kerberos asks for the old password first and then twice for the new password.
             # 'Current Kerberos password: ', 'New password: ', 'Retype new password: '
         }
         prompts: list = []
         self.start(username, (answers, prompts, []))
         # we are parsing error messages. Best to get the english version. Unfortionately not all pam modules evaluate these variables
-        self.pam.putenv('LC_ALL=en_US.UTF-8')
-        self.pam.putenv('LC_MESSAGES=en_US.UTF-8')
-        self.pam.putenv('LANG=en_US.UTF-8')
+        self.pam.putenv(b'LC_ALL=en_US.UTF-8')
+        self.pam.putenv(b'LC_MESSAGES=en_US.UTF-8')
+        self.pam.putenv(b'LANG=en_US.UTF-8')
 
         try:
             self.pam.chauthtok()
@@ -271,10 +271,10 @@ class PamAuth:
         prompts.extend(query_list)
         for query, qt in query_list:
             prompt = qt
-            if qt == PAM_PROMPT_ECHO_OFF and query.strip(':\t ') in self.custom_prompts:
+            if qt == PAM_PROMPT_ECHO_OFF and query.decode('UTF-8', 'replace').strip(':\t ') in self.custom_prompts:
                 prompt = query
 
-            response = ''
+            response = b''
             try:
                 response = answers[prompt]
                 if isinstance(response, list):
