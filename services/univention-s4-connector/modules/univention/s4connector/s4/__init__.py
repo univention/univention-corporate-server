@@ -42,6 +42,10 @@ DSDB_CONTROL_REPLICATED_UPDATE_OID = '1.3.6.1.4.1.7165.4.3.3'
 PAGE_SIZE = 1000
 
 
+class GroupMemberDeltaFallback(Exception):
+    """The member delta could not be resolved, run the full reconciliation."""
+
+
 def group_members_sync_from_ucs(connector, key, object):
     return connector.group_members_sync_from_ucs(key, object)
 
@@ -1219,6 +1223,208 @@ class s4(univention.s4connector.ucs):
             log.debug("__group_cache_ucs_append_member: Append user %r to UCS group member cache of %r", member, group)
             member_cache.add(member.lower())
 
+    # Above this the full reconciliation is not much more expensive anyway, and
+    # bulk changes are better off with one MOD_REPLACE than with n single mods.
+    group_member_delta_limit = 100
+
+    def _s4_object_exists(self, s4_dn):
+        """Does this DN still exist in S4? cn only, as in the full sync."""
+        try:
+            return bool(self.lo_s4.get(s4_dn, attr=['cn']))
+        except ldap.SERVER_DOWN:
+            raise
+        except Exception:
+            raise GroupMemberDeltaFallback(f'failed to look up {s4_dn} in S4')
+
+    def _s4_dn_for_added_member(self, member_dn, group_gid_number, object_ucs_dn):
+        """
+        S4 DN for a member UCS just added, or None if it must not be written to
+        the group at all.
+
+        Both checks below have to happen even when the mapping cache already
+        knows the DN. The full sync gets them for free - it drops the primary
+        group members with its own (gidNumber=) search and only collects members
+        that exist in S4 - but here they are the only thing standing between us
+        and a modify S4 rejects with "Unable to find GUID for DN".
+        """
+        s4_dn = self.group_member_mapping_cache_ucs.get(member_dn.lower())
+
+        # the gidNumber decides whether this is a primary group member, which S4
+        # stores on the user and never in the group, so it is needed either way
+        try:
+            attributes = self.lo.get(member_dn, attr=['gidNumber'] if s4_dn else [], required=True)
+        except ldap.NO_SUCH_OBJECT:
+            raise GroupMemberDeltaFallback(f'{member_dn} does not exist in UCS')
+
+        gid_number = attributes.get('gidNumber')
+        if not gid_number:
+            return None  # no posix account, can't be synced
+        if gid_number[0] == group_gid_number.encode('UTF-8'):
+            return None  # primary group member
+
+        if not s4_dn:
+            _mod, mo_key = self.identify_udm_object(member_dn, attributes)
+            if not mo_key:
+                return None
+            member_object = {'dn': member_dn, 'modtype': 'modify', 'attributes': attributes}
+            s4_dn = self._object_mapping(mo_key, member_object, 'ucs')['dn']
+
+        # a user UCS just created may not have reached S4 yet. Skipping is safe:
+        # syncing the user itself runs object_memberships_sync_from_ucs(), which
+        # adds the membership once the object is there.
+        if not self._s4_object_exists(s4_dn):
+            return None
+
+        self.group_member_mapping_cache_ucs[member_dn.lower()] = s4_dn
+        self.__group_cache_ucs_append_member(object_ucs_dn, member_dn)
+        return s4_dn
+
+    def _s4_dn_for_removed_member(self, member_dn):
+        """
+        S4 DN for a member UCS just removed, or None if there is nothing left to
+        remove.
+
+        Deliberately does not read the UCS object - the common case is a deleted
+        user, where it is gone already. Both the in-memory mapping cache and the
+        persisted DN mapping still know it. If the user is gone in S4 too, Samba
+        has already dropped the membership with it (linked attribute).
+        """
+        s4_dn = self.group_member_mapping_cache_ucs.get(member_dn.lower())
+        if not s4_dn:
+            s4_dn = self._get_dn_by_ucs(member_dn.lower())
+            if not s4_dn:
+                raise GroupMemberDeltaFallback(f'no S4 DN known for {member_dn}')
+            s4_dn = self.dn_mapped_to_base(s4_dn, self.lo_s4.base)
+
+        if not self._s4_object_exists(s4_dn):
+            return None
+        return s4_dn
+
+    # Samba answers an already present member with "Already exists" rather than
+    # the typeOrValueExists one would expect from the RFC, so both are listed.
+    _member_mod_already_applied = {
+        ldap.MOD_ADD: (ldap.ALREADY_EXISTS, ldap.TYPE_OR_VALUE_EXISTS),
+        ldap.MOD_DELETE: (ldap.NO_SUCH_ATTRIBUTE,),
+    }
+
+    def _modify_s4_members(self, s4_group_dn, add_dns, del_dns):
+        """
+        Write the member delta to S4. False means "fall back to the full sync".
+
+        The membership is regularly in place before we get here: a user that UCS
+        adds to a group is synced itself as well, and its
+        object_memberships_sync_from_ucs() writes the very same membership. In
+        sync mode the other direction can do it too. So an add that is already
+        there and a delete that is already gone are the wanted end state, not an
+        error - only everything else is worth a full sync.
+        """
+        ops = [(ldap.MOD_ADD, add_dns), (ldap.MOD_DELETE, del_dns)]
+        modlist = [
+            (mod_op, 'member', [x.encode('UTF-8') for x in dns])
+            for mod_op, dns in ops if dns
+        ]
+        if not modlist:
+            return True
+
+        try:
+            self.lo_s4.lo.modify_s(s4_group_dn, modlist)
+            return True
+        except ldap.SERVER_DOWN:
+            raise
+        except tuple(e for mod_op, dns in ops if dns for e in self._member_mod_already_applied[mod_op]):
+            pass  # at least one of them was applied already, redo them singly
+        except Exception as exc:
+            log.process("group_members_sync_from_ucs: delta modify of %s failed (%s), doing a full sync", s4_group_dn, exc)
+            return False
+
+        for mod_op, dns in ops:
+            for dn in dns:
+                try:
+                    self.lo_s4.lo.modify_s(s4_group_dn, [(mod_op, 'member', [dn.encode('UTF-8')])])
+                except ldap.SERVER_DOWN:
+                    raise
+                except self._member_mod_already_applied[mod_op]:
+                    log.debug("group_members_sync_from_ucs: %s is already in the wanted state in %s", dn, s4_group_dn)
+                except Exception as exc:
+                    log.process("group_members_sync_from_ucs: delta modify of %s failed (%s), doing a full sync", s4_group_dn, exc)
+                    return False
+        return True
+
+    def _group_members_delta_from_ucs(self, object, object_ucs_dn):
+        """
+        Apply just the uniqueMember delta instead of reconciling the whole group.
+
+        One membership change on a group with tens of thousands of members costs
+        a full pass today: both member lists are read (the S4 one in 1500 steps),
+        every member is mapped, and the whole list is written back with
+        MOD_REPLACE. sync_from_ucs() already passes us the old and the new UCS
+        object, so for the usual "one user in, one user out" the delta is known
+        and none of that is needed.
+
+        Note this gives up repairing drift on the side: a full sync would also
+        fix a membership that differs for reasons unrelated to this change.
+
+        True means handled, False means fall back to the full sync.
+        """
+        if object.get('modtype') != 'modify':
+            return False
+
+        old_ucs_object = object.get('old_ucs_object')
+        new_ucs_object = object.get('new_ucs_object')
+        if not old_ucs_object or not new_ucs_object:
+            return False
+
+        group_dn_lower = object_ucs_dn.lower()
+        # only adjust a member cache we know is complete - init_group_cache()
+        # fills it for every group and the full sync rebuilds it, and
+        # group_members_sync_to_ucs() decides about removals based on it
+        if group_dn_lower not in self.group_members_cache_ucs:
+            return False
+
+        # the primary group members are derived from it, so if it changes the
+        # whole membership can shift
+        if old_ucs_object.get('gidNumber') != new_ucs_object.get('gidNumber'):
+            return False
+
+        old_members = {x.decode('UTF-8').lower() for x in old_ucs_object.get('uniqueMember', [])}
+        new_members = {x.decode('UTF-8').lower() for x in new_ucs_object.get('uniqueMember', [])}
+        added = new_members - old_members
+        removed = old_members - new_members
+
+        if len(added) + len(removed) > self.group_member_delta_limit:
+            return False
+
+        if not added and not removed:
+            log.debug("group_members_sync_from_ucs: membership of %s did not change", object_ucs_dn)
+            return True
+
+        gid_number = new_ucs_object.get('gidNumber', [b''])[0].decode('UTF-8')
+
+        try:
+            s4_add = []
+            for member_dn in sorted(added):
+                s4_dn = self._s4_dn_for_added_member(member_dn, gid_number, object_ucs_dn)
+                if s4_dn:
+                    s4_add.append(s4_dn)
+            s4_del = []
+            for member_dn in sorted(removed):
+                s4_dn = self._s4_dn_for_removed_member(member_dn)
+                if s4_dn:
+                    s4_del.append(s4_dn)
+        except GroupMemberDeltaFallback as exc:
+            log.debug("group_members_sync_from_ucs: no delta possible (%s), doing a full sync", exc)
+            return False
+
+        if not self._modify_s4_members(object['dn'], s4_add, s4_del):
+            return False
+
+        self.group_members_cache_ucs.setdefault(group_dn_lower, set()).difference_update(removed)
+        log.process(
+            "group_members_sync_from_ucs: %s: wrote delta +%d/-%d instead of syncing %d members",
+            object['dn'], len(s4_add), len(s4_del), len(new_members),
+        )
+        return True
+
     def group_members_sync_from_ucs(self, key, object):  # object mit ad-dn
         """sync groupmembers in AD if changend in UCS"""
         log.debug("group_members_sync_from_ucs: %s", object)
@@ -1226,6 +1432,9 @@ class s4(univention.s4connector.ucs):
         object_key = key
         object_ucs = self._object_mapping(object_key, object)
         object_ucs_dn = object_ucs['dn']
+
+        if self._group_members_delta_from_ucs(object, object_ucs_dn):
+            return True
 
         log.debug("group_members_sync_from_ucs: dn is: %r", object_ucs_dn)
         ldap_object_ucs = self.get_ucs_ldap_object(object_ucs_dn)
