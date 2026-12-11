@@ -25,10 +25,10 @@
 	justify-content: center
 
 .dijitButtonText
-	color: var(--button-text-color, inherit)
+	color: inherit
 	transition: color 250ms
 	font-weight: 600
-	text-transform: uppercase
+	text-transform: var(--button-text-transform, uppercase)
 
 
 //// specific button styling
@@ -39,10 +39,12 @@
 //// button types
 .ucsNormalButton
 	--bgc: var(--button-bgc)
+	color: var(--button-text-color, var(--font-color-contrast-high))
 	&.dijit
 		&Hover,
 		&Focused
 			--bgc: var(--button-bgc-hover)
+			color: var(--button-text-color-hover, var(--button-text-color, var(--font-color-contrast-high)))
 		&Active
 			--bgc: var(--button-bgc-active)
 		&Disabled
@@ -51,10 +53,12 @@
 
 .ucsFillButton
 	--bgc: var(--button-bgc)
+	color: var(--button-text-color, var(--font-color-contrast-high))
 	&.dijit
 		&Hover,
 		&Focused
 			--bgc: var(--button-bgc-hover)
+			color: var(--button-text-color-hover, var(--button-text-color, var(--font-color-contrast-high)))
 		&Active
 			--bgc: var(--button-bgc-active)
 		&Disabled
@@ -83,19 +87,23 @@
 
 .ucsPrimaryButton
 	--bgc: var(--button-primary-bgc)
+	color: var(--button-primary-text-color, var(--button-text-color, var(--font-color-contrast-high)))
 	&.dijit
 		&Hover,
 		&Focused
 			--bgc: var(--button-primary-bgc-hover)
+			color: var(--button-primary-text-color-hover, var(--button-primary-text-color, var(--button-text-color, var(--font-color-contrast-high))))
 		&Active
 			--bgc: var(--button-primary-bgc-active)
 		&Disabled
 			--bgc: var(--button-primary-bgc-disabled)
 			opacity: 0.4
 
-.ucsPrimaryButton,
 .ucsNormalButton
-	box-shadow: var(--box-shadow)
+	box-shadow: inset 0 0 0 1px var(--button-border-color, transparent), var(--box-shadow)
+
+.ucsPrimaryButton
+	box-shadow: inset 0 0 0 1px var(--button-primary-border-color, transparent), var(--box-shadow)
 
 .ucsPrimaryButton,
 .ucsNormalButton,
