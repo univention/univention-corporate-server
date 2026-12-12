@@ -1279,16 +1279,26 @@ class s4(univention.s4connector.ucs):
         self.__group_cache_ucs_append_member(object_ucs_dn, member_dn)
         return s4_dn
 
-    def _s4_dn_for_removed_member(self, member_dn):
+    def _s4_dn_for_removed_member(self, member_dn, group_gid_number):
         """
         S4 DN for a member UCS just removed, or None if there is nothing left to
-        remove.
+        remove in S4.
 
-        Deliberately does not read the UCS object - the common case is a deleted
-        user, where it is gone already. Both the in-memory mapping cache and the
-        persisted DN mapping still know it. If the user is gone in S4 too, Samba
-        has already dropped the membership with it (linked attribute).
+        The UCS object is read only to recognize a primary group member: S4
+        never had one in `member`, and asking it to remove one is answered with
+        "Attribute member doesn't exist for target GUID", which would send the
+        whole group through the full sync. A missing UCS object is not a problem
+        here - a deleted user is the common case - the mapping cache and the
+        persisted DN mapping still know the S4 DN.
         """
+        try:
+            attributes = self.lo.get(member_dn, attr=['gidNumber'], required=True)
+            gid_number = attributes.get('gidNumber')
+            if not gid_number or gid_number[0] == group_gid_number.encode('UTF-8'):
+                return None  # primary group member or not synced at all
+        except ldap.NO_SUCH_OBJECT:
+            pass  # user is gone, decide via the S4 side below
+
         s4_dn = self.group_member_mapping_cache_ucs.get(member_dn.lower())
         if not s4_dn:
             s4_dn = self._get_dn_by_ucs(member_dn.lower())
@@ -1296,6 +1306,7 @@ class s4(univention.s4connector.ucs):
                 raise GroupMemberDeltaFallback(f'no S4 DN known for {member_dn}')
             s4_dn = self.dn_mapped_to_base(s4_dn, self.lo_s4.base)
 
+        # if the object is gone in S4 too, Samba dropped the membership with it
         if not self._s4_object_exists(s4_dn):
             return None
         return s4_dn
@@ -1408,7 +1419,7 @@ class s4(univention.s4connector.ucs):
                     s4_add.append(s4_dn)
             s4_del = []
             for member_dn in sorted(removed):
-                s4_dn = self._s4_dn_for_removed_member(member_dn)
+                s4_dn = self._s4_dn_for_removed_member(member_dn, gid_number)
                 if s4_dn:
                     s4_del.append(s4_dn)
         except GroupMemberDeltaFallback as exc:
