@@ -1369,9 +1369,17 @@ class ad(univention.connector.ucs):
         self.group_members_cache_ucs[object_ucs_dn.lower()] = set()
         log.debug("group_members_sync_from_ucs: UCS group member cache reset")
 
+        # uniqueMember keeps the spelling it was written with and the search
+        # returns the DN as stored, so comparing a lowercased DN against the raw
+        # values only ever matched members that happened to be lowercase already.
+        # Everyone else survived this filter and went through the per-member
+        # mapping below for nothing - the AD side filters them out again later.
+        # The original spelling is kept for self.lo.get().
+        ucs_members_by_lower = {x.lower(): x for x in ucs_members}
         for prim_object in prim_members_ucs:
-            if prim_object[0].lower() in ucs_members:
-                ucs_members.remove(prim_object[0].lower())
+            member_dn = ucs_members_by_lower.get(prim_object[0].lower())
+            if member_dn is not None:
+                ucs_members.discard(member_dn)
 
         log.debug("group_members_sync_from_ucs: clean ucs_members: %s", ucs_members)
 
