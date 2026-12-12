@@ -1242,9 +1242,17 @@ class s4(univention.s4connector.ucs):
             # skip members which have this group as primary group (set same gidNumber)
             prim_members_ucs_filter = format_escaped('(gidNumber={0!e})', ldap_object_ucs_gidNumber)
             prim_members_ucs = self.lo.lo.search(filter=prim_members_ucs_filter, attr=['gidNumber'])
+            # uniqueMember keeps the spelling it was written with and the search
+            # returns the DN as stored, so comparing a lowercased DN against the
+            # raw values only ever matched members that happened to be lowercase
+            # already. Everyone else survived this filter and went through the
+            # per-member mapping below for nothing - the S4 side filters them out
+            # again later. The original spelling is kept for self.lo.get().
+            ucs_members_by_lower = {x.lower(): x for x in ucs_members}
             for prim_object in prim_members_ucs:
-                if prim_object[0].lower() in ucs_members:
-                    ucs_members.remove(prim_object[0].lower())
+                member_dn = ucs_members_by_lower.get(prim_object[0].lower())
+                if member_dn is not None:
+                    ucs_members.discard(member_dn)
         log.debug("group_members_sync_from_ucs: clean ucs_members: %s", ucs_members)
 
         # all dn's need to be lower-case so we can compare them later and put them in the UCS group member cache:
