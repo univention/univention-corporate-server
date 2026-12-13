@@ -16,9 +16,8 @@ include:
         - $PACKAGE_ROOT/**/*
         - .gitlab-ci/pip-packages.yml
 
-# pip-packages-special.yml publishes the C extensions.
-# Not published: the UDM REST clients need build_clients.py first,
-# and the package template and the UDM module example are no libraries.
+# pip-packages-special.yml publishes the C extensions and the UDM REST clients.
+# Not published: the package template and the UDM module example are no libraries.
 uv-publish:
   parallel:
     matrix:

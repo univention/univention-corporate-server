@@ -15,6 +15,19 @@ include:
       changes_paths:
         - $PACKAGE_ROOT/**/*
         - .gitlab-ci/pip-packages-special.yml
+  # The REST clients reach the server sources through symlinks, which rules:changes does not follow.
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@e2fb7b851ce2b18bf923cd7e73bb9e5c33fd30fa"
+    inputs:
+      stage: build
+      job_name: uv-publish-udm-rest
+      package_root: $PACKAGE_ROOT
+      semantic_version: $(dpkg-parsechangelog -SVersion -l management/univention-directory-manager-rest/debian/changelog)
+      changes_paths:
+        - $PACKAGE_ROOT/**/*
+        - management/univention-directory-manager-rest/src/univention/admin/rest/client/**/*
+        - management/univention-directory-manager-rest/src/univention/admin/rest/async_client.py
+        - management/univention-directory-manager-rest/debian/copyright
+        - .gitlab-ci/pip-packages-special.yml
 
 uv-publish-ucs:
   parallel:
@@ -43,3 +56,10 @@ uv-publish-ucs:
     - cd "$PACKAGE_ROOT"
     - uv build -o "$DIST_DIR"
     - uv publish --publish-url "$PUBLISH_URL" --check-url "$CHECK_URL" --username gitlab-ci-token --password "$CI_JOB_TOKEN" "$DIST_DIR"/*
+
+uv-publish-udm-rest:
+  parallel:
+    matrix:
+      - PACKAGE_ROOT:
+          - management/univention-directory-manager-rest/python-client
+          - management/univention-directory-manager-rest/python-async-client
