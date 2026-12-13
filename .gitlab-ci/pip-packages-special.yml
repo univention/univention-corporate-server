@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# Wheels that the plain uv-publish matrix in pip-packages.yml cannot build.
+include:
+  # C extensions against UCS libraries: univention-debug-python links libunivention-debug, which only UCS ships,
+  # and univention-python-heimdal links the Heimdal build of UCS.
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@e2fb7b851ce2b18bf923cd7e73bb9e5c33fd30fa"
+    inputs:
+      stage: build
+      job_name: uv-publish-ucs
+      image: $DEB
+      package_root: $PACKAGE_ROOT
+      semantic_version: $(dpkg-parsechangelog -SVersion -l $PACKAGE_ROOT/debian/changelog)
+      changes_paths:
+        - $PACKAGE_ROOT/**/*
+        - .gitlab-ci/pip-packages-special.yml
+
+uv-publish-ucs:
+  parallel:
+    matrix:
+      - PACKAGE_ROOT:
+          - base/univention-debug-python
+          - base/univention-python-heimdal
+  variables:
+    # Link against the Python 3.13 of UCS, not one that uv downloads.
+    UV_PYTHON: /usr/bin/python3
+    UV_PYTHON_DOWNLOADS: never
+  # Replaces the script of the component: the UCS image has neither uv nor the build dependencies.
+  # The apt sources follow the .deb jobs in base-deb.yml.
+  # TODO: a ci-components image with uv and these build dependencies would make this override unnecessary.
+  script:
+    - echo man-db man-db/auto-update boolean false | debconf-set-selections
+    - install -m644 .gitlab-ci/git.pref /etc/apt/preferences.d/10git.pref
+    - echo "deb [trusted=yes] $BASE_APT ucs_${UCS_RELEASE}-0-errata${UCS_VERSION}/all/" >"/etc/apt/sources.list.d/errata.list"
+    - echo "deb [trusted=yes] $BASE_APT ucs_${UCS_RELEASE}-0-errata${UCS_VERSION}/\$(ARCH)/" >>"/etc/apt/sources.list.d/errata.list"
+    - echo "deb [trusted=yes] $APT/$CI_COMMIT_REF_SLUG git main" >"/etc/apt/sources.list.d/$CI_COMMIT_REF_SLUG.list"
+    - apt-get -qq update
+    - apt-get -q --assume-yes build-dep "./$PACKAGE_ROOT"
+    - apt-get -q --assume-yes --no-install-recommends install python3-pip
+    # The version of the uv image of the component.
+    - pip install --break-system-packages --root-user-action=ignore uv==0.13.7
+    - cd "$PACKAGE_ROOT"
+    - uv build -o "$DIST_DIR"
+    - uv publish --publish-url "$PUBLISH_URL" --check-url "$CHECK_URL" --username gitlab-ci-token --password "$CI_JOB_TOKEN" "$DIST_DIR"/*

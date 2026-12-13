@@ -16,8 +16,8 @@ include:
         - $PACKAGE_ROOT/**/*
         - .gitlab-ci/pip-packages.yml
 
-# Not published: univention-debug-python and univention-python-heimdal need C headers the uv image lacks,
-# the UDM REST clients need build_clients.py first,
+# pip-packages-special.yml publishes the C extensions.
+# Not published: the UDM REST clients need build_clients.py first,
 # and the package template and the UDM module example are no libraries.
 uv-publish:
   parallel:

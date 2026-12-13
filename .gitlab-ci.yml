@@ -24,6 +24,7 @@ include:
   - project: univention/infrastructure/docker-services
     file: prek.yml
   - local: '.gitlab-ci/pip-packages.yml'
+  - local: '.gitlab-ci/pip-packages-special.yml'
 
 variables:
   pipeline:
