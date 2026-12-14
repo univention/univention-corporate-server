@@ -45,12 +45,11 @@ fi
 
 configure_umc_keycloak () {
 	if ! is_ucr_false 'umc/web/sso/enabled'; then
-		# setup_saml_sp replaces the metadata in place and removes all of it
-		# if the download fails; do not remove it here, a running UMC needs it
+		# setup_saml_sp replaces the metadata in place and keeps it if the
+		# download fails; do not remove it here, a running UMC needs it
 		ucr --debug set umc/saml/idp-server?"$(univention-keycloak get-keycloak-base-url)/realms/ucs/protocol/saml/descriptor" || return 1
 		# Execute UCR module to download metadata if umc/saml/idp-server has been set via LDAP layer (e.g. for keycloak)
-		python3 /etc/univention/templates/modules/setup_saml_sp.py
-		[ "$(ls -A /usr/share/univention-management-console/saml/idp/*.xml)" ] || return 1
+		python3 /etc/univention/templates/modules/setup_saml_sp.py || return 1
 
 	fi
 }

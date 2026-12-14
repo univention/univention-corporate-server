@@ -9,6 +9,8 @@ univention-management-console (14.8.3) unstable; urgency=medium
     process (backport from UCS 5.3)
   * Bug #57854: read the SAML IdP metadata as bytes, so that metadata with
     an XML declaration no longer fails with ValueError
+  * Bug #59422: keep the SAML IdP metadata if Keycloak is unreachable
+    during an update
 
  -- Enock kipsang <enock.kipsang@univention.de>  Mon, 14 Dec 2026 15:27:54 +0100
 

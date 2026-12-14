@@ -14,4 +14,6 @@ desc: |
    when the UMC session has already been removed.
  * SAML identity provider metadata that starts with an XML declaration is
    now supported in `umc/saml/idp-server`.
-bug: [60217, 58755, 57854]
+ * Updating UMC while Keycloak is unreachable no longer removes the SAML
+   identity provider metadata, which broke the single sign-on login.
+bug: [60217, 58755, 57854, 59422]

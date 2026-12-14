@@ -22,9 +22,14 @@ workaround = set()
 
 
 def handler(config_registry, changes):
-    if not isinstance(changes.get('umc/saml/idp-server'), list | tuple):
+    change = changes.get('umc/saml/idp-server')
+    if not isinstance(change, list | tuple):
         # workaround for Bug #39444
         print('skipping UCR registration')
+        return
+    if isinstance(change, tuple) and change[0] is None and change[1] and os.path.exists(metadata_filename(change[1])):
+        # UCR registration (e.g. package update) passes (None, value); the metadata is already there
+        print('skipping UCR registration, metadata of %s exists' % (change[1],))
         return
     if workaround:
         return  # Bug #39443
@@ -46,9 +51,10 @@ def handler(config_registry, changes):
     elif not valid_metadata(tmp_filename):
         metadata_validation_failed.append(saml_idp)
     if metadata_download_failed or metadata_validation_failed:
+        # keep the last valid metadata of this IdP, e.g. while Keycloak is unreachable
         if os.path.exists(tmp_filename):
             os.remove(tmp_filename)
-        cleanup()
+        cleanup(keep=filename)
     else:
         remove_saml_logout_soap_binding(config_registry, tmp_filename)
         os.replace(tmp_filename, filename)
