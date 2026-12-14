@@ -2617,10 +2617,6 @@ General
   :program:`zaqar`
   :program:`znc`
 
-.. _maintained:
-
-* The following packages have been moved to the maintained repository of UCS:
-
 .. _changelog-basic:
 
 *********************
