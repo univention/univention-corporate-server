@@ -2637,15 +2637,15 @@ Univention Configuration Registry
 Changes to templates and modules
 --------------------------------
 
-* Enabling remote syslog reception with the UCR variables ``syslog/input/tcp`` or
-  ``syslog/input/relp`` generated an invalid rsyslog configuration. The rsyslog
-  service did not listen on the configured port and log messages from remote
-  systems were lost (:uv:bug:`58591`).
+* Enabling remote syslog reception with the UCR variables ``syslog/input/tcp``
+  or ``syslog/input/relp`` generated an invalid rsyslog configuration.
+  The rsyslog service didn't listen on the configured port,
+  and log messages from remote systems were lost (:uv:bug:`58591`).
 
 * The new UCR variable ``systemd/journald/ForwardToSyslog`` configures whether
-  journald forwards log messages to rsyslog. Disabling it avoids storing log
-  messages twice, in the journal and in the files below ``/var/log/``
-  (:uv:bug:`60002`).
+  journald forwards log messages to rsyslog.
+  Deactivating forwarding avoids storing log messages twice:
+  in the journal and in the files under ``/var/log/`` (:uv:bug:`60002`).
 
 .. _changelog-domain:
 
@@ -2658,36 +2658,37 @@ Domain services
 OpenLDAP
 ========
 
-* The ``shadowbind`` overlay did not correctly handle LDAP accounts with
-  ``shadowLastChange`` set to ``0``. According to the semantics of the shadow
-  password attributes, a value of ``shadowLastChange=0`` indicates that the
-  password must be changed before it can be used for further authentication.
-  The ``shadowbind`` overlay only rejected authentication when ``shadowMax +
-  shadowLastChange`` had expired and therefore allowed LDAP binds with the
-  existing password. The ``shadowbind`` overlay has been adjusted to reject LDAP
-  binds when ``shadowLastChange`` is ``0`` (:uv:bug:`47516`).
+* The ``shadowbind`` overlay now rejects LDAP binds when ``shadowLastChange`` is ``0``.
+  This value indicates that users must change their password
+  before they can use it for further authentication.
+  Previously, the overlay rejected authentication only when the sum of
+  ``shadowMax`` and ``shadowLastChange`` had expired.
+  It therefore allowed LDAP binds with the existing password
+  when ``shadowLastChange`` was ``0`` (:uv:bug:`47516`).
 
-* A change introduced with UCS 5.2-7 caused disabled user accounts with a
-  configured future account expiration date to be able to authenticate via
-  LDAP. The ``shadowbind`` overlay has been adjusted to additionally evaluate the
-  disabled flag in ``krb5KDCFlags`` and reject LDAP binds for disabled accounts.
-  This restores the intended authentication behavior while retaining the
-  changes introduced in UCS 5.2-7 for reporting disabled accounts correctly
-  during authentication (:uv:bug:`59976`).
+* A change introduced with UCS 5.2-7 allowed deactivated user accounts
+  with a configured future account expiration date to authenticate through LDAP.
+  The ``shadowbind`` overlay now also checks the ``invalid`` flag
+  in ``krb5KDCFlags`` and rejects LDAP binds for deactivated accounts.
+  This restores the intended authentication behavior
+  while retaining the changes introduced in UCS 5.2-7
+  for reporting deactivated accounts correctly during authentication
+  (:uv:bug:`59976`).
 
-* The ``noopsrch`` overlay has been added to ``slapd-contrib`` (:uv:bug:`60026`).
+* The ``slapd-contrib`` package now includes the ``noopsrch`` overlay (:uv:bug:`60026`).
 
 .. _changelog-domain-openldap-replication:
 
 Listener/Notifier domain replication
 ------------------------------------
 
-* Idle LDAP connections were not checked before being reused for replication,
-  causing unnecessary connection errors when the LDAP server had closed them
-  due to inactivity. Stale connections are now detected and re-established
-  before processing replication transactions. Additionally, the log level for
-  automatic reconnection has been lowered from ``WARNING`` to ``PROCESS``
-  (:uv:bug:`59964`).
+* The listener now detects and re-establishes stale LDAP connections
+  before processing replication transactions.
+  Previously, it reused idle connections without checking them,
+  causing unnecessary connection errors
+  when the LDAP server had closed them due to inactivity.
+  The log level for automatic reconnection has also been lowered
+  from ``WARNING`` to ``PROCESS`` (:uv:bug:`59964`).
 
 * An uninitialized pointer in ``univention-directory-listener-verify`` could
   cause a crash when verifying the listener cache (:uv:bug:`59963`).
@@ -2700,39 +2701,48 @@ LDAP Directory Manager
 * In the experimental delegated administration mode, importing a UDM license
   failed if a license was already installed on the system (:uv:bug:`60103`).
 
-* The ranges for automatically allocated ``uidNumber`` and ``gidNumber`` are now
-  configurable via the UCR variables ``directory/manager/uidNumber/ranges`` and
-  ``directory/manager/gidNumber/ranges``. If administrators configure ranges
-  outside the default Samba ranges, they must also adjust the corresponding
-  contiguous Samba ``idmap`` ranges via the UCR variables ``samba/idmap/range`` and
-  ``samba/idmap/.*/range`` (:uv:bug:`58779`).
+* Administrators can now configure the ranges for automatically allocated
+  ``uidNumber`` and ``gidNumber`` through the UCR variables
+  ``directory/manager/uidNumber/ranges`` and
+  ``directory/manager/gidNumber/ranges``.
+  If administrators configure ranges outside the default Samba ranges,
+  they must also adjust the corresponding contiguous Samba ``idmap`` ranges
+  through the UCR variables ``samba/idmap/range`` and ``samba/idmap/.*/range``
+  (:uv:bug:`58779`).
 
-* A regression introduced in UCS 5.2-7 caused disabled user accounts with a
-  future account expiration date to be unintentionally re-enabled when their
-  account properties were modified. UDM now preserves the disabled state of
-  affected accounts during subsequent modifications (:uv:bug:`59976`).
+* A regression introduced in UCS 5.2-7 unintentionally reactivated
+  deactivated user accounts with a future account expiration date
+  when their account properties were modified.
+  UDM now preserves the deactivated state of affected accounts
+  during subsequent modifications (:uv:bug:`59976`).
 
-* The performance of counting license usage has been improved (:uv:bug:`59964`).
+* UDM now counts license usage with improved performance (:uv:bug:`59964`).
 
-* UDM blocklist objects now receive a ``univentionObjectIdentifier``. The object
-  type migration also assigns this identifier from the LDAP ``entryUUID`` when it
-  is missing and skips temporary and Kerberos objects (:uv:bug:`60153`).
+* UDM blocklist objects now receive a ``univentionObjectIdentifier``.
+  If the identifier is missing,
+  the object type migration also assigns it from the LDAP ``entryUUID``.
+  The migration skips temporary and Kerberos objects (:uv:bug:`60153`).
 
-* The UDM REST API no longer crashes on a corrupted or concurrently-evicted
+* The UDM HTTP REST API no longer crashes on a corrupted or concurrently-evicted
   entry in its internal authentication cache (:uv:bug:`59702`).
 
-* The delegative administration of Univention Directory Manager has been
-  extended with support for the Cerbos authorization service. Cerbos provides a
-  centralized, policy-based authorization mechanism for controlling access to
-  UDM objects and properties. The existing Local Guardian-based authorization
-  mechanism remains supported for backward compatibility until UCS 5.3. The
-  Cerbos-based implementation provides the foundation for future development of
-  delegative administration in UDM (:uv:bug:`60218`).
+* The delegative administration of Univention Directory Manager
+  now supports the Cerbos authorization service.
 
-* Profile pictures of users and contacts (``jpegPhoto``) are now only accepted
-  as JPEG, PNG or WebP images. Other formats, such as GIF, BMP or TIFF, are
-  rejected with an error message. This keeps the image decoders of other formats
-  away from uploaded data (:uv:bug:`60222`).
+  Cerbos provides a centralized, policy-based authorization mechanism
+  for controlling access to UDM objects and properties.
+  The Cerbos-based implementation provides the foundation
+  for future development of delegative administration in UDM.
+
+  The existing Local Guardian-based authorization mechanism
+  remains supported for backward compatibility in UCS 5.2-x.
+  UCS 5.3 no longer supports this mechanism (:uv:bug:`60218`).
+
+* UDM now accepts profile pictures of users and contacts (``jpegPhoto``)
+  only as JPEG, PNG, or WebP images.
+  UDM rejects other formats, such as GIF, BMP, or TIFF, with an error message.
+  This prevents image decoders for other formats from processing uploaded data
+  (:uv:bug:`60222`).
 
 .. _changelog-umc:
 
@@ -2749,17 +2759,19 @@ Univention Portal
   browser. Previously, the Content Security Policy of the portal blocked these
   ``blob:`` URLs in Firefox (:uv:bug:`60132`).
 
-* The Portal now provides the entry ``Register Passkey`` in the user menu of the
-  sidebar. With this entry, users can register a passkey and use it to sign in
-  to Nubus instead of their password. The entry is deactivated by default. To
-  activate passkey authentication and the entry, see the section ``Passkey
-  authentication`` in the Keycloak app manual at
-  https://docs.software-univention.de/keycloak-app/latest/configuration.html
+* The Portal now provides the entry :guilabel:`Register Passkey`
+  in the user menu of the sidebar.
+  Users can select this entry to register a passkey
+  and use it to sign in to Nubus instead of their password.
+  The entry is inactive by default.
+  To activate passkey authentication and the entry,
+  see :external+uv-keycloak-app:ref:`passkeys`
   (:uv:bug:`60124`).
 
-* The Self Service now shows an error message if it can't save the changes of
-  the user profile, for example if the malware scan rejects an uploaded profile
-  picture (:uv:bug:`60081`).
+* The Self Service now shows an error message
+  if it can't save changes to a user profile,
+  for example, if the malware scan rejects an uploaded profile picture
+  (:uv:bug:`60081`).
 
 * LDAP access control rules for Portal objects have been consolidated to
   improve performance. The changes take effect on new installations. On
@@ -2775,42 +2787,46 @@ Univention Portal
 Univention Management Console server
 ====================================
 
-* The security protections for the HTTP ``Referer`` header now also check the host
-  name. To not break existing setups which access UMC through a reverse proxy,
-  requests with a non-matching host name are only rejected if the new UCR
-  variable ``umc/http/referer/check-host`` is set to ``true``, which is the default
-  on new installations. The check will be enabled by default in a future UCS
-  release. Reverse proxies which rewrite the HTTP Host header can be allowed
-  with the new UCR variable ``umc/http/referer/allowed-hosts`` (:uv:bug:`59997`).
+* The security protections for the HTTP ``Referer`` header
+  now also check the hostname.
+  To preserve existing setups that access UMC through a reverse proxy,
+  UMC rejects requests with a non-matching hostname
+  only if the new UCR variable ``umc/http/referer/check-host`` is ``true``.
+  This is the default on new installations.
+  A future UCS release will activate the check by default.
+  Administrators can use the new UCR variable
+  ``umc/http/referer/allowed-hosts``
+  to allow reverse proxies that rewrite the HTTP Host header (:uv:bug:`59997`).
 
-* The OpenID Connect login of UMC can now start actions in Keycloak, for
-  example the registration of a passkey. The new portal entry ``Register
-  Passkey`` uses this to let users register a passkey from the Univention Portal
-  (:uv:bug:`60124`).
+* The OpenID Connect login of UMC can now start actions in Keycloak,
+  for example, passkey registration.
+  The new portal entry :guilabel:`Register Passkey` uses this capability
+  to let users register a passkey from the Univention Portal (:uv:bug:`60124`).
 
 * Keycloak 26.7.5 requires a different configuration for the audience mapper.
-  With this update the default configuration for UMC's OIDC client is
-  compatible with Keycloak >= 26.7.5 (:uv:bug:`60006`).
+  With this update, the default configuration for the UMC OIDC client
+  is compatible with Keycloak 26.7.5 and later (:uv:bug:`60006`).
 
 .. _changelog-umc-appcenter:
 
 Univention App Center
 =====================
 
-* LDAP access control rules for App Center objects have been optimized to
-  reduce the overhead of LDAP access checks. The changes take effect on new
-  installations. On existing installations, the updated LDAP access control
-  rules can be activated by manually re-running the ``30univention-appcenter``
-  join script (:uv:bug:`60001`).
+* Optimized LDAP access control rules for App Center objects
+  reduce the overhead of LDAP access checks.
+  The changes take effect on new installations.
+  On existing installations, administrators can activate the updated rules
+  by manually running the ``30univention-appcenter`` join script again
+  (:uv:bug:`60001`).
 
 * App upgrades now preserve the selected value when an app replaces a checkbox
   with a list offering the values ``True`` and ``False``. The App Center displays
   translated labels for list options when the app provides them
   (:uv:bug:`60188`).
 
-* ``univention-app upgrade`` has a new internal option that automated tests use
-  to install an older version of a Docker app. It is not intended for
-  production use (:uv:bug:`60142`).
+* ``univention-app upgrade`` has a new internal option
+  that automated tests use to install an older version of a Docker app.
+  It isn't intended for production use (:uv:bug:`60142`).
 
 * ``univention-app configure --list`` showed the initial value for settings that
   had no value. It now shows them as unset, together with the initial value
@@ -2818,13 +2834,13 @@ Univention App Center
 
 * App upgrades now set the initial value of settings that the new app version
   introduces, unless a value already exists. An image upgrade stops with an
-  error if the old container is not running, instead of losing its settings
+  error if the old container isn't running, instead of losing its settings
   (:uv:bug:`59781`).
 
 * ``univention-app upgrade app=version`` upgraded to the latest version if the
   specified version was already installed. It now leaves the app unchanged and
   exits successfully. Specifying a version older than the installed one, or a
-  version of an app that is not installed, now exits with an error code
+  version of an app that isn't installed, now exits with an error code
   (:uv:bug:`58543`).
 
 * After upgrading an App whose packages moved from the UCS repository to their
@@ -2847,8 +2863,8 @@ System diagnostic module
 ========================
 
 * A new System Diagnostic module checks configured UDM UID/GID ranges against
-  the applicable Samba idmap configuration. On Member Servers, it checks the
-  configured Samba idmap ranges. On AD DCs, it reads the actual allocation
+  the applicable Samba idmap configuration. On Managed Nodes, it checks the
+  configured Samba idmap ranges. On Directory Nodes with Samba, it reads the actual allocation
   range from ``idmap.ldb`` and reports overlapping or invalid ranges
   (:uv:bug:`58779`).
 
@@ -2877,15 +2893,15 @@ Univention base libraries
   ``univention.lib.icap``. It sends files to an ICAP server for a malware scan.
   The Self Service uses this module (:uv:bug:`59965`).
 
-* The ``noopsrch`` overlay module has been enabled to improve performance for
-  license counts (:uv:bug:`59964`).
+* License counting now uses the ``noopsrch`` overlay module
+  to improve performance (:uv:bug:`59964`).
 
-* LDAP access control rules have been optimized to reduce CPU usage during LDAP
-  operations (:uv:bug:`60001`).
+* Optimized LDAP access control rules reduce CPU usage
+  during LDAP operations (:uv:bug:`60001`).
 
-* The initial Core Edition license now receives a ``univentionObjectIdentifier``,
-  allowing it to be identified consistently as a raw LDAP object
-  (:uv:bug:`60153`).
+* The initial Core Edition license now receives a ``univentionObjectIdentifier``.
+  This identifier allows consistent identification of the license
+  as a raw LDAP object (:uv:bug:`60153`).
 
 .. _changelog-deployment:
 
@@ -2893,10 +2909,10 @@ Univention base libraries
 Software deployment
 *******************
 
-* The UMC updater module raised an unhandled OSError when the serial file
-  '/etc/apt/sources.list.d/20_ucs-online-component.list' was missing from the
-  system. The error caused a misleading "Error contacting the update server"
-  message in the UI. The Watched_File class now handles the missing file
+* The UMC updater module raised an unhandled ``OSError`` when the serial file
+  :file:`/etc/apt/sources.list.d/20_ucs-online-component.list` was missing from the
+  system. The error caused a misleading ``Error contacting the update server``
+  message in the UI. The ``Watched_File`` class now handles the missing file
   gracefully and logs a warning instead of raising an exception
   (:uv:bug:`53615`).
 
@@ -2911,32 +2927,44 @@ System services
 SAML
 ====
 
-* Starting in Keycloak 26.7.5, Keycloak introduced a stricter validation rule
-  for client audience mappers. When an OIDC audience mapper uses the ``Included
-  Client Audience`` setting, but the specified value does not correspond to an
-  existing and enabled Keycloak Client ID, Keycloak now silently ignores the
-  mapper. To accommodate this change when creating OIDC clients, ``univention-
-  keycloak`` introduces the new flags ``--custom-access-token-audience``,
-  ``--custom-id-token-audience``, ``--client-id-token-audience``, and ``--client-
-  access-token-audience``. Additionally, the script ``/usr/share/univention-
-  keycloak/fix-audience-mappers`` is included to update the configuration of
-  existing OIDC clients. This script runs automatically during this update of
-  ``univention-keycloak`` and fixes the OIDC audience mappers for UMC OIDC
-  clients affected by this problem The permanent fix for the default UMC OIDC
-  client configuration will be shipped in a separate erratum for ``univention-
-  management-console``. For more information, see
-  https://help.univention.com/t/25737 (:uv:bug:`60006`).
+* Starting in Keycloak 26.7.5,
+  Keycloak introduced a stricter validation rule for client audience mappers.
+  When an OIDC audience mapper uses the ``Included Client Audience`` setting,
+  but the specified value doesn't correspond to an existing
+  and enabled Keycloak Client ID,
+  Keycloak now silently ignores the mapper.
 
-* ``univention-keycloak`` now supports configuring passkeys (WebAuthn
-  passwordless) as an alternative to password authentication. The new
-  ``passkeys`` subcommand enables, disables, configures, and shows the passkey
-  settings of a Keycloak realm (:uv:bug:`60123`).
+  To accommodate this change when creating OIDC clients,
+  ``univention-keycloak`` introduces the new flags
+  ``--custom-access-token-audience``,
+  ``--custom-id-token-audience``,
+  ``--client-id-token-audience``,
+  and ``--client-access-token-audience``.
 
-* The ``univention-keycloak scope create`` command has been extended to support
-  additional OpenID Connect protocol mappers for user attributes, hardcoded
-  claims, and custom access token audiences. Client scopes can now also be
-  assigned directly to OIDC clients as default or optional scopes
-  (:uv:bug:`57635`).
+  Additionally, ``univention-keycloak`` includes the script
+  :file:`/usr/share/univention-keycloak/fix-audience-mappers`
+  to update the configuration of existing OIDC clients.
+  This script runs automatically during this update of ``univention-keycloak``
+  and fixes the OIDC audience mappers for UMC OIDC clients
+  affected by this problem.
+  A separate erratum for ``univention-management-console``
+  will provide the permanent fix for the default UMC OIDC client configuration.
+  UCS 5.2-8 already includes the mention erratum for ``univention-management-console``,
+  see :ref:`changelog-umc-server`.
+
+  For more information, see
+  :uv:help:`25737` (:uv:bug:`60006`).
+
+* ``univention-keycloak`` now supports configuring passkeys
+  (WebAuthn passwordless) as an alternative to password authentication.
+  The new ``passkeys`` subcommand activates, deactivates, configures,
+  and shows the passkey settings of a Keycloak realm (:uv:bug:`60123`).
+
+* The ``univention-keycloak scope create`` command now supports
+  additional OpenID Connect protocol mappers for user attributes,
+  hardcoded claims, and custom access token audiences.
+  Administrators can now also assign client scopes directly to OIDC clients
+  as default or optional scopes (:uv:bug:`57635`).
 
 .. _changelog-service-mail:
 
@@ -2970,22 +2998,24 @@ Nagios
 RADIUS
 ======
 
-* LDAP access control rules for Radius objects have been optimized to reduce
-  the overhead of LDAP access checks. The changes take effect on new
-  installations. On existing installations, the updated LDAP access control
-  rules can be activated by manually re-running the ``80univention-radius.inst``
-  join script (:uv:bug:`60001`).
+* Optimized LDAP access control rules for RADIUS objects
+  reduce the overhead of LDAP access checks.
+  The changes take effect on new installations.
+  On existing installations, administrators can activate the updated rules
+  by manually running the ``80univention-radius.inst`` join script again
+  (:uv:bug:`60001`).
 
 .. _changelog-service-proxy:
 
 Proxy services
 ==============
 
-* When basic authentication was enabled (``squid/basicauth``), certain disabled
-  user accounts, such as accounts with a configured expiration date, could
-  still authenticate to the Squid web proxy. This has been fixed to ensure that
-  authentication is always denied for disabled accounts. No manual intervention
-  is required, as the update automatically regenerates the proxy configuration
+* When basic authentication was active (``squid/basicauth``),
+  certain deactivated user accounts, such as accounts with a configured
+  expiration date, could still authenticate to the Squid web proxy.
+  Squid now rejects authentication for deactivated accounts.
+  Administrators don't need to intervene:
+  The update automatically regenerates the proxy configuration
   and restarts the Squid service (:uv:bug:`59976`).
 
 .. _changelog-service-pam:
@@ -2993,31 +3023,34 @@ Proxy services
 PAM / Local group cache
 =======================
 
-* The SSSD responder sockets could fail to start because UCS manages the NSS
-  and PAM responders through the SSSD monitor instead of systemd socket
-  activation. This caused systemd to report the system as degraded. The
-  conflicting socket units are now disabled, and their failed states are
-  cleared (:uv:bug:`58121`).
+* The SSSD responder sockets could fail to start
+  because UCS manages the NSS and PAM responders through the SSSD monitor
+  instead of systemd socket activation.
+  This caused systemd to report the system as degraded.
+  The update now deactivates the conflicting socket units
+  and clears their failed states (:uv:bug:`58121`).
 
-* The PAM stacks of ``cron``, ``login`` and ``sshd`` now use the module
-  ``pam_loginuid`` to set the process attribute ``loginuid``. Audit records now
-  contain the user ID and session ID of the login. The module can be
-  deactivated with the new UCR variable ``pam/session/loginuid``
-  (:uv:bug:`59763`).
+* The PAM stacks of ``cron``, ``login``, and ``sshd`` now use the module
+  ``pam_loginuid`` to set the process attribute ``loginuid``.
+  Audit records now contain the user ID and session ID of the login.
+  Administrators can deactivate the module
+  with the new UCR variable ``pam/session/loginuid`` (:uv:bug:`59763`).
 
 * A regression introduced in UCS 5.2-0 prevented the SASL authentication
-  service ``saslauthd`` from starting automatically, causing SMTP authentication
-  to fail for affected mail clients. Only systems configured to use ``saslauthd``
-  instead of Dovecot SASL were affected (i.e., systems where the UCR variable
-  ``mail/postfix/dovecot_sasl`` is not set to ``yes``). The default mail server
-  configuration was not affected. The ``saslauthd`` service now starts
-  automatically again. Its automatic startup can be controlled using the new
-  UCR variable ``saslauthd/autostart``, which is enabled by default
-  (:uv:bug:`58791`).
+  service ``saslauthd`` from starting automatically,
+  causing SMTP authentication to fail for affected mail clients.
+  The regression affected only systems configured to use ``saslauthd``
+  instead of Dovecot SASL: systems where the UCR variable
+  ``mail/postfix/dovecot_sasl`` isn't set to ``yes``.
+  The default mail server configuration wasn't affected.
+  The ``saslauthd`` service now starts automatically again.
+  Administrators can control its automatic startup
+  with the new UCR variable ``saslauthd/autostart``,
+  which is active by default (:uv:bug:`58791`).
 
-* The obsolete package :program:`libpam-univentionmailcyrus` is no longer
-  shipped and is removed during the update, unless a PAM configuration in
-  :file:`/etc/pam.d` still uses it (:uv:bug:`59959`).
+* UCS no longer ships the obsolete package :program:`libpam-univentionmailcyrus`.
+  The update removes it unless a PAM configuration in :file:`/etc/pam.d`
+  still uses it (:uv:bug:`59959`).
 
 .. _changelog-win:
 
@@ -3031,24 +3064,26 @@ Samba
 =====
 
 * The UCR variable ``samba4/function/level`` now also configures the Samba option
-  ``ad dc functional level`` for the functional levels ``2012``, ``2012_R2`` and
-  ``2016``. This is required to run a Samba domain controller in a domain with a
-  functional level higher than Windows Server 2008 R2 (:uv:bug:`57862`).
+  ``ad dc functional level`` for the functional levels
+  ``2012``, ``2012_R2``, and ``2016``.
+  This is required to run a Samba domain controller in a domain
+  with a functional level higher than Windows Server 2008 R2 (:uv:bug:`57862`).
 
-* Copying GPOs with Samba created multiple registry.pol files due to case-
-  sensitivity issues. This lead to problems updating these GPOs
-  (:uv:bug:`59940`).
+* Copying GPOs with Samba created multiple :file:`registry.pol` files
+  due to case-sensitivity issues.
+  This led to problems updating these GPOs (:uv:bug:`59940`).
 
-* The join script for :program:`univention-samba4` now creates hidden groups
-  ``Authentication authority asserted identity``, ``Service asserted identity``,
-  ``Fresh Public Key identity``, ``Key trust``, ``MFA key property``, ``Attested
-  key property`` to map the Well Known SIDs ``S-1-18-*`` via UDM to the Samba
-  ``idmap.ldb``, which makes the resolvable for Samba during ``sid2xid``
-  operations and ensures that the corresponding Posix IDs are domain wide
-  consistent. Additionally the joinscript adds those SIDs as
-  ``foreignSecurtiyPrincipal`` to the container ``CN=WellKnown Security
-  Principals`` in Samba/AD to match the behavior of MS AD 2019
-  (:uv:bug:`56886`).
+* The join script for :program:`univention-samba4` now creates the hidden groups
+  ``Authentication authority asserted identity``,
+  ``Service asserted identity``, ``Fresh Public Key identity``, ``Key trust``,
+  ``MFA key property``, and ``Attested key property``.
+  These groups map the well-known SIDs ``S-1-18-*`` through UDM
+  to the Samba ``idmap.ldb``.
+  This makes the SIDs resolvable for Samba during ``sid2xid`` operations
+  and ensures that the corresponding POSIX IDs are consistent across the domain.
+  Additionally, the join script adds those SIDs as ``foreignSecurityPrincipal``
+  to the container ``CN=WellKnown Security Principals`` in Samba/AD
+  to match the behavior of MS AD 2019 (:uv:bug:`56886`).
 
 * The join script for :program:`univention-samba4` now creates two hidden groups
   to map to the special SIDs ``COMPOUNDED_AUTHENTICATION``
@@ -3063,11 +3098,11 @@ Univention AD Takeover
 ======================
 
 * The AD Takeover now supports Active Directory domains with a functional level
-  up to Windows Server 2016 (e.g. domains with Windows Server 2016, 2019 or
-  2022 domain controllers). Previously the takeover was aborted for domains
+  up to Windows Server 2016, for example domains with Windows Server 2016, 2019, or
+  2022 domain controllers. Previously the takeover was aborted for domains
   with a functional level of Windows Server 2012 or newer. The Samba functional
   level is now set to the level of the domain taken over. The level is also
-  distributed via the new UCR policy ``samba4-function-level`` to all Directory
+  distributed through the new UCR policy ``samba4-function-level`` to all Directory
   Nodes in the container ``cn=dc,cn=computers``, so that additional Samba domain
   controllers can join the domain after the takeover (:uv:bug:`57862`).
 
@@ -3076,9 +3111,9 @@ Univention AD Takeover
 Univention S4 Connector
 =======================
 
-* Group members that exist only in Samba/AD were not reconciled back into UCS
+* Group members that exist only in Samba/AD weren't reconciled back into UCS
   during a group sync. The ``group_members_sync_from_ucs()`` function iterated
-  over ``s4_members_from_ucs`` (which only contains lower-cased DNs) and then
+  over ``s4_members_from_ucs``, which only contains lower-cased DNs, and then
   tested membership against that same set, so the condition was always false
   and the reconciliation block was never reached. The function now iterates the
   raw ``s4_members`` list instead, restoring the intended behavior
@@ -3096,21 +3131,25 @@ Univention S4 Connector
 Univention Active Directory Connection
 ======================================
 
-* When synchronizing group memberships from UCS to Active Directory, the AD
-  Connector no longer checks the existence of each member that is already a
+* When synchronizing group memberships from UCS to Active Directory,
+  the Active Directory Connection
+  no longer checks the existence of each member that's already a
   member of the group in Active Directory. This speeds up the synchronization
   of large groups (:uv:bug:`60016`).
 
-* When synchronizing group memberships from Active Directory to UCS, the AD
-  Connector no longer compares every member against the complete list of the
+* When synchronizing group memberships from Active Directory to UCS,
+  the Active Directory Connection
+  no longer compares every member against the complete list of the
   current members of the group. This speeds up the synchronization of large
   groups considerably (:uv:bug:`60165`).
 
-* The password synchronization from Active Directory to UCS no longer fails
-  with an ``AttributeError`` if the password history length (``msDS-
-  PasswordHistoryLength`` or ``pwdHistoryLength``) cannot be read from Active
-  Directory, e.g. due to missing permissions of the AD Connector account. A
-  password history length of 0 is assumed in that case (:uv:bug:`59219`).
+* The password synchronization from Active Directory to UCS
+  no longer fails with an ``AttributeError``
+  if the AD Connector can't read the password history length
+  (``msDS-PasswordHistoryLength`` or ``pwdHistoryLength``) from Active Directory,
+  for example, because the Active Directory Connection account lacks permissions.
+  In that case, the connector assumes a password history length of ``0``
+  (:uv:bug:`59219`).
 
 .. _changelog-other:
 
@@ -3123,7 +3162,7 @@ Other changes
 
 * Avoid memory corruption after failing ``pthread_key_create`` (:uv:bug:`60135`).
 
-* Color mode selection was not persisted correctly across restarts
+* Color mode selection wasn't persisted correctly across restarts
   (``OpenPrinting/cups/pull/687``, :uv:bug:`60135`).
 
 * A patch to filter out duplicate jobs is applied again (:uv:bug:`53647`,
@@ -3138,7 +3177,7 @@ Other changes
 * The telemetry sender is now enabled by default. Once a day, the Primary
   Directory Node sends basic information about the installation to Univention.
   For details about the transmitted information, its processing at Univention
-  and how to disable the transmission, see <https://help.univention.com/t/6701>
+  and how to disable the transmission, see :uv:help:`6701`
   (:uv:bug:`60162`).
 
 * The service ``console-setup.service`` could fail during boot, because
@@ -3147,4 +3186,3 @@ Other changes
 
 * The library ``rust-sasl2-sys`` has been added as build dependency of
   ``crudeoauth`` (:uv:bug:`59931`).
-
