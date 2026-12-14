@@ -1,0 +1,16 @@
+product: ucs
+release: "4.4"
+version: [9]
+scope: ucs_4.4-0-errata4.4-9
+src: libass
+fix: 1:0.13.4-2+deb9u1
+desc: |
+ This update addresses the following issues:
+ * CVE-2020-24994 (CVSS score 8.8 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-61627 (CVSS score 7.8 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+bug: [60287]
+cve:
+- CVE-2020-24994
+- CVE-2026-61627
