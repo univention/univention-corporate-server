@@ -6,7 +6,7 @@
 # expand_vars leaves $PACKAGE_ROOT literal, so the shell of the job expands it.
 # The packages carry neither an epoch nor a Debian revision in debian/changelog, which PEP 440 would reject.
 include:
-  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@e2fb7b851ce2b18bf923cd7e73bb9e5c33fd30fa"
+  - component: "$CI_SERVER_FQDN/univention/dev/tooling/ci-components/pip-package-and-publish-with-uv@ad3d7d7fc827f2204a48fdf550a4d9d60f871347"
     inputs:
       stage: build
       job_name: uv-publish
