@@ -71,6 +71,8 @@ __SPECIAL_ACCOUNT_SIDS = {
     "SChannel Authentication": b"S-1-5-64-14",
     "Digest Authentication": b"S-1-5-64-21",
     "Other Organization": b"S-1-5-1000",
+    "COMPOUNDED_AUTHENTICATION": b"S-1-5-21-0-0-0-496",
+    "CLAIMS_VALID": b"S-1-5-21-0-0-0-497",
     "Authentication authority asserted identity": b"S-1-18-1",
     "Service asserted identity": b"S-1-18-2",
     "Fresh Public Key identity": b"S-1-18-3",
