@@ -290,8 +290,7 @@ ignore-fully-untyped = true
 parenthesize-tuple-in-subscript = true
 
 [tool.ruff.lint.flake8-copyright]
-# notice-rgx = "(?i)Copyright\\s+((?:\\(C\\)|©)\\s+)?\\d{4}((-|,\\s)\\d{4})*"
-notice-rgx = "(?:Copyright(?:\\s+\\(C\\)|:)?|SPDX-FileCopyrightText:)\\s+([0-9, -]+)\\s+(?:by|Univention\\s+GmbH)"
+notice-rgx = '(?:Copyright(?:\s+\(C\)|:)?\s+[0-9, -]+\s+(?:by\s+)?Univention\s+GmbH\b|SPDX-FileCopyrightText:\s+[0-9, -]+\s+\S+)'
 min-file-size = 2
 
 [tool.ruff.lint.isort]
