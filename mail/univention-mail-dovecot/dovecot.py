@@ -18,7 +18,8 @@ import listener
 
 name = 'dovecot'
 description = 'manage imap folders'
-filter = '(&(objectClass=univentionMail)(uid=*))'
+# users with a mailbox and OX App Suite shared accounts (Bug #60293)
+filter = '(|(&(objectClass=univentionMail)(uid=*))(objectClass=oxSharedAccount))'
 attributes = ['mailPrimaryAddress', 'univentionMailHomeServer']
 modrdn = "1"
 

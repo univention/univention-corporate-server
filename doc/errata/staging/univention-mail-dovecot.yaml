@@ -1,0 +1,14 @@
+product: ucs
+release: "5.2"
+version: [7,8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-mail-dovecot
+fix: 8.8.1
+desc: |
+ This update addresses the following issue:
+ * Dovecot now provides mailboxes for OX App Suite shared accounts.
+   Previously, Dovecot didn't know the shared accounts, so that mail couldn't
+   be delivered to them and OX App Suite couldn't access their mailboxes.
+   The mailbox of a shared account is now created, renamed and deleted
+   together with the shared account, like the mailbox of a user.
+bug: [60293]

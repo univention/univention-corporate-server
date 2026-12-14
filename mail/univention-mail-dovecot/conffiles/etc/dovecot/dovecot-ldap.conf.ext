@@ -141,7 +141,8 @@ print(",".join(default_user_attrs))
 @!@
 from ldap.filter import escape_filter_chars
 from univention.lib.misc import custom_username
-default_user_filter_objectclasses = ["univentionMail", "univentionMailSharedFolder"]
+# oxSharedAccount: mailboxes of OX App Suite shared accounts (Bug #60293)
+default_user_filter_objectclasses = ["univentionMail", "univentionMailSharedFolder", "oxSharedAccount"]
 additional_user_filter_objectclasses = configRegistry.get("mail/dovecot/auth/ldap/user/objectclasses", "")
 additional_user_filter_objectclasses = additional_user_filter_objectclasses.split(",")
 if additional_user_filter_objectclasses[0]:
@@ -180,7 +181,7 @@ print('user_filter = (&(|%(ocs)s)(|(!(univentionMailHomeServer=*))(univentionMai
 
 # Attributes and filter to get a list of all users
 iterate_attrs = mailPrimaryAddress=user
-iterate_filter = (&(objectClass=univentionMail)(|(!(univentionMailHomeServer=*))(univentionMailHomeServer=@%@hostname@%@.@%@domainname@%@))(mailPrimaryAddress=*))
+iterate_filter = (&(|(objectClass=univentionMail)(objectClass=oxSharedAccount))(|(!(univentionMailHomeServer=*))(univentionMailHomeServer=@%@hostname@%@.@%@domainname@%@))(mailPrimaryAddress=*))
 
 # Default password scheme. "{scheme}" before password overrides this.
 # List of supported schemes is in: http://wiki2.dovecot.org/Authentication
