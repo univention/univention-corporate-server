@@ -1,0 +1,25 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: openssl
+fix: 1.1.1n-0+deb10u11
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-84782 (CVSS score 8.2 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H).
+ * CVE-2026-63072, CVE-2026-54874 (CVSS score 7.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-75806, CVE-2026-35189 (CVSS score 5.3 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L).
+ * CVE-2026-77696, CVE-2026-54872 (CVSS score 3.7 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N).
+bug: [60291]
+cve:
+- CVE-2026-35189
+- CVE-2026-54872
+- CVE-2026-54874
+- CVE-2026-63072
+- CVE-2026-75806
+- CVE-2026-77696
+- CVE-2026-84782
