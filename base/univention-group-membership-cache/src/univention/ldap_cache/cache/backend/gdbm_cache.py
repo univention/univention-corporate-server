@@ -39,7 +39,11 @@ class GdbmCache(LdapCache):
         log('%s - Recreating!', self.name)
 
     def _fix_permissions(self) -> None:
-        listener_uid = getpwnam('listener').pw_uid
+        try:
+            listener_uid = getpwnam('listener').pw_uid
+        except KeyError:
+            # Containers such as the portal-consumer have no listener user and run as the owner of the cache.
+            listener_uid = -1
         os.chown(self.db_file, listener_uid, -1)
         os.chmod(self.db_file, 0o640)
 
