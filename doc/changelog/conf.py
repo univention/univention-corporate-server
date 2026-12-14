@@ -52,7 +52,9 @@ extensions = [
     'sphinx.ext.intersphinx',
 ]
 
-intersphinx_mapping = {}
+intersphinx_mapping = {
+    'uv-keycloak-app': ('https://docs.software-univention.de/keycloak-app/latest/', None),
+}
 
 # Warnings may come up by sphinx-last-updated-by-git. Suppress such warnings for all jobs.
 suppress_warnings = ['git.too_shallow']
