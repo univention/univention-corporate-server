@@ -12,7 +12,7 @@ import time
 from re import Match
 from typing import TYPE_CHECKING, Any
 
-import unidecode
+import text_unidecode
 from ldap.filter import filter_format
 
 import univention.admin.localization
@@ -107,7 +107,7 @@ def pattern_replace(pattern: str, obj: dict | simpleLdap) -> str:
                 # We need this to handle german umlauts, e.g. ä -> ae
                 for umlaut, code in property.UMLAUTS.items():
                     text = text.replace(umlaut, code)
-                text = unidecode.unidecode(text)
+                text = text_unidecode.unidecode(text)
             elif iCmd == 'alphanum':
                 whitelist = configRegistry.get('directory/manager/templates/alphanum/whitelist', '')
                 text = ''.join([c for c in text if (c.isalnum() or c in whitelist)])

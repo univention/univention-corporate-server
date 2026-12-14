@@ -8,7 +8,7 @@
 
 
 import pytest
-import unidecode
+import text_unidecode
 
 import univention.admin.modules as udm_modules
 import univention.testing.strings as uts
@@ -272,7 +272,7 @@ def test_replacements():
     for umlaut, expected in previously_hard_coded_umlauts.items():
         if isinstance(umlaut, bytes):
             umlaut = umlaut.decode('UTF-8')
-        assert unidecode.unidecode(umlaut) == expected
+        assert text_unidecode.unidecode(umlaut) == expected
 
 
 def create_template(udm, host, path):

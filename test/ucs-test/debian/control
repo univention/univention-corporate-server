@@ -528,7 +528,7 @@ Depends:
  python3-psutil,
  python3-pycountry,
  python3-pytest,
- python3-unidecode,
+ python3-text-unidecode,
  python3-univention-directory-manager,
  ucs-test-libs (= ${source:Version}),
  ${misc:Depends},

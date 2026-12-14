@@ -4273,7 +4273,7 @@ python3-typing-inspect
 python3-tz
 python3-tzlocal
 python3-unbound
-python3-unidecode
+python3-text-unidecode
 python3-unidiff
 python3-univention
 python3-univention-admin-diary

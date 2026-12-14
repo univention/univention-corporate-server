@@ -32,7 +32,7 @@ dependencies = [
     "python-magic",
     "PyYAML",
     "tzlocal",
-    "unidecode",
+    "text_unidecode",
     "univention-admin-diary",
     "univention-authorization",
     "univention-python-heimdal",
