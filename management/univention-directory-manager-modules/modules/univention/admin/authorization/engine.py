@@ -345,7 +345,7 @@ class Authorization:
                 auth_log('search', actor, {'id': target_permissions['target_id']})
                 continue
 
-            readable_attributes = self._get_readable_properties(target_permissions['actions'], all_properties)
+            readable_attributes = self._allowed_properties(target_permissions['actions'], all_properties, 'read')
             filtered.append((result, module, readable_attributes))
 
         return filtered
@@ -466,7 +466,7 @@ class Authorization:
         allowed_actions = self._check_actions_by_target(actor, target, actions)
 
         object_allowed = udm_object_action(action) in allowed_actions
-        writeable_attributes = self._get_writeable_properties(allowed_actions, changed_properties)
+        writeable_attributes = self._allowed_properties(allowed_actions, changed_properties, 'write')
         all_allowed = object_allowed and self._is_all_writeable(writeable_attributes, obj.module, changed_properties)
         if not all_allowed:
             auth_log(action, actor, target, general=object_allowed, changed_properties=changed_properties)
@@ -483,11 +483,8 @@ class Authorization:
     def _is_all_writeable(self, writeable_attributes, module, changed_props):
         return all(self._is_writable(writeable_attributes, module, prop) for prop in changed_props)
 
-    def _get_readable_properties(self, allowed_actions, all_properties):
-        return {prop for prop in all_properties if udm_property_action(prop, 'read') in allowed_actions}
-
-    def _get_writeable_properties(self, allowed_actions, all_properties):
-        return {prop for prop in all_properties if udm_property_action(prop, 'write') in allowed_actions}
+    def _allowed_properties(self, allowed_actions, properties, permission):
+        return {prop for prop in properties if udm_property_action(prop, permission) in allowed_actions}
 
     def _property_actions_for(self, properties, actions):
         return {

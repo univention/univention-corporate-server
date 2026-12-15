@@ -29,6 +29,7 @@ RESTRICTIONS = {
     'read': ('none', 'writeonly'),
     'write': ('none', 'readonly'),
 }
+RESTRICTION_PERMISSIONS = {permission for permissions in RESTRICTIONS.values() for permission in permissions}
 
 
 def _alternatives(match):
@@ -81,23 +82,16 @@ def expand_property_wildcards(grants, module_properties):
     """
     Replace property wildcards by the properties of the UDM module.
 
-    `module_properties(resource)` returns the property names of the module, or
-    None if the module is unknown. Wildcards of unknown modules stay unchanged
-    and are returned, so that the caller can report them.
+    `module_properties(resource)` returns the property names of the module and
+    raises an exception for an unknown module.
     """
-    unexpanded = []
     for resource, action in sorted(grants):
         split = _split_property_action(action)
         if not split or split[0] != '*':
             continue
-        properties = module_properties(resource)
-        if properties is None:
-            unexpanded.append((resource, action))
-            continue
         alternatives = grants.pop((resource, action))
-        for prop in properties:
+        for prop in module_properties(resource):
             _add_alternatives(grants, (resource, f'udm:property:{prop}:{split[1]}'), alternatives)
-    return unexpanded
 
 
 def collect_restrictions(role_grants):
@@ -107,7 +101,7 @@ def collect_restrictions(role_grants):
         member = {'expr': f'"{role}" in P.roles'}
         for (resource, action), alternatives in grants.items():
             split = _split_property_action(action)
-            if not split or split[1] not in ('none', 'readonly', 'writeonly'):
+            if not split or split[1] not in RESTRICTION_PERMISSIONS:
                 continue
             condition = _condition(alternatives)
             term = member if condition is None else {'all': {'of': [member, condition]}}
@@ -125,11 +119,10 @@ def fold_restrictions(grants, restrictions):
         split = _split_property_action(action)
         if split and split[1] in RESTRICTIONS:
             terms = []
-            for prop in (split[0], '*') if split[0] != '*' else ('*',):
-                for permission in RESTRICTIONS[split[1]]:
-                    for term in restrictions.get((resource, prop, permission), []):
-                        if term not in terms:
-                            terms.append(term)
+            for permission in RESTRICTIONS[split[1]]:
+                for term in restrictions.get((resource, split[0], permission), []):
+                    if term not in terms:
+                        terms.append(term)
             if terms:
                 block = {'none': {'of': terms}}
                 condition = block if condition is None else {'all': {'of': [condition, block]}}
@@ -145,7 +138,7 @@ def group_rules(conditions, action_sort_key=None):
         grouped.setdefault(key, {'resource': resource, 'condition': condition, 'actions': []})['actions'].append(action)
 
     rules = []
-    for group in sorted(grouped.values(), key=lambda g: (g['resource'], yaml.safe_dump(g['condition'], sort_keys=True))):
+    for _, group in sorted(grouped.items()):
         rule = {
             'resource': group['resource'],
             'allowActions': sorted(group['actions'], key=action_sort_key),
@@ -157,16 +150,9 @@ def group_rules(conditions, action_sort_key=None):
 
 
 def merge_role_rules(role_rules, module_properties, action_sort_key=None):
-    """
-    Merge the rules of all roles, see the module documentation.
-
-    Returns ({role: rules}, unexpanded), where unexpanded lists the
-    (role, resource, action) wildcards of unknown modules.
-    """
+    """Merge the rules of all roles into {role: rules}, see the module documentation."""
     role_grants = {role: collect_grants(rules) for role, rules in role_rules.items()}
-    unexpanded = []
-    for role, grants in sorted(role_grants.items()):
-        unexpanded.extend((role, resource, action) for resource, action in expand_property_wildcards(grants, module_properties))
+    for grants in role_grants.values():
+        expand_property_wildcards(grants, module_properties)
     restrictions = collect_restrictions(role_grants)
-    merged = {role: group_rules(fold_restrictions(grants, restrictions), action_sort_key) for role, grants in role_grants.items()}
-    return merged, unexpanded
+    return {role: group_rules(fold_restrictions(grants, restrictions), action_sort_key) for role, grants in role_grants.items()}

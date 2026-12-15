@@ -79,7 +79,6 @@ class UniventionDirectoryManagerPolicies:
 
     def __init__(self, args):
         self.args = self.parse_args(args)
-        self._modules_initialized = False
 
     def execute(self):
         return self.args.func()
@@ -115,6 +114,7 @@ class UniventionDirectoryManagerPolicies:
     def generate(self):
         if not self.args.local:
             self._require_primary()
+        self._init_modules()
         output_dir = Path(self.args.output_dir)
         POLICY_TMP.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=POLICY_TMP, prefix='.udm-policies-') as tmp:
@@ -291,7 +291,6 @@ class UniventionDirectoryManagerPolicies:
                 path.rmdir()
 
     def generate_all(self):
-        self._init_modules()
         self.generate_principal_schema()
         self.generate_resource_schemas()
         compiled = self.generate_roles_from_acl()
@@ -395,6 +394,7 @@ class UniventionDirectoryManagerPolicies:
         for suite in suites:
             (isolated if list(suite.glob('*.policy')) else installed).append(suite)
 
+        self._init_modules()
         POLICY_TMP.mkdir(parents=True, exist_ok=True)
         result = 0
         self.junit = ET.Element('testsuites')
@@ -469,9 +469,9 @@ class UniventionDirectoryManagerPolicies:
                 role_rules.setdefault(role, []).extend(rules)
                 role_sources.setdefault(role, []).append(str(config))
 
-            for key in data.get('constrainedActions', ()):
+            for key in data['constrainedActions']:
                 constrained.setdefault(tuple(key), set()).add(str(config))
-            for key in data.get('unrestrictedActions', ()):
+            for key in data['unrestrictedActions']:
                 unrestricted.setdefault(tuple(key), set()).add(str(config))
 
             if data['derivedRoles']:
@@ -491,9 +491,7 @@ class UniventionDirectoryManagerPolicies:
         self.generate_variables(variables)
 
         self._check_constrained_grants(constrained, unrestricted)
-        merged, unexpanded = merge_role_rules(role_rules, self._module_properties, self._action_sort_key)
-        if unexpanded:
-            raise DSLSyntaxError('unknown UDM module: ' + ', '.join(f'{resource} ({action} of {role})' for role, resource, action in unexpanded))
+        merged = merge_role_rules(role_rules, self._module_properties, self._action_sort_key)
 
         for role in sorted(merged):
             document = RolePolicy(
@@ -547,19 +545,16 @@ class UniventionDirectoryManagerPolicies:
 
     def _init_modules(self):
         """Initialize all UDM modules like UDM does, so that their properties include the extended attributes."""
-        if self._modules_initialized:
-            return
         lo, po = self._ldap_connection()
         for module in univention.admin.modules.modules.values():
             univention.admin.modules.init(lo, po, module)
-        self._modules_initialized = True
 
     @staticmethod
     def _module_properties(resource):
-        """Return the UDM properties of a resource kind, including extended attributes, or None if the module is unknown."""
+        """Return the UDM properties of a resource kind, including extended attributes."""
         module = univention.admin.modules.get(resource.split(':', 2)[2])
         if module is None:
-            return None
+            raise DSLSyntaxError(f'unknown UDM module: {resource}')
         # the same names as in the actions UDM asks for, see udm_property_action()
         return sorted({prop.replace(':', '-').replace('*', '-') for prop in module.property_descriptions})
 

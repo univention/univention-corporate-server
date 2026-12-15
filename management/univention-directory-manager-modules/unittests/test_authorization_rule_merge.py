@@ -19,9 +19,12 @@ DOMAIN_USERS = {'expr': 'Domain Users'}
 MODULES = {GROUPS: ['description', 'name', 'users']}
 
 
-def merge(role_rules, modules=MODULES):
-    merged, unexpanded = rule_merge.merge_role_rules(role_rules, modules.get)
-    return merged, unexpanded
+def module_properties(resource):
+    return MODULES[resource]
+
+
+def merge(role_rules):
+    return rule_merge.merge_role_rules(role_rules, module_properties)
 
 
 def condition_of(rules, action):
@@ -37,7 +40,7 @@ def any_of(condition):
 
 
 def test_wildcard_and_explicit_property_are_ored():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:property:*:write'], 'condition': {'match': OWN_OU}},
@@ -52,7 +55,7 @@ def test_wildcard_and_explicit_property_are_ored():
 
 
 def test_identical_actions_of_several_rules_are_ored():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:object:read'], 'condition': {'match': OWN_OU}},
@@ -64,7 +67,7 @@ def test_identical_actions_of_several_rules_are_ored():
 
 
 def test_unconditional_grant_absorbs_conditions():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:property:*:read'], 'condition': {'match': OWN_OU}},
@@ -86,7 +89,7 @@ def test_unconditional_grant_absorbs_conditions():
     ],
 )
 def test_restriction_of_another_role_is_folded(restriction, folded_into, not_folded_into):
-    merged, _ = merge(
+    merged = merge(
         {
             'writer': [{'resource': GROUPS, 'allowActions': ['udm:property:*:read', 'udm:property:*:write'], 'condition': {'match': OWN_OU}}],
             'restricted': [{'resource': GROUPS, 'allowActions': [f'udm:property:users:{restriction}'], 'condition': {'match': DOMAIN_USERS}}],
@@ -101,7 +104,7 @@ def test_restriction_of_another_role_is_folded(restriction, folded_into, not_fol
 
 
 def test_unconditional_restriction_of_own_role_is_folded():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:property:*:write']},
@@ -115,7 +118,7 @@ def test_unconditional_restriction_of_own_role_is_folded():
 
 
 def test_restriction_actions_are_kept_for_older_udm():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:property:*:write', 'udm:property:users:readonly'], 'condition': {'match': OWN_OU}},
@@ -126,7 +129,7 @@ def test_restriction_actions_are_kept_for_older_udm():
 
 
 def test_wildcard_restriction_is_expanded_and_folded():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:property:*:write'], 'condition': {'match': OWN_OU}},
@@ -139,22 +142,14 @@ def test_wildcard_restriction_is_expanded_and_folded():
         assert condition_of(merged['r'], f'udm:property:{prop}:write') == {'all': {'of': [OWN_OU, {'none': {'of': [term]}}]}}
 
 
-def test_unknown_module_keeps_the_wildcard_and_is_reported():
+def test_unknown_module_raises():
     resource = 'udm:module:unknown/module'
-    merged, unexpanded = merge(
-        {
-            'r': [
-                {'resource': resource, 'allowActions': ['udm:property:*:read'], 'condition': {'match': OWN_OU}},
-                {'resource': resource, 'allowActions': ['udm:property:secret:none'], 'condition': {'match': DOMAIN_USERS}},
-            ],
-        },
-    )
-    assert unexpanded == [('r', resource, 'udm:property:*:read')]
-    assert condition_of(merged['r'], 'udm:property:*:read') == OWN_OU
+    with pytest.raises(KeyError):
+        merge({'r': [{'resource': resource, 'allowActions': ['udm:property:*:read'], 'condition': {'match': OWN_OU}}]})
 
 
 def test_object_actions_are_not_folded():
-    merged, _ = merge(
+    merged = merge(
         {
             'r': [
                 {'resource': GROUPS, 'allowActions': ['udm:object:read', 'udm:property:*:read'], 'condition': {'match': OWN_OU}},
