@@ -808,7 +808,7 @@ class App(metaclass=AppMetaClass):  # noqa: PLW1641
     :ivar ports_exclusive: A list of ports the App requires to acquire
         exclusively. Implicitly adds *conflicted_apps*. Docker
         Apps will have these exact ports forwarded. The App
-        Center will also change the firewall rules.
+        Center does not change the firewall rules.
     :ivar ports_redirection: Docker Apps only. A list of ports the App
         wants to get forwarded from the host to the container.
         Example: 2222:22 will enable an SSH connection to the
