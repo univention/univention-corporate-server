@@ -1,3 +1,9 @@
+univention-appcenter (11.8.3) unstable; urgency=medium
+
+  * Bug #53878: support host addresses in compose port mappings
+
+ -- Johannes Lohmer <lohmer@univention.de>  Tue, 15 Dec 2026 05:39:24 +0100
+
 univention-appcenter (11.8.2) unstable; urgency=medium
 
   * Bug #60185: increase joinscript version to apply new LDAP ACLs

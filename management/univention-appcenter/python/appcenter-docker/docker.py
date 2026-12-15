@@ -234,6 +234,35 @@ def _get_host_networks():
     return networks
 
 
+def _parse_compose_port(entry):
+    """
+    Parse one entry of the `ports` of a compose service.
+
+    :returns: `(container_port, host_ip, host_port, protocol)`; `host_ip` and `protocol` may be None.
+    :raises ValueError: for entries the App Center cannot handle, such as port ranges.
+    """
+    try:
+        if isinstance(entry, dict):
+            container_port = int(entry['target'])
+            host_port = int(entry.get('published', container_port))
+            return container_port, entry.get('host_ip'), host_port, entry.get('protocol')
+        port, _, protocol = str(entry).partition('/')
+        host_ip, host_port, container_port = [None, None, *port.rsplit(':', 2)][-3:]
+        container_port = int(container_port)
+        return container_port, host_ip, int(host_port or container_port), protocol or None
+    except (KeyError, TypeError, ValueError):
+        raise ValueError(f'Unsupported port mapping: {entry}') from None
+
+
+def _format_compose_port(container_port, host_ip, host_port, protocol):
+    port = f'{host_port}:{container_port}'
+    if host_ip:
+        port = f'{host_ip}:{port}'
+    if protocol:
+        port = f'{port}/{protocol}'
+    return port
+
+
 class Docker:
 
     def __init__(self, app, logger=None):
@@ -537,6 +566,7 @@ class MultiDocker(Docker):
         container_def['volumes'] = volumes
         exposed_ports = {}
         used_ports = {}
+        long_ports = {}
         prots = {}
         ip_addresses = None
         if 'networks' not in content:
@@ -556,21 +586,19 @@ class MultiDocker(Docker):
         for service_name, service in content['services'].items():
             exposed_ports[service_name] = (int(port) for port in service.get('expose', []))
             used_ports[service_name] = {}
+            long_ports[service_name] = {}
+            seen = set()
             for port in service.get('ports', []):
-                prot = None
-                if '/' in str(port):
-                    port, prot = port.split('/', 1)
-                try:
-                    _port = int(port)
-                except ValueError:
-                    host_port, container_port = (int(_port) for _port in port.split(':'))
-                    used_ports[service_name][container_port] = host_port
-                    if prot:
-                        prots[container_port] = prot
-                else:
-                    used_ports[service_name][_port] = _port
-                    if prot:
-                        prots[_port] = prot
+                container_port, host_ip, host_port, prot = _parse_compose_port(port)
+                # used_ports holds one mapping per container port
+                if (container_port, prot or 'tcp') in seen:
+                    raise ValueError(f'Duplicate port mapping: {port}')
+                seen.add((container_port, prot or 'tcp'))
+                used_ports[service_name][container_port] = (host_ip, host_port)
+                if prot:
+                    prots[container_port] = prot
+                if isinstance(port, dict):
+                    long_ports[service_name][container_port] = port
             if ip_addresses and not service.get('networks') and service.get('network_mode') != 'bridge':
                 service['networks'] = {'appcenter_net': {'ipv4_address': str(next(ip_addresses))}}
         if 'environment' not in container_def:
@@ -585,21 +613,24 @@ class MultiDocker(Docker):
                 continue
             for service_name, ports in exposed_ports.items():
                 if container_port in ports:
-                    used_ports[service_name][container_port] = host_port
                     break
             else:
                 for service_name, ports in used_ports.items():
                     if container_port in ports:
-                        used_ports[service_name][container_port] = host_port
                         break
                 else:
-                    used_ports[self.app.docker_main_service][container_port] = host_port
+                    service_name = self.app.docker_main_service
+            host_ip, _ = used_ports[service_name].get(container_port, (None, None))
+            used_ports[service_name][container_port] = (host_ip, host_port)
         for service_name, ports in used_ports.items():
             content['services'][service_name]['ports'] = []
-            for container_port, host_port in ports.items():
-                if prots.get(container_port):
-                    container_port = f'{container_port}/{prots[container_port]}'
-                content['services'][service_name]['ports'].append(f'{host_port}:{container_port}')
+            for container_port, (host_ip, host_port) in ports.items():
+                if container_port in long_ports[service_name]:
+                    port = long_ports[service_name][container_port]
+                    port['published'] = host_port
+                else:
+                    port = _format_compose_port(container_port, host_ip, host_port, prots.get(container_port))
+                content['services'][service_name]['ports'].append(port)
 
         if self.env_file_created and self.app.docker_inject_env_file is not None:
             for service_name, service in content['services'].items():

@@ -1,0 +1,14 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-appcenter
+fix: 11.8.3
+desc: |
+ This update addresses the following issue:
+ * The App Center now supports a host address
+   in the port mappings of a Docker Compose App,
+   such as `127.0.0.1:8180:8180` or the long syntax with `host_ip`.
+   The App keeps this address when the App Center changes the host port.
+   Previously, the App Center failed to install or update such an App.
+bug: [53878]
