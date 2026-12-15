@@ -26,7 +26,7 @@ msgstr ""
 
 #: ../../index.rst:8
 msgid "Publication date of UCS |release|: 2026-12-15"
-msgstr "Veröffentlichungsdatum von UCS |release|: 2026-09-22"
+msgstr "Veröffentlichungsdatum von UCS |release|: 2026-12-15"
 
 #: ../../index.rst:14
 msgid "Release highlights"
