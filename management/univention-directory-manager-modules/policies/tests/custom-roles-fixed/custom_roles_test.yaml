@@ -1,0 +1,3217 @@
+# yaml-language-server: $schema=https://api.cerbos.dev/latest/cerbos/policy/v1/TestSuite.schema.json
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+name: CustomRoles
+description: >-
+  Custom roles of a customer (custom-roles.policy), with every role in the
+  context ou=ou1. The expected effects follow the rules of the file. Several
+  roles grant the same property permission in two "to" clauses, once with the
+  wildcard and once with explicit properties, for different positions, for
+  example allow-groups-context-write and allow-domain-users-member-write. The
+  permissions of both clauses add up.
+
+tests:
+  - name: Object actions of ou-read
+    input:
+      principals: [ou_read_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: ou_read_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_read_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of ou-admin-write
+    input:
+      principals: [ou_admin_write_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: ou_admin_write_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: ou_admin_write_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_admin_write_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of ou-all-read
+    input:
+      principals: [ou_all_read_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: ou_all_read_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: ou_all_read_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of users-uidnumber-read
+    input:
+      principals: [users_uidnumber_read_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: users_uidnumber_read_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: users_uidnumber_read_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of computer-admin-write
+    input:
+      principals: [computer_admin_write_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: computer_admin_write_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: computer_admin_write_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: computer_admin_write_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_ALLOW
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_ALLOW
+          udm:object:rename: EFFECT_ALLOW
+          udm:object:move: EFFECT_ALLOW
+      - principal: computer_admin_write_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: computer_admin_write_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of dns-read
+    input:
+      principals: [dns_read_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: dns_read_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: dns_read_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of domain-users-member-write
+    input:
+      principals: [domain_users_member_write_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: domain_users_member_write_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_users_member_write_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: Object actions of domain-computers-member-write
+    input:
+      principals: [domain_computers_member_write_ou1]
+      resources:
+        - ldap_base
+        - cn_groups
+        - cn_users_ou1
+        - ou1
+        - ou1_sub
+        - ou2
+        - ou_plus1
+        - ou_in_plus1
+        - user_ou1
+        - user_ou2
+        - user_base
+        - group_domain_users
+        - group_domain_computers
+        - group_ou1
+        - group_ou2
+        - linux_ou1
+        - linux_ou2
+        - macos_ou1
+        - ubuntu_ou1
+        - windows_ou1
+        - windows_ou2
+        - dns_dns
+        - dns_forward_zone
+        - dns_reverse_zone
+        - dns_host_record
+        - dns_alias
+        - dns_ns_record
+        - dns_ptr_record
+        - dns_srv_record
+        - dns_txt_record
+      actions:
+        - udm:object:search
+        - udm:object:read
+        - udm:object:create
+        - udm:object:modify
+        - udm:object:remove
+        - udm:object:rename
+        - udm:object:move
+    expected:
+      - principal: domain_computers_member_write_ou1
+        resource: ldap_base
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: cn_groups
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: cn_users_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ou1_sub
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ou_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: user_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: user_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: user_base
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:object:search: EFFECT_ALLOW
+          udm:object:read: EFFECT_ALLOW
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_ALLOW
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: group_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: group_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: linux_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: linux_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: macos_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: ubuntu_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: windows_ou1
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: windows_ou2
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_dns
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_forward_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_reverse_zone
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_host_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_alias
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_ns_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_ptr_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_srv_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+      - principal: domain_computers_member_write_ou1
+        resource: dns_txt_record
+        actions:
+          udm:object:search: EFFECT_DENY
+          udm:object:read: EFFECT_DENY
+          udm:object:create: EFFECT_DENY
+          udm:object:modify: EFFECT_DENY
+          udm:object:remove: EFFECT_DENY
+          udm:object:rename: EFFECT_DENY
+          udm:object:move: EFFECT_DENY
+
+  - name: "ou-read: Reads users in the OU, but doesn't write them"
+    input:
+      principals: [ou_read_ou1]
+      resources: [user_ou1]
+      actions:
+        - udm:property:username:read
+        - udm:property:uidNumber:read
+        - udm:property:description:read
+        - udm:property:description:write
+    expected:
+      - principal: ou_read_ou1
+        resource: user_ou1
+        actions:
+          udm:property:username:read: EFFECT_ALLOW
+          udm:property:uidNumber:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+
+  - name: "ou-read: Reads all properties of OUs in the OU (allow-ou-containers-context-read)"
+    input:
+      principals: [ou_read_ou1]
+      resources: [ou1]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: ou_read_ou1
+        resource: ou1
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_ALLOW
+
+  - name: "ou-read: Reads only name and description of OUs below plus1 (allow-ou-plus1-navigation-read)"
+    input:
+      principals: [ou_read_ou1]
+      resources: [ou_in_plus1]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: ou_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_DENY
+
+  - name: "ou-read: Reads only name and description of the groups container (allow-cn-groups-navigation-read)"
+    input:
+      principals: [ou_read_ou1]
+      resources: [cn_groups]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: ou_read_ou1
+        resource: cn_groups
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_DENY
+
+  - name: "ou-admin-write: Writes users in the OU, except roles and reading the password (allow-users-context-write)"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [user_ou1]
+      actions:
+        - udm:property:description:write
+        - udm:property:password:write
+        - udm:property:password:writeonly
+        - udm:property:guardianRoles:none
+        - udm:property:guardianInheritedRoles:none
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: user_ou1
+        actions:
+          udm:property:description:write: EFFECT_ALLOW
+          udm:property:password:write: EFFECT_ALLOW
+          udm:property:password:writeonly: EFFECT_ALLOW
+          udm:property:guardianRoles:none: EFFECT_ALLOW
+          udm:property:guardianInheritedRoles:none: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Writes groups in the OU, except member roles (allow-groups-context-write)"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [group_ou1]
+      actions:
+        - udm:property:users:write
+        - udm:property:description:write
+        - udm:property:guardianMemberRoles:none
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: group_ou1
+        actions:
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_ALLOW
+          udm:property:guardianMemberRoles:none: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Writes only the members of Domain Users (allow-domain-users-member-write)"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [group_domain_users]
+      actions:
+        - udm:property:users:read
+        - udm:property:users:write
+        - udm:property:description:read
+        - udm:property:description:write
+        - udm:property:hosts:write
+        - udm:property:guardianMemberRoles:none
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:property:users:read: EFFECT_ALLOW
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+          udm:property:hosts:write: EFFECT_DENY
+          udm:property:guardianMemberRoles:none: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Writes only the user members of Domain Computers (allow-domain-computers-member-write)"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [group_domain_computers]
+      actions:
+        - udm:property:users:write
+        - udm:property:description:write
+        - udm:property:hosts:write
+        - udm:property:guardianMemberRoles:none
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+          udm:property:hosts:write: EFFECT_DENY
+          udm:property:guardianMemberRoles:none: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Reads all properties of OUs in the OU"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [ou1]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: ou1
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Reads only name and description of OUs below plus1"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [ou_in_plus1]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_DENY
+
+  - name: "ou-all-read: Reads users of the whole domain, but doesn't write them"
+    input:
+      principals: [ou_all_read_ou1]
+      resources: [user_base]
+      actions:
+        - udm:property:username:read
+        - udm:property:description:read
+        - udm:property:description:write
+    expected:
+      - principal: ou_all_read_ou1
+        resource: user_base
+        actions:
+          udm:property:username:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+
+  - name: "users-uidnumber-read: Reads only username and uidNumber of users in the OU"
+    input:
+      principals: [users_uidnumber_read_ou1]
+      resources: [user_ou1]
+      actions:
+        - udm:property:username:read
+        - udm:property:uidNumber:read
+        - udm:property:description:read
+        - udm:property:uidNumber:write
+    expected:
+      - principal: users_uidnumber_read_ou1
+        resource: user_ou1
+        actions:
+          udm:property:username:read: EFFECT_ALLOW
+          udm:property:uidNumber:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_DENY
+          udm:property:uidNumber:write: EFFECT_DENY
+
+  - name: "users-uidnumber-read: Reads no users outside of the OU"
+    input:
+      principals: [users_uidnumber_read_ou1]
+      resources: [user_ou2]
+      actions:
+        - udm:property:username:read
+        - udm:property:uidNumber:read
+    expected:
+      - principal: users_uidnumber_read_ou1
+        resource: user_ou2
+        actions:
+          udm:property:username:read: EFFECT_DENY
+          udm:property:uidNumber:read: EFFECT_DENY
+
+  - name: "computer-admin-write: Writes computers in the OU, except roles"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [linux_ou1]
+      actions:
+        - udm:property:name:write
+        - udm:property:guardianRoles:none
+        - udm:property:guardianInheritedRoles:none
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: linux_ou1
+        actions:
+          udm:property:name:write: EFFECT_ALLOW
+          udm:property:guardianRoles:none: EFFECT_ALLOW
+          udm:property:guardianInheritedRoles:none: EFFECT_ALLOW
+
+  - name: "computer-admin-write: Writes only the user members of Domain Computers"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [group_domain_computers]
+      actions:
+        - udm:property:users:write
+        - udm:property:description:write
+        - udm:property:hosts:write
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+          udm:property:hosts:write: EFFECT_DENY
+
+  - name: "computer-admin-write: Reads all properties of OUs in the OU"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [ou1]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: ou1
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_ALLOW
+
+  - name: "computer-admin-write: Reads only name and description of OUs outside of the OU (allow-ou-base-dn-read)"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [ou2]
+      actions:
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:userPath:read
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: ou2
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:userPath:read: EFFECT_DENY
+
+  - name: "dns-read: Reads DNS records, but doesn't write them"
+    input:
+      principals: [dns_read_ou1]
+      resources: [dns_host_record]
+      actions:
+        - udm:property:name:read
+        - udm:property:a:read
+        - udm:property:a:write
+    expected:
+      - principal: dns_read_ou1
+        resource: dns_host_record
+        actions:
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:a:read: EFFECT_ALLOW
+          udm:property:a:write: EFFECT_DENY
+
+  - name: "domain-users-member-write: Writes only the members of Domain Users"
+    input:
+      principals: [domain_users_member_write_ou1]
+      resources: [group_domain_users]
+      actions:
+        - udm:property:users:write
+        - udm:property:description:read
+        - udm:property:description:write
+        - udm:property:guardianMemberRoles:none
+    expected:
+      - principal: domain_users_member_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:description:write: EFFECT_DENY
+          udm:property:guardianMemberRoles:none: EFFECT_ALLOW
+
+  - name: "domain-computers-member-write: Writes only the user members of Domain Computers"
+    input:
+      principals: [domain_computers_member_write_ou1]
+      resources: [group_domain_computers]
+      actions:
+        - udm:property:users:write
+        - udm:property:hosts:write
+        - udm:property:description:write
+        - udm:property:guardianMemberRoles:none
+    expected:
+      - principal: domain_computers_member_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:property:users:write: EFFECT_ALLOW
+          udm:property:hosts:write: EFFECT_DENY
+          udm:property:description:write: EFFECT_DENY
+          udm:property:guardianMemberRoles:none: EFFECT_ALLOW
+
+  - name: "ou-read: Searches by name and description of OUs in the OU and below plus1"
+    input:
+      principals: [ou_read_ou1]
+      resources: [ou1, ou_in_plus1]
+      actions:
+        - udm:property:name:search
+        - udm:property:description:search
+        - udm:property:userPath:search
+    expected:
+      - principal: ou_read_ou1
+        resource: ou1
+        actions:
+          udm:property:name:search: EFFECT_ALLOW
+          udm:property:description:search: EFFECT_ALLOW
+          udm:property:userPath:search: EFFECT_ALLOW
+      - principal: ou_read_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:property:name:search: EFFECT_ALLOW
+          udm:property:description:search: EFFECT_ALLOW
+          udm:property:userPath:search: EFFECT_DENY
+
+  - name: "ou-admin-write: Searches by name and description of OUs in the OU and below plus1"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [ou1, ou_in_plus1]
+      actions:
+        - udm:property:name:search
+        - udm:property:description:search
+        - udm:property:userPath:search
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: ou1
+        actions:
+          udm:property:name:search: EFFECT_ALLOW
+          udm:property:description:search: EFFECT_ALLOW
+          udm:property:userPath:search: EFFECT_ALLOW
+      - principal: ou_admin_write_ou1
+        resource: ou_in_plus1
+        actions:
+          udm:property:name:search: EFFECT_ALLOW
+          udm:property:description:search: EFFECT_ALLOW
+          udm:property:userPath:search: EFFECT_DENY
+
+  - name: "ou-admin-write: Reads and searches the members of groups in the OU (allow-groups-context-write)"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [group_ou1]
+      actions:
+        - udm:property:users:read
+        - udm:property:users:search
+        - udm:property:description:read
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: group_ou1
+        actions:
+          udm:property:users:read: EFFECT_ALLOW
+          udm:property:users:search: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+
+  - name: "ou-admin-write: Searches the members of Domain Users and Domain Computers"
+    input:
+      principals: [ou_admin_write_ou1]
+      resources: [group_domain_users, group_domain_computers]
+      actions:
+        - udm:property:users:search
+        - udm:property:name:search
+    expected:
+      - principal: ou_admin_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:property:users:search: EFFECT_ALLOW
+          udm:property:name:search: EFFECT_ALLOW
+      - principal: ou_admin_write_ou1
+        resource: group_domain_computers
+        actions:
+          udm:property:users:search: EFFECT_ALLOW
+          udm:property:name:search: EFFECT_ALLOW
+
+  - name: "computer-admin-write: Reads and searches Domain Users (allow-domain-users-group-read)"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [group_domain_users]
+      actions:
+        - udm:property:users:read
+        - udm:property:users:search
+        - udm:property:name:read
+        - udm:property:description:read
+        - udm:property:users:write
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: group_domain_users
+        actions:
+          udm:property:users:read: EFFECT_ALLOW
+          udm:property:users:search: EFFECT_ALLOW
+          udm:property:name:read: EFFECT_ALLOW
+          udm:property:description:read: EFFECT_ALLOW
+          udm:property:users:write: EFFECT_DENY
+
+  - name: "computer-admin-write: Searches by name and description of OUs outside of the OU (allow-ou-base-dn-read)"
+    input:
+      principals: [computer_admin_write_ou1]
+      resources: [ou2]
+      actions:
+        - udm:property:name:search
+        - udm:property:description:search
+        - udm:property:userPath:search
+    expected:
+      - principal: computer_admin_write_ou1
+        resource: ou2
+        actions:
+          udm:property:name:search: EFFECT_ALLOW
+          udm:property:description:search: EFFECT_ALLOW
+          udm:property:userPath:search: EFFECT_DENY

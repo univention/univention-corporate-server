@@ -1,0 +1,542 @@
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# BEGIN POLICY BODY
+
+# -----------------------------------------------------------------------------
+# Grant: allow-ldap-base-read (in 8 role(s))
+# Roles: computer-admin-write, dns-read, domain-computers-member-write, domain-users-member-write, ou-admin-write, ou-all-read, ou-read, users-uidnumber-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+  by role="udm:custom-roles:dns-read"
+  by role="udm:custom-roles:domain-computers-member-write"
+  by role="udm:custom-roles:domain-users-member-write"
+  by role="udm:custom-roles:ou-admin-write"
+  by role="udm:custom-roles:ou-all-read"
+  by role="udm:custom-roles:ou-read"
+  by role="udm:custom-roles:users-uidnumber-read"
+
+  to objecttype="container/dc" position.base="{ldap/base}"
+      name="allow-ldap-base-read"
+      description="Allows reading the LDAP base as entry point for all roles"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-cn-groups-navigation-read (in 5 role(s))
+# Roles: computer-admin-write, domain-computers-member-write, domain-users-member-write, ou-admin-write, ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+  by role="udm:custom-roles:domain-computers-member-write"
+  by role="udm:custom-roles:domain-users-member-write"
+  by role="udm:custom-roles:ou-admin-write"
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="container/cn" position.base="cn=groups,{ldap/base}"
+      name="allow-cn-groups-navigation-read"
+      description="Allows listing the global groups system container for navigation"
+      grant actions="search,read"
+      grant properties="name,description" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-domain-computers-member-write (in 3 role(s))
+# Roles: computer-admin-write, domain-computers-member-write, ou-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+  by role="udm:custom-roles:domain-computers-member-write"
+  by role="udm:custom-roles:ou-admin-write"
+
+  to objecttype="groups/group" position.base="cn=Domain Computers,cn=groups,{ldap/base}"
+      name="allow-domain-computers-member-write"
+      description="Allows adding and removing computers in the group Domain Computers"
+      grant actions="search,read,modify"
+      grant properties="users" permission="write"
+      grant properties="guardianMemberRoles" permission="none"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-ou-containers-context-read (in 3 role(s))
+# Roles: computer-admin-write, ou-admin-write, ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+  by role="udm:custom-roles:ou-admin-write"
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="container/ou" position.subtree="context=udm:contexts:position"
+      name="allow-ou-containers-context-read"
+      description="Full reading of sub-OUs in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-domain-users-group-read (in 2 role(s))
+# Roles: computer-admin-write, ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="groups/group" position.base="cn=Domain Users,cn=groups,{ldap/base}"
+      name="allow-domain-users-group-read"
+      description="Allows searching and fully reading the group Domain Users"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-domain-users-member-write (in 2 role(s))
+# Roles: domain-users-member-write, ou-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:domain-users-member-write"
+  by role="udm:custom-roles:ou-admin-write"
+
+  to objecttype="groups/group" position.base="cn=Domain Users,cn=groups,{ldap/base}"
+      name="allow-domain-users-member-write"
+      description="Grants exclusive write access to the member list of Domain Users"
+      grant actions="search,read,modify"
+      grant properties="users" permission="write"
+      grant properties="guardianMemberRoles" permission="none"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-ou-plus1-navigation-read (in 2 role(s))
+# Roles: ou-admin-write, ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-admin-write"
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="container/ou" position.subtree="ou=plus1,{ldap/base}"
+      name="allow-ou-plus1-navigation-read"
+      description="Allows seeing OUs in the tree below Plus1 for navigation"
+      grant actions="search,read"
+      grant properties="name,description" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-cn-containers-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="container/cn" position.subtree="{ldap/base}"
+      name="allow-cn-containers-global-read"
+      description="Allows searching and reading all generic CN containers in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-linux-context-admin-write (in 1 role(s))
+# Roles: computer-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+
+  to objecttype="computers/linux" position.subtree="context=udm:contexts:position"
+      name="allow-computers-linux-context-admin-write"
+      description="Full management of Linux computers in the target OU"
+      grant actions="create,search,read,modify,remove,rename,move"
+      grant properties="guardianRoles,guardianInheritedRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-linux-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="computers/linux" position.subtree="context=udm:contexts:position"
+      name="allow-computers-linux-context-read"
+      description="Full reading of Linux computers in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-linux-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="computers/linux" position.subtree="{ldap/base}"
+      name="allow-computers-linux-global-read"
+      description="Allows searching and reading all Linux computers in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-macos-context-admin-write (in 1 role(s))
+# Roles: computer-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+
+  to objecttype="computers/macos" position.subtree="context=udm:contexts:position"
+      name="allow-computers-macos-context-admin-write"
+      description="Full management of macOS computers in the target OU"
+      grant actions="create,search,read,modify,remove,rename,move"
+      grant properties="guardianRoles,guardianInheritedRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-macos-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="computers/macos" position.subtree="context=udm:contexts:position"
+      name="allow-computers-macos-context-read"
+      description="Full reading of macOS computers in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-macos-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="computers/macos" position.subtree="{ldap/base}"
+      name="allow-computers-macos-global-read"
+      description="Allows searching and reading all macOS computers in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-ubuntu-context-admin-write (in 1 role(s))
+# Roles: computer-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+
+  to objecttype="computers/ubuntu" position.subtree="context=udm:contexts:position"
+      name="allow-computers-ubuntu-context-admin-write"
+      description="Full management of Ubuntu computers in the target OU"
+      grant actions="create,search,read,modify,remove,rename,move"
+      grant properties="guardianRoles,guardianInheritedRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-ubuntu-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="computers/ubuntu" position.subtree="context=udm:contexts:position"
+      name="allow-computers-ubuntu-context-read"
+      description="Full reading of Ubuntu computers in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-ubuntu-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="computers/ubuntu" position.subtree="{ldap/base}"
+      name="allow-computers-ubuntu-global-read"
+      description="Allows searching and reading all Ubuntu computers in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-windows-context-admin-write (in 1 role(s))
+# Roles: computer-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+
+  to objecttype="computers/windows" position.subtree="context=udm:contexts:position"
+      name="allow-computers-windows-context-admin-write"
+      description="Full management of Windows clients in the target OU"
+      grant actions="create,search,read,modify,remove,rename,move"
+      grant properties="guardianRoles,guardianInheritedRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-windows-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="computers/windows" position.subtree="context=udm:contexts:position"
+      name="allow-computers-windows-context-read"
+      description="Full reading of Windows clients in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-computers-windows-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="computers/windows" position.subtree="{ldap/base}"
+      name="allow-computers-windows-global-read"
+      description="Allows searching and reading all Windows computers in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-alias-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/alias" position.subtree="{ldap/base}"
+      name="allow-dns-alias-read"
+      description="Allows searching and reading DNS CNAME records (aliases)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-dns-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/dns" position.subtree="{ldap/base}"
+      name="allow-dns-dns-read"
+      description="Allows searching and reading the global DNS service container"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-forward-zone-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/forward_zone" position.subtree="{ldap/base}"
+      name="allow-dns-forward-zone-read"
+      description="Allows searching and reading DNS forward zones (name resolution)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-host-record-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/host_record" position.subtree="{ldap/base}"
+      name="allow-dns-host-record-read"
+      description="Allows searching and reading DNS A and AAAA records (IPv4/IPv6 host records)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-ns-record-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/ns_record" position.subtree="{ldap/base}"
+      name="allow-dns-ns-record-read"
+      description="Allows searching and reading DNS NS records (name servers)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-ptr-record-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/ptr_record" position.subtree="{ldap/base}"
+      name="allow-dns-ptr-record-read"
+      description="Allows searching and reading DNS PTR records (reverse lookup pointers)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-reverse-zone-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/reverse_zone" position.subtree="{ldap/base}"
+      name="allow-dns-reverse-zone-read"
+      description="Allows searching and reading DNS reverse zones (IP to name resolution)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-srv-record-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/srv_record" position.subtree="{ldap/base}"
+      name="allow-dns-srv-record-read"
+      description="Allows searching and reading DNS SRV records (service locations)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-dns-txt-record-read (in 1 role(s))
+# Roles: dns-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:dns-read"
+
+  to objecttype="dns/txt_record" position.subtree="{ldap/base}"
+      name="allow-dns-txt-record-read"
+      description="Allows searching and reading DNS TXT records (text configurations and SPF)"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-domain-computers-group-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="groups/group" position.base="cn=Domain Computers,cn=groups,{ldap/base}"
+      name="allow-domain-computers-group-read"
+      description="Allows searching and fully reading the group Domain Computers"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-groups-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="groups/group" position.subtree="context=udm:contexts:position"
+      name="allow-groups-context-read"
+      description="Full reading of groups in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-groups-context-write (in 1 role(s))
+# Roles: ou-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-admin-write"
+
+  to objecttype="groups/group" position.subtree="context=udm:contexts:position"
+      name="allow-groups-context-write"
+      description="Write group objects in own OU"
+      grant actions="search,read,create,modify,rename,remove,move"
+      grant properties="guardianMemberRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-groups-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="groups/group" position.subtree="{ldap/base}"
+      name="allow-groups-global-read"
+      description="Allows searching and reading all group objects in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-ou-base-dn-read (in 1 role(s))
+# Roles: computer-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:computer-admin-write"
+
+  to objecttype="container/ou" position.subtree="{ldap/base}"
+      name="allow-ou-base-dn-read"
+      description="Allows seeing OUs in the tree below the base DN for navigation"
+      grant actions="search,read"
+      grant properties="name,description" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-ou-containers-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="container/ou" position.subtree="{ldap/base}"
+      name="allow-ou-containers-global-read"
+      description="Allows searching and reading all organizational units (OUs) in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-users-context-read (in 1 role(s))
+# Roles: ou-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-read"
+
+  to objecttype="users/user" position.subtree="context=udm:contexts:position"
+      name="allow-users-context-read"
+      description="Full reading of users in the target OU"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-users-context-write (in 1 role(s))
+# Roles: ou-admin-write
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-admin-write"
+
+  to objecttype="users/user" position.subtree="context=udm:contexts:position"
+      name="allow-users-context-write"
+      description="Write user objects in own OU"
+      grant actions="search,read,create,modify,rename,remove,move"
+      grant properties="password,serviceSpecificPassword" permission="writeonly"
+      grant properties="guardianRoles,guardianInheritedRoles" permission="none"
+      grant properties="*" permission="write"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-users-global-read (in 1 role(s))
+# Roles: ou-all-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:ou-all-read"
+
+  to objecttype="users/user" position.subtree="{ldap/base}"
+      name="allow-users-global-read"
+      description="Allows searching and reading all user objects in the whole domain"
+      grant actions="search,read"
+      grant properties="*" permission="read"
+
+# -----------------------------------------------------------------------------
+# Grant: allow-users-uidnumber-context-read (in 1 role(s))
+# Roles: users-uidnumber-read
+# -----------------------------------------------------------------------------
+access
+  by role="udm:custom-roles:users-uidnumber-read"
+
+  to objecttype="users/user" position.subtree="context=udm:contexts:position"
+      name="allow-users-uidnumber-context-read"
+      description="Allows only searching and reading the uidNumber of users in the target OU through the context"
+      grant actions="search,read"
+      grant properties="username,uidNumber" permission="read"
+
+# END POLICY BODY

@@ -1,0 +1,303 @@
+# yaml-language-server: $schema=https://api.cerbos.dev/latest/cerbos/policy/v1/TestFixture/Resources.schema.json
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+resources:
+  ldap_base:
+    kind: udm:module:container/dc
+    id: "dc=ucs,dc=test"
+    attr:
+      dn: "dc=ucs,dc=test"
+      objectType: container/dc
+      position: "dc=test"
+      properties: {name: ucs}
+      options: {}
+
+  cn_groups:
+    kind: udm:module:container/cn
+    id: "cn=groups,dc=ucs,dc=test"
+    attr:
+      dn: "cn=groups,dc=ucs,dc=test"
+      objectType: container/cn
+      position: "dc=ucs,dc=test"
+      properties: {name: groups}
+      options: {}
+
+  cn_users_ou1:
+    kind: udm:module:container/cn
+    id: "cn=users,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=users,ou=ou1,dc=ucs,dc=test"
+      objectType: container/cn
+      position: "ou=ou1,dc=ucs,dc=test"
+      properties: {name: users}
+      options: {}
+
+  ou1:
+    kind: udm:module:container/ou
+    id: "ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "ou=ou1,dc=ucs,dc=test"
+      objectType: container/ou
+      position: "dc=ucs,dc=test"
+      properties: {name: ou1}
+      options: {}
+
+  ou1_sub:
+    kind: udm:module:container/ou
+    id: "ou=sub,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "ou=sub,ou=ou1,dc=ucs,dc=test"
+      objectType: container/ou
+      position: "ou=ou1,dc=ucs,dc=test"
+      properties: {name: sub}
+      options: {}
+
+  ou2:
+    kind: udm:module:container/ou
+    id: "ou=ou2,dc=ucs,dc=test"
+    attr:
+      dn: "ou=ou2,dc=ucs,dc=test"
+      objectType: container/ou
+      position: "dc=ucs,dc=test"
+      properties: {name: ou2}
+      options: {}
+
+  ou_plus1:
+    kind: udm:module:container/ou
+    id: "ou=plus1,dc=ucs,dc=test"
+    attr:
+      dn: "ou=plus1,dc=ucs,dc=test"
+      objectType: container/ou
+      position: "dc=ucs,dc=test"
+      properties: {name: plus1}
+      options: {}
+
+  ou_in_plus1:
+    kind: udm:module:container/ou
+    id: "ou=sub,ou=plus1,dc=ucs,dc=test"
+    attr:
+      dn: "ou=sub,ou=plus1,dc=ucs,dc=test"
+      objectType: container/ou
+      position: "ou=plus1,dc=ucs,dc=test"
+      properties: {name: sub}
+      options: {}
+
+  user_ou1:
+    kind: udm:module:users/user
+    id: "uid=alice,cn=users,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "uid=alice,cn=users,ou=ou1,dc=ucs,dc=test"
+      objectType: users/user
+      position: "cn=users,ou=ou1,dc=ucs,dc=test"
+      properties: {username: alice, uidNumber: "2001"}
+      options: {}
+
+  user_ou2:
+    kind: udm:module:users/user
+    id: "uid=bob,cn=users,ou=ou2,dc=ucs,dc=test"
+    attr:
+      dn: "uid=bob,cn=users,ou=ou2,dc=ucs,dc=test"
+      objectType: users/user
+      position: "cn=users,ou=ou2,dc=ucs,dc=test"
+      properties: {username: bob, uidNumber: "2002"}
+      options: {}
+
+  user_base:
+    kind: udm:module:users/user
+    id: "uid=carol,cn=users,dc=ucs,dc=test"
+    attr:
+      dn: "uid=carol,cn=users,dc=ucs,dc=test"
+      objectType: users/user
+      position: "cn=users,dc=ucs,dc=test"
+      properties: {username: carol, uidNumber: "2003"}
+      options: {}
+
+  group_domain_users:
+    kind: udm:module:groups/group
+    id: "cn=Domain Users,cn=groups,dc=ucs,dc=test"
+    attr:
+      dn: "cn=Domain Users,cn=groups,dc=ucs,dc=test"
+      objectType: groups/group
+      position: "cn=groups,dc=ucs,dc=test"
+      properties: {name: Domain Users}
+      options: {}
+
+  group_domain_computers:
+    kind: udm:module:groups/group
+    id: "cn=Domain Computers,cn=groups,dc=ucs,dc=test"
+    attr:
+      dn: "cn=Domain Computers,cn=groups,dc=ucs,dc=test"
+      objectType: groups/group
+      position: "cn=groups,dc=ucs,dc=test"
+      properties: {name: Domain Computers}
+      options: {}
+
+  group_ou1:
+    kind: udm:module:groups/group
+    id: "cn=staff,cn=groups,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=staff,cn=groups,ou=ou1,dc=ucs,dc=test"
+      objectType: groups/group
+      position: "cn=groups,ou=ou1,dc=ucs,dc=test"
+      properties: {name: staff}
+      options: {}
+
+  group_ou2:
+    kind: udm:module:groups/group
+    id: "cn=staff,cn=groups,ou=ou2,dc=ucs,dc=test"
+    attr:
+      dn: "cn=staff,cn=groups,ou=ou2,dc=ucs,dc=test"
+      objectType: groups/group
+      position: "cn=groups,ou=ou2,dc=ucs,dc=test"
+      properties: {name: staff}
+      options: {}
+
+  linux_ou1:
+    kind: udm:module:computers/linux
+    id: "cn=linux1,cn=computers,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=linux1,cn=computers,ou=ou1,dc=ucs,dc=test"
+      objectType: computers/linux
+      position: "cn=computers,ou=ou1,dc=ucs,dc=test"
+      properties: {name: linux1}
+      options: {}
+
+  linux_ou2:
+    kind: udm:module:computers/linux
+    id: "cn=linux2,cn=computers,ou=ou2,dc=ucs,dc=test"
+    attr:
+      dn: "cn=linux2,cn=computers,ou=ou2,dc=ucs,dc=test"
+      objectType: computers/linux
+      position: "cn=computers,ou=ou2,dc=ucs,dc=test"
+      properties: {name: linux2}
+      options: {}
+
+  macos_ou1:
+    kind: udm:module:computers/macos
+    id: "cn=mac1,cn=computers,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=mac1,cn=computers,ou=ou1,dc=ucs,dc=test"
+      objectType: computers/macos
+      position: "cn=computers,ou=ou1,dc=ucs,dc=test"
+      properties: {name: mac1}
+      options: {}
+
+  ubuntu_ou1:
+    kind: udm:module:computers/ubuntu
+    id: "cn=ubuntu1,cn=computers,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=ubuntu1,cn=computers,ou=ou1,dc=ucs,dc=test"
+      objectType: computers/ubuntu
+      position: "cn=computers,ou=ou1,dc=ucs,dc=test"
+      properties: {name: ubuntu1}
+      options: {}
+
+  windows_ou1:
+    kind: udm:module:computers/windows
+    id: "cn=win1,cn=computers,ou=ou1,dc=ucs,dc=test"
+    attr:
+      dn: "cn=win1,cn=computers,ou=ou1,dc=ucs,dc=test"
+      objectType: computers/windows
+      position: "cn=computers,ou=ou1,dc=ucs,dc=test"
+      properties: {name: win1}
+      options: {}
+
+  windows_ou2:
+    kind: udm:module:computers/windows
+    id: "cn=win2,cn=computers,ou=ou2,dc=ucs,dc=test"
+    attr:
+      dn: "cn=win2,cn=computers,ou=ou2,dc=ucs,dc=test"
+      objectType: computers/windows
+      position: "cn=computers,ou=ou2,dc=ucs,dc=test"
+      properties: {name: win2}
+      options: {}
+
+  dns_dns:
+    kind: udm:module:dns/dns
+    id: "cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "cn=dns,dc=ucs,dc=test"
+      objectType: dns/dns
+      position: "dc=ucs,dc=test"
+      properties: {name: dns}
+      options: {}
+
+  dns_forward_zone:
+    kind: udm:module:dns/forward_zone
+    id: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/forward_zone
+      position: "cn=dns,dc=ucs,dc=test"
+      properties: {zone: ucs.test}
+      options: {}
+
+  dns_reverse_zone:
+    kind: udm:module:dns/reverse_zone
+    id: "zoneName=0.0.10.in-addr.arpa,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "zoneName=0.0.10.in-addr.arpa,cn=dns,dc=ucs,dc=test"
+      objectType: dns/reverse_zone
+      position: "cn=dns,dc=ucs,dc=test"
+      properties: {subnet: 10.0.0}
+      options: {}
+
+  dns_host_record:
+    kind: udm:module:dns/host_record
+    id: "relativeDomainName=host1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=host1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/host_record
+      position: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      properties: {name: host1}
+      options: {}
+
+  dns_alias:
+    kind: udm:module:dns/alias
+    id: "relativeDomainName=alias1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=alias1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/alias
+      position: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      properties: {name: alias1}
+      options: {}
+
+  dns_ns_record:
+    kind: udm:module:dns/ns_record
+    id: "relativeDomainName=sub,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=sub,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/ns_record
+      position: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      properties: {zone: sub}
+      options: {}
+
+  dns_ptr_record:
+    kind: udm:module:dns/ptr_record
+    id: "relativeDomainName=1,zoneName=0.0.10.in-addr.arpa,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=1,zoneName=0.0.10.in-addr.arpa,cn=dns,dc=ucs,dc=test"
+      objectType: dns/ptr_record
+      position: "zoneName=0.0.10.in-addr.arpa,cn=dns,dc=ucs,dc=test"
+      properties: {address: "1"}
+      options: {}
+
+  dns_srv_record:
+    kind: udm:module:dns/srv_record
+    id: "relativeDomainName=_ldap._tcp,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=_ldap._tcp,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/srv_record
+      position: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      properties: {name: "_ldap _tcp"}
+      options: {}
+
+  dns_txt_record:
+    kind: udm:module:dns/txt_record
+    id: "relativeDomainName=txt1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+    attr:
+      dn: "relativeDomainName=txt1,zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      objectType: dns/txt_record
+      position: "zoneName=ucs.test,cn=dns,dc=ucs,dc=test"
+      properties: {name: txt1}
+      options: {}

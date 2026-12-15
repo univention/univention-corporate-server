@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://api.cerbos.dev/latest/cerbos/policy/v1/TestFixture/Principals.schema.json
+# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-License-Identifier: AGPL-3.0-only
+principals:
+  ou_read_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:ou-read"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:ou-read", position: "ou=ou1,dc=ucs,dc=test"}
+
+  ou_admin_write_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:ou-admin-write"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:ou-admin-write", position: "ou=ou1,dc=ucs,dc=test"}
+
+  ou_all_read_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:ou-all-read"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:ou-all-read", position: "ou=ou1,dc=ucs,dc=test"}
+
+  users_uidnumber_read_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:users-uidnumber-read"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:users-uidnumber-read", position: "ou=ou1,dc=ucs,dc=test"}
+
+  computer_admin_write_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:computer-admin-write"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:computer-admin-write", position: "ou=ou1,dc=ucs,dc=test"}
+
+  dns_read_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:dns-read"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:dns-read", position: "ou=ou1,dc=ucs,dc=test"}
+
+  domain_users_member_write_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:domain-users-member-write"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:domain-users-member-write", position: "ou=ou1,dc=ucs,dc=test"}
+
+  domain_computers_member_write_ou1:
+    id: "uid=tester,cn=users,dc=ucs,dc=test"
+    roles: ["udm:custom-roles:domain-computers-member-write"]
+    attr:
+      context_roles:
+        - {role: "udm:custom-roles:domain-computers-member-write", position: "ou=ou1,dc=ucs,dc=test"}
