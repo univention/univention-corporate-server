@@ -79,8 +79,7 @@ class UniventionDirectoryManagerPolicies:
 
     def __init__(self, args):
         self.args = self.parse_args(args)
-        self._module_property_cache = {}
-        self._ldap = None
+        self._modules_initialized = False
 
     def execute(self):
         return self.args.func()
@@ -292,6 +291,7 @@ class UniventionDirectoryManagerPolicies:
                 path.rmdir()
 
     def generate_all(self):
+        self._init_modules()
         self.generate_principal_schema()
         self.generate_resource_schemas()
         compiled = self.generate_roles_from_acl()
@@ -492,8 +492,8 @@ class UniventionDirectoryManagerPolicies:
 
         self._check_constrained_grants(constrained, unrestricted)
         merged, unexpanded = merge_role_rules(role_rules, self._module_properties, self._action_sort_key)
-        for role, resource, action in unexpanded:
-            log.warning('Unknown UDM module, cannot expand %s of %s on %s', action, role, resource)
+        if unexpanded:
+            raise DSLSyntaxError('unknown UDM module: ' + ', '.join(f'{resource} ({action} of {role})' for role, resource, action in unexpanded))
 
         for role in sorted(merged):
             document = RolePolicy(
@@ -526,47 +526,42 @@ class UniventionDirectoryManagerPolicies:
                 bypassing = unrestricted.get((role, resource, other), set()) - files
                 if bypassing:
                     raise DSLSyntaxError(
-                        f'{role} on {resource}: unconstrained {other} in {", ".join(sorted(bypassing))} '
-                        f'bypasses constrained {action} in {", ".join(sorted(files))}',
+                        f'{role} on {resource}: unconstrained {other} in {", ".join(sorted(bypassing))} bypasses constrained {action} in {", ".join(sorted(files))}',
                     )
 
     def _ldap_connection(self):
-        """Return an LDAP connection to load extended attributes, or None if unavailable."""
-        if self._ldap is None:
-            try:
-                if self.args.ldap_connection == 'admin':
-                    password = Path(self.args.bindpwdfile).read_text().strip() if self.args.bindpwdfile else None
-                    lo = univention.admin.uldap.access(
-                        host=ucr['ldap/master'],
-                        port=int(ucr.get('ldap/master/port', '7389')),
-                        base=ucr['ldap/base'],
-                        binddn=self.args.binddn,
-                        bindpw=password,
-                    )
-                    po = univention.admin.uldap.position(lo.base)
-                else:
-                    lo, po = univention.admin.uldap.getMachineConnection(ldap_master=True)
-                self._ldap = (lo, po)
-            except Exception as exc:
-                log.warning('Cannot connect to LDAP, extended attributes are not part of the policies: %s', exc)
-                self._ldap = False
-        return self._ldap or None
+        """Return the LDAP connection and position for the module introspection."""
+        if self.args.ldap_connection == 'machine':
+            return univention.admin.uldap.getMachineConnection(ldap_master=True)
+        password = None
+        if self.args.bindpwdfile:
+            password = Path(self.args.bindpwdfile).read_text().strip()
+        lo = univention.admin.uldap.access(
+            host=ucr['ldap/master'],
+            port=int(ucr.get('ldap/master/port', '7389')),
+            base=ucr['ldap/base'],
+            binddn=self.args.binddn,
+            bindpw=password,
+        )
+        return lo, univention.admin.uldap.position(lo.base)
 
-    def _module_properties(self, resource):
-        """Return the UDM properties of a resource kind, including extended attributes, or None if unknown."""
-        modname = resource.split(':', 2)[2]
-        if modname not in self._module_property_cache:
-            module = univention.admin.modules.get(modname)
-            if module is None:
-                self._module_property_cache[modname] = None
-            else:
-                ldap = self._ldap_connection()
-                if ldap:
-                    lo, po = ldap
-                    univention.admin.modules.update_extended_attributes(lo, module, po)
-                # the same names as in the actions UDM asks for, see udm_property_action()
-                self._module_property_cache[modname] = sorted({prop.replace(':', '-').replace('*', '-') for prop in module.property_descriptions})
-        return self._module_property_cache[modname]
+    def _init_modules(self):
+        """Initialize all UDM modules like UDM does, so that their properties include the extended attributes."""
+        if self._modules_initialized:
+            return
+        lo, po = self._ldap_connection()
+        for module in univention.admin.modules.modules.values():
+            univention.admin.modules.init(lo, po, module)
+        self._modules_initialized = True
+
+    @staticmethod
+    def _module_properties(resource):
+        """Return the UDM properties of a resource kind, including extended attributes, or None if the module is unknown."""
+        module = univention.admin.modules.get(resource.split(':', 2)[2])
+        if module is None:
+            return None
+        # the same names as in the actions UDM asks for, see udm_property_action()
+        return sorted({prop.replace(':', '-').replace('*', '-') for prop in module.property_descriptions})
 
     def generate_domain_administrator_role_policy(self):
         """
@@ -624,23 +619,8 @@ class UniventionDirectoryManagerPolicies:
         for dirname in ('derived_roles', 'role_policies', 'variables'):
             (self.output_root / dirname).mkdir(parents=True, exist_ok=True)
 
-        # if self.args.ldap_connection == 'machine':
-        #     lo, po = univention.admin.uldap.getMachineConnection(ldap_master=True)
-        # else:
-        #     password = None
-        #     if self.args.bindpwdfile:
-        #         password = Path(self.args.bindpwdfile).read_text().strip()
-        #     lo = univention.admin.uldap.access(
-        #         host=ucr['ldap/master'],
-        #         port=int(ucr.get('ldap/master/port', '7389')),
-        #         base=ucr['ldap/base'],
-        #         binddn=self.args.binddn,
-        #         bindpw=password,
-        #     )
-        #     po = univention.admin.uldap.position(lo.base)
         written = []
         for modname, module in sorted(univention.admin.modules.modules.items()):
-            # univention.admin.modules.init(lo, po, module)
             resource = udm_resource_kind(modname)
 
             imported_derived_roles = sorted(compiled['imports'].get(resource, set()))
