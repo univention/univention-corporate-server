@@ -26,6 +26,6 @@ if __name__ == "__main__":
     )
     app = make_app(portal_definitions)
     port = config.fetch("port")
-    get_logger("server").info("firing up portal server at port %s" % port)
-    app.listen(port)
+    get_logger("server").info("firing up portal server at 127.0.0.1 port %s" % port)
+    app.listen(port, address="127.0.0.1")
     tornado.ioloop.IOLoop.current().start()

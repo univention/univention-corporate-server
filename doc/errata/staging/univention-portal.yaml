@@ -1,0 +1,14 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-portal
+fix: 6.8.4
+desc: |
+ This update addresses the following issue:
+ * To improve security,
+   the Portal server now only listens on the loopback address `127.0.0.1`.
+   Previously, it listened on all network interfaces,
+   and only the Univention Firewall blocked access from other hosts.
+   Access to the Portal through the Apache web server doesn't change.
+bug: [60187]

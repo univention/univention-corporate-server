@@ -1,3 +1,9 @@
+univention-portal (6.8.4) unstable; urgency=medium
+
+  * Bug #60187: listen on 127.0.0.1 only
+
+ -- Johannes Lohmer <lohmer@univention.de>  Tue, 15 Dec 2026 04:37:29 +0100
+
 univention-portal (6.8.3) unstable; urgency=medium
 
   * Bug #60185: increase joinscript version to apply new LDAP ACLs

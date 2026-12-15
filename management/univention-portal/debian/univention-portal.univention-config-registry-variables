@@ -7,8 +7,8 @@ Elementtype=str
 Categories=portal
 
 [portal/port]
-Description[de]=Der Port, auf der der Univention Portal Server läuft.
-Description[en]=The port used by the Univention Portal server.
+Description[de]=Der Port, auf dem der Univention Portal Server läuft. Der Server ist nur unter 127.0.0.1 erreichbar.
+Description[en]=The port used by the Univention Portal server. The server listens on 127.0.0.1 only.
 Default=8095
 Type=portnumber
 Categories=portal
