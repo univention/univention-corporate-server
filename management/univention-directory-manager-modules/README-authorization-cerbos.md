@@ -375,16 +375,32 @@ univention-udm-authorization-policies
 Typical use:
 
 ```bash
+# Generate, register in LDAP, and distribute policies throughout the domain
 univention-udm-authorization-policies generate
+
+# Replace local policies without LDAP registration
+univention-udm-authorization-policies generate --local
+
+# Relax strict validation
 univention-udm-authorization-policies generate --unstrict
+
+# Generate without bundled policy tests
 univention-udm-authorization-policies generate --exclude-tests
 ```
 
-Strict checking is the intended default; `--unstrict` relaxes it. The generator
-reads installed `.policy` files, introspects available UDM modules, produces
-Resource Policies and Role Policies, exports CEL variables, and constructs a
-new generated policy tree. The directory replacement should be atomic so
-Cerbos never observes a partially written policy set.
+Strict checking is the default; `--unstrict` relaxes it.
+The generator reads installed `.policy` files, introspects available UDM modules,
+produces Resource Policies and Role Policies, exports CEL variables, and constructs a complete policy tree.
+
+By default, `generate` packages the generated policies into a `tar.gz` archive and registers the bundle in LDAP using the UCS LDAP extension mechanism.
+The bundle is then distributed automatically to all nodes in the domain, ensuring that they receive the same authorization policies.
+
+With `--local`, LDAP registration and domain-wide distribution are skipped.
+Instead, the generated policies replace the local UDM policy tree on the current host.
+This is primarily useful for development, testing, and troubleshooting.
+
+In both modes, the generated policy tree is deployed as a coherent unit to prevent Cerbos from observing a partially updated policy set.
+Generated YAML files should not be modified manually, as they will be overwritten during regeneration or deployment.
 
 The current host policy root used by the generator is:
 
