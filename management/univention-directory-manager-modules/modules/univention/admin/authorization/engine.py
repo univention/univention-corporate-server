@@ -272,10 +272,8 @@ class Authorization:
             ))
             target = Resource(dn, udm_resource_kind(module), attr=attr)
             targets.append(target)
-            results_ext.append((
-                module, dn, result, set(mod.property_descriptions),
-
-            ))
+            # only the properties in the result are filtered, so only ask for them
+            results_ext.append((module, dn, result, set(props)))
 
         filtered = self._filter_search_results(lo, results_ext, targets)
         response = []
@@ -309,10 +307,8 @@ class Authorization:
                 self._get_target(target_obj)
                 for target_obj in results
             ]
-            results_ext = [
-                (result.module, result.dn, result, set(result.descriptions))
-                for result in results
-            ]
+            # only the properties in the result are filtered, so only ask for them
+            results_ext = [(result.module, result.dn, result, set(result.info)) for result in results]
         filtered = self._filter_search_results(lo, results_ext, targets)
 
         response = []
