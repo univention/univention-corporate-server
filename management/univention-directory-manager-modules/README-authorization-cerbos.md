@@ -603,3 +603,13 @@ Support application-specific CEL operations, especially correct LDAP DN
 equality and scope comparisons. UDM currently needs a custom Cerbos build for
 its `ldapDN()` extension; an extension mechanism would reduce that maintenance
 burden and could support other normalized values such as MAC addresses.
+
+**[#3512](https://github.com/cerbos/cerbos/issues/3512) - Overlapping `allowActions` rules in role policies implicitly deny actions when one condition is not met.**
+
+Multiple role-policy rules granting the same action on the same resource but
+using different conditions do not behave as independent alternatives. A
+condition that is not satisfied can implicitly deny an action granted by
+another matching rule. This affects our DSL compiler, where permissions from
+multiple grants and policy files must be combined. As a workaround, we
+aggregate rules by resource and action and combine alternative conditions using
+`match.any`, preserving the intended OR semantics.
