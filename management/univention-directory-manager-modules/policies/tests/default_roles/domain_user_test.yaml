@@ -257,3 +257,49 @@ tests:
         actions:
           udm:object:search: EFFECT_DENY
           udm:object:read: EFFECT_DENY
+
+  - name: Reads, searches and writes the UMC properties of its own user object only
+    input:
+      principals: [alice]
+      resources: [user_alice, user_bob]
+      actions:
+        - udm:property:umcProperty:read
+        - udm:property:umcProperty:search
+        - udm:property:umcProperty:write
+    expected:
+      - principal: alice
+        resource: user_alice
+        actions:
+          udm:property:umcProperty:read: EFFECT_ALLOW
+          udm:property:umcProperty:search: EFFECT_ALLOW
+          udm:property:umcProperty:write: EFFECT_ALLOW
+      - principal: alice
+        resource: user_bob
+        actions:
+          udm:property:umcProperty:read: EFFECT_DENY
+          udm:property:umcProperty:search: EFFECT_DENY
+          udm:property:umcProperty:write: EFFECT_DENY
+
+  - name: Searches users by umcProperty like by any other property, starting from its own object or its parents
+    input:
+      principals: [alice]
+      resources: [search_users_from_own_dn, search_users_from_ou_bremen, search_users_from_ldap_base]
+      actions:
+        - udm:property:username:search
+        - udm:property:umcProperty:search
+    expected:
+      - principal: alice
+        resource: search_users_from_own_dn
+        actions:
+          udm:property:username:search: EFFECT_ALLOW
+          udm:property:umcProperty:search: EFFECT_ALLOW
+      - principal: alice
+        resource: search_users_from_ou_bremen
+        actions:
+          udm:property:username:search: EFFECT_ALLOW
+          udm:property:umcProperty:search: EFFECT_ALLOW
+      - principal: alice
+        resource: search_users_from_ldap_base
+        actions:
+          udm:property:username:search: EFFECT_ALLOW
+          udm:property:umcProperty:search: EFFECT_ALLOW
