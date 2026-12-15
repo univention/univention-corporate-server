@@ -694,5 +694,5 @@ tests:
         resource: linux_bremen_primary_group_domain_admins
         actions:
           udm:object:modify: EFFECT_ALLOW
-          udm:property:primaryGroup:write: EFFECT_ALLOW
+          udm:property:primaryGroup:write: EFFECT_DENY
           udm:property:primaryGroup:readonly: EFFECT_ALLOW

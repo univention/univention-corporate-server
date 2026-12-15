@@ -29,10 +29,11 @@ from tempfile import TemporaryDirectory
 import yaml
 
 import univention.admin.modules
-# import univention.admin.uldap
+import univention.admin.uldap
 import univention.logging
 from univention.admin.authorization.cerbos_policy import ResourcePolicy, RolePolicy, Variables
-from univention.admin.authorization.config import ROLE_POLICY_PARENT, UDMAuthorizationConfig
+from univention.admin.authorization.config import ROLE_POLICY_PARENT, DSLSyntaxError, UDMAuthorizationConfig
+from univention.admin.authorization.rule_merge import merge_role_rules
 from univention.admin.authorization.utils import udm_object_action, udm_property_action_wildcards, udm_resource_kind
 from univention.config_registry import ucr
 
@@ -78,6 +79,8 @@ class UniventionDirectoryManagerPolicies:
 
     def __init__(self, args):
         self.args = self.parse_args(args)
+        self._module_property_cache = {}
+        self._ldap = None
 
     def execute(self):
         return self.args.func()
@@ -444,6 +447,9 @@ class UniventionDirectoryManagerPolicies:
         role_rules = {}
         role_sources = {}
         variables = {}
+        # (role, resource, action) -> DSL files, for grants with and without value constraints
+        constrained = {}
+        unrestricted = {}
         for config in sorted(Path(self.args.config_dir).glob('*.policy')):
             conf = UDMAuthorizationConfig(config, strict=self.args.strict)
             conf.parse()
@@ -463,6 +469,11 @@ class UniventionDirectoryManagerPolicies:
                 role_rules.setdefault(role, []).extend(rules)
                 role_sources.setdefault(role, []).append(str(config))
 
+            for key in data.get('constrainedActions', ()):
+                constrained.setdefault(tuple(key), set()).add(str(config))
+            for key in data.get('unrestrictedActions', ()):
+                unrestricted.setdefault(tuple(key), set()).add(str(config))
+
             if data['derivedRoles']:
                 document = conf._derived_roles_document(data['derivedRoles'])
                 path = derived_dir / f'{sanitize_filename(data["derivedRoleSet"])}.yaml'
@@ -479,10 +490,15 @@ class UniventionDirectoryManagerPolicies:
         # variables referenced by rules originating from earlier DSL files.
         self.generate_variables(variables)
 
-        for role, rules in sorted(role_rules.items()):
+        self._check_constrained_grants(constrained, unrestricted)
+        merged, unexpanded = merge_role_rules(role_rules, self._module_properties, self._action_sort_key)
+        for role, resource, action in unexpanded:
+            log.warning('Unknown UDM module, cannot expand %s of %s on %s', action, role, resource)
+
+        for role in sorted(merged):
             document = RolePolicy(
                 role=role,
-                rules=self._merge_role_rules(rules),
+                rules=merged[role],
                 description=f'Automatically generated UDM role policy for {role}.',
                 disabled=False,
                 variables={'import': ['udm_variables']},
@@ -496,52 +512,61 @@ class UniventionDirectoryManagerPolicies:
         return compiled
 
     @staticmethod
-    def _merge_role_rules(rules):
+    def _check_constrained_grants(constrained, unrestricted):
         """
-        Merge grants by (resource, action), ORing alternative conditions.
+        Reject a value-constrained grant if another DSL file grants the same action without constraint.
 
-        Preserve AND clauses inside each original condition. A grant without
-        a condition makes that action unconditional for its resource.
+        The generated rules OR all grants of an action, including property
+        wildcards, so the unconstrained grant would bypass the constraint.
+        Conflicts within one DSL file are already rejected by the DSL compiler.
         """
-        grants = {}
-        for rule in rules:
-            resource = rule['resource']
-            match = rule.get('condition', {}).get('match')
-            for action in rule['allowActions']:
-                grants.setdefault((resource, action), []).append(match)
+        for (role, resource, action), files in sorted(constrained.items()):
+            permission = action.rsplit(':', 1)[-1]
+            for other in (action, f'udm:property:*:{permission}'):
+                bypassing = unrestricted.get((role, resource, other), set()) - files
+                if bypassing:
+                    raise DSLSyntaxError(
+                        f'{role} on {resource}: unconstrained {other} in {", ".join(sorted(bypassing))} '
+                        f'bypasses constrained {action} in {", ".join(sorted(files))}',
+                    )
 
-        # in the generated representation, actions sharing a condition can
-        # occupy one resource block. Never combine different action conditions.
-        grouped = {}
-        for (resource, action), matches in grants.items():
-            if any(match is None for match in matches):
-                condition = None
+    def _ldap_connection(self):
+        """Return an LDAP connection to load extended attributes, or None if unavailable."""
+        if self._ldap is None:
+            try:
+                if self.args.ldap_connection == 'admin':
+                    password = Path(self.args.bindpwdfile).read_text().strip() if self.args.bindpwdfile else None
+                    lo = univention.admin.uldap.access(
+                        host=ucr['ldap/master'],
+                        port=int(ucr.get('ldap/master/port', '7389')),
+                        base=ucr['ldap/base'],
+                        binddn=self.args.binddn,
+                        bindpw=password,
+                    )
+                    po = univention.admin.uldap.position(lo.base)
+                else:
+                    lo, po = univention.admin.uldap.getMachineConnection(ldap_master=True)
+                self._ldap = (lo, po)
+            except Exception as exc:
+                log.warning('Cannot connect to LDAP, extended attributes are not part of the policies: %s', exc)
+                self._ldap = False
+        return self._ldap or None
+
+    def _module_properties(self, resource):
+        """Return the UDM properties of a resource kind, including extended attributes, or None if unknown."""
+        modname = resource.split(':', 2)[2]
+        if modname not in self._module_property_cache:
+            module = univention.admin.modules.get(modname)
+            if module is None:
+                self._module_property_cache[modname] = None
             else:
-                # flatten ORs produced by an individual DSL file and remove
-                # duplicates across files, without modifying nested ANDs.
-                alternatives = []
-                for match in matches:
-                    if set(match) == {'any'} and set(match['any']) == {'of'}:
-                        candidates = match['any']['of']
-                    else:
-                        candidates = [match]
-                    for candidate in candidates:
-                        if candidate not in alternatives:
-                            alternatives.append(candidate)
-                condition = alternatives[0] if len(alternatives) == 1 else {'any': {'of': alternatives}}
-            key = (resource, yaml.safe_dump(condition, sort_keys=True))
-            grouped.setdefault(key, {'resource': resource, 'condition': condition, 'actions': set()})['actions'].add(action)
-
-        merged = []
-        for group in grouped.values():
-            rule = {
-                'resource': group['resource'],
-                'allowActions': sorted(group['actions']),
-            }
-            if group['condition'] is not None:
-                rule['condition'] = {'match': group['condition']}
-            merged.append(rule)
-        return merged
+                ldap = self._ldap_connection()
+                if ldap:
+                    lo, po = ldap
+                    univention.admin.modules.update_extended_attributes(lo, module, po)
+                # the same names as in the actions UDM asks for, see udm_property_action()
+                self._module_property_cache[modname] = sorted({prop.replace(':', '-').replace('*', '-') for prop in module.property_descriptions})
+        return self._module_property_cache[modname]
 
     def generate_domain_administrator_role_policy(self):
         """

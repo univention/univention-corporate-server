@@ -331,9 +331,8 @@ class Authorization:
         actor = self._get_actor(lo)
         actions = {udm_object_action('read'), udm_object_action('search')}
         for _, _, _, all_properties in results:
-            # FIXME: this may exceed 500 maximum allowed cerbos actions, if many extended attributes are installed (OX app has many)
-            # TODO: therefore make write and read separate, so that write doesn't include read automatically!?
-            actions.update(self._property_actions_for(all_properties, ('read', 'none', 'writeonly')))
+            # the generated policies fold the restrictions none and writeonly into read
+            actions.update(self._property_actions_for(all_properties, ('read',)))
 
         permissions_result = self._check_actions_by_targets(actor, targets, actions)
 
@@ -462,7 +461,8 @@ class Authorization:
         actor = self._get_actor(obj.lo)
         target = self._get_target_for_write(obj.lo, obj, obj)
         actions = {udm_object_action(action)}
-        actions.update(self._property_actions_for(changed_properties, ('write', 'none', 'readonly')))
+        # the generated policies fold the restrictions none and readonly into write
+        actions.update(self._property_actions_for(changed_properties, ('write',)))
         allowed_actions = self._check_actions_by_target(actor, target, actions)
 
         object_allowed = udm_object_action(action) in allowed_actions
@@ -484,26 +484,10 @@ class Authorization:
         return all(self._is_writable(writeable_attributes, module, prop) for prop in changed_props)
 
     def _get_readable_properties(self, allowed_actions, all_properties):
-        props = set()
-        blocked = set()
-
-        for prop in all_properties:
-            if udm_property_action(prop, 'read') in allowed_actions:
-                props.add(prop)
-            if udm_property_action(prop, 'none') in allowed_actions or udm_property_action(prop, 'writeonly') in allowed_actions:
-                blocked.add(prop)
-
-        return props - blocked
+        return {prop for prop in all_properties if udm_property_action(prop, 'read') in allowed_actions}
 
     def _get_writeable_properties(self, allowed_actions, all_properties):
-        props = set()
-        blocked = set()
-        for prop in all_properties:
-            if udm_property_action(prop, 'write') in allowed_actions:
-                props.add(prop)
-            if udm_property_action(prop, 'none') in allowed_actions or udm_property_action(prop, 'readonly') in allowed_actions:
-                blocked.add(prop)
-        return props - blocked
+        return {prop for prop in all_properties if udm_property_action(prop, 'write') in allowed_actions}
 
     def _property_actions_for(self, properties, actions):
         return {

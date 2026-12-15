@@ -495,6 +495,12 @@ class UDMAuthorizationConfig:
         within one grant (position, if, values and allowlists) are ANDed.
         Actions with identical
         resulting conditions are then grouped back into one Cerbos rule.
+
+        The rules of all DSL files are merged again by rule_merge.merge_role_rules(),
+        which also expands property wildcards and folds the restrictions.
+        constrainedActions and unrestrictedActions list the (role, resource, action)
+        of explicit grants with and without value constraints, for the check
+        across DSL files.
         """
         named_conditions = {cond['name']: cond['expr'] for cond in self.parsed['conditions']}
         resources = {}
@@ -550,8 +556,8 @@ class UDMAuthorizationConfig:
 
         policies = {}
         for (role, resource), action_grants in grants_by_resource.items():
-            # Cerbos actions are additive. A wildcard would defeat a
-            # value-restricted grant for the named property.
+            # The generated rules OR a wildcard and an explicit grant of the same
+            # property, so a wildcard would bypass a value-restricted grant.
             for action, grants in action_grants.items():
                 if action.startswith('udm:property:') and '*' not in action:
                     permission = action.rsplit(':', 1)[-1]
@@ -597,6 +603,8 @@ class UDMAuthorizationConfig:
                 **self._position_variable_names,
             },
             'resources': resources,
+            'constrainedActions': sorted(constrained_actions),
+            'unrestrictedActions': sorted(unrestricted_actions),
         }
 
     @classmethod

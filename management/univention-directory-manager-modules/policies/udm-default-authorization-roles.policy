@@ -54,11 +54,12 @@
 #   constraint. DN checks use ldapDN() instead of string equality. UCR
 #   placeholders also work in fixed dn-in-position positions.
 #
-#   SECURITY: Cerbos grants are additive. A general `properties="*"` write
-#   grant can bypass a conditional write grant for a named property. The DSL
-#   compiler rejects this collision within a single DSL file; do not rely on
-#   an unconditional wildcard to enforce a positive allowlist. Such conflicts
-#   also need attention when rules are combined across different files.
+#   SECURITY: grants are additive. The generator ORs all grants of a property,
+#   including `properties="*"`, over all DSL files. A general wildcard write
+#   grant would therefore bypass a conditional write grant for a named
+#   property. The generator rejects this collision, within a DSL file and
+#   across DSL files; do not rely on a wildcard to enforce a positive
+#   allowlist.
 #   Negative DN constraints (only for permission="readonly"):
 #     grant properties="primaryGroup" permission="readonly"
 #       dn-not-in-position.subtree="context=udm:contexts:position"
@@ -73,14 +74,16 @@
 #   DN. Unlike dn-not-in-position, a false-negative DN equality check can
 #   bypass a blacklist. Neither is a substitute for a positive allowlist.
 #
-#   `readonly`, `writeonly` and `none` are permission signals interpreted by
-#   UDM, not Cerbos EFFECT_DENY rules. For instance, the Linux OU client
+#   `readonly`, `writeonly` and `none` restrict a property for all roles of a
+#   user, except the domain administrator. The generator folds them into the
+#   conditions of the read and write actions of every role, so Cerbos already
+#   answers with the restriction applied. For instance, the Linux OU client
 #   manager grants general write but conditionally grants primaryGroup
-#   `readonly` when the selected group is outside an assigned OU. This is a
-#   legacy fail-open scheme, unlike a positive write allowlist. We use
-#   `dn-not-in-position` for this negative signal; `dn-in-position` is NOT
-#   equivalent while wildcard write is present. CEL evaluation errors may
-#   prevent the readonly signal, leaving wildcard write effective.
+#   `readonly` when the selected group is outside an assigned OU; then
+#   primaryGroup:write is denied. We use `dn-not-in-position` for this
+#   negative signal; `dn-in-position` is NOT equivalent while wildcard write
+#   is present. A CEL evaluation error in a restriction denies the read or
+#   write action.
 
 condition "is-self"
   expr="ldapDN(request.principal.id) == ldapDN(request.resource.id)"

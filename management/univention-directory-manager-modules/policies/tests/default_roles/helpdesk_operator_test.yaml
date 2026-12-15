@@ -193,7 +193,7 @@ tests:
         actions:
           udm:property:password:write: EFFECT_ALLOW
           udm:property:password:writeonly: EFFECT_ALLOW
-          udm:property:password:read: EFFECT_ALLOW
+          udm:property:password:read: EFFECT_DENY
           udm:property:overridePWHistory:write: EFFECT_ALLOW
           udm:property:overridePWLength:write: EFFECT_ALLOW
           udm:property:unlock:write: EFFECT_ALLOW
