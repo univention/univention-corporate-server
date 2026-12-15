@@ -1,0 +1,13 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-directory-manager-rest
+fix: 12.8.2
+desc: |
+ This update addresses the following issues:
+ * If delegative administration uses the authorization service Guardian
+   and the service is not available, the UDM HTTP REST API now answers
+   with the HTTP status 503 Service Unavailable instead of an internal
+   server error.
+bug: [60302]
