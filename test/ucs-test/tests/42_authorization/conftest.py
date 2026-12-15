@@ -356,6 +356,55 @@ def ou(ldap_base):
 
 
 @pytest.fixture
+def authorization_enabled():
+    """Enable authorization in the UDM library for the test function."""
+    import univention.admin.authorization as udm_auth
+    from univention.admin import modules
+    from univention.admin.uldap import getAdminConnection
+
+    lo_admin = getAdminConnection()[0]
+    udm_auth.Authorization.enable(lambda: lo_admin)
+    modules.update()
+
+
+@pytest.fixture
+def ou_admin_connection(authorization_enabled, ldap_base):
+    """Factory for UDM library connections of an OU admin, with authorization."""
+    import univention.admin.authorization as udm_auth
+    from univention.admin.uldap import access
+
+    def _create_connection(admin_dn: str, admin_password: str):
+        lo = access(
+            host=ucr['ldap/master'],
+            port=ucr.get_int('ldap/master/port', 7389),
+            base=ldap_base,
+            binddn=admin_dn,
+            bindpw=admin_password,
+            start_tls=2,
+        )
+        if not lo:
+            pytest.fail(f'Failed to create connection for {admin_dn}')
+
+        authorized_connection = udm_auth.Authorization.inject_ldap_connection(lo)
+        return authorized_connection
+
+    connections = []
+
+    def _factory(admin_dn: str, admin_password: str):
+        conn = _create_connection(admin_dn, admin_password)
+        connections.append(conn)
+        return conn
+
+    yield _factory
+
+    for conn in connections:
+        try:
+            conn.unbind()
+        except Exception:
+            pass
+
+
+@pytest.fixture
 def sub_container_with_user(ou, udm):
     container_dn = udm.create_object(
         'container/cn',

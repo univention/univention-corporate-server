@@ -103,6 +103,23 @@ def udm_session() -> Iterator[_udm.UCSTestUDM]:
 
 
 @pytest.fixture
+def ldap_nosync(ucr, udm) -> Iterator[None]:
+    """
+    Disable fsync of the LDAP database for performance tests.
+
+    Without fsync per LDAP write the test measures UDM instead of the storage latency of the test VM.
+    """
+    envflags = set(ucr.get('ldap/database/mdb/envflags', '').split()) | {'nosync'}
+    ucr.handler_set([f'ldap/database/mdb/envflags={" ".join(sorted(envflags))}'])
+    utils.restart_slapd()
+    udm.stop_cli_server()
+    yield
+    ucr.revert_to_original_registry()
+    utils.restart_slapd()
+    udm.stop_cli_server()
+
+
+@pytest.fixture
 def selenium() -> Iterator[_sel.UMCSeleniumTest]:
     """Browser based testing for UMC using Selenium."""
     with _sel.UMCSeleniumTest() as s:

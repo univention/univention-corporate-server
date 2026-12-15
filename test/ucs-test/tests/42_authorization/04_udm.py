@@ -10,11 +10,10 @@ from dataclasses import dataclass
 
 import pytest
 
-import univention.admin.authorization as udm_auth
 from univention.admin import modules
 from univention.admin.objects import get_object
 from univention.admin.uexceptions import noObject, permissionDenied
-from univention.admin.uldap import access, getAdminConnection, position
+from univention.admin.uldap import position
 from univention.config_registry import ucr as _ucr
 
 
@@ -52,48 +51,6 @@ OU2 = OUConfig(
     admin_username="ou2-admin",
     admin_dn=f"uid=ou2-admin,{DEFAULT_USERS_CN_DN}",
 )
-
-
-@pytest.fixture
-def authorization_enabled():
-    """Enable authorization for the test function."""
-    lo_admin = getAdminConnection()[0]
-    udm_auth.Authorization.enable(lambda: lo_admin)
-    modules.update()
-
-
-@pytest.fixture
-def ou_admin_connection(authorization_enabled):
-    """Create an OU admin connection."""
-    def _create_connection(admin_dn: str, admin_password: str):
-        lo = access(
-            host=_ucr['ldap/master'],
-            port=_ucr.get_int('ldap/master/port', 7389),
-            base=LDAP_BASE,
-            binddn=admin_dn,
-            bindpw=admin_password,
-            start_tls=2,
-        )
-        if not lo:
-            pytest.fail(f"Failed to create connection for {admin_dn}")
-
-        authorized_connection = udm_auth.Authorization.inject_ldap_connection(lo)
-        return authorized_connection
-
-    connections = []
-
-    def _factory(admin_dn: str, admin_password: str):
-        conn = _create_connection(admin_dn, admin_password)
-        connections.append(conn)
-        return conn
-
-    yield _factory
-
-    for conn in connections:
-        try:
-            conn.unbind()
-        except Exception:
-            pass
 
 
 USER_CREATION_CASES = [
