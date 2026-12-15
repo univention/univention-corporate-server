@@ -429,7 +429,8 @@ class object(univention.admin.handlers.simpleLdap):
             return
         if 'posix' in self.options or 'samba' in self.options:
             fg = univention.admin.filter.expression('uidNumber', self['gidNumber'], escape=True)
-            user_objects = univention.admin.handlers.users.user.lookup(self.co, self.lo, filter_s=fg)
+            # check all users, also those the acting user is not authorized to read
+            user_objects = univention.admin.handlers.users.user.lookup(self.co, self.lo.authz_connection, filter_s=fg)
             if user_objects:
                 raise univention.admin.uexceptions.gidNumberAlreadyUsedAsUidNumber(repr(self['gidNumber']))
 

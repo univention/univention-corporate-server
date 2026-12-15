@@ -667,7 +667,8 @@ def get_primary_group_dn(lo: univention.admin.uldap.access, gid_number: int) -> 
 def check_prohibited_username(lo: univention.admin.uldap.access, username: str) -> None:
     """check if the username is allowed"""
     module = univention.admin.modules._get('settings/prohibited_username')
-    for prohibited_object in module.lookup(None, lo, '') or []:
+    # check all prohibited usernames, also those the acting user is not authorized to read
+    for prohibited_object in module.lookup(None, lo.authz_connection, '') or []:
         if username in prohibited_object['usernames']:
             raise univention.admin.uexceptions.prohibitedUsername(username)
 
@@ -1355,7 +1356,8 @@ class object(univention.admin.handlers.simpleLdap, PKIIntegration, GuardianBase)
             return
         # POSIX, Samba
         fg = univention.admin.filter.expression('gidNumber', self['uidNumber'])
-        group_objects = univention.admin.handlers.groups.group.lookup(self.co, self.lo, filter_s=fg)
+        # check all groups, also those the acting user is not authorized to read
+        group_objects = univention.admin.handlers.groups.group.lookup(self.co, self.lo.authz_connection, filter_s=fg)
         if group_objects:
             raise univention.admin.uexceptions.uidNumberAlreadyUsedAsGidNumber(repr(self['uidNumber']))
 
