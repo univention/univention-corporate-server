@@ -5,8 +5,16 @@ scope: ucs_5.2-0-errata5.2-8
 src: univention-web
 fix: 6.8.1
 desc: |
- This update addresses the following issue:
+ This update addresses the following issues:
  * In the grid view of the Users module usernames could be partially cut off,
    making them difficult to read. The layout has been corrected to ensure that
    usernames are displayed properly.
-bug: [58630]
+ * Custom themes can now set the text color, the hover text color, and the
+   border color of normal and primary buttons separately, and they can switch
+   off the upper case button text. Icons in buttons now use the same color as
+   the button text.
+ * Text and icon buttons now use the hover color of normal buttons when a
+   custom theme changes it.
+ * Custom themes can now style the module tabs that UMC shows when it is
+   opened outside the portal.
+bug: [58630, 60303]

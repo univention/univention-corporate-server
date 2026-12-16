@@ -1,6 +1,12 @@
 univention-web (6.8.1) unstable; urgency=medium
 
   * Bug #58630: fix the username being cut off in the grid view of the users module
+  * Bug #60303: add theme variables for the text, hover text and border colors
+    of normal and primary buttons and for the button text transformation
+  * Bug #60303: let the hover and active colors of text and icon buttons follow
+    --button-bgc-hover and --button-bgc-active
+  * Bug #60303: add theme variables to style the module tabs in the try-hide
+    header mode
 
  -- Ingo Steuwer <steuwer@univention.de>  Tue, 15 Dec 2026 13:44:33 +0100
 

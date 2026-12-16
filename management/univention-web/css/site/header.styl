@@ -141,16 +141,28 @@ $moduleTabOverhang = 12px
 		top: calc(-1 * var(--layout-height-header))
 
 	.umcHeader .umcModuleTab
-		color: var(--font-color-contrast-middle) !important
+		height: var(--module-tab-height, 100%)
+		align-self: center
+		padding-top: 0
+		margin-right: var(--module-tab-gap, 0)
+		color: var(--module-tab-color, var(--font-color-contrast-middle)) !important
+		background-color: var(--module-tab-bgc, transparent)
+		box-shadow: inset 0 0 0 1px var(--module-tab-border-color, transparent)
+		border-radius: var(--border-radius-interactable)
+		transition: background-color 250ms, color 250ms
 
 		*
 			vertical-align: bottom
 
 		&.dijitTabChecked,
 		&.dijitTabHover
-			text-decoration: underline
+			text-decoration: var(--module-tab-text-decoration-active, underline)
+		&.dijitTabHover
+			background-color: var(--module-tab-bgc-hover, var(--module-tab-bgc, transparent))
 		&.dijitTabChecked
-			color: var(--font-color-contrast-high) !important
+			color: var(--module-tab-color-active, var(--font-color-contrast-high)) !important
+			background-color: var(--module-tab-bgc-active, var(--module-tab-bgc, transparent))
+			box-shadow: inset 0 0 0 1px var(--module-tab-border-color-active, var(--module-tab-border-color, transparent))
 
 	#headerButtonsCloseOverlay
 		top: 0
