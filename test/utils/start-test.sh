@@ -9,7 +9,7 @@
 # defaults for release
 release='5.3-0'
 export CURRENT_AMI="${CURRENT_AMI:=ami-0e33df04696753158}"  # AMI: Univention Corporate Server (UCS) 5.3 (testing image) rev. 0
-old_release='5.2-7'
+old_release='5.2-8'
 export OLD_AMI="${OLD_AMI:=ami-0878344441a36a0c0}"  # AMI: Univention Corporate Server (UCS) 5.2 (official image) rev. 8
 export KVM_UCSVERSION="${KVM_UCSVERSION:=5.3-0+2026-07-21}"
 export OPENSTACK_IMAGE_VERSION="${OPENSTACK_IMAGE_VERSION:=5.3-0}"  # version for the openstack image
