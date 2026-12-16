@@ -17,3 +17,6 @@ desc: |
  * Updating UMC while Keycloak is unreachable no longer removes the SAML
    identity provider metadata, which broke the single sign-on login.
 bug: [60217, 58755, 57854, 59422]
+erratum: 751
+announced: 2026-12-16
+support: core
