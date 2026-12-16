@@ -12,3 +12,6 @@ desc: |
    and only the Univention Firewall blocked access from other hosts.
    Access to the Portal through the Apache web server doesn't change.
 bug: [60187]
+erratum: 752
+announced: 2026-12-16
+support: core
