@@ -603,6 +603,8 @@ class Authorization:
                 udm_type = univention.admin.types.TypeHint.detect(obj.descriptions[key], key)
                 if isinstance(udm_type, univention.admin.types.PasswordType):
                     result[key] = 'PASSWORD'
+                elif isinstance(udm_type, (univention.admin.types.Base64Type, univention.admin.types.BinaryType)):
+                    result[key] = 'BASE64'
                 else:
                     result[key] = udm_type.decode_json(value)
             except univention.admin.uexceptions.valueError as exc:
