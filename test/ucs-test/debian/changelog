@@ -1,3 +1,9 @@
+ucs-test (12.8.11) unstable; urgency=medium
+
+  * Bug #59599: revert ignore /usr/sbin/univention-directory-notifier
+
+ -- Florian Best <best@univention.de>  Wed, 16 Dec 2026 12:28:28 +0100
+
 ucs-test (12.8.10) unstable; urgency=medium
 
   * Bug #60195: add 25_directory-notifier/02_ldap_reconnect.sh
