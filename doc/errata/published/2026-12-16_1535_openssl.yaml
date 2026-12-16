@@ -23,3 +23,6 @@ cve:
 - CVE-2026-75806
 - CVE-2026-77696
 - CVE-2026-84782
+erratum: 1535
+announced: 2026-12-16
+support: lts
