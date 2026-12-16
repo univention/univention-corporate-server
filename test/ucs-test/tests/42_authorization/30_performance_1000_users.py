@@ -1,5 +1,5 @@
 #!/usr/share/ucs-test/runner pytest-3 -s
-## desc: Performance of creating, searching, modifying and removing 1000 users as delegated OU administrator
+## desc: Performance of creating, searching, modifying and removing 1000 users as delegated OU administrator, with an admin baseline
 ## tags: [udm,performance]
 ## roles: [domaincontroller_master]
 ## exposure: dangerous
@@ -30,8 +30,19 @@ USERNAME_PREFIX = 'perf-authz'
 ENGINE = 'guardian' if configRegistry.is_true('directory/manager/delegative-administration/guardian') else 'local'
 
 # maximum duration in seconds for each operation on all users,
-# about twice the duration measured on a test VM, at least 10 seconds
+# about twice the duration measured on a test VM, at least 10 seconds.
+# Compared with the baseline (Guardian, 2026-12-16):
+# - create is mostly UDM and LDAP work, authorization adds about 12 %.
+# - modify and remove have the largest overhead, about 10 s each:
+#   open() and modify()/remove() each ask Cerbos, and the actor is read from LDAP for every check.
+# - search is 8 times slower, but only 2 s in absolute terms.
 THRESHOLDS = {
+    'baseline': {
+        'create': 95,  # measured 46.9 s
+        'search': 10,  # measured 0.3 s
+        'modify': 10,  # measured 2.1 s
+        'remove': 14,  # measured 6.9 s
+    },
     'local': {
         'create': 110,  # measured 53.6 s
         'search': 10,  # measured 0.7 s
@@ -39,12 +50,10 @@ THRESHOLDS = {
         'remove': 20,  # measured 9.4 s
     },
     'guardian': {
-        'create': 125,  # measured 63.6 s
-        # the check request of 1000 found users exceeds the gRPC limit of 4 MB (11.9 MB),
-        # because UDM asks for read, none and writeonly of every property
-        'search': 10,
-        'modify': 25,  # measured 11.8 s
-        'remove': 32,  # measured 15.4 s
+        'create': 110,  # measured 53.2 s
+        'search': 10,  # measured 2.2 s
+        'modify': 24,  # measured 11.7 s
+        'remove': 34,  # measured 17.0 s
     },
 }
 
@@ -67,9 +76,9 @@ def measure(durations, name, func):
         durations[name] = time.monotonic() - start
 
 
-@pytest.mark.usefixtures('ldap_nosync', 'cleanup_users')
-def test_1000_users_as_delegated_ou_admin(ou_admin_connection, ou):
-    lo = ou_admin_connection(ou.admin_dn, ou.admin_password)
+def run_operations(lo, ou):
+    """Create, search, modify and remove the users with the connection and return the durations and the found users."""
+    modules.update()
     users = modules.get('users/user')
     pos = position(lo.base)
     modules.init(lo, pos, users)
@@ -114,12 +123,29 @@ def test_1000_users_as_delegated_ou_admin(ou_admin_connection, ou):
     measure(durations, 'modify', modify)
     measure(durations, 'remove', remove)
 
-    print(f'\nauthorization engine: {ENGINE}')
-    for name, duration in durations.items():
-        print(f'{name:>6}: {duration:7.1f} s for {NUMBER_OF_USERS} users (threshold {THRESHOLDS[ENGINE][name]} s)')
-
     assert len(found) == NUMBER_OF_USERS
-    assert all(user['description'] for user in found), 'the delegated administrator must read the found users'
+    assert all(user['description'] for user in found), 'the found users must be readable'
     assert not getAdminConnection()[0].searchDn(f'(uid={USERNAME_PREFIX}-*)', base=ou.user_default_container), 'all users must be removed'
+    return durations
+
+
+def check_durations(durations, key, title):
+    print(f'\n{title}')
     for name, duration in durations.items():
-        assert duration < THRESHOLDS[ENGINE][name], f'{name} took {duration:.1f} s, threshold {THRESHOLDS[ENGINE][name]} s ({ENGINE})'
+        print(f'{name:>6}: {duration:7.1f} s for {NUMBER_OF_USERS} users (threshold {THRESHOLDS[key][name]} s)')
+    for name, duration in durations.items():
+        assert duration < THRESHOLDS[key][name], f'{name} took {duration:.1f} s, threshold {THRESHOLDS[key][name]} s ({key})'
+
+
+@pytest.mark.usefixtures('ldap_nosync', 'cleanup_users')
+def test_1000_users_as_admin_baseline(ou):
+    """Baseline without authorization checks for comparison with the delegated OU admin."""
+    durations = run_operations(getAdminConnection()[0], ou)
+    check_durations(durations, 'baseline', 'baseline: admin connection without authorization')
+
+
+@pytest.mark.usefixtures('ldap_nosync', 'cleanup_users')
+def test_1000_users_as_delegated_ou_admin(ou_admin_connection, ou):
+    lo = ou_admin_connection(ou.admin_dn, ou.admin_password)
+    durations = run_operations(lo, ou)
+    check_durations(durations, ENGINE, f'authorization engine: {ENGINE}')
