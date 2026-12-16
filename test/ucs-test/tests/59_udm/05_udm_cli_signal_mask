@@ -1,0 +1,38 @@
+#!/usr/share/ucs-test/runner bash
+# shellcheck shell=bash
+## desc: Check UDM CLI server does not inherit a blocked SIGTERM
+## bugs: [34812]
+## exposure: careful
+## timeout: 60
+
+server=/usr/share/univention-directory-manager-tools/univention-cli-server
+
+stop_server () {
+	pkill -f "$server"
+	for _ in $(seq 50); do
+		pgrep -f "$server" >/dev/null || return 0
+		sleep 0.1
+	done
+	pkill -KILL -f "$server"
+}
+
+stop_server
+
+python3 -c '
+import signal, subprocess
+signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
+subprocess.run(["udm", "modules"], stdout=subprocess.DEVNULL, check=True)
+' || exit 1
+
+pid="$(pgrep -o -f "$server")" || exit 1
+grep SigBlk "/proc/$pid/status"
+kill -TERM "$pid"
+for _ in $(seq 50); do
+	kill -0 "$pid" 2>/dev/null || exit 0
+	sleep 0.1
+done
+
+echo "univention-cli-server $pid did not terminate on SIGTERM"
+kill -KILL "$pid"
+exit 1
+# vim: set ft=sh :
