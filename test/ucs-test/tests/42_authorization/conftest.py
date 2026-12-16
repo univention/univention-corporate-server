@@ -15,7 +15,7 @@ from univention.admin.rest.client import UDM as UDM_REST, UnprocessableEntity
 from univention.config_registry import ucr
 from univention.testing.strings import random_username
 from univention.testing.umc import Client
-from univention.testing.utils import UCSTestDomainAdminCredentials
+from univention.testing.utils import UCSTestDomainAdminCredentials, wait_for_listener_replication_and_postrun
 
 
 TRANSLATIONS = {
@@ -443,6 +443,8 @@ def _create_role(acl, ucr):
 
         try:
             check_call([CONFIGURE_AUTH, 'generate'])
+            # TODO: generate triggers a cerbos restart by the listener, maybe better ad retry to UDM
+            wait_for_listener_replication_and_postrun()
         except Exception:
             path.unlink(missing_ok=True)
             raise
@@ -465,6 +467,8 @@ def _cleanup_roles(ucr, policy_files):
         for path in policy_files:
             path.unlink(missing_ok=True)
         check_call([CONFIGURE_AUTH, 'generate'])
+        # TODO: generate triggers a cerbos restart by the listener, maybe better ad retry to UDM
+        wait_for_listener_replication_and_postrun()
     else:
         check_output([CONFIGURE_AUTH, '--store-local', 'prune'])
         check_output([CONFIGURE_AUTH, '--store-local', 'create-permissions'])
