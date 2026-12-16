@@ -29,6 +29,9 @@ check_policy () {
 case "$1" in
 	start|restart|stop|force-reload)
 
+		# unconfigured systems (e.g. appliances before system setup) have no LDAP server and no policies yet
+		[ -f /var/univention-join/joined ] || exit 0
+
 		log_action_begin_msg "Checking network for Univention maintenance"
 
 		dmesg -n 1
