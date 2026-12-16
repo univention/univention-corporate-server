@@ -272,7 +272,7 @@ external_portal_config_oidc_manually () {
 	ucr set \
 		"umc/oidc/$fqdn/client-id"="https://$fqdn/univention/oidc/" \
 		"umc/oidc/$fqdn/client-secret-file"="/etc/umc-oidc.secret" \
-		"umc/oidc/$fqdn/extra-parameter"="kc_idp_hint" \
+		"umc/oidc/$fqdn/extra-parameter"="kc_idp_hint,kc_action" \
 		"umc/oidc/$fqdn/issuer"="https://$idp/realms/ucs" \
 		"umc/oidc/$fqdn/openid-certs"="/usr/share/univention-management-console/oidc/https%3A%2F%2F${idp}%2Frealms%2Fucs.jwks" \
 		"umc/oidc/$fqdn/openid-configuration"="/usr/share/univention-management-console/oidc/https%3A%2F%2F${idp}%2Frealms%2Fucs.json"
