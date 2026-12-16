@@ -34,7 +34,7 @@ ENGINE = 'guardian' if configRegistry.is_true('directory/manager/delegative-admi
 # Compared with the baseline (Guardian, 2026-12-16):
 # - create is mostly UDM and LDAP work, authorization adds about 12 %.
 # - modify and remove have the largest overhead, about 10 s each:
-#   open() and modify()/remove() each ask Cerbos, and the actor is read from LDAP for every check.
+#   modify()/remove() ask Cerbos twice (read, then modify/remove), and the actor is read from LDAP for every check.
 # - search is 8 times slower, but only 2 s in absolute terms.
 THRESHOLDS = {
     'baseline': {
