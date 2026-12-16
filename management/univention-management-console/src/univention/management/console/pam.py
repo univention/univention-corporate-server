@@ -257,6 +257,7 @@ class PamAuth:
     def end(self) -> None:
         # TODO: call pam_end() instead
         self.pam.set_item(PAM_CONV, lambda _auth, queries, _data: [(b'', 0) for _ in queries])  # free self.conversation leaking
+        self.pam.end()
         del self.pam  # causes pam_end() to be called to free ldap connections
 
     def conversation(self, auth: PAM, query_list: list[tuple[bytes | None, int]], data: object) -> list[tuple[bytes, int]]:
