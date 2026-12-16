@@ -10,3 +10,6 @@ desc: |
    making them difficult to read. The layout has been corrected to ensure that
    usernames are displayed properly.
 bug: [58630]
+erratum: 754
+announced: 2026-12-16
+support: core
