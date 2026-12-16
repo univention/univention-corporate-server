@@ -878,6 +878,11 @@ __APT__
 
 upgrade_ucsschool () {
 	local rv=0 username
+	if ! univention-app info | sed -ne 's/^Upgradable: //p' | tr ' ' '\n' | grep -qx ucsschool; then
+		echo "upgrade_ucsschool: no newer UCS@school version available"
+		univention-app info
+		return 0
+	fi
 	username="$(ucr get tests/domainadmin/account | sed -e 's/uid=//' -e 's/,.*//')"
 	univention-app upgrade ucsschool --noninteractive --username="$username" --pwdfile="$(ucr get tests/domainadmin/pwdfile)" || rv=$?
 	univention-app info
