@@ -737,8 +737,7 @@ class simpleLdap:
             if not ignore_license:
                 raise univention.admin.uexceptions.invalidOperation(_('Objects of the "%s" object type can not be modified.') % (self.module,))
 
-        self.authz.object_exists(self)
-        self.authz.is_modify_allowed(self)
+        self.authz.is_modify_allowed(self, check_exists=True)
 
         if not self.exists():
             raise univention.admin.uexceptions.noObject(self.dn)
@@ -1106,8 +1105,7 @@ class simpleLdap:
         if not univention.admin.modules.supports(self.module, 'remove'):
             raise univention.admin.uexceptions.invalidOperation(_('Objects of the "%s" object type can not be removed.') % (self.module,))
 
-        self.authz.object_exists(self)
-        self.authz.is_remove_allowed(self)
+        self.authz.is_remove_allowed(self, check_exists=True)
 
         if not self.dn or not self.lo.authz_connection.get(self.dn):
             raise univention.admin.uexceptions.noObject(self.dn)

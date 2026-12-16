@@ -307,7 +307,9 @@ class Authorization:
     def is_restore_allowed(self, obj, raise_exception=True):
         return self._is_write_action_allowed('restore', obj, raise_exception=raise_exception)
 
-    def is_modify_allowed(self, obj, raise_exception=True):
+    def is_modify_allowed(self, obj, raise_exception=True, check_exists=False):
+        if check_exists:
+            self.object_exists(obj)
         return self._is_write_action_allowed('modify', obj, raise_exception=raise_exception)
 
     def is_rename_allowed(self, obj, raise_exception=True):
@@ -337,9 +339,11 @@ class Authorization:
             return False
         return True
 
-    def is_remove_allowed(self, obj, raise_exception=True):
+    def is_remove_allowed(self, obj, raise_exception=True, check_exists=False):
         if not self.enabled:
             return
+        if check_exists:
+            self.object_exists(obj)
         mod = _san_module(obj.module)
         actor, targets = self._get_actor_and_targets(obj.lo, obj, None)
         if not self._check_permissions(

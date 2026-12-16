@@ -361,8 +361,8 @@ class Authorization:
     def is_restore_allowed(self, obj, raise_exception=True):
         return self._is_write_action_allowed('restore', obj, raise_exception=raise_exception)
 
-    def is_modify_allowed(self, obj, raise_exception=True):
-        return self._is_write_action_allowed('modify', obj, raise_exception=raise_exception)
+    def is_modify_allowed(self, obj, raise_exception=True, check_exists=False):
+        return self._is_write_action_allowed('modify', obj, raise_exception=raise_exception, check_exists=check_exists)
 
     def is_rename_allowed(self, obj, raise_exception=True):
         return self._is_write_action_allowed('rename', obj, raise_exception=raise_exception)
@@ -393,12 +393,17 @@ class Authorization:
 
         return allowed
 
-    def is_remove_allowed(self, obj, raise_exception=True):
+    def is_remove_allowed(self, obj, raise_exception=True, check_exists=False):
         if not self.enabled:
             return
         actor = self._get_actor(obj.lo)
         target = self._get_target(obj, old=True)
-        if not self._check_actions(actor, target, [udm_object_action('remove')]):
+        actions = {udm_object_action('remove')}
+        if check_exists:
+            actions.add(udm_object_action('read'))
+        allowed_actions = self._check_actions_by_target(actor, target, actions)
+        self._raise_if_not_readable(obj, allowed_actions, check_exists)
+        if udm_object_action('remove') not in allowed_actions:
             auth_log('remove', actor, target)
             if raise_exception:
                 raise permissionDenied()
@@ -407,6 +412,11 @@ class Authorization:
 
     def object_exists(self, obj):
         if not self.is_receive_allowed(obj, raise_exception=False):
+            raise univention.admin.uexceptions.noObject(obj.dn)
+
+    def _raise_if_not_readable(self, obj, allowed_actions, check_exists):
+        """Raise noObject like object_exists() if the read action was asked in the same request and denied."""
+        if check_exists and udm_object_action('read') not in allowed_actions:
             raise univention.admin.uexceptions.noObject(obj.dn)
 
     def is_report_create_allowed(self, lo, module, report_type, raise_exception=True):
@@ -450,7 +460,7 @@ class Authorization:
             except CerbosError as exc:
                 raise authorizationUnavailable(str(exc))
 
-    def _is_write_action_allowed(self, action, obj, raise_exception=True):
+    def _is_write_action_allowed(self, action, obj, raise_exception=True, check_exists=False):
         if not self.enabled:
             return
         changed_properties = [
@@ -463,7 +473,10 @@ class Authorization:
         target = self._get_target_for_write(obj.lo, obj, obj)
         actions = {udm_object_action(action)}
         actions.update(self._property_actions_for(changed_properties, ('write', 'none', 'readonly')))
+        if check_exists:
+            actions.add(udm_object_action('read'))
         allowed_actions = self._check_actions_by_target(actor, target, actions)
+        self._raise_if_not_readable(obj, allowed_actions, check_exists)
 
         object_allowed = udm_object_action(action) in allowed_actions
         writeable_attributes = self._get_writeable_properties(allowed_actions, changed_properties)
