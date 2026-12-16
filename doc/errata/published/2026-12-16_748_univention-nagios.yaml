@@ -9,3 +9,6 @@ desc: |
  * The Samba monitoring plugin now has access to the machine account
    credentials it needs to perform the `smbd` check.
 bug: [60300]
+erratum: 748
+announced: 2026-12-16
+support: core
