@@ -13,3 +13,6 @@ desc: |
    domain. The notifier now keeps running and retries the connection until
    the LDAP server is reachable again.
 bug: [60195]
+erratum: 750
+announced: 2026-12-16
+support: core
