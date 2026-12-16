@@ -1,3 +1,9 @@
+univention-directory-manager-modules (17.8.6) unstable; urgency=medium
+
+  * Bug #34812: reset the signal mask before starting the UDM CLI server
+
+ -- Jürn Brodersen <brodersen@univention.de>  Wed, 16 Dec 2026 19:24:39 +0100
+
 univention-directory-manager-modules (17.8.5) unstable; urgency=medium
 
   * Bug #60218: use model generated variables policy

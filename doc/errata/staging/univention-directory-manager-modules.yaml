@@ -1,0 +1,14 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: univention-directory-manager-modules
+fix: 17.8.6
+desc: |
+ This update addresses the following issue:
+ * When the Univention Directory Listener triggered the start of the UDM
+   command line server, the server ignored termination requests.
+   It then kept serving its initial list of UDM modules,
+   so join scripts that register UDM modules could fail with `unknown module`,
+   and restarting the Univention Directory Listener took more than 90 seconds.
+bug: [34812]
