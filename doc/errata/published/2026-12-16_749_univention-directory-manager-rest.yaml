@@ -11,3 +11,6 @@ desc: |
    with the HTTP status 503 Service Unavailable instead of an internal
    server error.
 bug: [60302]
+erratum: 749
+announced: 2026-12-16
+support: core
