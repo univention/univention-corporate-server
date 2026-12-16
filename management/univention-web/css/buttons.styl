@@ -75,9 +75,9 @@
 	&.dijit
 		&Hover,
 		&Focused
-			--bgc: var(--button-text-bgc-hover)
+			--bgc: var(--button-text-bgc-hover, var(--button-bgc-hover))
 		&Active
-			--bgc: var(--button-text-bgc-active)
+			--bgc: var(--button-text-bgc-active, var(--button-bgc-active))
 		&Disabled
 			--bgc: var(--button-text-bgc-disabled)
 			opacity: 0.4
@@ -140,9 +140,9 @@
 
 	&:hover,
 	&:focus
-		--bgc: var(--button-icon-bgc-hover)
+		--bgc: var(--button-icon-bgc-hover, var(--button-bgc-hover))
 	&:active
-		--bgc: var(--button-icon-bgc-active)
+		--bgc: var(--button-icon-bgc-active, var(--button-bgc-active))
 
 .ucsIconButton
 	--bgc: transparent
@@ -150,9 +150,9 @@
 	&.dijit
 		&Hover,
 		&Focused
-			--bgc: var(--button-icon-bgc-hover)
+			--bgc: var(--button-icon-bgc-hover, var(--button-bgc-hover))
 		&Active
-			--bgc: var(--button-icon-bgc-active)
+			--bgc: var(--button-icon-bgc-active, var(--button-bgc-active))
 		&Disabled
 			--bgc: var(--button-icon-bgc-disabled)
 			opacity: 0.4
@@ -170,9 +170,9 @@
 	&.dijit
 		&Hover,
 		&Focused
-			--bgc: var(--button-icon-highlighted-bgc-hover)
+			--bgc: var(--button-icon-highlighted-bgc-hover, var(--button-bgc-hover))
 		&Active
-			--bgc: var(--button-icon-highlighted-bgc-active)
+			--bgc: var(--button-icon-highlighted-bgc-active, var(--button-bgc-active))
 		&Disabled
 			--bgc: var(--button-icon-highlighted-bgc-disabled)
 			opacity: 0.4
