@@ -12,3 +12,6 @@ desc: |
    and the portal entries. Before, these changes only had an effect on the
    Primary Directory Node.
 bug: [59815]
+erratum: 753
+announced: 2026-12-16
+support: core
