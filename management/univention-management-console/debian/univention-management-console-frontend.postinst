@@ -13,6 +13,9 @@
 . /usr/share/univention-lib/umc.sh
 umc_frontend_new_hash
 
+mkdir -p /usr/share/univention-management-console-frontend/css
+touch /usr/share/univention-management-console-frontend/css/custom.css
+
 # provide new settings for localisation of umc frontend
 univention-config-registry set "umc/web/feedback/mail?feedback@univention.de" \
 	"umc/web/feedback/description?[UMC-Feedback] Traceback" \

@@ -16,4 +16,8 @@ desc: |
    now supported in `umc/saml/idp-server`.
  * Updating UMC while Keycloak is unreachable no longer removes the SAML
    identity provider metadata, which broke the single sign-on login.
-bug: [60217, 58755, 57854, 59422]
+ * UMC now loads the style sheet
+   `/usr/share/univention-management-console-frontend/css/custom.css`, which
+   administrators can use to customize the look of UMC. Updates do not
+   overwrite this file.
+bug: [60217, 58755, 57854, 59422, 60303]

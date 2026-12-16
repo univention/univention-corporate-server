@@ -11,6 +11,8 @@ univention-management-console (14.8.3) unstable; urgency=medium
     an XML declaration no longer fails with ValueError
   * Bug #59422: keep the SAML IdP metadata if Keycloak is unreachable
     during an update
+  * Bug #60303: load a custom style sheet from
+    /univention/management/css/custom.css
 
  -- Enock kipsang <enock.kipsang@univention.de>  Mon, 14 Dec 2026 15:27:54 +0100
 
