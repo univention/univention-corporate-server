@@ -10,6 +10,7 @@
 
 import subprocess
 import time
+from pathlib import Path
 
 import pytest
 
@@ -28,6 +29,11 @@ USERNAME_PREFIX = 'perf-authz'
 
 # univention.admin.authorization selects the engine with the same variable
 ENGINE = 'guardian' if configRegistry.is_true('directory/manager/delegative-administration/guardian') else 'local'
+ENGINE_LABELS = {'guardian': 'univention-guardian', 'local': 'local guardian'}
+
+# fetch-results in test/utils/utils-local.sh copies /root/artifacts to Jenkins for the plots
+ARTIFACTS_DIR = Path('/root/artifacts')
+OPERATIONS = ('create', 'search', 'modify', 'remove')
 
 # maximum duration in seconds for each operation on all users,
 # about twice the duration measured on a test VM, at least 10 seconds.
@@ -56,6 +62,22 @@ THRESHOLDS = {
         'remove': 34,  # measured 17.0 s
     },
 }
+
+
+RESULTS = {}
+
+
+@pytest.fixture(scope='module', autouse=True)
+def plot_files():
+    """Write one CSV file per operation with the durations of both tests and the threshold, for the Jenkins plot plugin."""
+    yield
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    for name in OPERATIONS:
+        values = [RESULTS.get(ENGINE, {}).get(name), RESULTS.get('baseline', {}).get(name)]
+        row = [f'{value:.1f}' if value is not None else '' for value in values] + [str(THRESHOLDS[ENGINE][name])]
+        (ARTIFACTS_DIR / f'udm-authorization-performance-{name}.csv').write_text(
+            f'{ENGINE_LABELS[ENGINE]} {name},baseline {name},threshold {name}\n{",".join(row)}\n',
+        )
 
 
 @pytest.fixture
@@ -130,6 +152,7 @@ def run_operations(lo, ou):
 
 
 def check_durations(durations, key, title):
+    RESULTS[key] = durations
     print(f'\n{title}')
     for name, duration in durations.items():
         print(f'{name:>6}: {duration:7.1f} s for {NUMBER_OF_USERS} users (threshold {THRESHOLDS[key][name]} s)')
