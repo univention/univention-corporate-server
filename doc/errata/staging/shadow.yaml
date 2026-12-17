@@ -1,0 +1,13 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: shadow
+fix: 1:4.13.1+dfsg1-0+deb12u1
+desc: |
+ This update addresses the following issue:
+ * CVE-2026-150246 (CVSS score 8.8 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).
+bug: [60312]
+cve:
+- CVE-2026-150246
