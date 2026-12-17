@@ -18,6 +18,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from tempfile import NamedTemporaryFile
 
@@ -864,7 +865,7 @@ class AD_Takeover:
         run_and_output_to_log(["univention-config-registry", "set", "hosts/static/%s=%s %s" % (self.ad_server_ip, self.ad_server_fqdn, self.ad_server_name)], log.debug)
 
         run_and_output_to_log(["systemctl", "stop", "univention-s4-connector"], log.debug)
-        run_and_output_to_log(["/etc/init.d/samba-ad-dc", "stop"], log.debug)
+        run_and_output_to_log_systemctl("stop", "samba.service", log.debug)
         progress.percentage_increment_scaled(1.0 / 32)
 
         # Move current Samba directory out of the way
@@ -1049,7 +1050,7 @@ class AD_Takeover:
             # shutil.copytree(self.backup_samba_dir, SAMBA_PRIVATE_DIR, symlinks=True)
 
         # Start Samba again
-        run_and_output_to_log(["/etc/init.d/samba-ad-dc", "start"], log.debug)
+        run_and_output_to_log_systemctl("start", "samba.service", log.debug)
 
         # Start S4 Connector again
         run_and_output_to_log(["systemctl", "start", "univention-s4-connector"], log.debug)
@@ -1197,7 +1198,7 @@ class AD_Takeover:
         run_and_output_to_log(["univention-config-registry", "set", "samba4/dcerpc/endpoint/drsuapi=false"], log.debug)
 
         # Start Samba
-        run_and_output_to_log(["/etc/init.d/samba-ad-dc", "start"], log.debug)
+        run_and_output_to_log_systemctl("start", "samba.service", log.debug)
         check_samba4_started()
 
     def remove_conflicting_msgpo_objects(self):
@@ -1601,7 +1602,7 @@ class AD_Takeover_Finalize:
 
     def post_join_fix_samDB(self):
         # Restart Samba and make sure the rapid restart did not leave the main process blocking
-        run_and_output_to_log(["/etc/init.d/samba-ad-dc", "restart"], log.debug)
+        run_and_output_to_log_systemctl("restart", "samba.service", log.debug)
         check_samba4_started()
 
         # 1. Determine Site of local server, important for locale-dependend names like "Standardname-des-ersten-Standorts"
@@ -1924,7 +1925,7 @@ class AD_Takeover_Finalize:
         time.sleep(3)
 
         # Restart Samba and make sure the rapid restart did not leave the main process blocking
-        run_and_output_to_log(["/etc/init.d/samba-ad-dc", "restart"], log.debug)
+        run_and_output_to_log_systemctl("restart", "samba.service", log.debug)
         check_samba4_started()
 
     def configure_SNTP(self):
@@ -2157,6 +2158,26 @@ def run_and_output_to_log(cmd, log_function, print_commandline=True):
     return p.returncode
 
 
+def run_and_output_to_log_systemctl(
+    command: str, unit: str, log_function: Callable[[str], None], print_commandline: bool = True,
+) -> int:
+    """Run a systemctl command and also log related journalctl output."""
+    start_epoch = time.time()
+    systemctl_exit_code = run_and_output_to_log(
+        ["/usr/bin/systemctl", "--no-pager", command, unit],
+        log_function,
+        print_commandline,
+    )
+    log_exit_code = run_and_output_to_log(
+        ["/usr/bin/journalctl", "--no-pager", "--quiet", "--since", f"@{start_epoch}", "-u", unit],
+        log_function,
+        print_commandline,
+    )
+    if log_exit_code != 0:
+        log_function("Error getting logs from journalctl.")
+    return systemctl_exit_code
+
+
 def get_stable_last_id(progress=None, max_time=20):
     last_id_cached_value = None
     static_count = 0
@@ -2279,7 +2300,9 @@ def check_samba4_started():
     else:
         if int(stdout) == 1:
             attempt = 2
-            run_and_output_to_log(["/etc/init.d/samba-ad-dc", "stop"], log.debug)
+            run_and_output_to_log_systemctl("stop", "samba.service", log.debug)
+            # TODO: This pkill is a leftover from the Samba init scripts that had trouble really stopping all processes.
+            # With the move to systemd, it's likely unnecessary and this whole function can be simplified.
             run_and_output_to_log(["pkill", "-9", "-xf", "/usr/sbin/samba -D"], log.debug)
             p = subprocess.Popen(["pgrep", "-cxf", "/usr/sbin/samba -D"], stdout=subprocess.PIPE)
             (stdout, _stderr) = p.communicate()
@@ -2287,7 +2310,7 @@ def check_samba4_started():
             if int(stdout) > 0:
                 log.debug("ERROR: Stray Processes: %s", int(stdout))
                 run_and_output_to_log(["pkill", "-9", "-xf", "/usr/sbin/samba -D"], log.debug)
-            run_and_output_to_log(["/etc/init.d/samba-ad-dc", "start"], log.debug)
+            run_and_output_to_log_systemctl("start", "samba.service", log.debug)
             # fallback
             time.sleep(2)
             p = subprocess.Popen(["pgrep", "-cxf", "/usr/sbin/samba -D"], stdout=subprocess.PIPE)
@@ -2297,7 +2320,7 @@ def check_samba4_started():
                 attempt = 3
                 log.debug("ERROR: Stray Processes: %s", int(stdout))
                 run_and_output_to_log(["pkill", "-9", "-xf", "/usr/sbin/samba -D"], log.debug)
-                run_and_output_to_log(["/etc/init.d/samba-ad-dc", "start"], log.debug)
+                run_and_output_to_log_systemctl("start", "samba.service", log.debug)
                 # and log
                 time.sleep(2)
                 p = subprocess.Popen(["pgrep", "-cxf", "/usr/sbin/samba -D"], stdout=subprocess.PIPE)

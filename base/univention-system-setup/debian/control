@@ -142,6 +142,8 @@ Depends:
  xkb-data,
  ${misc:Depends},
  ${python3:Depends},
+Conflicts:
+ univention-samba4 (<< 12.0.1),
 Provides:
  ${python3:Provides},
 Description: UMC module for Univention System Setup

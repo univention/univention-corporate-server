@@ -31,6 +31,7 @@ Depends:
  ${misc:Depends},
 Conflicts:
  univention-5250 (<< 0.5),
+ univention-samba4 (<< 12.0.1),
 Description: UCS - LDAP server configuration
  This package contains the configuration for the OpenLDAP
  server.

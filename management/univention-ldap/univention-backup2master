@@ -244,8 +244,7 @@ dpkg-divert --divert /usr/lib/univention-directory-listener/replication.py.diver
 
 # stop OpenLDAP, Samba, Kerberos, listener and notifier
 systemctl stop slapd.service univention-directory-notifier univention-directory-listener
-test -x /etc/init.d/samba && /etc/init.d/samba stop
-test -x /etc/init.d/samba-ad-dc && invoke-rc.d samba-ad-dc stop
+systemctl stop samba.service || true
 deb-systemd-invoke stop heimdal-kdc.service || true
 
 old_ldap_master="$ldap_master"
@@ -268,8 +267,7 @@ fi
 
 # start OpenLDAP, Samba, Kerberos, Notifier and Listener
 systemctl start slapd.service univention-directory-notifier univention-directory-listener
-test -x /etc/init.d/samba && /etc/init.d/samba start
-test -x /etc/init.d/samba-ad-dc && invoke-rc.d samba-ad-dc start
+systemctl start samba.service || true
 deb-systemd-invoke start heimdal-kdc.service || true
 
 # FIXME: Heimdal is only used when S4/S4C is *not* used

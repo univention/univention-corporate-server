@@ -516,13 +516,13 @@ if [ "$CHECK_RUN" = "false" ] && systemctl --quiet is-enabled slapd.service; the
 	echo -e "\033[60Gdone"
 fi
 
-if [ "$CHECK_RUN" = "false" -a -x /etc/init.d/samba ]; then
+if [ "$CHECK_RUN" = "false" ] && systemctl list-unit-files samba.service &>/dev/null ; then
 	echo -n "Stop Samba Server: "
 	if [ "$dns_backend" = "samba4" ]; then
 		ucr set dns/backend=ldap >>/var/log/univention/join.log 2>&1
 		/etc/init.d/named restart >>/var/log/univention/join.log 2>&1
 	fi
-	/etc/init.d/samba stop >>/var/log/univention/join.log 2>&1
+	systemctl stop --no-pager samba.service >>/var/log/univention/join.log 2>&1 || journalctl --no-pager -u samba.service -n 25 >>/var/log/univention/join.log 2>&1
 	echo -e "\033[60Gdone"
 fi
 

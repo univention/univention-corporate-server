@@ -63,11 +63,7 @@ smbclient -U "${user1}%univention" "//$hostname/$sharename" -c "put $ftemp $ftem
 test -e "$sharepath1/$ftemp_basename" || fail_test 1 "$sharepath1/$ftemp_basename does not exist"
 
 ucr set "samba/share/$sharename/options/path=$sharepath2"
-if [ -x /etc/init.d/samba-ad-dc ]; then
-	/etc/init.d/samba-ad-dc restart
-elif [ -x /etc/init.d/samba-ad-dc ]; then
-	/etc/init.d/samba reload
-fi
+systemctl restart samba.service
 # Samba need some time
 sleep 3
 
