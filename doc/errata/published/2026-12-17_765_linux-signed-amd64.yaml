@@ -2085,3 +2085,6 @@ cve:
 - CVE-2026-98427
 - CVE-2026-99643
 - CVE-2026-98598
+erratum: 765
+announced: 2026-12-17
+support: core
