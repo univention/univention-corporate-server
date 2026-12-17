@@ -115,6 +115,11 @@ File: usr/lib/systemd/system/samba.service.d/univention-override.conf
 Variables: samba4/coredump/limit
 Variables: samba/max_open_files
 
+Type: script
+Script: systemctl_daemon_reload.sh
+Variables: samba4/coredump/limit
+Variables: samba/max_open_files
+
 Type: file
 File: usr/lib/systemd/system/smbd.service.d/univention-override.conf
 
