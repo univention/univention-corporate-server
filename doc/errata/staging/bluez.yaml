@@ -1,0 +1,28 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: bluez
+fix: 5.66-1+deb12u3
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-19774 (CVSS score 8.0 -
+   CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-80186 (CVSS score 7.6 -
+   CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H).
+ * CVE-2026-85218 (CVSS score 7.1 -
+   CVSS:3.1/AV:A/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H).
+ * CVE-2026-75032 (CVSS score 6.3 -
+   CVSS:3.1/AV:A/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H).
+ * CVE-2026-80185 (CVSS score 5.7 -
+   CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-105460 (CVSS score 5.5 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H).
+bug: [60313]
+cve:
+- CVE-2026-19774
+- CVE-2026-75032
+- CVE-2026-80185
+- CVE-2026-80186
+- CVE-2026-85218
+- CVE-2026-105460
