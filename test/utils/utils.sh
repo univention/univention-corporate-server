@@ -1807,8 +1807,9 @@ basic_setup_ucs_role () {
 	printf '%s' "$admin_password" > /tmp/univention.txt
 	ucr set nameserver1="$masterip"
 	univention-join -dcaccount Administrator -dcpwd /tmp/univention.txt || return 1
-	# disabled in the joined templates, see template_disable_network_common
+	# disabled in the joined templates, see template_disable_primary_dependent_services
 	systemctl enable univention-network-common.service
+	systemctl enable univention-directory-listener.service
 }
 
 ucs-winrm () {
@@ -2069,14 +2070,22 @@ update_keycloak_sso_dns_record () {
 }
 
 # Systems cloned from a joined template boot with the template's view of the
-# network: univention-network-common.service cannot reach the primary, which
-# has a new address as well, and fails. The non-primary templates therefore
-# ship with the service disabled (call this before they are shut down), and
-# basic_setup_ucs_joined / basic_setup_ucs_role enable it again once the
-# primary is reachable. The primary keeps it: it can always reach itself.
-template_disable_network_common () {
+# network: the names of the primary and the backups still resolve to the
+# addresses they had when the template was built. These addresses are given
+# out again by DHCP, possibly to a clone of the same template in another test
+# run, which belongs to an identical domain and accepts the machine account.
+# - univention-network-common.service cannot reach the primary and fails, or
+#   registers the address in the other domain.
+# - univention-directory-listener connects to the notifier of the other domain
+#   and replicates its changes into the local LDAP, which can not be undone.
+# The non-primary templates therefore ship with both services disabled (call
+# this before they are shut down), and basic_setup_ucs_joined /
+# basic_setup_ucs_role enable them again once the primary is reachable. The
+# primary keeps them: it can always reach itself.
+template_disable_primary_dependent_services () {
 	[ "$(ucr get server/role)" = "domaincontroller_master" ] && return 0
 	systemctl disable univention-network-common.service
+	systemctl disable univention-directory-listener.service
 }
 
 # enable univention-network-common.service and let it register the address;
@@ -2123,11 +2132,20 @@ basic_setup_ucs_joined () {
 			ucr set ldap/server/ip="$(ucr get "interfaces/$(ucr get interfaces/primary)/address")"
 		fi
 		ucr unset nameserver2
-		deb-systemd-invoke restart univention-directory-listener || rv=1
-		register_network_address || rv=1
 		systemctl restart nscd.service || rv=1
 		# wait until the master fqdn actually resolves to the new IP
 		wait_for_dns_value "$master_fqdn" "$masterip" || rv=1
+		# The listener is disabled in the template, see
+		# template_disable_primary_dependent_services. Start it only now and
+		# only against the primary: the names in ldap/backup still resolve to
+		# the addresses from the template, which may belong to a system of
+		# another test run.
+		# notifier/server is removed again at the end of this function, the
+		# running listener keeps its connection to the primary.
+		ucr set notifier/server="$master_fqdn"
+		systemctl enable univention-directory-listener.service || rv=1
+		systemctl restart univention-directory-listener.service || rv=1
+		register_network_address || rv=1
 		# the primary is reachable now: let the service register the address
 		enable_network_common
 		;;
@@ -2247,6 +2265,7 @@ basic_setup_ucs_joined () {
 			}')
 		nscd -i hosts || true
 	fi
+	[ "$server_role" = "domaincontroller_master" ] || ucr unset notifier/server
 
 	return $rv
 }
