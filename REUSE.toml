@@ -923,8 +923,14 @@ SPDX-FileCopyrightText = "2011-2026 Univention GmbH"
 [[annotations]]
 path = "saml/crudesaml/**"
 precedence = "override"
-SPDX-License-Identifier = "BSD-3-Clause"
+SPDX-License-Identifier = "LicenseRef-BSD-Advertising-Dreyfus"
 SPDX-FileCopyrightText = "2009-2015 Emmanuel Dreyfus <manu@netbsd.org>"
+
+[[annotations]]
+path = [ "saml/crudesaml/src/plugin_common.c", "saml/crudesaml/src/plugin_common.h",]
+precedence = "override"
+SPDX-License-Identifier = "BSD-Attribution-HPND-disclaimer"
+SPDX-FileCopyrightText = "1998-2003 Carnegie Mellon University"
 
 [[annotations]]
 path = [ "saml/crudesaml/debian/**", "saml/crudesaml/patches/**",]

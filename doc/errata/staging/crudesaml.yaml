@@ -1,0 +1,13 @@
+product: ucs
+release: "5.2"
+version: [8]
+scope: ucs_5.2-0-errata5.2-8
+src: crudesaml
+fix: 1:1.9.0-4
+desc: |
+ This update addresses the following issue:
+ * The copyright file of the packages `pam-saml` and `cy2-saml` declared the
+   wrong license for the upstream code and lacked the license and
+   acknowledgment of Carnegie Mellon University for the included Cyrus SASL
+   plugin helper code. Both licenses are now declared correctly.
+bug: [60318]
