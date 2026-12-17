@@ -8,16 +8,41 @@
 
 ## joinscript api: bindpwdfile
 
-VERSION=1
+VERSION=2
 
 . /usr/share/univention-join/joinscripthelper.lib
 joinscript_init
 
 eval "$(ucr shell ldap/base)"
 
+udm_args=("$@")
+
 udm settings/udm_module modify "$@" --ignore_not_exists \
 	--dn "cn=portals/portal,cn=udm_module,cn=univention,$ldap_base" \
 	--append messagecatalog="fr $(base64 /usr/lib/univention-portal/udm/fr.mo)" || die
+
+# Add the French display name and description to a default portal entry.
+# The entry names are UDM data and not covered by the message catalogs.
+# Entries which do not exist or already have a French name are left untouched.
+add_portal_entry_fr () {
+	local name="$1" text="$2" description="${3:-$2}" current
+	current="$(univention-directory-manager portals/entry list "${udm_args[@]}" --filter "cn=$name")" || return 0
+	echo "$current" | grep -q '^DN: ' || return 0
+	echo "$current" | grep -q 'displayName: "fr_FR"' && return 0
+	univention-directory-manager portals/entry modify "${udm_args[@]}" \
+		--dn "cn=$name,cn=entry,cn=portals,cn=univention,$ldap_base" \
+		--append displayName="\"fr_FR\" \"$text\"" \
+		--append description="\"fr_FR\" \"$description\"" || die
+}
+
+add_portal_entry_fr self-service-password-change "Changer votre mot de passe"
+add_portal_entry_fr register_passkey "Enregistrer une clé d'accès"
+add_portal_entry_fr self-service-my-profile "Mon profil" "Gérer le profil"
+add_portal_entry_fr self-service-protect-account "Protégez votre compte"
+add_portal_entry_fr self-service-password-forgotten "Mot de passe oublié"
+add_portal_entry_fr self-service-service-specific-passwords "Mot de passe Wi-Fi"
+add_portal_entry_fr self-service-create-account "Créer un compte"
+add_portal_entry_fr self-service-verify-account "Vérification du compte"
 
 joinscript_save_current_version
 
