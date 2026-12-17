@@ -1,0 +1,21 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: dbus
+fix: 1.14.10-1~deb12u2
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-143951 (CVSS score 8.8 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).
+ * CVE-2026-128987, CVE-2026-128886, CVE-2026-120749 (CVSS score 6.2 -
+   CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-143952 (CVSS score 5.5 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+bug: [60307]
+cve:
+- CVE-2026-120749
+- CVE-2026-128886
+- CVE-2026-128987
+- CVE-2026-143951
+- CVE-2026-143952
