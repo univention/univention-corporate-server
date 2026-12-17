@@ -148,3 +148,6 @@ cve:
 - CVE-2026-147139
 - CVE-2026-147140
 - CVE-2026-147141
+erratum: 759
+announced: 2026-12-17
+support: core
