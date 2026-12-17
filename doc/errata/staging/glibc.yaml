@@ -1,0 +1,22 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: glibc
+fix: 2.36-9+deb12u15
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-136270 (CVSS score 7.8 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+ * CVE-2026-121758 (CVSS score 5.9 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-115819 (CVSS score 4.8 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L).
+ * CVE-2026-126765 (CVSS score 3.7 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L).
+bug: [60315]
+cve:
+- CVE-2026-115819
+- CVE-2026-121758
+- CVE-2026-126765
+- CVE-2026-136270
