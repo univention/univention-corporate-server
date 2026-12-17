@@ -1409,7 +1409,7 @@ SPDX-FileCopyrightText = "2012-2026 Univention GmbH"
 [[annotations]]
 path = "test/univention-demo-configuration/data/images/**.jpg"
 precedence = "override"
-SPDX-License-Identifier = "LicenseRef-FreeDigitalPhotos"
-SPDX-FileCopyrightText = "FreeDigitalPhotos.net"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileCopyrightText = "2026 Univention GmbH"
 
 ## END AUTOMATIC GENERATED COPYRIGHT INFORMATION

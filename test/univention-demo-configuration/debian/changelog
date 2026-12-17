@@ -1,3 +1,9 @@
+univention-demo-configuration (10.8.1) unstable; urgency=medium
+
+  * Bug #60317: Replace demo user avatars with CC0 pictures
+
+ -- Ingo Steuwer <steuwer@univention.de>  Thu, 17 Dec 2026 14:25:02 +0000
+
 univention-demo-configuration (10.8.0) unstable; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump
