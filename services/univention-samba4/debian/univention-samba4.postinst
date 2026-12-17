@@ -162,7 +162,7 @@ if [ "$1" = "configure" ]; then
 	elif [ -n "$2" ]; then
 		# Bug #60052: samba's internal nbt server is always used now
 		univention-config-registry set samba4/service/nmb=s4 nmbd/autostart=no
-		if dpkg --compare-versions "$2" lt-nl "12.0.2"; then
+		if dpkg --compare-versions "$2" lt-nl "12.0.1"; then
 			# We're switching to systemd unit files in this upgrade. Stop
 			# everything, remove old rc*.d links and kill all processes that are
 			# still hanging around.

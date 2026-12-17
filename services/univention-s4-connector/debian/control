@@ -47,7 +47,7 @@ Depends:
  univention-heimdal-common,
  univention-join (>= 12.0.5-6),
  univention-ldap-server (>= 11.0.10-2),
- univention-samba4 (>= 6.0.10-3),
+ univention-samba4 (>= 12.0.1),
  ${misc:Depends},
 Recommends:
  sqlite3,

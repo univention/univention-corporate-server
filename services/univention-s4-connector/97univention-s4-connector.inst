@@ -220,7 +220,7 @@ if [ -z "$s4connector_dc" ] \
 		users_default_administrator=$(custom_username "Administrator")     ## this account already exists in Samba4, set UCS password for it
 		/usr/sbin/univention-password_sync_ucs_to_s4 "$@" "$users_default_administrator"
 		if [ $? != 0 ]; then
-			/etc/init.d/samba-ad-dc restart
+			systemctl restart samba.service
 			sleep 3
 			/usr/sbin/univention-password_sync_ucs_to_s4 "$@" "$users_default_administrator"
 		fi
@@ -316,8 +316,8 @@ if [ -z "$s4connector_dc" ] \
 			echo -n "."
 			# restart bind9 every 100 seconds
 			expr $count % 100 >/dev/null || /etc/init.d/named restart
-			# restart samba-ad-dc every 200 seconds
-			expr $count % 200 >/dev/null || /etc/init.d/samba-ad-dc restart
+			# restart samba.service every 200 seconds
+			expr $count % 200 >/dev/null || systemctl restart samba.service
 			sleep 1
 		fi;
 		count=$((count+1))

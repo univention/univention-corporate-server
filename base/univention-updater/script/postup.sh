@@ -202,7 +202,7 @@ univention-app register --app || true
 # Bug #53212 (4.4-x to 5.0-0)
 if dpkg -l univention-samba4 | grep -q ^ii; then
 	if samba-tool drs showrepl 2>&1 | egrep -q "DsReplicaGetInfo (.*) failed"; then
-		/etc/init.d/samba restart
+		systemctl restart samba.service
 	fi
 	sleep 5
 	if [ "\$(pgrep -c '(samba|rpc[([]|s3fs|cldap|ldap|drepl|kdc|kcc|ntp_signd|dnsupdate|winbindd|wrepl)')" -lt 10 ]; then  # should be about 25

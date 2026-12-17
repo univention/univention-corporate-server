@@ -19,6 +19,8 @@ Depends:
  python3-samba,
  ${misc:Depends},
  ${shlibs:Depends},
+Conflicts:
+ univention-samba4 (<< 12.0.1),
 Description: Univention LDB modules
  This package provides UCS specific LDB modules
  .

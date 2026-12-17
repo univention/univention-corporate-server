@@ -25,6 +25,8 @@ Depends:
  ${misc:Depends},
 Breaks:
  univention-ldap-server (<< 14.0.2-35),
+Conflicts:
+ univention-samba4 (<< 12.0.1),
 Recommends:
  univention-admin-diary-client (>= 1.0.0-44),
 Description: UCS domain join

@@ -48,6 +48,8 @@ Recommends:
  screen,
 Suggests:
  apt-mirror,
+Conflicts:
+ univention-samba4 (<< 12.0.1),
 Description: UCS - system upgrading tool
  UCS Updater can upgrade your version of UCS.
  .

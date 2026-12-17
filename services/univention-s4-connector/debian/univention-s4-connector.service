@@ -3,8 +3,8 @@
 
 [Unit]
 Description=Univention S4 Connector
-After=network.target remote-fs.target slapd.service samba-ad-dc.service
-Wants=slapd.service samba-ad-dc.service
+After=network.target remote-fs.target slapd.service samba.service
+Wants=slapd.service samba.service
 
 [Service]
 Type=exec
