@@ -2170,3 +2170,6 @@ cve:
 - CVE-2026-145919
 - CVE-2026-145922
 - CVE-2026-145928
+erratum: 764
+announced: 2026-12-17
+support: core
