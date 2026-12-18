@@ -40,6 +40,11 @@ Service management and system integration
    print server settings, and the name service cache daemon.
    See :ref:`system-administration-system-services`.
 
+File shares
+   Configure Microsoft Distributed File System (MSDFS)
+   to provide a virtual directory hierarchy across multiple servers.
+   See :ref:`system-administration-shares`.
+
 Mail services
    Install and configure mail services for domain users.
    Set mailbox quotas and configure warning emails
@@ -108,6 +113,7 @@ Rate limiting
    access-and-authentication
    regional-settings
    system-services
+   shares/index
    mail/index
    cron
    logging
