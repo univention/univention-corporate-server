@@ -2890,6 +2890,27 @@ This section provides a reference for UCR variables.
    :Default value: ``https://updates.software-univention.de``
    :Type: string
 
+
+.. envvar:: samba/enable-msdfs
+
+   Controls whether Samba supports the Microsoft Distributed File System (MSDFS).
+   When set to ``yes``,
+   Samba allows MSDFS-capable clients to browse MSDFS trees.
+   When unset or set to ``no``,
+   Samba deactivates MSDFS support.
+
+   The :program:`univention-samba4` package sets this variable to ``yes``
+   during installation if it isn't already set.
+   Restart Samba after changing the variable.
+
+   For information about configuring MSDFS shares,
+   see :ref:`system-administration-shares-msdfs`.
+
+   :Default value: not set; ``yes`` when set by the Samba 4 package
+   :Possible values: ``yes``, ``no``, not set
+   :Type: boolean
+
+
 .. envvar:: saml/idp/selfservice/check_email_verification
 
    If activated,
