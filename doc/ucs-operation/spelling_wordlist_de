@@ -44,6 +44,7 @@ DNS-Domänennamens
 Dateideskriptoren
 Dateideskriptorgrenze
 Dateideskriptorgrenzen
+Dateifreigaben
 Debug-Ausgabe
 Debug-Ebenen
 Debug-Logs
@@ -162,6 +163,8 @@ Repository-Mirror
 Reverse-Lookup
 Richtlinienvariablen
 Root-Berechtigungen
+Root-Freigabe
+Root-Verzeichnisse
 SSH-Dienst
 SSH-Sitzung
 SSO-Servers
