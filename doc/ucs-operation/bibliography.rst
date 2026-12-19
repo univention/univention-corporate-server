@@ -8,3 +8,16 @@
    ************
 
 .. bibliography::
+
+.. spelling:word-list::
+
+   chapter
+   pages
+   Project
+   May
+   Carter
+   Gerald
+   Jelmer
+   Jerry
+   Terpsta
+   Vernooij
