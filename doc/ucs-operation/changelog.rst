@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 18. Dec 2026
+     - :ref:`system-administration-shares-msdfs`
+     - Add section about support for Microsoft Distributed File System (MSDFS).
+
    * - 04. Dec 2026
      - :ref:`system-administration-mail-server`
      - Add section about the configuration of the mail server.
