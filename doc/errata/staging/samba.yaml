@@ -1,0 +1,52 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: samba
+fix: 2:4.18.3-1A~5.0.0.202612201322
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-125632
+   (CVSS score 9.8 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-135113
+   (CVSS score 9.8 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-125636
+   (CVSS score 8.8 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-135112
+   (CVSS score 8.8 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-135115
+   (CVSS score 8.8 - CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H)
+ * CVE-2026-142144
+   (CVSS score 8.8 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-142147
+   (CVSS score 8.8 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-142149
+   (CVSS score 8.1 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-151236
+   (CVSS score 8.1 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-120375
+   (CVSS score 7.5 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+ * CVE-2026-142145
+   (CVSS score 7.5 - CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H)
+ * CVE-2026-154253 / GHSA-xc34-wp49-wv54
+   (CVSS score 7.5 - CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H)
+ * CVE-2026-154254 / GHSA-gvfp-wfqm-65f5
+   (CVSS score 7.1 - CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H)
+ * CVE-2026-142146
+   (CVSS score 5.9 - CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:L)
+ * nmbd CWE-125 (Out-of-bounds Read)
+   (CVSS score 4.8 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L)
+bug: [60285]
+cve:
+ - CVE-2026-125632
+ - CVE-2026-135113
+ - CVE-2026-125636
+ - CVE-2026-135112
+ - CVE-2026-135115
+ - CVE-2026-142144
+ - CVE-2026-142147
+ - CVE-2026-142149
+ - CVE-2026-151236
+ - CVE-2026-120375
+ - CVE-2026-142145
+ - CVE-2026-142146

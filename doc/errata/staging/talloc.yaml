@@ -1,0 +1,13 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: talloc
+fix: 2.6.0-1~bpo10+1
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-151236
+   (CVSS score 8.1 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H)
+bug: [60285]
+cve:
+ - CVE-2026-151236
