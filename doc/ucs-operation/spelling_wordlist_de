@@ -164,7 +164,9 @@ Reverse-Lookup
 Richtlinienvariablen
 Root-Berechtigungen
 Root-Freigabe
+Root-Verzeichnis
 Root-Verzeichnisse
+Root-Verzeichnisses
 SSH-Dienst
 SSH-Sitzung
 SSO-Servers
@@ -199,6 +201,7 @@ Upstream-Servers
 Verifizierungsprozess
 Versionierung
 Versionierungsstrategie
+Verzeichnisfreigaben
 Warn-Dashboard
 Widerrufsliste
 Ziel-App

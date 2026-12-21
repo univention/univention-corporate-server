@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 17:09+0000\n"
-"PO-Revision-Date: 2026-12-19 18:30+0100\n"
+"POT-Creation-Date: 2026-12-21 17:36+0000\n"
+"PO-Revision-Date: 2026-12-21 18:40+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -5509,6 +5509,217 @@ msgstr ""
 "Zeitanfragen. Wenn Sie die :term:`UCR-Variable <UCR variable>` "
 ":envvar:`ntp/signed` auf ``yes`` setzen, signiert Samba NTP-Antworten."
 
+#: ../../system-administration/shares/access-rights.rst:7
+msgid "Access rights to data in shares"
+msgstr "Zugriffsrechte auf Daten in Freigaben"
+
+#: ../../system-administration/shares/access-rights.rst:9
+msgid ""
+"A domain administrator manages access permissions to files in Nubus for "
+"UCS using users and groups. All the file servers in the UCS domain access"
+" identical user and group data through the LDAP directory."
+msgstr ""
+"Ein Domänenadministrator verwaltet die Zugriffsrechte auf Dateien in "
+"Nubus für UCS mithilfe von Benutzern und Gruppen. Alle Dateiserver in der"
+" UCS-Domäne greifen über das LDAP-Verzeichnis auf identische Benutzer- "
+"und Gruppendaten zu."
+
+#: ../../system-administration/shares/access-rights.rst:14
+msgid "Three access rights apply to each file:"
+msgstr "Für jede Datei gelten drei Zugriffsrechte:"
+
+#: ../../system-administration/shares/access-rights.rst:16
+msgid "Read"
+msgstr "Lesen"
+
+#: ../../system-administration/shares/access-rights.rst:17
+msgid "Write"
+msgstr "Schreiben"
+
+#: ../../system-administration/shares/access-rights.rst:18
+msgid "Execute"
+msgstr "Ausführen"
+
+#: ../../system-administration/shares/access-rights.rst:20
+msgid ""
+"Three access rights also apply per directory: read and write are the "
+"same. The execute permission here refers to the permission to enter a "
+"directory."
+msgstr ""
+"Auch für jedes Verzeichnis gelten drei Zugriffsrechte: Lesen und "
+"Schreiben haben dieselbe Bedeutung. Das Ausführungsrecht bezeichnet hier "
+"das Recht, ein Verzeichnis zu betreten."
+
+#: ../../system-administration/shares/access-rights.rst:24
+msgid ""
+"A user and a group own each file or directory. You can apply the three "
+"permissions to the owner, the owning group, and others."
+msgstr ""
+"Jede Datei und jedes Verzeichnis hat einen Eigentümer und eine Gruppe. "
+"Sie können die drei Rechte für den Eigentümer, die zugehörige Gruppe und "
+"andere Benutzer festlegen."
+
+#: ../../system-administration/shares/access-rights.rst:27
+msgid "setuid"
+msgstr "setuid"
+
+#: ../../system-administration/shares/access-rights.rst:28
+msgid ""
+"If an executable file has the *setuid* option, users can run it with the "
+"privileges of the file owner."
+msgstr ""
+"Hat eine ausführbare Datei die Option *setuid*, können Benutzer sie mit "
+"den Rechten des Dateieigentümers ausführen."
+
+#: ../../system-administration/shares/access-rights.rst:31
+msgid "setgid"
+msgstr "setgid"
+
+#: ../../system-administration/shares/access-rights.rst:32
+msgid ""
+"If a directory has the *setgid* option, newly created files inherit the "
+"directory's owner group. Newly created subdirectories also inherit the "
+"*setgid* option."
+msgstr ""
+"Hat ein Verzeichnis die Option *setgid*, erben neu erstellte Dateien die "
+"Gruppe des Verzeichnisses. Neu erstellte Unterverzeichnisse erben "
+"zusätzlich die Option *setgid*."
+
+#: ../../system-administration/shares/access-rights.rst:36
+msgid "sticky bit"
+msgstr "Sticky Bit"
+
+#: ../../system-administration/shares/access-rights.rst:37
+msgid ""
+"If a directory has the *sticky bit* option, only the file owner, the "
+"directory owner, or a privileged user can delete or rename a file in that"
+" directory. They also need the permissions required for the operation."
+msgstr ""
+"Hat ein Verzeichnis die Option *Sticky Bit*, können nur der "
+"Dateieigentümer, der Verzeichniseigentümer oder ein privilegierter "
+"Benutzer eine Datei in diesem Verzeichnis löschen oder umbenennen. Dafür "
+"benötigen sie außerdem die für die jeweilige Aktion erforderlichen "
+"Rechte."
+
+#: ../../system-administration/shares/access-rights.rst:42
+msgid ""
+"For Samba shares, you can allow users with write access to a file or "
+"directory to change its permissions. By default, the option remains "
+"deactivated. For more information about share settings, see :external+uv-"
+"nubus-manual:ref:`nubus-domain-shares` in :cite:t:`uv-nubus-manual`."
+msgstr ""
+"Für Samba-Freigaben können Sie Benutzern mit Schreibzugriff auf eine "
+"Datei oder ein Verzeichnis erlauben, deren Zugriffsrechte zu ändern. "
+"Standardmäßig ist diese Option deaktiviert. Weitere Informationen zu den "
+"Einstellungen für Freigaben finden Sie unter "
+":external+uv-"
+"nubus-manual:ref:`nubus-domain-shares` im :cite:t:`uv-nubus-manual`."
+
+#: ../../system-administration/shares/access-rights.rst:49
+msgid ""
+"When you create a directory share, the listener sets the owner, group, "
+"and permissions of the share's root directory. If the directory already "
+"exists, the listener also applies these settings to it. The listener "
+"doesn't apply these settings recursively to existing contents."
+msgstr ""
+"Wenn Sie eine Verzeichnisfreigabe erstellen, setzt der Listener den "
+"Eigentümer, die Gruppe und die Zugriffsrechte des Root-Verzeichnisses der"
+" Freigabe. Falls das Verzeichnis bereits existiert, wendet der Listener "
+"diese Einstellungen auch darauf an. Auf vorhandene Inhalte wendet er die "
+"Einstellungen nicht rekursiv an."
+
+#: ../../system-administration/shares/access-rights.rst:54
+msgid ""
+"Changes to permissions made directly in the file system don't update the "
+"LDAP directory. If you change the owner, group, or permissions in the "
+"management module :guilabel:`Shares`, the listener applies the changed "
+"settings to the share's root directory. This can overwrite changes made "
+"directly in the file system. Use the management module to manage settings for "
+"the share's root directory. To adjust permissions on subordinate "
+"directories, use a client such as Windows Explorer or commands on the "
+"file server."
+msgstr ""
+"Änderungen an Zugriffsrechten direkt im Dateisystem aktualisieren nicht das "
+"LDAP-Verzeichnis. Wenn Sie den Eigentümer, die Gruppe oder die "
+"Zugriffsrechte im Verwaltungsmodul :guilabel:`Freigaben` ändern, wendet "
+"der Listener die geänderten Einstellungen auf das Root-Verzeichnis der "
+"Freigabe an. Dabei können Änderungen überschrieben werden, die direkt im "
+"Dateisystem vorgenommen wurden. Verwenden Sie das Verwaltungsmodul, um die "
+"Einstellungen für das Root-Verzeichnis der Freigabe zu verwalten. Um "
+"Zugriffsrechte auf untergeordnete Verzeichnisse anzupassen, verwenden Sie"
+" einen Client wie Windows Explorer oder Befehle auf dem Dateiserver."
+
+#: ../../system-administration/shares/access-rights.rst:64
+msgid ""
+"Samba uses the special *homes* share as a template for shares of users' "
+"home directories. When Samba creates a home directory share from this "
+"template, it uses the user's home directory as the path. The share "
+"settings and the permissions on the home directory both affect access."
+msgstr ""
+"Samba verwendet die spezielle Freigabe *homes* als Vorlage für Freigaben "
+"der Heimatverzeichnisse von Benutzern. Wenn Samba eine Freigabe für ein "
+"Heimatverzeichnis anhand dieser Vorlage erstellt, verwendet es das "
+"Heimatverzeichnis des Benutzers als Pfad. Sowohl die Einstellungen der "
+"Freigabe als auch die Rechte am Heimatverzeichnis beeinflussen den "
+"Zugriff."
+
+#: ../../system-administration/shares/index.rst:9
+msgid ""
+"Nubus for UCS supports the central management of directory shares. A "
+"Domain Administrator creates a share using the management module "
+":guilabel:`Shares` and selects the host for the share. Domain replication"
+" distributes the directory change to the listener on the host, where "
+"listener modules update the NFS or Samba configuration for the share. For"
+" information about the available hosts and other settings, see :external"
+"+uv-nubus-manual:ref:`nubus-domain-shares` in :cite:t:`uv-nubus-manual`."
+msgstr ""
+"Nubus für UCS unterstützt die zentrale Verwaltung von "
+"Verzeichnisfreigaben. Ein Domänenadministrator erstellt eine Freigabe im "
+"Verwaltungsmodul :guilabel:`Freigaben` und wählt den Rechner für die "
+"Freigabe aus. Die Domänenreplikation verteilt die Änderung im "
+"Verzeichnisdienst an den Listener auf dem Rechner. Dort aktualisieren "
+"Listener-Module die NFS- oder Samba-Konfiguration für die Freigabe. "
+"Informationen zu den verfügbaren Rechnern und weiteren Einstellungen "
+"finden Sie unter :external+uv-nubus-manual:ref:`nubus-domain-shares` im "
+":cite:t:`uv-nubus-manual`."
+
+#: ../../system-administration/shares/index.rst:18
+msgid ""
+"Clients can access shares using CIFS, NFS, or both. Windows and Linux "
+"clients support CIFS. NFS support is primarily available on Linux and "
+"Unix clients. Clients can mount NFS shares managed in the management "
+"module using NFSv3 or NFSv4."
+msgstr ""
+"Clients können über CIFS, NFS oder beide Protokolle auf Freigaben "
+"zugreifen. Windows- und Linux-Clients unterstützen CIFS. NFS wird "
+"hauptsächlich auf Linux- und Unix-Clients unterstützt. Clients können im "
+"Managementmodul verwaltete NFS-Freigaben über NFSv3 oder NFSv4 einbinden."
+
+#: ../../system-administration/shares/index.rst:23
+msgid ""
+"If you delete a file share on a server, the shared files remain in the "
+"directory."
+msgstr ""
+"Wenn Sie eine Dateifreigabe auf einem Server löschen, bleiben die "
+"freigegebenen Dateien im Verzeichnis erhalten."
+
+#: ../../system-administration/shares/index.rst:26
+msgid ""
+"To use access control lists (ACLs) on a share, the underlying Linux file "
+"system must support POSIX ACLs. In Nubus for UCS, the file systems "
+"``ext4`` and ``XFS`` support POSIX ACLs. The Samba configuration also "
+"allows storing DOS file attributes in extended attributes of the Unix "
+"file system. To use extended attributes, mount the partition with the "
+"mount option ``user_xattr``."
+msgstr ""
+"Um Zugriffssteuerungslisten (ACLs) auf einer Freigabe zu verwenden, muss "
+"das zugrunde liegende Linux-Dateisystem POSIX-ACLs unterstützen. In Nubus"
+" für UCS unterstützen die Dateisysteme ``ext4`` und ``XFS`` POSIX-ACLs. "
+"Die Samba-Konfiguration erlaubt außerdem, DOS-Dateiattribute in "
+"erweiterten Attributen des Unix-Dateisystems zu speichern. Um erweiterte "
+"Attribute zu verwenden, binden Sie die Partition mit der Mount-Option "
+"``user_xattr`` ein."
+
 #: ../../system-administration/shares/msdfs.rst:7
 msgid "Microsoft Distributed File System (MSDFS)"
 msgstr "Microsoft Distributed File System (MSDFS)"
@@ -5523,9 +5734,9 @@ msgid ""
 msgstr ""
 "Das Microsoft Distributed File System (MSDFS) ist ein verteiltes "
 "Dateisystem. Es ermöglicht den Zugriff auf Freigaben über mehrere Server "
-"und Pfade hinweg als virtuelle Verzeichnishierarchie. Eine MSDFS-Referenz "
-"kann auf mehrere alternative Freigaben verweisen, was die Verteilung von "
-"Client-Zugriffen auf mehrere Server erleichtern kann."
+"und Pfade hinweg als virtuelle Verzeichnishierarchie. Eine MSDFS-Referenz"
+" kann auf mehrere alternative Freigaben verweisen, was die Verteilung von"
+" Client-Zugriffen auf mehrere Server erleichtern kann."
 
 #: ../../system-administration/shares/msdfs.rst:15
 msgid ""
@@ -5536,11 +5747,10 @@ msgid ""
 "manual`."
 msgstr ""
 "Die Option *MSDFS Root* für eine Freigabe gibt an, dass Sie das "
-"freigegebene Verzeichnis für MSDFS verwenden können. Referenzen auf andere "
-"Freigaben erscheinen nur in einem MSDFS-Root. Weitere Informationen zur "
-"Verwaltung von Freigaben finden Sie unter "
-":external+uv-nubus-manual:ref:`nubus-domain-shares` in "
-":cite:t:`uv-nubus-manual`."
+"freigegebene Verzeichnis für MSDFS verwenden können. Referenzen auf "
+"andere Freigaben erscheinen nur in einem MSDFS-Root. Weitere "
+"Informationen zur Verwaltung von Freigaben finden Sie unter :external+uv-"
+"nubus-manual:ref:`nubus-domain-shares` in :cite:t:`uv-nubus-manual`."
 
 #: ../../system-administration/shares/msdfs.rst:22
 msgid ""
@@ -5550,12 +5760,12 @@ msgid ""
 "set`. Then, as ``root``, run the command in :numref:`system-"
 "administration-shares-msdfs-restart-samba-listing` on the file server."
 msgstr ""
-"Setzen Sie auf dem Dateiserver, der die MSDFS-Root-Freigabe bereitstellt, "
-"die :term:`UCR-Variable <UCR variable>` :envvar:`samba/enable-msdfs` auf "
-"``yes``. Informationen zum Setzen von UCR-Variablen finden Sie unter "
-":ref:`system-administration-ucr-command-line-set`. Führen Sie anschließend "
-"als ``root`` den Befehl in :numref:`system-administration-shares-msdfs-"
-"restart-samba-listing` auf dem Dateiserver aus."
+"Setzen Sie auf dem Dateiserver, der die MSDFS-Root-Freigabe bereitstellt,"
+" die :term:`UCR-Variable <UCR variable>` :envvar:`samba/enable-msdfs` auf"
+" ``yes``. Informationen zum Setzen von UCR-Variablen finden Sie unter "
+":ref:`system-administration-ucr-command-line-set`. Führen Sie "
+"anschließend als ``root`` den Befehl in :numref:`system-administration-"
+"shares-msdfs-restart-samba-listing` auf dem Dateiserver aus."
 
 #: ../../system-administration/shares/msdfs.rst:30
 msgid "Restart Samba"
@@ -5577,9 +5787,9 @@ msgid ""
 "the server."
 msgstr ""
 "In diesem Beispiel ist die Freigabe :file:`fa` auf dem Server ``sa`` das "
-"MSDFS-Root. Die Referenz :file:`tofb` verweist auf die Freigabe :file:`fb` "
-"auf dem Server ``sb``. Die Einstellung *Directory* der Root-Freigabe gibt "
-"deren Pfad auf dem Server an."
+"MSDFS-Root. Die Referenz :file:`tofb` verweist auf die Freigabe "
+":file:`fb` auf dem Server ``sb``. Die Einstellung *Directory* der Root-"
+"Freigabe gibt deren Pfad auf dem Server an."
 
 #: ../../system-administration/shares/msdfs.rst:42
 msgid ""
@@ -5591,16 +5801,18 @@ msgstr ""
 "Verzeichnis aus."
 
 #: ../../system-administration/shares/msdfs.rst:46
+msgid "Clients that support MSDFS display the reference as a regular directory."
+msgstr ""
+"Clients, die MSDFS unterstützen, zeigen die Referenz als reguläres "
+"Verzeichnis an."
+
+#: ../../system-administration/shares/msdfs.rst:48
 msgid "Create an MSDFS reference"
 msgstr "Eine MSDFS-Referenz erstellen"
 
-#: ../../system-administration/shares/msdfs.rst:46
+#: ../../system-administration/shares/msdfs.rst:48
 msgid "$ ln -s msdfs:sb\\\\fb tofb"
 msgstr "$ ln -s msdfs:sb\\\\fb tofb"
-
-#: ../../system-administration/shares/msdfs.rst:52
-msgid "Clients that support MSDFS display the reference as a regular directory."
-msgstr "Clients, die MSDFS unterstützen, zeigen die Referenz als reguläres Verzeichnis an."
 
 #: ../../system-administration/shares/msdfs.rst:56
 msgid ""
@@ -5619,8 +5831,8 @@ msgid ""
 "For more information about this issue, see :cite:t:`samba3-howto-"
 "chapter-20`."
 msgstr ""
-"Weitere Informationen zu diesem Thema finden Sie in "
-":cite:t:`samba3-howto-chapter-20`."
+"Weitere Informationen zu diesem Thema finden Sie in :cite:t:`samba3"
+"-howto-chapter-20`."
 
 #: ../../system-administration/system-services.rst:9
 msgid ""
