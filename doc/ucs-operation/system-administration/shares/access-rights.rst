@@ -6,58 +6,64 @@
 Access rights to data in shares
 ===============================
 
-Access permissions to files are managed in UCS using users and groups. All the
-file servers in the UCS domain access identical user and group data via the LDAP
-directory.
+A domain administrator manages access permissions to files in Nubus for UCS
+using users and groups.
+All the file servers in the UCS domain access identical user and group data
+through the LDAP directory.
 
-Three access rights are differentiated per file:
+Three access rights apply to each file:
 
-* read
-* write
-* execute
+* Read
+* Write
+* Execute
 
-Three access rights also apply per directory: read and write are the same; the
-execute permission here refers to the permission to enter a directory.
+Three access rights also apply per directory:
+read and write are the same.
+The execute permission here refers to the permission to enter a directory.
 
-Each file/directory is owned by a user and a group. The three permission
-outlined above can be applied to the user owner, the owner group and all others.
+A user and a group own each file or directory.
+You can apply the three permissions to the owner, the owning group, and others.
 
 setuid
-   If the *setuid* option is set for an executable file, it can be run by users
-   with the privileges of the owner of the file.
+   If an executable file has the *setuid* option,
+   users can run it with the privileges of the file owner.
 
 setgid
-   If the *setgid* option is set for a directory, files saved there inherit the
-   directory's owner group. If further directories are created, they also
-   inherit the option.
+   If a directory has the *setgid* option,
+   newly created files inherit the directory's owner group.
+   Newly created subdirectories also inherit the *setgid* option.
 
 sticky bit
-   If the *sticky bit* option is enabled for a directory, files in this
-   directory can only be deleted by the owner of the file or the root user.
+   If a directory has the *sticky bit* option,
+   only the file owner, the directory owner, or a privileged user
+   can delete or rename a file in that directory.
+   They also need the permissions required for the operation.
 
-Access control lists allow even more complex permission models. The
-configuration of ACLs is described in `SDB 1042 <univention-kb_>`_.
+For Samba shares, you can allow users with write access to a file or directory
+to change its permissions.
+By default, the option remains deactivated.
+For more information about share settings,
+see :external+uv-nubus-manual:ref:`nubus-domain-shares`
+in :cite:t:`uv-nubus-manual`.
 
-In the Unix permission model - and thus under UCS - write permission is not
-sufficient to change the permissions of a file. This is limited to the
-owner/owner group of a file. In contrast, under Microsoft Windows all users with
-write permissions also have the permission to change the permissions. This
-scheme can be adjusted for CIFS shares (see :ref:`shares-management`).
+When you create a directory share,
+the listener sets the owner, group, and permissions of the share's root directory.
+If the directory already exists, the listener also applies these settings to it.
+The listener doesn't apply these settings recursively to existing contents.
 
-Only initial users and access permissions are assigned when a directory share is
-created. If the directory already exists, the permissions of the existing
-directory are adjusted.
+Changes to permissions made directly in the file system
+don't update the LDAP directory.
+If you change the owner, group, or permissions in the management module
+:guilabel:`Shares`,
+the listener applies the changed settings to the share's root directory.
+This can overwrite changes made directly in the file system.
+Use the management module to manage settings for the share's root directory.
+To adjust permissions on subordinate directories,
+use a client such as Windows Explorer or commands on the file server.
 
-Changes to the permissions of a shared directory performed directly in the file
-system are not forwarded to the LDAP directory. If the permissions/owners are
-edited with the UMC module :guilabel:`Shares`, the changes in the file system
-are overwritten. Settings to the root directory of a file share should thus only
-be set and edited with the UMC module. Additional adjustment of the access
-permissions of the subordinate directories are then performed via the accessing
-clients, e.g., via Windows Explorer, or directly via command line commands on
-the file server.
-
-The *homes* share plays a special role within Samba. This share is used for
-sharing the home directories of the users. This share is automatically converted
-to the user's home directory. Samba therefore ignores the rights assigned to the
-share, and uses the rights of the respective home directory instead.
+Samba uses the special *homes* share as a template
+for shares of users' home directories.
+When Samba creates a home directory share from this template,
+it uses the user's home directory as the path.
+The share settings and the permissions on the home directory
+both affect access.

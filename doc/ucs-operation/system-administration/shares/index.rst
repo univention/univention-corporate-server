@@ -6,22 +6,29 @@
 File shares
 ===========
 
-UCS supports the central management of directory shares. A share registered via
-the UMC module :guilabel:`Shares` is created on an arbitrary UCS server system
-as part of the UCS domain replication.
+Nubus for UCS supports the central management of directory shares.
+A Domain Administrator creates a share using the management module :guilabel:`Shares`
+and selects the host for the share.
+Domain replication distributes the directory change to the listener on the host,
+where listener modules update the NFS or Samba configuration for the share.
+For information about the available hosts and other settings,
+see :external+uv-nubus-manual:ref:`nubus-domain-shares`
+in :cite:t:`uv-nubus-manual`.
 
-Provision for accessing clients can occur via CIFS (supported by Windows/Linux
-clients) and/or NFS (primarily supported by Linux/Unix). The NFS shares managed
-in the UMC module can be mounted by clients both via NFSv3 and via NFSv4.
+Clients can access shares using CIFS, NFS, or both.
+Windows and Linux clients support CIFS.
+NFS support is primarily available on Linux and Unix clients.
+Clients can mount NFS shares managed in the management module using NFSv3 or NFSv4.
 
-If a file share is deleted on a server, the shared files in the directory are
-preserved.
+If you delete a file share on a server,
+the shared files remain in the directory.
 
-To be able to use access control lists on a share, the underlying Linux file
-system must support POSIX ACLs. In UCS the file systems ``ext4`` and ``XFS``
-support POSIX ACLs. The Samba configuration also allows storing DOS file
-attributes in extended attributes of the Unix file system. To use extended
-attributes, the partition must be mounted using the mount option ``user_xattr``.
+To use access control lists (ACLs) on a share,
+the underlying Linux file system must support POSIX ACLs.
+In Nubus for UCS, the file systems ``ext4`` and ``XFS`` support POSIX ACLs.
+The Samba configuration also allows storing DOS file attributes
+in extended attributes of the Unix file system.
+To use extended attributes, mount the partition with the mount option ``user_xattr``.
 
 .. toctree::
 
