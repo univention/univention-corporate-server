@@ -198,6 +198,9 @@ pin_packages="libecpg-compat3 libecpg-compat3-dbgsym libecpg-dev libecpg-dev-dbg
 # src libzstd
 pin_packages+=" libzstd-dev libzstd1 libzstd1-dbgsym libzstd1-udeb zstd zstd-dbgsym"
 
+# src talloc
+pin_packages+=" libtalloc2 python3-talloc"
+
 [ -f /etc/apt/preferences.d/99ucs510.pref ] ||
 cat >/etc/apt/preferences.d/99ucs510.pref <<__PREF__
 Package: $pin_packages
