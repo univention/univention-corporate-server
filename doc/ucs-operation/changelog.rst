@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 21. Dec 2026
+     - :ref:`system-administration-shares-access-rights`
+     - Add section about access rights in file shares.
+
    * - 18. Dec 2026
      - :ref:`system-administration-shares-msdfs`
      - Add section about support for Microsoft Distributed File System (MSDFS).
