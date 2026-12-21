@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Manual for users and "
 "administrators\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 15:53+0000\n"
-"PO-Revision-Date: 2026-12-19 16:54+0100\n"
+"POT-Creation-Date: 2026-12-21 15:18+0000\n"
+"PO-Revision-Date: 2026-12-21 16:20+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -23,163 +23,15 @@ msgstr "Zugriffsrechte auf Daten in Freigaben"
 
 #: ../../shares/access-rights.rst:9
 msgid ""
-"Access permissions to files are managed in UCS using users and groups. "
-"All the file servers in the UCS domain access identical user and group "
-"data via the LDAP directory."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-access-rights` in :cite:t:`uv-ucs-"
+"operation`."
 msgstr ""
-"Die Verwaltung von Zugriffsrechten auf Dateien erfolgt in UCS anhand von "
-"Benutzern und Gruppen. Alle Fileserver der UCS-Domäne greifen über das "
-"LDAP-Verzeichnis auf identische Benutzer- und Gruppendaten zu."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares-access-rights` in :cite:t:`uv-ucs-operation` "
+"verschoben."
 
-#: ../../shares/access-rights.rst:13
-msgid "Three access rights are differentiated per file:"
-msgstr "Pro Datei werden drei Zugriffsrechte unterschieden:"
-
-#: ../../shares/access-rights.rst:15
-msgid "read"
-msgstr "Lesen"
-
-#: ../../shares/access-rights.rst:16
-msgid "write"
-msgstr "Schreiben"
-
-#: ../../shares/access-rights.rst:17
-msgid "execute"
-msgstr "Ausführen"
-
-#: ../../shares/access-rights.rst:19
-msgid ""
-"Three access rights also apply per directory: read and write are the "
-"same; the execute permission here refers to the permission to enter a "
-"directory."
-msgstr ""
-"Pro Verzeichnis gelten ebenfalls drei Zugriffsrechte: Lesen, Schreiben "
-"und das Recht zu Ausführen von Programm, dass sich hier auf die "
-"Berechtigung bezieht, in ein Verzeichnis zu wechseln."
-
-#: ../../shares/access-rights.rst:22
-msgid ""
-"Each file/directory is owned by a user and a group. The three permission "
-"outlined above can be applied to the user owner, the owner group and all "
-"others."
-msgstr ""
-"Jede Datei/Verzeichnis wird von einem Benutzer und einer Gruppe besessen."
-" Die drei oben genannten Rechte können jeweils auf den Besitzer, die "
-"Besitzer-Gruppe und alle anderen angewendet werden."
-
-#: ../../shares/access-rights.rst:25
-msgid "setuid"
-msgstr "setuid"
-
-#: ../../shares/access-rights.rst:26
-msgid ""
-"If the *setuid* option is set for an executable file, it can be run by "
-"users with the privileges of the owner of the file."
-msgstr ""
-"Ist die *setuid*-Option für eine ausführbare Datei gesetzt, kann diese "
-"von Benutzern mit den Rechten des Besitzers oder der Besitzergruppe "
-"ausgeführt werden."
-
-#: ../../shares/access-rights.rst:29
-msgid "setgid"
-msgstr "setgid"
-
-#: ../../shares/access-rights.rst:30
-msgid ""
-"If the *setgid* option is set for a directory, files saved there inherit "
-"the directory's owner group. If further directories are created, they "
-"also inherit the option."
-msgstr ""
-"Wird die Option *setgid* für ein Verzeichnis gesetzt, erben dort "
-"angelegte Dateien die Besitzergruppe des Verzeichnisses. Werden weitere "
-"Verzeichnisse angelegt, erben diese ebenfalls die Option."
-
-#: ../../shares/access-rights.rst:34
-msgid "sticky bit"
-msgstr "sticky bit"
-
-#: ../../shares/access-rights.rst:35
-msgid ""
-"If the *sticky bit* option is enabled for a directory, files in this "
-"directory can only be deleted by the owner of the file or the root user."
-msgstr ""
-"Ist die Option *sticky bit* für ein Verzeichnis aktiviert, können Dateien"
-" in dem Verzeichnis nur von dem Besitzer der Datei oder durch den root-"
-"Benutzer gelöscht werden."
-
-#: ../../shares/access-rights.rst:38
-msgid ""
-"Access control lists allow even more complex permission models. The "
-"configuration of ACLs is described in `SDB 1042 <univention-kb_>`_."
-msgstr ""
-"Mit Access Control Lists sind noch mächtigere Berechtigungsmodelle "
-"möglich. Die Konfiguration von ACLs ist in `SDB 1042 <univention-kb_>`_ "
-"beschrieben."
-
-#: ../../shares/access-rights.rst:41
-msgid ""
-"In the Unix permission model - and thus under UCS - write permission is "
-"not sufficient to change the permissions of a file. This is limited to "
-"the owner/owner group of a file. In contrast, under Microsoft Windows all"
-" users with write permissions also have the permission to change the "
-"permissions. This scheme can be adjusted for CIFS shares (see :ref"
-":`shares-management`)."
-msgstr ""
-"Im Unix-Berechtigungsmodell - und somit unter UCS - reicht das "
-"Schreibrecht auf eine Datei nicht aus, um die Berechtigungen einer Datei "
-"zu verändern. Dies bleibt den Besitzern/der Besitzergruppe einer Datei "
-"vorbehalten. Unter Microsoft Windows hingegen verfügen alle Benutzer mit "
-"Schreibrechten auch über die Berechtigung, die Berechtigungen anzupassen."
-" Dieses Verhalten kann für CIFS-Freigaben angepasst werden (siehe :ref"
-":`shares-management`)."
-
-#: ../../shares/access-rights.rst:47
-msgid ""
-"Only initial users and access permissions are assigned when a directory "
-"share is created. If the directory already exists, the permissions of the"
-" existing directory are adjusted."
-msgstr ""
-"Beim Anlegen einer Verzeichnisfreigabe werden nur initiale Besitzer und "
-"Zugriffsrechte vergeben. Existiert das Verzeichnis bereits, werden die "
-"Berechtigungen des vorhandenen Verzeichnisses angepasst."
-
-#: ../../shares/access-rights.rst:51
-msgid ""
-"Changes to the permissions of a shared directory performed directly in "
-"the file system are not forwarded to the LDAP directory. If the "
-"permissions/owners are edited with the UMC module :guilabel:`Shares`, the"
-" changes in the file system are overwritten. Settings to the root "
-"directory of a file share should thus only be set and edited with the UMC"
-" module. Additional adjustment of the access permissions of the "
-"subordinate directories are then performed via the accessing clients, "
-"e.g., via Windows Explorer, or directly via command line commands on the "
-"file server."
-msgstr ""
-"Berechtigungsänderungen an einem freigegebenen Verzeichnis, die direkt im"
-" Dateisystem vorgenommen wurden, werden nicht an das LDAP-Verzeichnis "
-"weitergeleitet. Werden Berechtigungen oder Besitzer im UMC-Modul "
-":guilabel:`Freigaben` bearbeitet, werden die Änderungen im Dateisystem "
-"überschrieben. Einstellungen der Freigabewurzel sollten deshalb nur mit "
-"dem UMC-Modul gesetzt und bearbeitet werden. Die weitere Anpassung der "
-"Zugriffsrechte der unterliegenden Verzeichnisses erfolgt dann von den "
-"zugreifenden Clients, z.B. über den Windows-Explorer, oder direkt über "
-"Kommandozeilenbefehle auf dem Fileserver."
-
-#: ../../shares/access-rights.rst:60
-msgid ""
-"The *homes* share plays a special role within Samba. This share is used "
-"for sharing the home directories of the users. This share is "
-"automatically converted to the user's home directory. Samba therefore "
-"ignores the rights assigned to the share, and uses the rights of the "
-"respective home directory instead."
-msgstr ""
-"Die Freigabe *homes* nimmt unter Samba eine Sonderstellung ein. Sie dient"
-" der Freigabe der Heimatverzeichnisse der Benutzer. Für jeden Benutzer "
-"wird diese Freigabe automatisch in das eigene Heimatverzeichnis "
-"umgewandelt. Deswegen ignoriert Samba die zugewiesenen Rechte der "
-"Freigabe und verwendet die Rechte des jeweiligen Heimatverzeichnisses."
-
-#: ../../shares/index.rst:27
+#: ../../shares/index.rst:14
 msgid "Chapter contents:"
 msgstr "Kapitelinhalte:"
 
@@ -189,52 +41,12 @@ msgstr "Verwaltung von Freigaben"
 
 #: ../../shares/index.rst:10
 msgid ""
-"UCS supports the central management of directory shares. A share "
-"registered via the UMC module :guilabel:`Shares` is created on an "
-"arbitrary UCS server system as part of the UCS domain replication."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"UCS unterstützt die zentrale Verwaltung von Verzeichnisfreigaben. Eine im"
-" UMC-Modul :guilabel:`Freigaben` registrierte Freigabe wird im Rahmen der"
-" UCS-Domänenreplikation auf beliebigen Serversystemen der UCS-Domäne "
-"angelegt."
-
-#: ../../shares/index.rst:14
-msgid ""
-"Provision for accessing clients can occur via CIFS (supported by "
-"Windows/Linux clients) and/or NFS (primarily supported by Linux/Unix). "
-"The NFS shares managed in the UMC module can be mounted by clients both "
-"via NFSv3 and via NFSv4."
-msgstr ""
-"Die Bereitstellung für die zugreifenden Clients kann über CIFS "
-"(unterstützt von Windows/Linux-Clients) und/oder NFS (vorrangig "
-"unterstützt von Linux/Unix) erfolgen. Die im UMC-Modul verwalteten NFS-"
-"Freigaben können von Clients sowohl über NFSv3, als auch über NFSv4 "
-"eingebunden werden."
-
-#: ../../shares/index.rst:18
-msgid ""
-"If a file share is deleted on a server, the shared files in the directory"
-" are preserved."
-msgstr ""
-"Wird eine Verzeichnisfreigabe gelöscht, bleiben die in dem Verzeichnis "
-"freigegebenen Daten auf einem Server erhalten."
-
-#: ../../shares/index.rst:21
-msgid ""
-"To be able to use access control lists on a share, the underlying Linux "
-"file system must support POSIX ACLs. In UCS the file systems ``ext4`` and"
-" ``XFS`` support POSIX ACLs. The Samba configuration also allows storing "
-"DOS file attributes in extended attributes of the Unix file system. To "
-"use extended attributes, the partition must be mounted using the mount "
-"option ``user_xattr``."
-msgstr ""
-"Um auf einer Freigabe Access Control Lists einzusetzen, muss das "
-"unterliegende Linux-Dateisystem POSIX-ACLs unterstützen. In UCS "
-"unterstützen die Dateisysteme ``ext4`` und ``XFS`` POSIX-ACLs. Die Samba-"
-"Konfiguration erlaubt außerdem die Speicherung von DOS-Datei-Attributen "
-"in erweiterten Attributen des Unix-Dateisystems. Um erweiterte Attribute "
-"zu nutzen, muss die Partition mit der Mount-Option ``user_xattr`` "
-"eingebunden werden."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares` in :cite:t:`uv-ucs-operation` "
+"verschoben."
 
 #: ../../shares/msdfs.rst:7
 msgid "Support for MSDFS"
@@ -246,7 +58,8 @@ msgid ""
 ":`system-administration-shares-msdfs` in :cite:t:`uv-ucs-operation`."
 msgstr ""
 "Der Inhalt dieses Abschnitts wurde nach :external+uv-nubus-manual:ref"
-":`system-administration-shares-msdfs` in :cite:t:`uv-ucs-operation` verschoben."
+":`system-administration-shares-msdfs` in :cite:t:`uv-ucs-operation` "
+"verschoben."
 
 #: ../../shares/quota.rst:7
 msgid "Configuration of file system quota"
