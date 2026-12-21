@@ -1,0 +1,33 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: expat
+fix: 2.5.0-1+deb12u6
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-141595, CVE-2026-137992, CVE-2026-115506 (CVSS score 7.5 -
+   CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-141596, CVE-2026-118370, CVE-2026-117610, CVE-2026-113351 (CVSS
+   score 5.9 - CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-124317 (CVSS score 4.8 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L).
+ * CVE-2026-128241 (CVSS score 4.4 -
+   CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N).
+ * CVE-2026-134703 (CVSS score 3.7 -
+   CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N).
+ * CVE-2026-41080 (CVSS score 2.9 -
+   CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L).
+bug: [60325]
+cve:
+- CVE-2026-41080
+- CVE-2026-113351
+- CVE-2026-115506
+- CVE-2026-117610
+- CVE-2026-118370
+- CVE-2026-124317
+- CVE-2026-128241
+- CVE-2026-134703
+- CVE-2026-137992
+- CVE-2026-141595
+- CVE-2026-141596
