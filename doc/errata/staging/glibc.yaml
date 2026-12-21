@@ -1,0 +1,13 @@
+product: ucs
+release: "5.0"
+version: [10]
+scope: ucs_5.0-0-errata5.0-10
+src: glibc
+fix: 2.28-10+deb10u6
+desc: |
+ This update addresses the following issue:
+ * CVE-2026-136270 (CVSS score 7.8 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+bug: [60327]
+cve:
+- CVE-2026-136270
