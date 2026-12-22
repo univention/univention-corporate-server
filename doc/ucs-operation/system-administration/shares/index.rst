@@ -33,4 +33,5 @@ To use extended attributes, mount the partition with the mount option ``user_xat
 .. toctree::
 
    access-rights
+   quota
    msdfs
