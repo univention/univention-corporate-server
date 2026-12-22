@@ -21,6 +21,10 @@ Year 2026
      - Chapter or topic
      - Change
 
+   * - 22. Dec 2026
+     - :ref:`system-administration-shares-quota`
+     - Add section about file system quota.
+
    * - 21. Dec 2026
      - :ref:`system-administration-shares-access-rights`
      - Add section about access rights in file shares.
