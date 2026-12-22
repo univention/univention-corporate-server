@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Univention Corporate Server - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-19 13:05+0000\n"
-"PO-Revision-Date: 2026-10-19 21:56+0200\n"
+"POT-Creation-Date: 2026-12-22 18:27+0000\n"
+"PO-Revision-Date: 2026-12-22 19:34+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../iam/authorization-engine.rst:7 ../../iam/index.rst:29
 msgid "Authorization engine"
@@ -1675,7 +1675,7 @@ msgstr ""
 msgid "Restart the OpenLDAP server"
 msgstr "OpenLDAP-Server neu starten"
 
-#: ../../iam/last-bind.rst:46 ../../iam/recycle-bin.rst:258
+#: ../../iam/last-bind.rst:46 ../../iam/recycle-bin.rst:261
 msgid "$ systemctl restart slapd.service"
 msgstr "$ systemctl restart slapd.service"
 
@@ -2581,16 +2581,17 @@ msgid "Type"
 msgstr "Typ"
 
 #: ../../iam/password-management/user-self-service.rst:50
-#: ../../iam/password-management/user-self-service.rst:237
-#: ../../iam/password-management/user-self-service.rst:311
-#: ../../iam/password-management/user-self-service.rst:324
-#: ../../iam/password-management/user-self-service.rst:379
-#: ../../iam/password-management/user-self-service.rst:386
-#: ../../iam/password-management/user-self-service.rst:393
-#: ../../iam/password-management/user-self-service.rst:417
-#: ../../iam/password-management/user-self-service.rst:513
-#: ../../iam/password-management/user-self-service.rst:522
-#: ../../iam/password-management/user-self-service.rst:535
+#: ../../iam/password-management/user-self-service.rst:249
+#: ../../iam/password-management/user-self-service.rst:270
+#: ../../iam/password-management/user-self-service.rst:356
+#: ../../iam/password-management/user-self-service.rst:369
+#: ../../iam/password-management/user-self-service.rst:424
+#: ../../iam/password-management/user-self-service.rst:431
+#: ../../iam/password-management/user-self-service.rst:438
+#: ../../iam/password-management/user-self-service.rst:462
+#: ../../iam/password-management/user-self-service.rst:558
+#: ../../iam/password-management/user-self-service.rst:567
+#: ../../iam/password-management/user-self-service.rst:580
 msgid "string"
 msgstr "Zeichenkette"
 
@@ -2617,19 +2618,19 @@ msgstr ""
 
 #: ../../iam/password-management/user-self-service.rst:63
 #: ../../iam/password-management/user-self-service.rst:77
-#: ../../iam/password-management/user-self-service.rst:168
-#: ../../iam/password-management/user-self-service.rst:182
+#: ../../iam/password-management/user-self-service.rst:180
+#: ../../iam/password-management/user-self-service.rst:194
 msgid "``true``"
 msgstr "``true``"
 
 #: ../../iam/password-management/user-self-service.rst:64
 #: ../../iam/password-management/user-self-service.rst:78
 #: ../../iam/password-management/user-self-service.rst:96
-#: ../../iam/password-management/user-self-service.rst:169
-#: ../../iam/password-management/user-self-service.rst:183
-#: ../../iam/password-management/user-self-service.rst:295
-#: ../../iam/password-management/user-self-service.rst:452
-#: ../../iam/password-management/user-self-service.rst:505
+#: ../../iam/password-management/user-self-service.rst:181
+#: ../../iam/password-management/user-self-service.rst:195
+#: ../../iam/password-management/user-self-service.rst:340
+#: ../../iam/password-management/user-self-service.rst:497
+#: ../../iam/password-management/user-self-service.rst:550
 msgid "boolean"
 msgstr "Boolesche Variable"
 
@@ -2682,8 +2683,8 @@ msgstr ""
 "service-specific-password`."
 
 #: ../../iam/password-management/user-self-service.rst:95
-#: ../../iam/password-management/user-self-service.rst:294
-#: ../../iam/password-management/user-self-service.rst:451
+#: ../../iam/password-management/user-self-service.rst:339
+#: ../../iam/password-management/user-self-service.rst:496
 msgid "``false``"
 msgstr "``false``"
 
@@ -2736,23 +2737,23 @@ msgstr ""
 "System setzen, das in :envvar:`self-service/backend-server` festgelegt "
 "ist. Es muss der :term:`UCS Primary Directory Node` oder ein :term:`UCS "
 "Backup Directory Node` sein. Auf diesem System generiert und aktiviert "
-"das UCR Modul die ACL-Definitionsliste im Verzeichnisdienst. Wenn Sie die "
-"Variable auf diesem System leeren, entfernt das UCR Modul die ACL-"
+"das UCR Modul die ACL-Definitionsliste im Verzeichnisdienst. Wenn Sie die"
+" Variable auf diesem System leeren, entfernt das UCR Modul die ACL-"
 "Definitionsliste."
 
-#: ../../iam/password-management/user-self-service.rst:126
+#: ../../iam/password-management/user-self-service.rst:129
 msgid "``jpegPhoto,mail,telephoneNumber,roomNumber,departmentNumber,st,c,homePhone,mobile,homePostalAddress``"
 msgstr "``jpegPhoto,mail,telephoneNumber,roomNumber,departmentNumber,st,c,homePhone,mobile,homePostalAddress``"
 
-#: ../../iam/password-management/user-self-service.rst:127
-#: ../../iam/password-management/user-self-service.rst:140
-#: ../../iam/password-management/user-self-service.rst:161
-#: ../../iam/password-management/user-self-service.rst:332
-#: ../../iam/password-management/user-self-service.rst:343
+#: ../../iam/password-management/user-self-service.rst:130
+#: ../../iam/password-management/user-self-service.rst:143
+#: ../../iam/password-management/user-self-service.rst:164
+#: ../../iam/password-management/user-self-service.rst:377
+#: ../../iam/password-management/user-self-service.rst:388
 msgid "List of strings, separated by commas"
 msgstr "Liste von Zeichenketten, durch Kommas getrennt"
 
-#: ../../iam/password-management/user-self-service.rst:131
+#: ../../iam/password-management/user-self-service.rst:134
 msgid ""
 "Defines a comma-separated list of UDM attributes that the *Self Service* "
 "shows on the *Contact information* page where users can modify their user"
@@ -2762,7 +2763,7 @@ msgstr ""
 "Service* auf der Seite *Kontaktinformationen* anzeigt, wo Benutzer ihr "
 "Benutzerkonto ändern können."
 
-#: ../../iam/password-management/user-self-service.rst:135
+#: ../../iam/password-management/user-self-service.rst:138
 msgid ""
 "You need to set this UCR variable on all Nubus for UCS systems where you "
 "have installed the :program:`Self Service` app, and on the :term:`UCS "
@@ -2772,11 +2773,11 @@ msgstr ""
 "auf denen Sie die App :program:`Self Service` installiert haben, und auf "
 "dem :term:`UCS Primary Directory Node`."
 
-#: ../../iam/password-management/user-self-service.rst:139
+#: ../../iam/password-management/user-self-service.rst:142
 msgid "``jpegPhoto,e-mail,phone,roomnumber,departmentNumber,country,homeTelephoneNumber,mobileTelephoneNumber,homePostalAddress``"
 msgstr "``jpegPhoto,e-mail,phone,roomnumber,departmentNumber,country,homeTelephoneNumber,mobileTelephoneNumber,homePostalAddress``"
 
-#: ../../iam/password-management/user-self-service.rst:144
+#: ../../iam/password-management/user-self-service.rst:147
 msgid ""
 "Defines the UDM attributes as a comma-separated list of strings that the "
 "*Self Service* marks as read-only on the *Contact information*. The UCR "
@@ -2788,7 +2789,7 @@ msgstr ""
 "schreibgeschützt kennzeichnet. Die UCR-Variable :envvar:`self-"
 "service/udm_attributes` muss die UDM Attribute enthalten."
 
-#: ../../iam/password-management/user-self-service.rst:150
+#: ../../iam/password-management/user-self-service.rst:153
 msgid ""
 "You need to set this UCR variable on all Nubus for UCS systems where you "
 "have installed the :program:`Self Service` app and on the :term:`UCS "
@@ -2798,7 +2799,7 @@ msgstr ""
 "auf denen Sie die App :program:`Self Service` installiert haben und auf "
 "dem :term:`UCS Primary Directory Node`."
 
-#: ../../iam/password-management/user-self-service.rst:154
+#: ../../iam/password-management/user-self-service.rst:157
 msgid ""
 "To ensure this variable works as intended, remove the *LDAP* attributes "
 "specified in the UCR variable :envvar:`self-service/ldap_attributes` that"
@@ -2811,13 +2812,14 @@ msgstr ""
 "haben möchten. Andernfalls behalten diese *LDAP* Attribute die "
 "entsprechenden *UDM* Attribute schreibbar."
 
-#: ../../iam/password-management/user-self-service.rst:160
-#: ../../iam/password-management/user-self-service.rst:236
-#: ../../iam/password-management/user-self-service.rst:504
+#: ../../iam/password-management/user-self-service.rst:163
+#: ../../iam/password-management/user-self-service.rst:248
+#: ../../iam/password-management/user-self-service.rst:269
+#: ../../iam/password-management/user-self-service.rst:549
 msgid "not defined"
 msgstr "nicht definiert"
 
-#: ../../iam/password-management/user-self-service.rst:165
+#: ../../iam/password-management/user-self-service.rst:168
 msgid ""
 "Set the value of this variable to ``true`` on all involved Nubus for UCS "
 "systems to enable the profile data mechanism."
@@ -2832,9 +2834,8 @@ msgid ""
 ":envvar:`self-service/ldap_attributes`. If you change the value from "
 "``true`` to ``false`` on that system, the UCR module removes the ACL "
 "definition list from the directory service, and users can't modify these "
-"attributes on any system. Package updates and changes to "
-":envvar:`self-service/backend-server` don't remove the ACL definition "
-"list."
+"attributes on any system. Package updates and changes to :envvar:`self-"
+"service/backend-server` don't remove the ACL definition list."
 msgstr ""
 "Auf dem in :envvar:`self-service/backend-server` festgelegten System "
 "steuert die Variable außerdem die ACL-Definitionsliste für die Attribute "
@@ -2845,7 +2846,7 @@ msgstr ""
 "Änderungen an :envvar:`self-service/backend-server` entfernen die ACL-"
 "Definitionsliste nicht."
 
-#: ../../iam/password-management/user-self-service.rst:173
+#: ../../iam/password-management/user-self-service.rst:185
 msgid ""
 "This variable defines whether the *End User Self Service* requires "
 "username and password when users open and modify their own user profile "
@@ -2855,7 +2856,7 @@ msgstr ""
 "und Passwort verlangt, wenn Benutzer ihr eigenes Benutzerprofil öffnen "
 "und ändern, wenn sie sich bereits im *Portal* angemeldet haben."
 
-#: ../../iam/password-management/user-self-service.rst:177
+#: ../../iam/password-management/user-self-service.rst:189
 msgid ""
 "The :program:`Self Service` automatically sets the value to ``true`` "
 "during installation. ``true`` means that the *End User Self Service* uses"
@@ -2868,7 +2869,7 @@ msgstr ""
 "Benutzernamen und Passwort fragt, wenn sich der Benutzer bereits "
 "angemeldet hat."
 
-#: ../../iam/password-management/user-self-service.rst:188
+#: ../../iam/password-management/user-self-service.rst:200
 msgid ""
 "The :envvar:`self-service/ldap_attributes` and :envvar:`self-"
 "service/udm_attributes` variables must match each other. You can fetch "
@@ -2880,11 +2881,11 @@ msgstr ""
 "Attributnamen und ihre Zuordnung über den Befehl in :numref:`nubus-user-"
 "management-self-service-contact-info-listing` abrufen."
 
-#: ../../iam/password-management/user-self-service.rst:193
+#: ../../iam/password-management/user-self-service.rst:205
 msgid "Fetch attribute names and mapping"
 msgstr "Attributnamen und Zuordnung abrufen"
 
-#: ../../iam/password-management/user-self-service.rst:193
+#: ../../iam/password-management/user-self-service.rst:205
 #, python-brace-format
 msgid ""
 "$ python3 -c 'from univention.admin.handlers.users.user import mapping; "
@@ -2901,7 +2902,7 @@ msgstr ""
 "sorted(mapping._map.items()))) \\\n"
 "  )'"
 
-#: ../../iam/password-management/user-self-service.rst:204
+#: ../../iam/password-management/user-self-service.rst:216
 msgid ""
 ":external+uv-nubus-manual:ref:`nubus-user-management-self-service-"
 "contact-info`"
@@ -2909,7 +2910,7 @@ msgstr ""
 ":external+uv-nubus-manual:ref:`nubus-user-management-self-service-"
 "contact-info`"
 
-#: ../../iam/password-management/user-self-service.rst:205
+#: ../../iam/password-management/user-self-service.rst:217
 msgid ""
 "in :cite:t:`uv-nubus-manual` for information about modifying user contact"
 " information."
@@ -2917,11 +2918,11 @@ msgstr ""
 "im :cite:t:`uv-nubus-manual` für Informationen zum Ändern von Benutzer-"
 "Kontaktinformationen."
 
-#: ../../iam/password-management/user-self-service.rst:211
+#: ../../iam/password-management/user-self-service.rst:223
 msgid "Malware scan of uploaded files"
 msgstr "Prüfung hochgeladener Dateien auf Schadsoftware"
 
-#: ../../iam/password-management/user-self-service.rst:213
+#: ../../iam/password-management/user-self-service.rst:225
 msgid ""
 "The *End User Self Service* can scan uploaded files, such as profile "
 "pictures, for malware. It sends each file to an *ICAP* service, for "
@@ -2934,7 +2935,7 @@ msgstr ""
 "Prüfung gilt für die Seite *Kontaktinformationen* und für die Benutzer-"
 "Registrierung."
 
-#: ../../iam/password-management/user-self-service.rst:217
+#: ../../iam/password-management/user-self-service.rst:229
 msgid ""
 "If the *ICAP* service finds malware, the *End User Self Service* rejects "
 "the file and doesn't save the changes. If the *ICAP* service isn't "
@@ -2946,13 +2947,13 @@ msgstr ""
 "*ICAP*-Dienst nicht verfügbar ist oder die Datei nicht prüfen kann, lehnt"
 " der *End User Self Service* die Datei ebenfalls ab."
 
-#: ../../iam/password-management/user-self-service.rst:222
+#: ../../iam/password-management/user-self-service.rst:234
 msgid "To configure the malware scan, use the following UCR variables:"
 msgstr ""
 "Um die Prüfung auf Schadsoftware zu konfigurieren, verwenden Sie die "
 "folgenden UCR-Variablen:"
 
-#: ../../iam/password-management/user-self-service.rst:227
+#: ../../iam/password-management/user-self-service.rst:239
 msgid ""
 "Defines the URL of the *ICAP* service that scans uploaded files, for "
 "example ``icap://antivir-icap:1344/avscan``. Use the scheme ``icaps://`` "
@@ -2965,7 +2966,7 @@ msgstr ""
 "nicht setzen, prüft der *End User Self Service* hochgeladene Dateien "
 "nicht."
 
-#: ../../iam/password-management/user-self-service.rst:233
+#: ../../iam/password-management/user-self-service.rst:245
 msgid ""
 "You need to set this UCR variable on the :term:`UCS Primary Directory "
 "Node` and on all Nubus for UCS systems where you have installed the "
@@ -2975,7 +2976,7 @@ msgstr ""
 "und auf allen Nubus für UCS-Systemen setzen, auf denen Sie die App "
 ":program:`Self Service` installiert haben."
 
-#: ../../iam/password-management/user-self-service.rst:241
+#: ../../iam/password-management/user-self-service.rst:253
 msgid ""
 "Defines the time in seconds that the *End User Self Service* waits for "
 "the *ICAP* service to scan all uploaded files of one request."
@@ -2984,50 +2985,60 @@ msgstr ""
 "wartet, dass der *ICAP*-Dienst alle hochgeladenen Dateien einer Anfrage "
 "prüft."
 
-#: ../../iam/password-management/user-self-service.rst:243
+#: ../../iam/password-management/user-self-service.rst:256
 msgid "``30``"
 msgstr "``30``"
 
-#: ../../iam/password-management/user-self-service.rst:244
-#: ../../iam/password-management/user-self-service.rst:270
+#: ../../iam/password-management/user-self-service.rst:257
+#: ../../iam/password-management/user-self-service.rst:282
 msgid "integer"
 msgstr "Ganze Zahl"
 
-#: ../../iam/password-management/user-self-service.rst:249
+#: ../../iam/password-management/user-self-service.rst:261
 msgid ""
 "Defines the path to a PEM file with the CA certificates that signed the "
 "certificate of the *ICAP* service. The *End User Self Service* uses the "
-"file for connections with TLS, with the scheme ``icaps://``. If you don't "
-"set the variable, the *End User Self Service* uses the CA certificates of "
-"the system. The *End User Self Service* always verifies the certificate of "
-"the *ICAP* service."
+"file for connections with TLS, with the scheme ``icaps://``. If you don't"
+" set the variable, the *End User Self Service* uses the CA certificates "
+"of the system. The *End User Self Service* always verifies the "
+"certificate of the *ICAP* service."
 msgstr ""
 "Definiert den Pfad zu einer PEM-Datei mit den Zertifikaten der "
 "Zertifizierungsstellen, die das Zertifikat des *ICAP*-Dienstes signiert "
-"haben. Der *End User Self Service* verwendet die Datei für Verbindungen mit "
-"TLS, mit dem Schema ``icaps://``. Wenn Sie die Variable nicht setzen, "
-"verwendet der *End User Self Service* die Zertifikate der "
-"Zertifizierungsstellen des Systems. Der *End User Self Service* überprüft "
-"das Zertifikat des *ICAP*-Dienstes immer."
+"haben. Der *End User Self Service* verwendet die Datei für Verbindungen "
+"mit TLS, mit dem Schema ``icaps://``. Wenn Sie die Variable nicht setzen,"
+" verwendet der *End User Self Service* die Zertifikate der "
+"Zertifizierungsstellen des Systems. Der *End User Self Service* überprüft"
+" das Zertifikat des *ICAP*-Dienstes immer."
 
-#: ../../iam/password-management/user-self-service.rst:262
+#: ../../iam/password-management/user-self-service.rst:274
 msgid ""
-"Defines the maximum number of files that a user can upload in one request "
-"when the malware scan is active. All upload attributes of the request "
+"Defines the maximum number of files that a user can upload in one request"
+" when the malware scan is active. All upload attributes of the request "
 "count together. The *End User Self Service* rejects a request with more "
 "files before it scans or saves any file. The value ``0`` allows no files."
 msgstr ""
 "Definiert die maximale Anzahl der Dateien, die ein Benutzer in einer "
-"Anfrage hochladen kann, wenn die Prüfung auf Schadsoftware aktiv ist. Alle "
-"Upload-Attribute der Anfrage zählen zusammen. Der *End User Self Service* "
-"lehnt eine Anfrage mit mehr Dateien ab, bevor er eine Datei prüft oder "
-"speichert. Der Wert ``0`` erlaubt keine Dateien."
+"Anfrage hochladen kann, wenn die Prüfung auf Schadsoftware aktiv ist. "
+"Alle Upload-Attribute der Anfrage zählen zusammen. Der *End User Self "
+"Service* lehnt eine Anfrage mit mehr Dateien ab, bevor er eine Datei "
+"prüft oder speichert. Der Wert ``0`` erlaubt keine Dateien."
 
-#: ../../iam/password-management/user-self-service.rst:269
+#: ../../iam/password-management/user-self-service.rst:281
 msgid "``10``"
 msgstr "``10``"
 
-#: ../../iam/password-management/user-self-service.rst:276
+#: ../../iam/password-management/user-self-service.rst:284
+#: ../../iam/user-create-wizard.rst:33 ../../iam/user-create-wizard.rst:51
+#: ../../iam/user-create-wizard.rst:137
+msgid ""
+"To apply the changes, you need to restart the *UMC Server* as described "
+"in :ref:`restart-umc-server`."
+msgstr ""
+"Um die Änderungen anzuwenden, müssen Sie den *UMC-Server* neu starten, "
+"wie in :ref:`restart-umc-server` beschrieben."
+
+#: ../../iam/password-management/user-self-service.rst:290
 msgid ""
 "In containers, you can also use the environment variables "
 "``SELF_SERVICE_MALWARE_SCAN_ICAP_URL``, "
@@ -3040,10 +3051,10 @@ msgstr ""
 "``SELF_SERVICE_MALWARE_SCAN_ICAP_URL``, "
 "``SELF_SERVICE_MALWARE_SCAN_ICAP_TIMEOUT``, "
 "``SELF_SERVICE_MALWARE_SCAN_ICAP_CA_FILE`` und "
-"``SELF_SERVICE_MALWARE_SCAN_MAX_FILES`` verwenden. Wenn Sie diese "
-"setzen, haben sie Vorrang vor den UCR-Variablen."
+"``SELF_SERVICE_MALWARE_SCAN_MAX_FILES`` verwenden. Wenn Sie diese setzen,"
+" haben sie Vorrang vor den UCR-Variablen."
 
-#: ../../iam/password-management/user-self-service.rst:283
+#: ../../iam/password-management/user-self-service.rst:297
 msgid ""
 "The URL must point to the malware scan service of the *ICAP* server. The "
 "*End User Self Service* can't detect if the service doesn't scan the "
@@ -3053,19 +3064,18 @@ msgid ""
 "upload, for example ``JPEG``, ``PNG`` and ``WEBP`` for profile pictures."
 msgstr ""
 "Die URL muss auf den Dienst des *ICAP*-Servers zeigen, der Dateien auf "
-"Schadsoftware prüft. Der "
-"*End User Self Service* kann nicht erkennen, ob der Dienst die Dateien "
-"nicht prüft. Manche *ICAP*-Dienste prüfen nur bestimmte Dateitypen. "
-"Stellen Sie für :program:`c-icap` sicher, dass die Einstellung "
-"``virus_scan.ScanFileTypes`` die Dateitypen enthält, die Benutzer "
-"hochladen können, zum Beispiel ``JPEG``, ``PNG`` und ``WEBP`` für "
-"Profilbilder."
+"Schadsoftware prüft. Der *End User Self Service* kann nicht erkennen, ob "
+"der Dienst die Dateien nicht prüft. Manche *ICAP*-Dienste prüfen nur "
+"bestimmte Dateitypen. Stellen Sie für :program:`c-icap` sicher, dass die "
+"Einstellung ``virus_scan.ScanFileTypes`` die Dateitypen enthält, die "
+"Benutzer hochladen können, zum Beispiel ``JPEG``, ``PNG`` und ``WEBP`` "
+"für Profilbilder."
 
-#: ../../iam/password-management/user-self-service.rst:262
+#: ../../iam/password-management/user-self-service.rst:307
 msgid "User registration"
 msgstr "Benutzer-Registrierung"
 
-#: ../../iam/password-management/user-self-service.rst:264
+#: ../../iam/password-management/user-self-service.rst:309
 msgid ""
 "The *End User Self Service* allows users to register themselves. The "
 "registration creates a user account that the user must verify through "
@@ -3075,11 +3085,11 @@ msgstr ""
 "registrieren. Die Registrierung erstellt ein Benutzerkonto, das der "
 "Benutzer per E-Mail verifizieren muss."
 
-#: ../../iam/password-management/user-self-service.rst:270
+#: ../../iam/password-management/user-self-service.rst:315
 msgid ":external+uv-nubus-manual:ref:`nubus-user-management-user-registration`"
 msgstr ":external+uv-nubus-manual:ref:`nubus-user-management-user-registration`"
 
-#: ../../iam/password-management/user-self-service.rst:271
+#: ../../iam/password-management/user-self-service.rst:316
 msgid ""
 "in :cite:t:`uv-nubus-manual` for information about using the self-"
 "registration."
@@ -3087,11 +3097,11 @@ msgstr ""
 "im :cite:t:`uv-nubus-manual` für Informationen zur Verwendung der "
 "Selbstregistrierung."
 
-#: ../../iam/password-management/user-self-service.rst:277
+#: ../../iam/password-management/user-self-service.rst:322
 msgid "Registration form"
 msgstr "Registrierungsformular"
 
-#: ../../iam/password-management/user-self-service.rst:279
+#: ../../iam/password-management/user-self-service.rst:324
 msgid ""
 "You can configure properties of the *Create an account* page and the "
 "account creation itself with the following Univention Configuration "
@@ -3101,9 +3111,9 @@ msgstr ""
 "Kontoerstellung selbst mit den folgenden Univention Configuration "
 "Registry (UCR)-Variablen konfigurieren."
 
-#: ../../iam/password-management/user-self-service.rst:285
-#: ../../iam/password-management/user-self-service.rst:365
-#: ../../iam/password-management/user-self-service.rst:442
+#: ../../iam/password-management/user-self-service.rst:330
+#: ../../iam/password-management/user-self-service.rst:410
+#: ../../iam/password-management/user-self-service.rst:487
 msgid ""
 "You need to set these UCR variables on the Nubus for UCS system that "
 "provides :program:`Self Service Backend` as defined in the UCR variable "
@@ -3115,11 +3125,11 @@ msgstr ""
 "service/backend-server` definiert hat, da die Selbstservice-Registrierung"
 " Anfragen an das Self Service Backend weiterleitet."
 
-#: ../../iam/password-management/user-self-service.rst:292
+#: ../../iam/password-management/user-self-service.rst:337
 msgid "Activates the backend functionality for account creation."
 msgstr "Aktiviert die Backend-Funktionalität für die Kontoerstellung."
 
-#: ../../iam/password-management/user-self-service.rst:299
+#: ../../iam/password-management/user-self-service.rst:344
 msgid ""
 "Defines the DN of the user template that the *Self Service* uses to "
 "create an account through the *Create an account* page."
@@ -3127,7 +3137,7 @@ msgstr ""
 "Definiert den DN der Benutzervorlage, die der *Self Service* verwendet, "
 "um ein Konto über die Seite *Konto erstellen* zu erstellen."
 
-#: ../../iam/password-management/user-self-service.rst:303
+#: ../../iam/password-management/user-self-service.rst:348
 msgid ""
 "If the variable has no value, the *Self Service* doesn't use a user "
 "template."
@@ -3135,7 +3145,7 @@ msgstr ""
 "Wenn die Variable keinen Wert hat, verwendet der *Self Service* keine "
 "Benutzervorlage."
 
-#: ../../iam/password-management/user-self-service.rst:306
+#: ../../iam/password-management/user-self-service.rst:351
 msgid ""
 "For information about user account templates, see :external+uv-nubus-"
 "manual:ref:`nubus-user-templates` in :cite:t:`uv-nubus-manual`."
@@ -3143,11 +3153,11 @@ msgstr ""
 "Für Informationen zu Benutzerkonto-Vorlagen siehe :external+uv-nubus-"
 "manual:ref:`nubus-user-templates` im :cite:t:`uv-nubus-manual`."
 
-#: ../../iam/password-management/user-self-service.rst:310
+#: ../../iam/password-management/user-self-service.rst:355
 msgid "``cn=selfserviceregistrationtemplate,cn=templates,cn=univention,$ldap_base``."
 msgstr "``cn=selfserviceregistrationtemplate,cn=templates,cn=univention,$ldap_base``."
 
-#: ../../iam/password-management/user-self-service.rst:315
+#: ../../iam/password-management/user-self-service.rst:360
 msgid ""
 "Defines the DN of the container in the directory service where the *Self "
 "Service* stores the user account objects created through the *Create an "
@@ -3157,7 +3167,7 @@ msgstr ""
 "Service* die über die Seite *Konto erstellen* erstellten Objekte für "
 "Benutzerkonten speichert."
 
-#: ../../iam/password-management/user-self-service.rst:319
+#: ../../iam/password-management/user-self-service.rst:364
 msgid ""
 "If the variable has no value, the *Self Service* uses the default user "
 "containers from UDM for user account objects."
@@ -3165,11 +3175,11 @@ msgstr ""
 "Wenn die Variable keinen Wert hat, verwendet der *Self Service* die "
 "Standard-Benutzercontainer aus UDM für Benutzerkonto-Objekte."
 
-#: ../../iam/password-management/user-self-service.rst:323
+#: ../../iam/password-management/user-self-service.rst:368
 msgid "``cn=self registered users,$ldap_base``"
 msgstr "``cn=self registered users,$ldap_base``"
 
-#: ../../iam/password-management/user-self-service.rst:328
+#: ../../iam/password-management/user-self-service.rst:373
 msgid ""
 "Defines a comma-separated list of UDM attributes that the *Self Service* "
 "shows on the *Create an account* page."
@@ -3177,11 +3187,11 @@ msgstr ""
 "Definiert eine kommagetrennte Liste von UDM Attributen, die der *Self "
 "Service* auf der Seite *Konto erstellen* anzeigt."
 
-#: ../../iam/password-management/user-self-service.rst:331
+#: ../../iam/password-management/user-self-service.rst:376
 msgid "``firstname,lastname,username``."
 msgstr "``firstname,lastname,username``."
 
-#: ../../iam/password-management/user-self-service.rst:336
+#: ../../iam/password-management/user-self-service.rst:381
 msgid ""
 "Defines the UDM attributes as a comma-separated list of strings that the "
 "*Self Service* marks as required on the *Create an account* page. The UCR"
@@ -3193,15 +3203,15 @@ msgstr ""
 "kennzeichnet. Die UCR-Variable :envvar:`umc/self-service/account-"
 "registration/udm_attributes` muss die UDM Attribute enthalten."
 
-#: ../../iam/password-management/user-self-service.rst:342
+#: ../../iam/password-management/user-self-service.rst:387
 msgid "``lastname,username``"
 msgstr "``lastname,username``"
 
-#: ../../iam/password-management/user-self-service.rst:348
+#: ../../iam/password-management/user-self-service.rst:393
 msgid "Email verification"
 msgstr "E-Mail-Verifizierung"
 
-#: ../../iam/password-management/user-self-service.rst:350
+#: ../../iam/password-management/user-self-service.rst:395
 msgid ""
 "When users register through the *Self Service*, they receive a "
 "verification email with a token to confirm their email address. This "
@@ -3213,7 +3223,7 @@ msgstr ""
 "bestätigen. Dieser Abschnitt beschreibt die Konfiguration der E-Mail zur "
 "Verifizierung und Token-Eigenschaften."
 
-#: ../../iam/password-management/user-self-service.rst:356
+#: ../../iam/password-management/user-self-service.rst:401
 msgid ""
 "You can configure properties of the *verification email* and of the "
 "verification token through the following Univention Configuration "
@@ -3227,7 +3237,7 @@ msgstr ""
 ":external+uv-nubus-manual:ref:`nubus-user-management-user-registration-"
 "email-verification` im :cite:t:`uv-nubus-manual`."
 
-#: ../../iam/password-management/user-self-service.rst:372
+#: ../../iam/password-management/user-self-service.rst:417
 msgid ""
 "Defines the ``host`` part to use in the verification URL. The default "
 "value uses the fully qualified domain name of the :program:`Self Service "
@@ -3239,31 +3249,31 @@ msgstr ""
 ":program:`Self Service Backend`, wie durch die UCR-Variable :envvar"
 ":`self-service/backend-server` definiert."
 
-#: ../../iam/password-management/user-self-service.rst:378
+#: ../../iam/password-management/user-self-service.rst:423
 msgid "fully qualified domain name of the :program:`Self Service Backend`"
 msgstr "Vollständig qualifizierter Domänenname des :program:`Self Service Backend`"
 
-#: ../../iam/password-management/user-self-service.rst:383
+#: ../../iam/password-management/user-self-service.rst:428
 msgid "Defines the sender address of the verification email."
 msgstr "Definiert die Absenderadresse der E-Mail für die Verifizierung."
 
-#: ../../iam/password-management/user-self-service.rst:385
+#: ../../iam/password-management/user-self-service.rst:430
 #, python-brace-format
 msgid ":samp:`Account Verification Service <noreply@{FQDN}>`"
 msgstr ":samp:`Account Verification Service <noreply@{FQDN}>`"
 
-#: ../../iam/password-management/user-self-service.rst:390
+#: ../../iam/password-management/user-self-service.rst:435
 msgid "Defines the server name or IP address of the mail server to use."
 msgstr ""
 "Definiert den Servernamen oder die IP-Adresse des zu verwendenden Mail-"
 "Servers."
 
-#: ../../iam/password-management/user-self-service.rst:392
-#: ../../iam/password-management/user-self-service.rst:521
+#: ../../iam/password-management/user-self-service.rst:437
+#: ../../iam/password-management/user-self-service.rst:566
 msgid "``localhost``"
 msgstr "``localhost``"
 
-#: ../../iam/password-management/user-self-service.rst:397
+#: ../../iam/password-management/user-self-service.rst:442
 msgid ""
 "Defines the path to a text file that the *Self Service* uses for the text"
 " body of the verification email. The text can contain the following "
@@ -3274,21 +3284,21 @@ msgstr ""
 "folgenden Zeichenketten enthalten. Der *Self Service* ersetzt sie "
 "entsprechend."
 
-#: ../../iam/password-management/user-self-service.rst:402
+#: ../../iam/password-management/user-self-service.rst:447
 #, python-brace-format
 msgid "``{link}``"
 msgstr "``{link}``"
 
-#: ../../iam/password-management/user-self-service.rst:403
+#: ../../iam/password-management/user-self-service.rst:448
 msgid "URL to the *Self Service* page."
 msgstr "URL zur Seite *Self Service*."
 
-#: ../../iam/password-management/user-self-service.rst:405
+#: ../../iam/password-management/user-self-service.rst:450
 #, python-brace-format
 msgid "``{token}``"
 msgstr "``{token}``"
 
-#: ../../iam/password-management/user-self-service.rst:406
+#: ../../iam/password-management/user-self-service.rst:451
 msgid ""
 "The token string that the user can enter on the *Self Service* page to "
 "verify their email address."
@@ -3296,28 +3306,28 @@ msgstr ""
 "Die Token-Zeichenkette, die Benutzer auf der Seite *Self Service* "
 "eingeben können, um ihre E-Mailadresse zu verifizieren."
 
-#: ../../iam/password-management/user-self-service.rst:409
+#: ../../iam/password-management/user-self-service.rst:454
 #, python-brace-format
 msgid "``{tokenlink}``"
 msgstr "``{tokenlink}``"
 
-#: ../../iam/password-management/user-self-service.rst:410
+#: ../../iam/password-management/user-self-service.rst:455
 #, python-brace-format
 msgid "URL to the *Self Service* page that already includes the ``{token}``."
 msgstr "URL zur Seite *Self Service*, die bereits das ``{token}`` enthält."
 
-#: ../../iam/password-management/user-self-service.rst:413
-#: ../../iam/password-management/user-self-service.rst:531
+#: ../../iam/password-management/user-self-service.rst:458
+#: ../../iam/password-management/user-self-service.rst:576
 #, python-brace-format
 msgid "``{username}``"
 msgstr "``{username}``"
 
-#: ../../iam/password-management/user-self-service.rst:414
-#: ../../iam/password-management/user-self-service.rst:532
+#: ../../iam/password-management/user-self-service.rst:459
+#: ../../iam/password-management/user-self-service.rst:577
 msgid "The username of the user's account."
 msgstr "Der Benutzername des Benutzerkontos."
 
-#: ../../iam/password-management/user-self-service.rst:416
+#: ../../iam/password-management/user-self-service.rst:461
 msgid ""
 ":file:`/usr/share/univention-self-"
 "service/email_bodies/verification_email_body.txt`"
@@ -3325,7 +3335,7 @@ msgstr ""
 ":file:`/usr/share/univention-self-"
 "service/email_bodies/verification_email_body.txt`"
 
-#: ../../iam/password-management/user-self-service.rst:421
+#: ../../iam/password-management/user-self-service.rst:466
 msgid ""
 "Defines the number of characters that the *Self Service* uses for the "
 "verification token."
@@ -3333,19 +3343,19 @@ msgstr ""
 "Definiert die Anzahl der Zeichen, die der *Self Service* für den Token "
 "zur Verifizierung verwendet."
 
-#: ../../iam/password-management/user-self-service.rst:424
+#: ../../iam/password-management/user-self-service.rst:469
 msgid "``64``"
 msgstr "``64``"
 
-#: ../../iam/password-management/user-self-service.rst:425
+#: ../../iam/password-management/user-self-service.rst:470
 msgid "unsigned integer"
 msgstr "Ganze Zahl ohne Vorzeichen"
 
-#: ../../iam/password-management/user-self-service.rst:430
+#: ../../iam/password-management/user-self-service.rst:475
 msgid "Account activation"
 msgstr "Konto-Aktivierung"
 
-#: ../../iam/password-management/user-self-service.rst:432
+#: ../../iam/password-management/user-self-service.rst:477
 msgid ""
 "When the user clicks the verification link from the email, the web "
 "browser shows the *Account verification* page of the *Self Service*. For "
@@ -3359,7 +3369,7 @@ msgstr ""
 ":external+uv-nubus-manual:ref:`nubus-user-management-user-registration-"
 "account-activation` im :cite:t:`uv-nubus-manual`."
 
-#: ../../iam/password-management/user-self-service.rst:438
+#: ../../iam/password-management/user-self-service.rst:483
 msgid ""
 "This section provides information about how to configure the account "
 "verification."
@@ -3367,17 +3377,17 @@ msgstr ""
 "Dieser Abschnitt bietet Informationen zur Konfiguration der Konto-"
 "Verifizierung."
 
-#: ../../iam/password-management/user-self-service.rst:449
+#: ../../iam/password-management/user-self-service.rst:494
 msgid "Activates the *Account verification* functionality in the *Self Service*."
 msgstr "Aktiviert die Funktionalität *Konto-Verifizierung* im *Self Service*."
 
-#: ../../iam/password-management/user-self-service.rst:454
+#: ../../iam/password-management/user-self-service.rst:499
 msgid "Handle sign-in for user accounts with an unverified email address"
 msgstr ""
 "Behandeln Sie die Anmeldung für Benutzerkonten mit nicht verifizierten E"
 "-Mail-Adressen"
 
-#: ../../iam/password-management/user-self-service.rst:455
+#: ../../iam/password-management/user-self-service.rst:500
 msgid ""
 "You can configure single sign-on to require self-registered users to "
 "first verify their email address."
@@ -3385,7 +3395,7 @@ msgstr ""
 "Sie können Single Sign-On so konfigurieren, dass selbst registrierte "
 "Benutzer zuerst ihre E-Mailadresse verifizieren müssen."
 
-#: ../../iam/password-management/user-self-service.rst:458
+#: ../../iam/password-management/user-self-service.rst:503
 msgid ""
 "Use the UCR variable :external+uv-keycloak-"
 "app:envvar:`ucs/self/registration/check_email_verification`."
@@ -3393,13 +3403,13 @@ msgstr ""
 "Verwenden Sie die UCR-Variable :external+uv-keycloak-"
 "app:envvar:`ucs/self/registration/check_email_verification`."
 
-#: ../../iam/password-management/user-self-service.rst:461
+#: ../../iam/password-management/user-self-service.rst:506
 msgid "User notification for user accounts with an unverified email address"
 msgstr ""
 "Benachrichtigung für Benutzerkonten mit nicht verifizierten E-Mail-"
 "Adressen"
 
-#: ../../iam/password-management/user-self-service.rst:462
+#: ../../iam/password-management/user-self-service.rst:507
 msgid ""
 "You can configure the user notification on the single sign-on page for "
 "self-registered user accounts with an unverified email address. Use the "
@@ -3409,7 +3419,7 @@ msgstr ""
 "Sign-On für selbst registrierte Benutzerkonten mit nicht verifizierten "
 "E-Mailadressen konfigurieren. Verwenden Sie die folgenden UCR-Variablen:"
 
-#: ../../iam/password-management/user-self-service.rst:466
+#: ../../iam/password-management/user-self-service.rst:511
 msgid ""
 ":external+uv-keycloak-"
 "app:envvar:`keycloak/login/messages/en/accountNotVerifiedMsg`"
@@ -3417,7 +3427,7 @@ msgstr ""
 ":external+uv-keycloak-"
 "app:envvar:`keycloak/login/messages/en/accountNotVerifiedMsg`"
 
-#: ../../iam/password-management/user-self-service.rst:467
+#: ../../iam/password-management/user-self-service.rst:512
 msgid ""
 ":external+uv-keycloak-"
 "app:envvar:`keycloak/login/messages/de/accountNotVerifiedMsg`"
@@ -3425,7 +3435,7 @@ msgstr ""
 ":external+uv-keycloak-"
 "app:envvar:`keycloak/login/messages/de/accountNotVerifiedMsg`"
 
-#: ../../iam/password-management/user-self-service.rst:469
+#: ../../iam/password-management/user-self-service.rst:514
 msgid ""
 "Since UCS 5.2, the :program:`Keycloak` app is the default identity "
 "provider. For information about Keycloak settings, see :external+uv-"
@@ -3436,11 +3446,11 @@ msgstr ""
 ":external+uv-keycloak-app:ref:`app-settings` in :cite:t:`ucs-keycloak-"
 "doc`."
 
-#: ../../iam/password-management/user-self-service.rst:476
+#: ../../iam/password-management/user-self-service.rst:521
 msgid "User deregistration"
 msgstr "Benutzer-Abmeldung"
 
-#: ../../iam/password-management/user-self-service.rst:478
+#: ../../iam/password-management/user-self-service.rst:523
 msgid ""
 "The :program:`Self Service` allows users to request the deletion of their"
 " user account."
@@ -3448,11 +3458,11 @@ msgstr ""
 "Der :program:`Self Service` ermöglicht es Benutzern, die Löschung ihres "
 "Benutzerkontos anzufordern."
 
-#: ../../iam/password-management/user-self-service.rst:484
+#: ../../iam/password-management/user-self-service.rst:529
 msgid "Deregistration request"
 msgstr "Anfrage zur Abmeldung"
 
-#: ../../iam/password-management/user-self-service.rst:486
+#: ../../iam/password-management/user-self-service.rst:531
 msgid ""
 "If a user requests to delete their account, Nubus doesn't delete the user"
 " account directly, but deactivates it. If the user has a "
@@ -3465,11 +3475,11 @@ msgstr ""
 "Benutzer über E-Mail. Zusätzlich setzt Nubus die folgenden Attribute des "
 "Benutzerkontos:"
 
-#: ../../iam/password-management/user-self-service.rst:494
+#: ../../iam/password-management/user-self-service.rst:539
 msgid "``DeregisteredThroughSelfService`` to ``TRUE``"
 msgstr "``DeregisteredThroughSelfService`` auf ``TRUE``"
 
-#: ../../iam/password-management/user-self-service.rst:495
+#: ../../iam/password-management/user-self-service.rst:540
 msgid ""
 "``DeregistrationTimestamp`` to the current time in the `GeneralizedTime "
 "LDAP syntax <ldap-generalized-time_>`_."
@@ -3477,13 +3487,13 @@ msgstr ""
 "``DeregistrationTimestamp`` zur aktuellen Zeit in der `GeneralizedTime "
 "LDAP-Syntax <ldap-generalized-time_>`_."
 
-#: ../../iam/password-management/user-self-service.rst:497
+#: ../../iam/password-management/user-self-service.rst:542
 msgid "Use the following UCR variables to configure user self-deregistration."
 msgstr ""
 "Verwenden Sie die folgenden UCR-Variablen, um die Abmeldung des eigenen "
 "Kontos durch Benutzer zu konfigurieren."
 
-#: ../../iam/password-management/user-self-service.rst:501
+#: ../../iam/password-management/user-self-service.rst:546
 msgid ""
 "Activates the *Delete my account* button on the *Your profile* page of "
 "the *Self Service*."
@@ -3491,7 +3501,7 @@ msgstr ""
 "Aktiviert die Schaltfläche *Mein Konto löschen* auf der Seite *Mein "
 "Profil* des *Self Service*."
 
-#: ../../iam/password-management/user-self-service.rst:509
+#: ../../iam/password-management/user-self-service.rst:554
 msgid ""
 "Defines the sender address of the notification email about a user account"
 " deletion request."
@@ -3499,12 +3509,12 @@ msgstr ""
 "Definiert die Absenderadresse der E-Mail zur Benachrichtigung über eine "
 "Anfrage zur Löschung eines Benutzerkontos."
 
-#: ../../iam/password-management/user-self-service.rst:512
+#: ../../iam/password-management/user-self-service.rst:557
 #, python-brace-format
 msgid ":samp:`Password Reset Service <noreply@{FQDN}>`"
 msgstr ":samp:`Password Reset Service <noreply@{FQDN}>`"
 
-#: ../../iam/password-management/user-self-service.rst:517
+#: ../../iam/password-management/user-self-service.rst:562
 msgid ""
 "Defines the server name as fully qualified domain name or IP address of "
 "the mail server for sending the notification email about a user account "
@@ -3514,7 +3524,7 @@ msgstr ""
 "oder IP-Adresse des Mail-Servers zum Senden der E-Mail zur "
 "Benachrichtigung über eine Anfrage zur Löschung eines Benutzerkontos."
 
-#: ../../iam/password-management/user-self-service.rst:526
+#: ../../iam/password-management/user-self-service.rst:571
 msgid ""
 "Defines the path to a text file that the *Self Service* uses for the text"
 " body of the notification email. The text can contain the following "
@@ -3525,7 +3535,7 @@ msgstr ""
 "folgenden Zeichenketten enthalten. Der *Self Service* ersetzt sie "
 "entsprechend."
 
-#: ../../iam/password-management/user-self-service.rst:534
+#: ../../iam/password-management/user-self-service.rst:579
 msgid ""
 ":file:`/usr/share/univention-self-"
 "service/email_bodies/deregistration_notification_email_body.txt`"
@@ -3533,11 +3543,11 @@ msgstr ""
 ":file:`/usr/share/univention-self-"
 "service/email_bodies/deregistration_notification_email_body.txt`"
 
-#: ../../iam/password-management/user-self-service.rst:540
+#: ../../iam/password-management/user-self-service.rst:585
 msgid "Account cleanup"
 msgstr "Konto-Bereinigung"
 
-#: ../../iam/password-management/user-self-service.rst:542
+#: ../../iam/password-management/user-self-service.rst:587
 msgid ""
 "The *Self Service* provides a script at :file:`/usr/share/univention-"
 "self-service/delete_deregistered_accounts.py` that you can use to delete "
@@ -3551,11 +3561,11 @@ msgstr ""
 "``DeregisteredThroughSelfService`` auf ``TRUE`` gesetzt ist und deren "
 "Attribut ``DeregistrationTimestamp`` älter als eine angegebene Zeit ist."
 
-#: ../../iam/password-management/user-self-service.rst:552
+#: ../../iam/password-management/user-self-service.rst:597
 msgid "Manually delete de-registered user accounts"
 msgstr "Manuell abgemeldete Benutzerkonten löschen"
 
-#: ../../iam/password-management/user-self-service.rst:553
+#: ../../iam/password-management/user-self-service.rst:598
 msgid ""
 "The command in :numref:`end-user-self-service-deregistration-delete-"
 "listing` deletes user accounts whose ``DeregistrationTimestamp`` is older"
@@ -3565,11 +3575,11 @@ msgstr ""
 "listing` löscht Benutzerkonten, deren ``DeregistrationTimestamp`` älter "
 "als 5 Tage und 2 Stunden ist."
 
-#: ../../iam/password-management/user-self-service.rst:556
+#: ../../iam/password-management/user-self-service.rst:601
 msgid "Example for deleting de-registered and deactivated user accounts"
 msgstr "Beispiel zum Löschen abgemeldeter und deaktivierter Benutzerkonten"
 
-#: ../../iam/password-management/user-self-service.rst:556
+#: ../../iam/password-management/user-self-service.rst:601
 msgid ""
 "$ /usr/share/univention-self-service/delete_deregistered_accounts.py \\\n"
 "  --timedelta-days 5 \\\n"
@@ -3579,11 +3589,11 @@ msgstr ""
 "  --timedelta-days 5 \\\n"
 "  --timedelta-hours 2"
 
-#: ../../iam/password-management/user-self-service.rst:566
+#: ../../iam/password-management/user-self-service.rst:611
 msgid "Script arguments"
 msgstr "Skript-Argumente"
 
-#: ../../iam/password-management/user-self-service.rst:567
+#: ../../iam/password-management/user-self-service.rst:612
 msgid ""
 "For the possible arguments of the script, see :numref:`end-user-self-"
 "service-deregistration-script-arguments-listing`."
@@ -3591,11 +3601,11 @@ msgstr ""
 "Für die möglichen Argumente des Skripts siehe :numref:`end-user-self-"
 "service-deregistration-script-arguments-listing`."
 
-#: ../../iam/password-management/user-self-service.rst:570
+#: ../../iam/password-management/user-self-service.rst:615
 msgid "Available arguments for :file:`delete_deregistered_accounts.py`"
 msgstr "Verfügbare Argumente für :file:`delete_deregistered_accounts.py`"
 
-#: ../../iam/password-management/user-self-service.rst:570
+#: ../../iam/password-management/user-self-service.rst:615
 msgid ""
 "$ /usr/share/univention-self-service/delete_deregistered_accounts.py "
 "--help"
@@ -3603,11 +3613,11 @@ msgstr ""
 "$ /usr/share/univention-self-service/delete_deregistered_accounts.py "
 "--help"
 
-#: ../../iam/password-management/user-self-service.rst:578
+#: ../../iam/password-management/user-self-service.rst:623
 msgid "Scheduled deletion of de-registered user accounts"
 msgstr "Geplante Löschung abgemeldeter Benutzerkonten"
 
-#: ../../iam/password-management/user-self-service.rst:579
+#: ../../iam/password-management/user-self-service.rst:624
 msgid ""
 "You can schedule the script to run regularly. Create a cron job through a"
 " UCR variable, as shown in :numref:`end-user-self-service-deregistration-"
@@ -3617,11 +3627,11 @@ msgstr ""
 "einen Cron-Job über eine UCR-Variable, wie in :numref:`end-user-self-"
 "service-deregistration-schedule-listing` gezeigt."
 
-#: ../../iam/password-management/user-self-service.rst:583
+#: ../../iam/password-management/user-self-service.rst:628
 msgid "Schedule deletion of de-registered user accounts"
 msgstr "Planen Sie die Löschung abgemeldeter Benutzerkonten"
 
-#: ../../iam/password-management/user-self-service.rst:583
+#: ../../iam/password-management/user-self-service.rst:628
 msgid ""
 "$ ucr set cron/delete_deregistered_accounts/command=\\\n"
 "/usr/share/univention-self-service/delete_deregistered_accounts.py\\\n"
@@ -3633,7 +3643,7 @@ msgstr ""
 "' --timedelta-days 30'\\\n"
 "  cron/delete_deregistered_accounts/time='00 06 * * *'  # täglich um 06:00"
 
-#: ../../iam/password-management/user-self-service.rst:592
+#: ../../iam/password-management/user-self-service.rst:637
 msgid ""
 "For more information about how to set cron jobs through UCR variables, "
 "see :ref:`system-administration-cron-ucr`."
@@ -3714,11 +3724,19 @@ msgstr ""
 msgid "The *Recycle Bin* is available only in Nubus for UCS."
 msgstr "Der *Papierkorb* ist nur in Nubus für UCS verfügbar."
 
-#: ../../iam/recycle-bin.rst:50
+#: ../../iam/recycle-bin.rst:47
+msgid ""
+"The *Recycle Bin* is a Nubus feature. External services don't support it "
+"by default."
+msgstr ""
+"Der *Papierkorb* ist eine Funktion von Nubus. Externe Dienste unterstützen "
+"ihn nicht standardmäßig."
+
+#: ../../iam/recycle-bin.rst:53
 msgid "Activate the Recycle Bin"
 msgstr "Papierkorb aktivieren"
 
-#: ../../iam/recycle-bin.rst:52
+#: ../../iam/recycle-bin.rst:55
 msgid ""
 "To activate the *Recycle Bin*, you need administrator privileges and "
 "access to the :term:`Primary Directory Node` and all :term:`Backup "
@@ -3728,7 +3746,7 @@ msgstr ""
 "Zugriff auf den :term:`Primary Directory Node` und alle :term:`Backup "
 "Directory Nodes <Backup Directory Node>`."
 
-#: ../../iam/recycle-bin.rst:57
+#: ../../iam/recycle-bin.rst:60
 msgid ""
 "On the Primary Directory Node and all Backup Directory Nodes, set the "
 ":term:`UCR variable` :envvar:`listener/module/recyclebin/deactivate` to "
@@ -3741,7 +3759,7 @@ msgstr ""
 "Anweisungen zum Festlegen von UCR-Variablen finden Sie unter :ref"
 ":`system-administration-ucr`."
 
-#: ../../iam/recycle-bin.rst:64
+#: ../../iam/recycle-bin.rst:67
 msgid ""
 "Restart the *Univention Directory Listener* on the Primary Directory Node"
 " with the command in :numref:`udm-recyclebin-policy-restart-listener-"
@@ -3751,27 +3769,27 @@ msgstr ""
 " Node mit dem Befehl in :numref:`udm-recyclebin-policy-restart-listener-"
 "listing` neu."
 
-#: ../../iam/recycle-bin.rst:68
+#: ../../iam/recycle-bin.rst:71
 msgid "Restart the *Univention Directory Listener*"
 msgstr "*Univention Directory Listener* neu starten"
 
-#: ../../iam/recycle-bin.rst:68
+#: ../../iam/recycle-bin.rst:71
 msgid "$ systemctl restart univention-directory-listener"
 msgstr "$ systemctl restart univention-directory-listener"
 
-#: ../../iam/recycle-bin.rst:76
+#: ../../iam/recycle-bin.rst:79
 msgid ""
 "If you activate the *Recycle Bin* after creating user or group objects, "
 "the *Recycle Bin* doesn't include them because the listener cache has no "
-"association with those objects. Deleting those objects **doesn't** add them "
-"to the *Recycle Bin*."
+"association with those objects. Deleting those objects **doesn't** add "
+"them to the *Recycle Bin*."
 msgstr ""
 "Wenn Sie den *Papierkorb* erst nach dem Erstellen von Benutzer- oder "
 "Gruppenobjekten aktivieren, enthält der *Papierkorb* diese nicht, weil "
 "der Listener-Cache keine Zuordnung zu diesen Objekten hat. Das Löschen "
 "dieser Objekte fügt sie **nicht** dem *Papierkorb* hinzu."
 
-#: ../../iam/recycle-bin.rst:81
+#: ../../iam/recycle-bin.rst:84
 msgid ""
 "To include user and group objects that existed before you activated the "
 "*Recycle Bin*, run the command in :numref:`udm-recyclebin-activate-re-"
@@ -3785,7 +3803,7 @@ msgstr ""
 "Directory Node aus. Der Befehl startet den *Univention Directory "
 "Listener* neu und :spelling:word:`reinitialisiert` nur den *Papierkorb*."
 
-#: ../../iam/recycle-bin.rst:91
+#: ../../iam/recycle-bin.rst:94
 msgid ""
 "Reinitialization doesn't change objects or create entries in the *Recycle"
 " Bin*. While reinitialization runs, the *Univention Directory Listener* "
@@ -3799,7 +3817,7 @@ msgstr ""
 "dem Primary Directory Node. Nach der Reinitialisierung verarbeitet der "
 "*Univention Directory Listener* ausstehende Verzeichnisänderungen."
 
-#: ../../iam/recycle-bin.rst:98
+#: ../../iam/recycle-bin.rst:101
 msgid ""
 "Reinitialization can't recover deleted objects that existed before you "
 "activated the *Recycle Bin*."
@@ -3807,7 +3825,7 @@ msgstr ""
 "Die Reinitialisierung kann gelöschte Objekte nicht wiederherstellen, die "
 "vor der Aktivierung des *Papierkorbs* vorhanden waren."
 
-#: ../../iam/recycle-bin.rst:103
+#: ../../iam/recycle-bin.rst:106
 msgid ""
 "In large environments, reinitialization can take longer. Schedule it "
 "during a period of low load or a maintenance window."
@@ -3815,7 +3833,7 @@ msgstr ""
 "In großen Umgebungen kann die Reinitialisierung länger dauern. Planen Sie"
 " sie für einen Zeitraum mit geringer Auslastung oder ein Wartungsfenster."
 
-#: ../../iam/recycle-bin.rst:106
+#: ../../iam/recycle-bin.rst:109
 msgid ""
 "Restart *Univention Directory Listener* to reinitialize only the *Recycle"
 " Bin*"
@@ -3823,11 +3841,11 @@ msgstr ""
 "*Univention Directory Listener* neu starten, um nur den *Papierkorb* zu "
 "reinitialisieren"
 
-#: ../../iam/recycle-bin.rst:106
+#: ../../iam/recycle-bin.rst:109
 msgid "$ univention-directory-listener-ctrl resync recyclebin"
 msgstr "$ univention-directory-listener-ctrl resync recyclebin"
 
-#: ../../iam/recycle-bin.rst:112
+#: ../../iam/recycle-bin.rst:115
 msgid ""
 "To verify that reinitialization is complete, run the command in :numref"
 ":`udm-recyclebin-activate-listener-status-listing`. Confirm that the "
@@ -3850,19 +3868,19 @@ msgstr ""
 "Directory Listener* mit dem Befehl in :numref:`udm-recyclebin-policy-"
 "restart-listener-listing` neu starten."
 
-#: ../../iam/recycle-bin.rst:122
+#: ../../iam/recycle-bin.rst:125
 msgid "Check the listener status"
 msgstr "Listener-Status prüfen"
 
-#: ../../iam/recycle-bin.rst:122
+#: ../../iam/recycle-bin.rst:125
 msgid "$ univention-directory-listener-ctrl status"
 msgstr "$ univention-directory-listener-ctrl status"
 
-#: ../../iam/recycle-bin.rst:131
+#: ../../iam/recycle-bin.rst:134
 msgid "Recycle Bin policy"
 msgstr "Papierkorb-Richtlinie"
 
-#: ../../iam/recycle-bin.rst:133
+#: ../../iam/recycle-bin.rst:136
 msgid ""
 "Administrators can configure the *Recycle Bin* with one or more ``Recycle"
 " Bin`` policies. For instructions about creating and linking policies, "
@@ -3873,7 +3891,7 @@ msgstr ""
 "Verknüpfen von Richtlinien finden Sie unter :ref:`management-interface-"
 "udm-command-examples-policies`."
 
-#: ../../iam/recycle-bin.rst:138
+#: ../../iam/recycle-bin.rst:141
 msgid ""
 "After you create a *Recycle Bin* policy and link it to a container object"
 " in the LDAP directory, the *Recycle Bin* configuration applies to all "
@@ -3886,15 +3904,15 @@ msgstr ""
 " dem Entfernen eines Objekts prüft UDM, ob eine Richtlinie gilt, und "
 "verschiebt das Objekt in den *Papierkorb*."
 
-#: ../../iam/recycle-bin.rst:144
+#: ../../iam/recycle-bin.rst:147
 msgid "The *Recycle Bin* policy has the following configuration properties:"
 msgstr "Die *Papierkorb*-Richtlinie hat die folgenden Konfigurationseigenschaften:"
 
-#: ../../iam/recycle-bin.rst:148
+#: ../../iam/recycle-bin.rst:151
 msgid "Recycle Bin enabled"
 msgstr "Papierkorb aktiviert"
 
-#: ../../iam/recycle-bin.rst:149
+#: ../../iam/recycle-bin.rst:152
 msgid ""
 "Defines whether the *Recycle Bin* is active for objects. Even if a "
 "container has a linked *Recycle Bin* policy, you can deactivate it."
@@ -3903,11 +3921,11 @@ msgstr ""
 "Container eine verknüpfte *Papierkorb*-Richtlinie hat, können Sie ihn "
 "deaktivieren."
 
-#: ../../iam/recycle-bin.rst:155
+#: ../../iam/recycle-bin.rst:158
 msgid "UDM modules to recycle"
 msgstr "UDM Module für Papierkorb"
 
-#: ../../iam/recycle-bin.rst:156
+#: ../../iam/recycle-bin.rst:159
 msgid ""
 "Defines a list of UDM module types that the *Recycle Bin* policy applies "
 "to, such as ``users/user`` or ``groups/group``."
@@ -3916,11 +3934,11 @@ msgstr ""
 "*Papierkorb*-Richtlinie gilt, beispielsweise ``users/user`` oder "
 "``groups/group``."
 
-#: ../../iam/recycle-bin.rst:162
+#: ../../iam/recycle-bin.rst:165
 msgid "Ignored object classes"
 msgstr "Ignorierte Objektklassen"
 
-#: ../../iam/recycle-bin.rst:163
+#: ../../iam/recycle-bin.rst:166
 msgid ""
 "Defines a list of LDAP object classes that are exceptions for the "
 "*Recycle Bin*. If an administrator deletes an object and the object "
@@ -3932,11 +3950,11 @@ msgstr ""
 " Objekt einer dieser Objektklassen entspricht, verschiebt UDM das Objekt "
 "nicht in den *Papierkorb*-Container."
 
-#: ../../iam/recycle-bin.rst:171
+#: ../../iam/recycle-bin.rst:174
 msgid "Retention days"
 msgstr "Aufbewahrungszeit in Tagen"
 
-#: ../../iam/recycle-bin.rst:172
+#: ../../iam/recycle-bin.rst:175
 msgid ""
 "Defines the retention time in days that UDM keeps objects in the *Recycle"
 " Bin* before permanently removing them. Set the retention time to a value"
@@ -3950,39 +3968,39 @@ msgstr ""
 "Variablen <UCR variable>` :envvar:`ldap/database/internal/overlay/dds"
 "/min-ttl` und :envvar:`ldap/database/internal/overlay/dds/max-ttl`."
 
-#: ../../iam/recycle-bin.rst:183
+#: ../../iam/recycle-bin.rst:186
 msgid "Manage objects in the Recycle Bin"
 msgstr "Objekte im Papierkorb verwalten"
 
-#: ../../iam/recycle-bin.rst:185
+#: ../../iam/recycle-bin.rst:188
 msgid ""
-"Administrators can manage entries in the *Recycle Bin* with the "
-"*Recycle Bin* management module or with the command-line tool :program:`udm` and the"
-" UDM module ``recyclebin/removedobject``. For instructions about UDM "
+"Administrators can manage entries in the *Recycle Bin* with the *Recycle "
+"Bin* management module or with the command-line tool :program:`udm` and "
+"the UDM module ``recyclebin/removedobject``. For instructions about UDM "
 "operations, see :ref:`management-interface-udm-command`."
 msgstr ""
-"Administratoren können Einträge im *Papierkorb* mit dem "
-"*Papierkorb* Verwaltungsmodul oder mit dem Befehlszeilenwerkzeug :program:`udm` und dem "
-"UDM Modul ``recyclebin/removedobject`` verwalten. Anweisungen zu UDM "
+"Administratoren können Einträge im *Papierkorb* mit dem *Papierkorb* "
+"Verwaltungsmodul oder mit dem Befehlszeilenwerkzeug :program:`udm` und "
+"dem UDM Modul ``recyclebin/removedobject`` verwalten. Anweisungen zu UDM "
 "Operationen finden Sie unter :ref:`management-interface-udm-command`."
 
-#: ../../iam/recycle-bin.rst:192
+#: ../../iam/recycle-bin.rst:195
 msgid "The following actions are available:"
 msgstr "Die folgenden Aktionen sind verfügbar:"
 
-#: ../../iam/recycle-bin.rst:194
+#: ../../iam/recycle-bin.rst:197
 msgid ":option:`List <udm list>` all existing entries in the *Recycle Bin*."
 msgstr "Alle vorhandenen Einträge im *Papierkorb* :option:`auflisten <udm list>`."
 
-#: ../../iam/recycle-bin.rst:195
+#: ../../iam/recycle-bin.rst:198
 msgid ":option:`Delete <udm delete>` entries permanently."
 msgstr "Einträge dauerhaft :option:`löschen <udm delete>`."
 
-#: ../../iam/recycle-bin.rst:196
+#: ../../iam/recycle-bin.rst:199
 msgid ":option:`Restore <udm restore>` entries."
 msgstr "Einträge :option:`wiederherstellen <udm restore>`."
 
-#: ../../iam/recycle-bin.rst:198
+#: ../../iam/recycle-bin.rst:201
 msgid ""
 "Restoring an entry from the *Recycle Bin* adds it to the LDAP database "
 "with the data preserved in the *Recycle Bin*. For user objects, this data"
@@ -3993,11 +4011,11 @@ msgstr ""
 "Benutzerobjekten umfassen diese Daten Passwörter und "
 "Gruppenmitgliedschaften."
 
-#: ../../iam/recycle-bin.rst:205
+#: ../../iam/recycle-bin.rst:208
 msgid "Automatically purge entries in the Recycle Bin"
 msgstr "Einträge im Papierkorb automatisch endgültig entfernen"
 
-#: ../../iam/recycle-bin.rst:207
+#: ../../iam/recycle-bin.rst:210
 msgid ""
 "UDM creates entries in the *Recycle Bin* if an administrator removes a "
 "UDM object and the *Recycle Bin* policy applies to it."
@@ -4005,7 +4023,7 @@ msgstr ""
 "UDM erstellt Einträge im *Papierkorb*, wenn ein Administrator ein UDM "
 "Objekt entfernt und die *Papierkorb*-Richtlinie dafür gilt."
 
-#: ../../iam/recycle-bin.rst:211
+#: ../../iam/recycle-bin.rst:214
 msgid ""
 "The policy defines the retention time. The *Recycle Bin* entry inherits "
 "this value as its ``time-to-live`` property. The value must be within the"
@@ -4021,19 +4039,20 @@ msgstr ""
 "entfernt *Papierkorb*-Einträge endgültig, wenn ihr ``time-to-live`` Wert "
 "abläuft. Sie können endgültig entfernte Einträge nicht wiederherstellen."
 
-#: ../../iam/recycle-bin.rst:219
+#: ../../iam/recycle-bin.rst:222
 msgid ""
 "In Nubus for UCS, the Dynamic Directory Services (DDS) overlay of the "
 "OpenLDAP server purges expired entries."
 msgstr ""
-"In Nubus für UCS entfernt das :spelling:word:`Dynamic-Directory-Services`-(DDS)-Overlay"
-" des OpenLDAP-Servers abgelaufene Einträge endgültig."
+"In Nubus für UCS entfernt das :spelling:word:`Dynamic-Directory-"
+"Services`-(DDS)-Overlay des OpenLDAP-Servers abgelaufene Einträge "
+"endgültig."
 
-#: ../../iam/recycle-bin.rst:225
+#: ../../iam/recycle-bin.rst:228
 msgid "Configuration through UCR"
 msgstr "Konfiguration über UCR"
 
-#: ../../iam/recycle-bin.rst:227
+#: ../../iam/recycle-bin.rst:230
 msgid ""
 "Configure the *Recycle Bin* with the following :term:`UCR variables <UCR "
 "variable>` on the :term:`Primary Directory Node`:"
@@ -4041,19 +4060,19 @@ msgstr ""
 "Konfigurieren Sie den *Papierkorb* mit den folgenden :term:`UCR-Variablen"
 " <UCR variable>` auf dem :term:`Primary Directory Node`:"
 
-#: ../../iam/recycle-bin.rst:230
+#: ../../iam/recycle-bin.rst:233
 msgid ":envvar:`listener/module/recyclebin/deactivate`"
 msgstr ":envvar:`listener/module/recyclebin/deactivate`"
 
-#: ../../iam/recycle-bin.rst:231
+#: ../../iam/recycle-bin.rst:234
 msgid ":envvar:`ldap/database/internal/overlay/dds/min-ttl`"
 msgstr ":envvar:`ldap/database/internal/overlay/dds/min-ttl`"
 
-#: ../../iam/recycle-bin.rst:232
+#: ../../iam/recycle-bin.rst:235
 msgid ":envvar:`ldap/database/internal/overlay/dds/max-ttl`"
 msgstr ":envvar:`ldap/database/internal/overlay/dds/max-ttl`"
 
-#: ../../iam/recycle-bin.rst:234
+#: ../../iam/recycle-bin.rst:237
 msgid ""
 "For the variable reference and default values, see :ref:`references-ucr-"
 "variables`."
@@ -4061,37 +4080,37 @@ msgstr ""
 "Die Variablenreferenz und Standardwerte finden Sie unter :ref"
 ":`references-ucr-variables`."
 
-#: ../../iam/recycle-bin.rst:239
+#: ../../iam/recycle-bin.rst:242
 msgid "To restart the LDAP service, complete the following steps:"
 msgstr "Führen Sie die folgenden Schritte aus, um den LDAP-Dienst neu zu starten:"
 
-#: ../../iam/recycle-bin.rst:241
+#: ../../iam/recycle-bin.rst:244
 msgid "Verify that the UCS domain meets the following conditions:"
 msgstr "Prüfen Sie, ob die UCS-Domäne die folgenden Bedingungen erfüllt:"
 
-#: ../../iam/recycle-bin.rst:243
+#: ../../iam/recycle-bin.rst:246
 msgid ""
 "No mass import of user data is in progress, for example through "
 "UCS\\@school, or connector initialization with the *Active Directory "
 "Connection* or the *S4 Connector*."
 msgstr ""
 "Es wird kein Massenimport von Benutzerdaten durchgeführt, beispielsweise "
-"über UCS\\@school, und es findet keine Initialisierung der Konnektoren mit "
-"*Active Directory Verbindung* oder dem *S4 Connector* statt."
+"über UCS\\@school, und es findet keine Initialisierung der Konnektoren "
+"mit *Active Directory Verbindung* oder dem *S4 Connector* statt."
 
-#: ../../iam/recycle-bin.rst:248
+#: ../../iam/recycle-bin.rst:251
 msgid "No UCS system is joining the domain."
 msgstr "Kein UCS-System tritt der Domäne bei."
 
-#: ../../iam/recycle-bin.rst:250
+#: ../../iam/recycle-bin.rst:253
 msgid "No system or app upgrades are running."
 msgstr "Es werden keine System- oder App-Upgrades durchgeführt."
 
-#: ../../iam/recycle-bin.rst:252
+#: ../../iam/recycle-bin.rst:255
 msgid "Listeners and connectors are idle."
 msgstr "Listener und Konnektoren sind inaktiv."
 
-#: ../../iam/recycle-bin.rst:254
+#: ../../iam/recycle-bin.rst:257
 msgid ""
 "Restart the LDAP server on the :term:`Primary Directory Node` with the "
 "command in :numref:`udm-recyclebin-ucr-configuration-restart-ldap-"
@@ -4101,11 +4120,11 @@ msgstr ""
 "dem Befehl in :numref:`udm-recyclebin-ucr-configuration-restart-ldap-"
 "server` neu."
 
-#: ../../iam/recycle-bin.rst:258
+#: ../../iam/recycle-bin.rst:261
 msgid "Restart the LDAP server"
 msgstr "LDAP-Server neu starten"
 
-#: ../../iam/recycle-bin.rst:264
+#: ../../iam/recycle-bin.rst:267
 msgid ""
 "Verify that the LDAP server is active with the command in :numref:`udm-"
 "recyclebin-ucr-configuration-verify-ldap-server`."
@@ -4113,19 +4132,19 @@ msgstr ""
 "Prüfen Sie mit dem Befehl in :numref:`udm-recyclebin-ucr-configuration-"
 "verify-ldap-server`, ob der LDAP-Server aktiv ist."
 
-#: ../../iam/recycle-bin.rst:268
+#: ../../iam/recycle-bin.rst:271
 msgid "Verify that the LDAP server is active"
 msgstr "Prüfen, ob der LDAP-Server aktiv ist"
 
-#: ../../iam/recycle-bin.rst:268
+#: ../../iam/recycle-bin.rst:271
 msgid "$ systemctl is-active slapd.service"
 msgstr "$ systemctl is-active slapd.service"
 
-#: ../../iam/recycle-bin.rst:277
+#: ../../iam/recycle-bin.rst:280
 msgid "Logging information"
 msgstr "Informationen zur Protokollierung"
 
-#: ../../iam/recycle-bin.rst:279
+#: ../../iam/recycle-bin.rst:282
 msgid ""
 "The following log files contain entries about creating *Recycle Bin* "
 "entries and restoring objects:"
@@ -4133,27 +4152,27 @@ msgstr ""
 "Die folgenden Protokolldateien enthalten Einträge über das Erstellen von "
 "*Papierkorb*-Einträgen und das Wiederherstellen von Objekten:"
 
-#: ../../iam/recycle-bin.rst:282
+#: ../../iam/recycle-bin.rst:285
 msgid ":file:`/var/log/univention/listener.log` on the Primary Directory Node"
 msgstr ":file:`/var/log/univention/listener.log` auf dem Primary Directory Node"
 
-#: ../../iam/recycle-bin.rst:283
+#: ../../iam/recycle-bin.rst:286
 msgid "Contains entries about creating *Recycle Bin* entries."
 msgstr "Enthält Einträge über das Erstellen von *Papierkorb*-Einträgen."
 
-#: ../../iam/recycle-bin.rst:285
+#: ../../iam/recycle-bin.rst:288
 msgid ":file:`/var/log/univention/management-console-module-udm.log`"
 msgstr ":file:`/var/log/univention/management-console-module-udm.log`"
 
-#: ../../iam/recycle-bin.rst:286
+#: ../../iam/recycle-bin.rst:289
 msgid "Contains entries about restoring objects with UMC."
 msgstr "Enthält Einträge über das Wiederherstellen von Objekten mit UMC."
 
-#: ../../iam/recycle-bin.rst:288
+#: ../../iam/recycle-bin.rst:291
 msgid ":file:`/var/log/univention/directory-manager-rest.log`"
 msgstr ":file:`/var/log/univention/directory-manager-rest.log`"
 
-#: ../../iam/recycle-bin.rst:289
+#: ../../iam/recycle-bin.rst:292
 msgid "Contains entries about restoring objects with the *UDM HTTP REST API*."
 msgstr ""
 "Enthält Einträge über das Wiederherstellen von Objekten mit der *UDM HTTP"
@@ -4393,16 +4412,6 @@ msgstr ""
 "Setzen Sie die UCR-Variable "
 ":envvar:`directory/manager/web/modules/users/user/properties/mailPrimaryAddress/required`"
 " auf den Wert ``true``."
-
-#: ../../iam/password-management/user-self-service.rst:274
-#: ../../iam/user-create-wizard.rst:33 ../../iam/user-create-wizard.rst:51
-#: ../../iam/user-create-wizard.rst:137
-msgid ""
-"To apply the changes, you need to restart the *UMC Server* as described "
-"in :ref:`restart-umc-server`."
-msgstr ""
-"Um die Änderungen anzuwenden, müssen Sie den *UMC-Server* neu starten, "
-"wie in :ref:`restart-umc-server` beschrieben."
 
 #: ../../iam/user-create-wizard.rst:40
 msgid "Deactivate user creation wizard"
