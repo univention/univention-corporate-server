@@ -6,8 +6,8 @@ msgstr ""
 "Project-Id-Version: Univention Corporate Server - Manual for users and "
 "administrators\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 15:18+0000\n"
-"PO-Revision-Date: 2026-12-21 16:20+0100\n"
+"POT-Creation-Date: 2026-12-22 10:33+0000\n"
+"PO-Revision-Date: 2026-12-22 11:35+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: Univention GmbH <packages@univention.de>\n"
@@ -28,8 +28,8 @@ msgid ""
 "operation`."
 msgstr ""
 "Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
-":`system-administration-shares-access-rights` in :cite:t:`uv-ucs-operation` "
-"verschoben."
+":`system-administration-shares-access-rights` in :cite:t:`uv-ucs-"
+"operation` verschoben."
 
 #: ../../shares/index.rst:14
 msgid "Chapter contents:"
@@ -45,8 +45,7 @@ msgid ""
 ":`system-administration-shares` in :cite:t:`uv-ucs-operation`."
 msgstr ""
 "Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
-":`system-administration-shares` in :cite:t:`uv-ucs-operation` "
-"verschoben."
+":`system-administration-shares` in :cite:t:`uv-ucs-operation` verschoben."
 
 #: ../../shares/msdfs.rst:7
 msgid "Support for MSDFS"
@@ -67,300 +66,65 @@ msgstr "Konfiguration von Dateisystem-Quota"
 
 #: ../../shares/quota.rst:9
 msgid ""
-"UCS allows the limiting of the storage space available to a user on a "
-"partition. These thresholds can be set as either a quantity of storage "
-"space (e.g., 500 MB per user) or a maximum number of files without a "
-"defined size limit."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota` in :cite:t:`uv-ucs-operation`."
 msgstr ""
-"UCS erlaubt die Limitierung des Speicherplatzes, den ein Benutzer auf "
-"einer Partition verwenden kann. Diese Schwellwerte können entweder als "
-"eine Menge von Speicherplatz (z.B. 500 MB pro Benutzer) oder als maximale"
-" Anzahl von Dateien ohne feste Größenbeschränkung angegeben werden."
-
-#: ../../shares/quota.rst:14
-msgid "Two types of thresholds are differentiated:"
-msgstr "Unterschieden werden dabei zwei Arten von Schwellwerten:"
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota` in :cite:t:`uv-ucs-operation` verschoben."
 
 #: ../../shares/quota.rst:16
-msgid "Hard limit"
-msgstr "Hard-Limit"
-
-#: ../../shares/quota.rst:17
-msgid ""
-"The *hard limit* is the maximum storage space a user can employ. If it is"
-" attained, no further files can be saved."
-msgstr ""
-"Das *Hard-Limit* ist die maximale Speichermenge, die ein Benutzer in "
-"Anspruch kann. Wird sie erreicht, können keine weiteren Dateien angelegt "
-"werden."
-
-#: ../../shares/quota.rst:20
-msgid "Soft limit"
-msgstr "Soft-Limit"
-
-#: ../../shares/quota.rst:21
-msgid ""
-"If the *soft limit* is attained - which must be smaller than the hard "
-"limit - and the storage space used is still below the hard limit, the "
-"user is given a grace period of seven days to delete unused data. Once "
-"seven days have elapsed, it is no longer possible to save or change "
-"additional files. A warning is displayed to users who access a file "
-"system with an exceeded quota via CIFS (the threshold is based on the "
-"soft limit)."
-msgstr ""
-"Wird das *Soft-Limit* erreicht - das kleiner sein muss als das Hard-Limit"
-" - und liegt der Speicherplatzverbrauch weiterhin unter dem Hard-Limit, "
-"wird dem Benutzer eine Übergangsfrist von sieben Tagen eingeräumt, um "
-"unbenutzte Daten zu löschen. Nach Ablauf der sieben Tage können keine "
-"weiteren Dateien mehr angelegt oder verändert werden. Benutzern, die über"
-" CIFS auf ein Dateisystem mit erschöpfter Quota zugreifen, wird eine "
-"Warnung angezeigt (als Schwellwert wird dabei das Soft-Limit angesetzt)."
-
-#: ../../shares/quota.rst:28
-msgid ""
-"If a quota value of ``0`` has been configured, it is evaluated as an "
-"unlimited quota."
-msgstr ""
-"Ein konfigurierter Quota-Wert von ``0`` wird als unbegrenzte Quota "
-"ausgewertet."
-
-#: ../../shares/quota.rst:31
-msgid ""
-"Quotas can either be defined via the UMC module :guilabel:`Filesystem "
-"quotas` or a policy for shares, see :ref:`shares-quota-policy`."
-msgstr ""
-"Quotas können entweder über das UMC-Modul :guilabel:`Dateisystem Quota` "
-"oder über eine Richtlinie für Freigaben definiert werden, siehe :ref"
-":`shares-quota-policy`."
-
-#: ../../shares/quota.rst:34
-msgid ""
-"File system quotas can only be applied on partitions with the file "
-"systems ``ext4`` and ``XFS``. Before file system quotas can be "
-"configured, the use of file system quotas needs to be activated per "
-"partition, see :ref:`shares-quota-umc`."
-msgstr ""
-"Dateisystem-Quota können nur auf Partitionen mit den Dateisystemen "
-"``ext4`` und ``xfs`` angelegt werden. Bevor Dateisystem-Quota "
-"konfiguriert werden, muss der Quota-Support pro Partition aktiviert "
-"werden, siehe :ref:`shares-quota-umc`."
-
-#: ../../shares/quota.rst:42
 msgid "Activating file system quota"
 msgstr "Aktivierung von Dateisystem-Quota"
 
-#: ../../shares/quota.rst:44
+#: ../../shares/quota.rst:18
 msgid ""
-"In the UMC module :guilabel:`Filesystem quotas`, all the partitions are "
-"listed on which quotas can be set up. Only partitions are shown which are"
-" currently mounted under a mount point."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-activate` in :cite:t:`uv-ucs-"
+"operation`."
 msgstr ""
-"Im UMC-Modul :guilabel:`Dateisystem Quota` werden alle Partitionen "
-"aufgeführt, auf denen Quota eingerichtet werden können. Es werden nur "
-"Partitionen angezeigt, die aktuell unter einem Mount-Punkt eingebunden "
-"sind."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-activate` in :cite:t:`uv-ucs-operation` verschoben."
 
-#: ../../shares/quota.rst:50 ../../shares/quota.rst:53
-msgid "The UMC module *File system quotas*"
-msgstr "Das UMC Modul *Dateisystem Quota*"
-
-#: ../../shares/quota.rst:55
-msgid ""
-"The current quota status (activated/deactivated) is shown and can be "
-"changed with *Activate* and *Deactivate*."
-msgstr ""
-"Der aktuelle Quota-Status (Aktiviert/Deaktiviert) wird angezeigt und kann"
-" mit *Aktivieren* und *Deaktivieren* verändert werden."
-
-#: ../../shares/quota.rst:58
-msgid ""
-"If quota has been activated on a ``XFS`` root-partition, the system has "
-"to be rebooted."
-msgstr ""
-"Nachdem auf einer ``XFS`` Root-Partition Quota aktiviert wurde, muss das "
-"System neu gestartet werden."
-
-#: ../../shares/quota.rst:64
+#: ../../shares/quota.rst:25
 msgid "Configuring file system quota"
 msgstr "Konfiguration von Dateisystem-Quota"
 
-#: ../../shares/quota.rst:66
+#: ../../shares/quota.rst:27
 msgid ""
-"Quotas can either be defined via the UMC module :guilabel:`Filesystem "
-"quotas` or a policy for shares, see :ref:`central-policies`. The "
-"configuration through a policy allows setting a default value for all "
-"users, while the UMC module allows configuration of user-specific quota "
-"values."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-policy` in :cite:t:`uv-ucs-"
+"operation`."
 msgstr ""
-"Quotas können entweder über das UMC-Modul :guilabel:`Dateisystem Quota` "
-"oder über eine Richtlinie für Freigaben definiert werden, siehe :ref"
-":`central-policies`. Die Konfiguration über die Richtlinie erlaubt die "
-"Festlegung eines Standard-Werts für alle Benutzer, während das UMC-Modul "
-"eher für die flexible Konfiguration von Benutzer-Quota für einzelne "
-"Benutzer geeignet ist."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-policy` in :cite:t:`uv-ucs-operation` verschoben."
 
-#: ../../shares/quota.rst:71
-msgid ""
-"The user-specific quota settings can be configured with the UMC module "
-":guilabel:`Filesystem quotas`. The permitted storage quantities can be "
-"set with the pencil symbol for all enabled partitions. All the settings "
-"are set user-specifically. :guilabel:`Add` can be used to set the "
-"thresholds for soft and hard limits for a user."
-msgstr ""
-"Die benutzerspezifischen Quota können im UMC-Modul :guilabel:`Dateisystem"
-" Quota` editiert werden. Für alle aktivierten Partitionen können mit dem "
-"Bleistift-Symbol die erlaubten Speichermengen festgelegt werden. Alle "
-"Einstellungen werden benutzerspezifisch festgelegt. Mit "
-":guilabel:`Hinzufügen` können die Schwellwerte für Soft- und Hard-Limits "
-"für einen Benutzer festgelegt werden."
-
-#: ../../shares/quota.rst:77
-msgid ""
-"The quota settings can also be set with a *User quota* share policy. The "
-"settings apply for all users of a share; it is not possible to establish "
-"different quota limits for different users within one policy."
-msgstr ""
-"Die Quota-Einstellungen können auch über eine Freigaben-Richtlinie von "
-"Typ *Benutzer-Quota* festgelegt werden. Die Einstellungen gelten für alle"
-" Benutzer einer Freigabe; es ist nicht möglich an einer Richtlinie für "
-"verschiedene Benutzer unterschiedliche Quota-Limitierungen festzulegen."
-
-#: ../../shares/quota.rst:81
-msgid ""
-"Quota settings that are applied via a quota policy are by default only "
-"applied once to the file system. If the setting is changed, it will not "
-"be applied automatically on the next user login. To inherit changed quota"
-" values, the option *Reapply settings on every login* can be activated at"
-" the quota policy."
-msgstr ""
-"Über eine Freigabe-Richtlinie gesetzte Quotaeinstellungen werden "
-"standardmäßig nur einmal ausgewertet und auf das Dateisystem angewendet."
-"  Sollte sich die Einstellung ändern, wird dies nicht automatisch bei der"
-" nächsten Anmeldung des Benutzers angewendet. Um geänderte Quota-Werte zu"
-" übernehmen, kann an der Freigabe-Richtlinie der Punkt *Einstellungen bei"
-" jedem Login anwenden* aktiviert werden."
-
-#: ../../shares/quota.rst:86
-msgid ""
-"Quota policies can only be used on partitions for which the quota support"
-" is enabled in the UMC module, see :ref:`shares-quota-umc`."
-msgstr ""
-"Quota-Richtlinien können nur auf Partitionen angewendet werden, für die "
-"die Quota-Unterstützung im UMC-Modul aktiviert wurde, siehe :ref:`shares-"
-"quota-umc`."
-
-#: ../../shares/quota.rst:91
-msgid ""
-"File system quotas always apply to a full partition. Even if the policies"
-" are defined for shares, they are used on complete partitions. If, for "
-"example, three shares are provided on one server which are all saved on "
-"the separate :file:`/var/` partition and three different policies are "
-"configured and used, the most restrictive setting applies for the "
-"complete partition. If different quotas are used, it is recommended to "
-"distribute the data over individual partitions."
-msgstr ""
-"Dateisystem-Quotas können immer nur auf vollständige Partitionen "
-"angewendet werden. Auch wenn die Richtlinien für Freigaben definiert "
-"werden, werden sie auf vollständige Partitionen angewendet. Wenn also "
-"beispielsweise auf einem Server drei Freigaben bereitgestellt werden, die"
-" alle auf der separaten :file:`/var/`-Partition abgelegt werden und "
-"werden drei verschiedene Richtlinien konfiguriert und angewendet, so gilt"
-" die restriktivste Einstellung für die komplette Partition. Wenn "
-"unterschiedliche Quota verwendet werden sollen, wird empfohlen die Daten "
-"auf individuelle Partitionen zu verteilen."
-
-#: ../../shares/quota.rst:102
+#: ../../shares/quota.rst:34
 msgid "Evaluation of quota during login"
 msgstr "Auswertung von Quota bei der Anmeldung"
 
-#: ../../shares/quota.rst:104
+#: ../../shares/quota.rst:36
 msgid ""
-"The settings defined in the UCS management system are evaluated and "
-"enabled during login to UCS systems by the tool :command:`univention-"
-"user-quota` run in the PAM stack."
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-evaluation` in :cite:t:`uv-ucs-"
+"operation`."
 msgstr ""
-"Die im UCS-Managementsystem definierten Einstellungen werden bei der "
-"Anmeldung an UCS-Systemen durch das im PAM-Stack aufgerufene Tool "
-":command:`univention-user-quota` ausgewertet und aktiviert."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-evaluation` in :cite:t:`uv-ucs-operation` verschoben."
 
-#: ../../shares/quota.rst:108
-msgid ""
-"If no quota are needed, the evaluation can be disabled by setting the "
-"|UCSUCRV| :envvar:`quota/userdefault` to ``no``."
-msgstr ""
-"Wenn keine Quota eingesetzt werden soll, kann die Auswertung durch Setzen"
-" der |UCSUCRV| :envvar:`quota/userdefault` auf ``no`` deaktiviert werden."
-
-#: ../../shares/quota.rst:111
-msgid ""
-"If the |UCSUCRV| :envvar:`quota/logfile` is set to any filename, the "
-"activation of the quotas is logged in the specified file."
-msgstr ""
-"Wird die |UCSUCRV| :envvar:`quota/logfile` auf einen beliebigen "
-"Dateinamen gesetzt, wird die Aktivierung der Quotas in die angegebene "
-"Datei protokolliert."
-
-#: ../../shares/quota.rst:117
+#: ../../shares/quota.rst:43
 msgid "Querying the quota status by administrators or users"
 msgstr "Abfrage des Quota-Status durch Administratoren oder Benutzer"
 
-#: ../../shares/quota.rst:119
+#: ../../shares/quota.rst:45
 msgid ""
-"A user can view the quota limits defined for a system using the command "
-":command:`repquota -vCa`, e.g.:"
+"The content of this section moved to :external+uv-ucs-operation:ref"
+":`system-administration-shares-quota-status` in :cite:t:`uv-ucs-"
+"operation`. A user can view the quota limits defined for a system using "
+"the command"
 msgstr ""
-"Ein Benutzer kann die für ein System definierten Quota-Begrenzungen mit "
-"dem Befehl :command:`repquota -vCa` einsehen, z.B.: "
-
-#: ../../shares/quota.rst:122
-msgid ""
-"*** Report for user quotas on device /dev/vdb1\n"
-"Block grace time: 7days; Inode grace time: 7days\n"
-"                        Block limits                File limits\n"
-"User            used    soft    hard  grace    used  soft  hard  grace\n"
-"----------------------------------------------------------------------\n"
-"root            --      20       0       0              2     0     0\n"
-"Administrator   --       0       0  102400              0     0     0\n"
-"user01          --  234472 2048000 4096000              2     0     0\n"
-"user02          --       0 2048000 4096000              0     0     0\n"
-"\n"
-"Statistics:\n"
-"Total blocks: 8\n"
-"Data blocks: 1\n"
-"Entries: 4\n"
-"Used average: 4.000000"
-msgstr ""
-"*** Report for user quotas on device /dev/vdb1\n"
-"Block grace time: 7days; Inode grace time: 7days\n"
-"                        Block limits                File limits\n"
-"User            used    soft    hard  grace    used  soft  hard  grace\n"
-"----------------------------------------------------------------------\n"
-"root            --      20       0       0              2     0     0\n"
-"Administrator   --       0       0  102400              0     0     0\n"
-"user01          --  234472 2048000 4096000              2     0     0\n"
-"user02          --       0 2048000 4096000              0     0     0\n"
-"\n"
-"Statistics:\n"
-"Total blocks: 8\n"
-"Data blocks: 1\n"
-"Entries: 4\n"
-"Used average: 4.000000"
-
-#: ../../shares/quota.rst:140
-msgid ""
-"Logged in users can use the :command:`quota -v` command to view the "
-"applicable quota limits and the current utilization."
-msgstr ""
-"Angemeldete Benutzer können mit dem Befehl :command:`quota -v` die für "
-"sie geltenden Quota-Grenzen und die aktuelle Auslastung abfragen."
-
-#: ../../shares/quota.rst:143
-msgid ""
-"Further information on the commands can be found in the man pages of the "
-"commands."
-msgstr ""
-"Weitergehende Informationen zu den Befehlen finden sich in den Manpages "
-"der Befehle."
+"Der Inhalt dieses Abschnitts wurde nach :external+uv-nubus-manual:ref"
+":`system-administration-shares-quota-status` in :cite:t:`uv-ucs-operation` "
+"verschoben."
 
 #: ../../shares/umc.rst:7
 msgid "Management of shares via UMC module"
