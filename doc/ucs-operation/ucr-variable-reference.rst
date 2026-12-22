@@ -2751,6 +2751,38 @@ This section provides a reference for UCR variables.
    :Type: comma-separated list of strings
 
 
+.. envvar:: quota/logfile
+
+   Specifies the file where :command:`univention-user-quota` logs
+   the evaluation and activation of quota settings.
+
+   If the variable isn't set,
+   the command writes its log output to :file:`/dev/null`.
+
+   For information about quota evaluation during sign-in,
+   see :ref:`system-administration-shares-quota-evaluation`.
+
+   :Default value: not set
+   :Type: string
+
+
+.. envvar:: quota/userdefault
+
+   Controls whether the system evaluates and applies
+   quota settings defined in the management system during sign-in.
+
+   The PAM stack calls :command:`univention-user-quota`
+   to evaluate and apply the settings.
+   Set this variable to ``no`` to deactivate the evaluation.
+   Disabling the evaluation doesn't remove existing file system quotas.
+
+   For information about quota evaluation during sign-in,
+   see :ref:`system-administration-shares-quota-evaluation`.
+
+   :Default value: not set; evaluation is active
+   :Type: boolean
+
+
 .. envvar:: repository/mirror/basepath
 
    Specifies the base directory where the local repository mirror is stored.
