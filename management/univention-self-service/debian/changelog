@@ -1,3 +1,9 @@
+univention-self-service (7.8.2) UNRELEASED; urgency=medium
+
+  * Bug #0: French localisation
+
+ -- Oliver Gondring <oliver.gondring@univention.de>  Tue, 22 Dec 2026 15:11:00 +0100
+
 univention-self-service (7.8.1) unstable; urgency=medium
 
   * Bug #59815: manage the profile data LDAP ACL and the portal entries on

@@ -1,3 +1,10 @@
+univention-l10n-fr (6.9.0) UNRELEASED; urgency=medium
+
+  * Bug #0: French localisation
+
+ -- Oliver Gondring <oliver.gondring@univention.de>  Tue, 22 Dec 2026 15:11:00 +0100
+
+
 univention-l10n-fr (6.8.0) UNRELEASED; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump

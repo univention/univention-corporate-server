@@ -106,8 +106,10 @@ if [ "$role" = "domaincontroller_master" ]; then
 		--set name=self-service-password-change \
 		--append displayName='"en_US" "Change your password"' \
 		--append displayName='"de_DE" "Ihr Passwort ändern"' \
+		--append displayName='"fr_FR" "Changer votre mot de passe"' \
 		--append description='"en_US" "Change your password"' \
 		--append description='"de_DE" "Ihr Passwort ändern"' \
+		--append description='"fr_FR" "Changer votre mot de passe"' \
 		--append link='"en_US" "#/selfservice/passwordchange"' \
 		--append allowedGroups="cn=Domain Users,cn=groups,$ldap_base" \
 		--set icon="$(base64 /usr/share/univention-portal/key.svg)" \
@@ -117,8 +119,10 @@ if [ "$role" = "domaincontroller_master" ]; then
 		--set name=register_passkey \
 		--append displayName='"en_US" "Register Passkey"' \
 		--append displayName='"de_DE" "Passkey registrieren"' \
+		--append displayName='"fr_FR" "Enregistrer une clé d'\''accès"' \
 		--append description='"en_US" "Register passkey"' \
 		--append description='"de_DE" "Passkey registrieren"' \
+		--append description='"fr_FR" "Enregistrer une clé d'\''accès"' \
 		--append link='"en_US" "/univention/oidc/?kc_action=webauthn-register-passwordless&location=/univention/portal/"' \
 		--set activated=FALSE \
 		--set anonymous=FALSE \
