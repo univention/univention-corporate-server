@@ -44,6 +44,9 @@ The *Recycle Bin* has the following limitations:
 
 * The *Recycle Bin* is available only in Nubus for UCS.
 
+* The *Recycle Bin* is a Nubus feature.
+  External services don't support it by default.
+
 .. _management-interface-recycle-bin-activate:
 
 Activate the Recycle Bin
