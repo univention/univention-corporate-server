@@ -6,120 +6,177 @@
 File system quota
 =================
 
-UCS allows the limiting of the storage space available to a user on a
-partition. These thresholds can be set as either a quantity of storage
-space (e.g., 500 MB per user) or a maximum number of files without a
-defined size limit.
+Nubus for UCS lets you limit the storage space available to a user on a partition.
+You can set a storage space limit, for example, 500 MB per user,
+or a maximum number of files without a defined size limit.
 
-Two types of thresholds are differentiated:
+There are two types of limits:
 
 Hard limit
-   The *hard limit* is the maximum storage space a user can employ. If it is
-   attained, no further files can be saved.
+   The *hard limit* is the maximum amount of storage space
+   or the maximum number of inodes a user can use.
+   Users can't exceed this limit.
 
 Soft limit
-   If the *soft limit* is attained - which must be smaller than the hard limit -
-   and the storage space used is still below the hard limit, the user is given a
-   grace period of seven days to delete unused data. Once seven days have
-   elapsed, it is no longer possible to save or change additional files. A
-   warning is displayed to users who access a file system with an exceeded quota
-   via CIFS (the threshold is based on the soft limit).
+   The *soft limit* must be smaller than the hard limit.
+   Users can exceed the soft limit for a grace period,
+   as long as they remain within the hard limit.
+   Administrators can configure the grace period for each file system.
+   Once the grace period has elapsed,
+   the file system enforces the soft limit as a hard limit.
+   Users who access a file system with an exceeded quota using CIFS receive a warning.
+   The soft limit determines the warning threshold.
 
-If a quota value of ``0`` has been configured, it is evaluated as an unlimited
-quota.
+A quota value of ``0`` means an unlimited quota.
 
-Quotas can either be defined via the UMC module :guilabel:`Filesystem quotas` or
-a policy for shares, see :ref:`shares-quota-policy`.
+You can define quotas in the management module :guilabel:`Filesystem quotas`
+or through a policy for shares.
+For more information, see :ref:`system-administration-shares-quota-policy`.
 
-File system quotas can only be applied on partitions with the file systems
-``ext4`` and ``XFS``. Before file system quotas can be configured, the use of
-file system quotas needs to be activated per partition, see
-:ref:`shares-quota-umc`.
+You can use file system quotas only on partitions with the ``ext4`` or ``XFS`` file system.
+Before you configure quotas, activate them for each partition.
+For more information, see :ref:`system-administration-shares-quota-activate`.
 
-.. _shares-quota-umc:
+.. _system-administration-shares-quota-activate:
 
-Activating file system quota
-----------------------------
+Activate file system quotas
+---------------------------
 
-In the UMC module :guilabel:`Filesystem quotas`, all the
-partitions are listed on which quotas can be set up. Only partitions are
-shown which are currently mounted under a mount point.
+The management module :guilabel:`Filesystem quotas` lists partitions
+where you can set up quotas.
 
-.. _shares-quota-figure:
+To activate quotas for a partition, you need domain administrator permissions.
+Follow these steps:
+
+#. Open the management module :guilabel:`Filesystem quotas`.
+
+#. Select the partition and choose :guilabel:`Activate`.
+
+#. Confirm the activation with :guilabel:`OK`.
+
+#. If you activated quotas on an ``XFS`` root partition,
+   restart the system.
+
+After activation and any required restart,
+check the quota status in the :guilabel:`Quota` column.
+For an overview of the module, see :numref:`system-administration-shares-quota-figure`.
+
+To deactivate quotas for a partition,
+select the partition and choose :guilabel:`Deactivate`.
+
+.. _system-administration-shares-quota-figure:
 
 .. figure:: /images/quota-overview.*
-   :alt: The UMC module *File system quotas*
+   :alt: Overview of partitions with mount points, quota status, size, and free space.
 
-   The UMC module *File system quotas*
+   The management module *File system quotas*
 
-The current quota status (activated/deactivated) is shown and can be changed
-with *Activate* and *Deactivate*.
+.. _system-administration-shares-quota-policy:
 
-If quota has been activated on a ``XFS`` root-partition, the system has to be
-rebooted.
+Configure file system quotas
+----------------------------
 
-.. _shares-quota-policy:
+A share policy sets default quota values for all users.
+The management module :guilabel:`Filesystem quotas` lets you set quota values
+for individual users.
+For more information about policies,
+see :external+uv-nubus-manual:ref:`nubus-domain-policies`
+in :cite:t:`uv-nubus-manual`.
 
-Configuring file system quota
------------------------------
+To configure quotas for a user, follow these steps:
 
-Quotas can either be defined via the UMC module :guilabel:`Filesystem quotas` or
-a policy for shares, see :ref:`central-policies`. The configuration through a
-policy allows setting a default value for all users, while the UMC module allows
-configuration of user-specific quota values.
+#. Open the management module :guilabel:`Filesystem quotas`.
 
-The user-specific quota settings can be configured with the UMC module
-:guilabel:`Filesystem quotas`. The permitted storage quantities can be set with
-the pencil symbol for all enabled partitions. All the settings are set
-user-specifically. :guilabel:`Add` can be used to set the thresholds for soft
-and hard limits for a user.
+#. Select a partition with quotas activated and choose :guilabel:`Configure`.
 
-The quota settings can also be set with a *User quota* share policy. The
-settings apply for all users of a share; it is not possible to establish
-different quota limits for different users within one policy.
+#. Choose :guilabel:`Add`.
 
-Quota settings that are applied via a quota policy are by default only applied
-once to the file system. If the setting is changed, it will not be applied
-automatically on the next user login. To inherit changed quota values, the
-option *Reapply settings on every login* can be activated at the quota policy.
+#. Enter the user in the :guilabel:`User` field.
 
-Quota policies can only be used on partitions for which the quota support is
-enabled in the UMC module, see :ref:`shares-quota-umc`.
+#. Enter the soft and hard limits for data size in MB and for files.
+
+#. Choose :guilabel:`Save changes`.
+
+In the partition view, verify that the list shows the user
+and the quota limits that you entered.
+
+A *User quota* share policy sets quota values for all users of a share.
+You can't set different quota limits for individual users within one policy.
+For information about creating and assigning policies, see
+:external+uv-nubus-manual:ref:`nubus-domain-policies-create` and
+:external+uv-nubus-manual:ref:`nubus-domain-policies-assign`
+in :cite:t:`uv-nubus-manual`.
+
+By default, the system doesn't overwrite existing quota limits
+when it evaluates a quota policy.
+If all four quota limits are ``0``,
+the system treats the quota as unset and can apply the policy values.
+
+To reapply policy values during quota evaluation,
+activate :guilabel:`Reapply settings on every login` in the quota policy.
+You can find this option in :guilabel:`General user quota settings`
+on the :guilabel:`General` page.
+
+You can use quota policies only on partitions where you activated quota support.
+For more information, see :ref:`system-administration-shares-quota-activate`.
 
 .. note::
 
-   File system quotas always apply to a full partition. Even if the
-   policies are defined for shares, they are used on complete
-   partitions. If, for example, three shares are provided on one server
-   which are all saved on the separate :file:`/var/` partition and three different
-   policies are configured and used, the most restrictive setting
-   applies for the complete partition. If different quotas are used, it
-   is recommended to distribute the data over individual partitions.
+   File system quotas apply to the entire partition,
+   even when you define quota policies for individual shares.
 
-.. _shares-quota-apply:
+   For example, three shares on a server can use the separate :file:`/var/` partition
+   and have three different quota policies.
+   In this case, the most restrictive settings apply to the entire partition.
 
-Evaluation of quota during login
---------------------------------
+   If you need different quotas,
+   distribute the data across separate partitions.
 
-The settings defined in the UCS management system are evaluated and
-enabled during login to UCS systems by the tool
-:command:`univention-user-quota` run in the PAM stack.
+.. _system-administration-shares-quota-evaluation:
 
-If no quota are needed, the evaluation can be disabled by setting the
-|UCSUCRV| :envvar:`quota/userdefault` to ``no``.
+Quota evaluation during sign-in
+-------------------------------
 
-If the |UCSUCRV| :envvar:`quota/logfile` is set to any filename,
-the activation of the quotas is logged in the specified file.
+During PAM session setup, for example, when a user signs in,
+the :command:`univention-user-quota` tool can evaluate and apply
+quota settings defined in the *Management UI*.
+The tool doesn't apply quotas for users with a UID below 1000.
 
-.. _shares-quota-query:
+If you don't need quota evaluation,
+set the :term:`UCR variable` :envvar:`quota/userdefault` to ``no``
+on the system where the quota applies.
+This setting doesn't remove existing file system quotas.
+For information about setting UCR variables, see
+:ref:`system-administration-ucr-command-line-set`.
 
-Querying the quota status by administrators or users
-----------------------------------------------------
+To log quota activation, set the UCR variable :envvar:`quota/logfile`
+to the filename for the log.
 
-A user can view the quota limits defined for a system using the command
-:command:`repquota -vCa`, e.g.:
+.. _system-administration-shares-quota-status:
+
+View quota status
+-----------------
+
+To view the quota report, run the command in
+:numref:`system-administration-shares-quota-repquota-listing` as ``root``.
 
 .. code-block:: console
+   :caption: View the quota report
+   :name: system-administration-shares-quota-repquota-listing
+
+   $ repquota -vCa
+
+For an example of the command output, see
+:numref:`system-administration-shares-quota-repquota-output`.
+
+Signed-in users can use the :command:`quota -v` command
+to view their quota limits and current usage.
+For more information, run :command:`man repquota` or :command:`man quota`
+to read the respective manual page.
+
+.. code-block:: console
+   :caption: Example quota report
+   :name: system-administration-shares-quota-repquota-output
 
    *** Report for user quotas on device /dev/vdb1
    Block grace time: 7days; Inode grace time: 7days
@@ -136,9 +193,3 @@ A user can view the quota limits defined for a system using the command
    Data blocks: 1
    Entries: 4
    Used average: 4.000000
-
-Logged in users can use the :command:`quota -v` command to view the applicable
-quota limits and the current utilization.
-
-Further information on the commands can be found in the man pages of the
-commands.
