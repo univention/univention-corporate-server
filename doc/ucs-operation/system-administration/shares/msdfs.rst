@@ -33,8 +33,6 @@ on the file server.
 
    $ /etc/init.d/samba restart
 
-Paths to shares and references must be lowercase.
-
 In this example, the share :file:`fa` on server ``sa`` is the MSDFS root.
 The :file:`tofb` reference points to the share :file:`fb` on server ``sb``.
 The *Directory* setting of the root share specifies its path on the server.
