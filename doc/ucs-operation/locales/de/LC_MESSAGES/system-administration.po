@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nubus for UCS - Operation Manual 5.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 17:36+0000\n"
-"PO-Revision-Date: 2026-12-21 18:40+0100\n"
+"POT-Creation-Date: 2026-12-22 13:53+0000\n"
+"PO-Revision-Date: 2026-12-22 15:08+0100\n"
 "Last-Translator: Univention GmbH <packages@univention.de>\n"
 "Language: de\n"
 "Language-Team: de <LL@li.org>\n"
@@ -880,7 +880,7 @@ msgid ""
 "current processes on the system. To sort the processes, click the "
 "corresponding table header for one of the following properties:"
 msgstr ""
-"Öffnen Sie das Verwaltungsmodul :guilabel:`Process overview`, um die "
+"Öffnen Sie das Verwaltungsmodul :guilabel:`Prozessübersicht`, um die "
 "aktuellen Prozesse auf dem System anzuzeigen. Um die Prozesse zu "
 "sortieren, klicken Sie auf die entsprechende Tabellenüberschrift für eine"
 " der folgenden Eigenschaften:"
@@ -906,7 +906,7 @@ msgid ""
 "To terminate a process, open the :guilabel:`More` menu and choose one of "
 "the following actions:"
 msgstr ""
-"Um einen Prozess zu beenden, öffnen Sie das Menü :guilabel:`More` und "
+"Um einen Prozess zu beenden, öffnen Sie das Menü :guilabel:`Mehr` und "
 "wählen Sie eine der folgenden Aktionen:"
 
 #: ../../system-administration/diagnostics.rst:80
@@ -918,13 +918,13 @@ msgid ""
 "The :guilabel:`Terminate` action sends the process the ``SIGTERM`` "
 "signal. Use this action for controlled program termination."
 msgstr ""
-"Die Aktion :guilabel:`Terminate` sendet dem Prozess das Signal "
-"``SIGTERM``. Verwenden Sie diese Aktion für eine kontrollierte Beendigung"
-" des Programms."
+"Die Aktion :guilabel:`Beenden` sendet dem Prozess das Signal ``SIGTERM``."
+" Verwenden Sie diese Aktion für eine kontrollierte Beendigung des "
+"Programms."
 
 #: ../../system-administration/diagnostics.rst:84
 msgid "Force terminate"
-msgstr "Sofort beenden"
+msgstr "Beenden erzwingen"
 
 #: ../../system-administration/diagnostics.rst:85
 msgid ""
@@ -933,8 +933,9 @@ msgid ""
 " and force the process to stop."
 msgstr ""
 "Ein Programm kann manchmal nicht mehr reagieren, zum Beispiel nach einem "
-"Absturz. Verwenden Sie in diesem Fall :guilabel:`Force terminate`, um das"
-" Signal ``SIGKILL`` zu senden und das Beenden des Prozesses zu erzwingen."
+"Absturz. Verwenden Sie in diesem Fall :guilabel:`Beenden erzwingen`, um "
+"das Signal ``SIGKILL`` zu senden und das Beenden des Prozesses zu "
+"erzwingen."
 
 #: ../../system-administration/diagnostics.rst:92
 msgid ""
@@ -965,8 +966,8 @@ msgid ""
 "Open the :guilabel:`System diagnostics` management module to analyze a "
 "system running Nubus for UCS for known problems."
 msgstr ""
-"Öffnen Sie das Verwaltungsmodul :guilabel:`System diagnostics`, um ein "
-"System mit Nubus für UCS auf bekannte Probleme zu analysieren."
+"Öffnen Sie das Verwaltungsmodul :guilabel:`Systemdiagnose`, um ein System"
+" mit Nubus für UCS auf bekannte Probleme zu analysieren."
 
 #: ../../system-administration/diagnostics.rst:111
 msgid ""
@@ -4124,7 +4125,7 @@ msgid ""
 "machines through a single network card, you don't have a risk of a "
 "network loop."
 msgstr ""
-"Wählen Sie in *Bridge Ports* die physische Netzwerkkarte aus, die als "
+"Wählen Sie in *Bridge ports* die physische Netzwerkkarte aus, die als "
 "Uplink fungiert. Wenn die Bridge zwei Ethernet-Netzwerke verbindet, "
 "aktivieren Sie das Spanning Tree Protocol (STP), um Netzwerkschleifen zu "
 "vermeiden. Wenn Sie nur virtuelle Maschinen über eine einzelne "
@@ -5611,9 +5612,8 @@ msgstr ""
 "Für Samba-Freigaben können Sie Benutzern mit Schreibzugriff auf eine "
 "Datei oder ein Verzeichnis erlauben, deren Zugriffsrechte zu ändern. "
 "Standardmäßig ist diese Option deaktiviert. Weitere Informationen zu den "
-"Einstellungen für Freigaben finden Sie unter "
-":external+uv-"
-"nubus-manual:ref:`nubus-domain-shares` im :cite:t:`uv-nubus-manual`."
+"Einstellungen für Freigaben finden Sie unter :external+uv-nubus-"
+"manual:ref:`nubus-domain-shares` im :cite:t:`uv-nubus-manual`."
 
 #: ../../system-administration/shares/access-rights.rst:49
 msgid ""
@@ -5634,18 +5634,18 @@ msgid ""
 "LDAP directory. If you change the owner, group, or permissions in the "
 "management module :guilabel:`Shares`, the listener applies the changed "
 "settings to the share's root directory. This can overwrite changes made "
-"directly in the file system. Use the management module to manage settings for "
-"the share's root directory. To adjust permissions on subordinate "
+"directly in the file system. Use the management module to manage settings"
+" for the share's root directory. To adjust permissions on subordinate "
 "directories, use a client such as Windows Explorer or commands on the "
 "file server."
 msgstr ""
-"Änderungen an Zugriffsrechten direkt im Dateisystem aktualisieren nicht das "
-"LDAP-Verzeichnis. Wenn Sie den Eigentümer, die Gruppe oder die "
+"Änderungen an Zugriffsrechten direkt im Dateisystem aktualisieren nicht "
+"das LDAP-Verzeichnis. Wenn Sie den Eigentümer, die Gruppe oder die "
 "Zugriffsrechte im Verwaltungsmodul :guilabel:`Freigaben` ändern, wendet "
 "der Listener die geänderten Einstellungen auf das Root-Verzeichnis der "
 "Freigabe an. Dabei können Änderungen überschrieben werden, die direkt im "
-"Dateisystem vorgenommen wurden. Verwenden Sie das Verwaltungsmodul, um die "
-"Einstellungen für das Root-Verzeichnis der Freigabe zu verwalten. Um "
+"Dateisystem vorgenommen wurden. Verwenden Sie das Verwaltungsmodul, um "
+"die Einstellungen für das Root-Verzeichnis der Freigabe zu verwalten. Um "
 "Zugriffsrechte auf untergeordnete Verzeichnisse anzupassen, verwenden Sie"
 " einen Client wie Windows Explorer oder Befehle auf dem Dateiserver."
 
@@ -5776,10 +5776,6 @@ msgid "$ /etc/init.d/samba restart"
 msgstr "$ /etc/init.d/samba restart"
 
 #: ../../system-administration/shares/msdfs.rst:36
-msgid "Paths to shares and references must be lowercase."
-msgstr "Pfade zu Freigaben und Referenzen müssen kleingeschrieben sein."
-
-#: ../../system-administration/shares/msdfs.rst:38
 msgid ""
 "In this example, the share :file:`fa` on server ``sa`` is the MSDFS root."
 " The :file:`tofb` reference points to the share :file:`fb` on server "
@@ -5791,7 +5787,7 @@ msgstr ""
 ":file:`fb` auf dem Server ``sb``. Die Einstellung *Directory* der Root-"
 "Freigabe gibt deren Pfad auf dem Server an."
 
-#: ../../system-administration/shares/msdfs.rst:42
+#: ../../system-administration/shares/msdfs.rst:40
 msgid ""
 "To create the reference, run the command in :numref:`system-"
 "administration-shares-msdfs-reference-command-listing` in that directory."
@@ -5800,21 +5796,21 @@ msgstr ""
 "administration-shares-msdfs-reference-command-listing` in diesem "
 "Verzeichnis aus."
 
-#: ../../system-administration/shares/msdfs.rst:46
+#: ../../system-administration/shares/msdfs.rst:44
 msgid "Clients that support MSDFS display the reference as a regular directory."
 msgstr ""
 "Clients, die MSDFS unterstützen, zeigen die Referenz als reguläres "
 "Verzeichnis an."
 
-#: ../../system-administration/shares/msdfs.rst:48
+#: ../../system-administration/shares/msdfs.rst:46
 msgid "Create an MSDFS reference"
 msgstr "Eine MSDFS-Referenz erstellen"
 
-#: ../../system-administration/shares/msdfs.rst:48
+#: ../../system-administration/shares/msdfs.rst:46
 msgid "$ ln -s msdfs:sb\\\\fb tofb"
 msgstr "$ ln -s msdfs:sb\\\\fb tofb"
 
-#: ../../system-administration/shares/msdfs.rst:56
+#: ../../system-administration/shares/msdfs.rst:54
 msgid ""
 "Only restricted user groups should have write access to root directories."
 " Otherwise, users can redirect references to other shares and intercept "
@@ -5826,13 +5822,417 @@ msgstr ""
 "Freigaben umleiten und Dateien abfangen oder manipulieren. Wenn Sie die "
 "Referenzen ändern, starten Sie die betroffenen Clients neu."
 
-#: ../../system-administration/shares/msdfs.rst:61
+#: ../../system-administration/shares/msdfs.rst:59
 msgid ""
 "For more information about this issue, see :cite:t:`samba3-howto-"
 "chapter-20`."
 msgstr ""
 "Weitere Informationen zu diesem Thema finden Sie in :cite:t:`samba3"
 "-howto-chapter-20`."
+
+#: ../../system-administration/shares/quota.rst:7
+msgid "File system quota"
+msgstr "Dateisystem-Quota"
+
+#: ../../system-administration/shares/quota.rst:9
+msgid ""
+"Nubus for UCS lets you limit the storage space available to a user on a "
+"partition. You can set a storage space limit, for example, 500 MB per "
+"user, or a maximum number of files without a defined size limit."
+msgstr ""
+"Nubus für UCS ermöglicht es Ihnen, den verfügbaren Speicherplatz für "
+"einen Benutzer auf einer Partition zu begrenzen. Sie können eine Grenze "
+"für den Speicherplatz festlegen, zum Beispiel 500 MB pro Benutzer, oder "
+"eine maximale Anzahl von Dateien ohne festgelegte Größenbegrenzung."
+
+#: ../../system-administration/shares/quota.rst:13
+msgid "There are two types of limits:"
+msgstr "Es gibt zwei Arten von Grenzen:"
+
+#: ../../system-administration/shares/quota.rst:15
+msgid "Hard limit"
+msgstr "Harte Grenze"
+
+#: ../../system-administration/shares/quota.rst:16
+msgid ""
+"The *hard limit* is the maximum amount of storage space or the maximum "
+"number of inodes a user can use. Users can't exceed this limit."
+msgstr ""
+"Die *harte Grenze* ist der maximale Speicherplatz oder die maximale "
+"Anzahl von Inodes, die ein Benutzer verwenden kann. Benutzer können diese"
+" Grenze nicht überschreiten."
+
+#: ../../system-administration/shares/quota.rst:20
+msgid "Soft limit"
+msgstr "Weiche Grenze"
+
+#: ../../system-administration/shares/quota.rst:21
+msgid ""
+"The *soft limit* must be smaller than the hard limit. Users can exceed "
+"the soft limit for a grace period, as long as they remain within the hard"
+" limit. Administrators can configure the grace period for each file "
+"system. Once the grace period has elapsed, the file system enforces the "
+"soft limit as a hard limit. Users who access a file system with an "
+"exceeded quota using CIFS receive a warning. The soft limit determines "
+"the warning threshold."
+msgstr ""
+"Die *weiche Grenze* muss kleiner als die harte Grenze sein. Benutzer "
+"können die weiche Grenze für eine Karenzzeit überschreiten, solange sie "
+"innerhalb der harten Grenze bleiben. Administratoren können die "
+"Karenzzeit für jedes Dateisystem konfigurieren. Nach Ablauf der "
+"Karenzzeit setzt das Dateisystem die weiche Grenze als harte Grenze "
+"durch. Benutzer, die über CIFS auf ein Dateisystem mit überschrittener "
+"Quota zugreifen, erhalten eine Warnung. Die weiche Grenze bestimmt den "
+"Schwellenwert für die Warnung."
+
+#: ../../system-administration/shares/quota.rst:30
+msgid "A quota value of ``0`` means an unlimited quota."
+msgstr "Ein Quota-Wert von ``0`` bedeutet eine unbegrenzte Quota."
+
+#: ../../system-administration/shares/quota.rst:32
+msgid ""
+"You can define quotas in the management module :guilabel:`Filesystem "
+"quotas` or through a policy for shares. For more information, see :ref"
+":`system-administration-shares-quota-policy`."
+msgstr ""
+"Sie können Quotas im Verwaltungsmodul :guilabel:`Dateisystem Quota` oder "
+"über eine Richtlinie für Freigaben festlegen. Weitere Informationen "
+"finden Sie unter :ref:`system-administration-shares-quota-policy`."
+
+#: ../../system-administration/shares/quota.rst:36
+msgid ""
+"You can use file system quotas only on partitions with the ``ext4`` or "
+"``XFS`` file system. Before you configure quotas, activate them for each "
+"partition. For more information, see :ref:`system-administration-shares-"
+"quota-activate`."
+msgstr ""
+"Sie können Dateisystem-Quotas nur auf Partitionen mit dem Dateisystem "
+"``ext4`` oder ``XFS`` verwenden. Aktivieren Sie Quotas für jede "
+"Partition, bevor Sie sie konfigurieren. Weitere Informationen finden Sie "
+"unter :ref:`system-administration-shares-quota-activate`."
+
+#: ../../system-administration/shares/quota.rst:43
+msgid "Activate file system quotas"
+msgstr "Dateisystem-Quotas aktivieren"
+
+#: ../../system-administration/shares/quota.rst:45
+msgid ""
+"The management module :guilabel:`Filesystem quotas` lists partitions "
+"where you can set up quotas."
+msgstr ""
+"Das Verwaltungsmodul :guilabel:`Dateisystem Quota` listet Partitionen "
+"auf, für die Sie Quotas einrichten können."
+
+#: ../../system-administration/shares/quota.rst:48
+msgid ""
+"To activate quotas for a partition, you need domain administrator "
+"permissions. Follow these steps:"
+msgstr ""
+"Um Quotas für eine Partition zu aktivieren, benötigen Sie die "
+"Berechtigungen des :spelling:word:`Domänenadministrators`. Gehen Sie wie "
+"folgt vor:"
+
+#: ../../system-administration/shares/quota.rst:51
+#: ../../system-administration/shares/quota.rst:88
+msgid "Open the management module :guilabel:`Filesystem quotas`."
+msgstr "Öffnen Sie das Verwaltungsmodul :guilabel:`Dateisystem Quota`."
+
+#: ../../system-administration/shares/quota.rst:53
+msgid "Select the partition and choose :guilabel:`Activate`."
+msgstr "Wählen Sie die Partition und dann :guilabel:`Aktivieren`."
+
+#: ../../system-administration/shares/quota.rst:55
+msgid "Confirm the activation with :guilabel:`OK`."
+msgstr "Bestätigen Sie die Aktivierung mit :guilabel:`OK`."
+
+#: ../../system-administration/shares/quota.rst:57
+msgid "If you activated quotas on an ``XFS`` root partition, restart the system."
+msgstr ""
+"Wenn Sie Quotas auf einer ``XFS``-Root-Partition aktiviert haben, starten"
+" Sie das System neu."
+
+#: ../../system-administration/shares/quota.rst:60
+msgid ""
+"After activation and any required restart, check the quota status in the "
+":guilabel:`Quota` column. For an overview of the module, see :numref"
+":`system-administration-shares-quota-figure`."
+msgstr ""
+"Prüfen Sie nach der Aktivierung und einem gegebenenfalls erforderlichen "
+"Neustart den Quota-Status in der Spalte :guilabel:`Quota`. Eine Übersicht"
+" des Moduls finden Sie in :numref:`system-administration-shares-quota-"
+"figure`."
+
+#: ../../system-administration/shares/quota.rst:64
+msgid ""
+"To deactivate quotas for a partition, select the partition and choose "
+":guilabel:`Deactivate`."
+msgstr ""
+"Um Quotas für eine Partition zu deaktivieren, wählen Sie die Partition "
+"und dann :guilabel:`Deaktivieren`."
+
+#: ../../system-administration/shares/quota.rst:69
+msgid ""
+"Overview of partitions with mount points, quota status, size, and free "
+"space."
+msgstr ""
+"Übersicht der Partitionen mit Einhängepunkten, Quota-Status, Größe und "
+"freiem Speicherplatz."
+
+#: ../../system-administration/shares/quota.rst:72
+msgid "The management module *File system quotas*"
+msgstr "Das Verwaltungsmodul *Dateisystem Quota*"
+
+#: ../../system-administration/shares/quota.rst:77
+msgid "Configure file system quotas"
+msgstr "Dateisystem-Quotas konfigurieren"
+
+#: ../../system-administration/shares/quota.rst:79
+msgid ""
+"A share policy sets default quota values for all users. The management "
+"module :guilabel:`Filesystem quotas` lets you set quota values for "
+"individual users. For more information about policies, see :external+uv-"
+"nubus-manual:ref:`nubus-domain-policies` in :cite:t:`uv-nubus-manual`."
+msgstr ""
+"Eine Freigaberichtlinie legt Standardwerte für die Quotas aller Benutzer "
+"fest. Mit dem Verwaltungsmodul :guilabel:`Dateisystem Quota` können Sie "
+"Quota-Werte für einzelne Benutzer festlegen. Weitere Informationen zu "
+"Richtlinien finden Sie unter :external+uv-nubus-manual:ref:`nubus-domain-"
+"policies` im :cite:t:`uv-nubus-manual`."
+
+#: ../../system-administration/shares/quota.rst:86
+msgid "To configure quotas for a user, follow these steps:"
+msgstr ""
+"Um Quotas für einen Benutzer zu konfigurieren, führen Sie diese Schritte "
+"aus:"
+
+#: ../../system-administration/shares/quota.rst:90
+msgid "Select a partition with quotas activated and choose :guilabel:`Configure`."
+msgstr ""
+"Wählen Sie eine Partition mit aktivierten Quotas und dann "
+":guilabel:`Konfigurieren`."
+
+#: ../../system-administration/shares/quota.rst:92
+msgid "Choose :guilabel:`Add`."
+msgstr "Wählen Sie :guilabel:`Hinzufügen`."
+
+#: ../../system-administration/shares/quota.rst:94
+msgid "Enter the user in the :guilabel:`User` field."
+msgstr "Geben Sie den Benutzer im Feld :guilabel:`Benutzer` ein."
+
+#: ../../system-administration/shares/quota.rst:96
+msgid "Enter the soft and hard limits for data size in MB and for files."
+msgstr ""
+"Geben Sie die weichen und harten Grenzen für die Datengröße in MB und für"
+" Dateien ein."
+
+#: ../../system-administration/shares/quota.rst:98
+msgid "Choose :guilabel:`Save changes`."
+msgstr "Wählen Sie :guilabel:`Speichere Änderungen`."
+
+#: ../../system-administration/shares/quota.rst:100
+msgid ""
+"In the partition view, verify that the list shows the user and the quota "
+"limits that you entered."
+msgstr ""
+"Prüfen Sie in der :spelling:word:`Partitionsansicht`, ob die Liste den "
+"Benutzer und die eingegebenen Quota-Grenzen anzeigt."
+
+#: ../../system-administration/shares/quota.rst:103
+msgid ""
+"A *User quota* share policy sets quota values for all users of a share. "
+"You can't set different quota limits for individual users within one "
+"policy. For information about creating and assigning policies, see "
+":external+uv-nubus-manual:ref:`nubus-domain-policies-create` and "
+":external+uv-nubus-manual:ref:`nubus-domain-policies-assign` in :cite:t"
+":`uv-nubus-manual`."
+msgstr ""
+"Eine Freigaberichtlinie *Benutzer-Quota* legt Quota-Werte für alle "
+"Benutzer einer Freigabe fest. Innerhalb einer Richtlinie können Sie keine"
+" unterschiedlichen Quota-Grenzen für einzelne Benutzer festlegen. "
+"Informationen zum Erstellen und Zuweisen von Richtlinien finden Sie unter"
+" :external+uv-nubus-manual:ref:`nubus-domain-policies-create` und "
+":external+uv-nubus-manual:ref:`nubus-domain-policies-assign` in :cite:t"
+":`uv-nubus-manual`."
+
+#: ../../system-administration/shares/quota.rst:110
+msgid ""
+"By default, the system doesn't overwrite existing quota limits when it "
+"evaluates a quota policy. If all four quota limits are ``0``, the system "
+"treats the quota as unset and can apply the policy values."
+msgstr ""
+"Standardmäßig überschreibt das System keine bestehende Quota-Grenzen bei "
+"der Auswertung einer Quota-Richtlinie. Wenn alle vier Quota-Grenzen ``0``"
+" sind, behandelt das System die Quota als nicht gesetzt und kann die "
+"Werte der Richtlinie anwenden."
+
+#: ../../system-administration/shares/quota.rst:115
+msgid ""
+"To reapply policy values during quota evaluation, activate "
+":guilabel:`Reapply settings on every login` in the quota policy. You can "
+"find this option in :guilabel:`General user quota settings` on the "
+":guilabel:`General` page."
+msgstr ""
+"Um die Werte der Richtlinie bei der Quota-Auswertung erneut anzuwenden, "
+"aktivieren Sie :guilabel:`Einstellungen bei jedem Login anwenden` in der "
+"Quota-Richtlinie. Sie finden diese Option unter "
+":guilabel:`Grundeinstellungen - Benutzer-Quota` auf der Seite "
+":guilabel:`Allgemein`."
+
+#: ../../system-administration/shares/quota.rst:120
+msgid ""
+"You can use quota policies only on partitions where you activated quota "
+"support. For more information, see :ref:`system-administration-shares-"
+"quota-activate`."
+msgstr ""
+"Sie können Quota-Richtlinien nur auf Partitionen verwenden, für die Sie "
+"die Quota-Unterstützung aktiviert haben. Weitere Informationen finden Sie"
+" unter :ref:`system-administration-shares-quota-activate`."
+
+#: ../../system-administration/shares/quota.rst:125
+msgid ""
+"File system quotas apply to the entire partition, even when you define "
+"quota policies for individual shares."
+msgstr ""
+"Dateisystem-Quotas gelten für die gesamte Partition, auch wenn Sie Quota-"
+"Richtlinien für einzelne Freigaben festlegen."
+
+#: ../../system-administration/shares/quota.rst:128
+msgid ""
+"For example, three shares on a server can use the separate :file:`/var/` "
+"partition and have three different quota policies. In this case, the most"
+" restrictive settings apply to the entire partition."
+msgstr ""
+"Zum Beispiel können drei Freigaben auf einem Server die separate "
+"Partition :file:`/var/` verwenden und drei unterschiedliche Quota-"
+"Richtlinien haben. In diesem Fall gelten die restriktivsten Einstellungen"
+" für die gesamte Partition."
+
+#: ../../system-administration/shares/quota.rst:132
+msgid ""
+"If you need different quotas, distribute the data across separate "
+"partitions."
+msgstr ""
+"Wenn Sie unterschiedliche Quotas benötigen, verteilen Sie die Daten auf "
+"separate Partitionen."
+
+#: ../../system-administration/shares/quota.rst:138
+msgid "Quota evaluation during sign-in"
+msgstr "Quota-Auswertung bei der Anmeldung"
+
+#: ../../system-administration/shares/quota.rst:140
+msgid ""
+"During PAM session setup, for example, when a user signs in, the :command"
+":`univention-user-quota` tool can evaluate and apply quota settings "
+"defined in the *Management UI*. The tool doesn't apply quotas for users "
+"with a UID below 1000."
+msgstr ""
+"Beim Einrichten einer :spelling:word:`PAM-Sitzung`, zum Beispiel bei der "
+"Anmeldung eines Benutzers, kann das Werkzeug :command:`univention-user-"
+"quota` die in der *Management UI* festgelegten Quota-Einstellungen "
+"auswerten und anwenden. Für Benutzer mit einer UID unter 1000 wendet das "
+"Werkzeug keine Quotas an."
+
+#: ../../system-administration/shares/quota.rst:145
+msgid ""
+"If you don't need quota evaluation, set the :term:`UCR variable` "
+":envvar:`quota/userdefault` to ``no`` on the system where the quota "
+"applies. This setting doesn't remove existing file system quotas. For "
+"information about setting UCR variables, see :ref:`system-administration-"
+"ucr-command-line-set`."
+msgstr ""
+"Wenn Sie die Quota-Auswertung nicht benötigen, setzen Sie die :term:`UCR-"
+"Variable <UCR variable>` :envvar:`quota/userdefault` auf dem System, auf "
+"dem die Quota gilt, auf ``no``. Diese Einstellung entfernt keine "
+"bestehenden Dateisystem-Quotas. Informationen zum Setzen von UCR-"
+"Variablen finden Sie unter :ref:`system-administration-ucr-command-line-"
+"set`."
+
+#: ../../system-administration/shares/quota.rst:152
+msgid ""
+"To log quota activation, set the UCR variable :envvar:`quota/logfile` to "
+"the filename for the log."
+msgstr ""
+"Um die Aktivierung von Quotas zu protokollieren, setzen Sie die UCR-"
+"Variable :envvar:`quota/logfile` auf den Dateinamen für das Protokoll."
+
+#: ../../system-administration/shares/quota.rst:158
+msgid "View quota status"
+msgstr "Quota-Status anzeigen"
+
+#: ../../system-administration/shares/quota.rst:160
+msgid ""
+"To view the quota report, run the command in :numref:`system-"
+"administration-shares-quota-repquota-listing` as ``root``."
+msgstr ""
+"Um den Quota-Bericht anzuzeigen, führen Sie den Befehl in :numref"
+":`system-administration-shares-quota-repquota-listing` als ``root`` aus."
+
+#: ../../system-administration/shares/quota.rst:163
+msgid "View the quota report"
+msgstr "Quota-Bericht anzeigen"
+
+#: ../../system-administration/shares/quota.rst:163
+msgid "$ repquota -vCa"
+msgstr "$ repquota -vCa"
+
+#: ../../system-administration/shares/quota.rst:169
+msgid ""
+"For an example of the command output, see :numref:`system-administration-"
+"shares-quota-repquota-output`."
+msgstr ""
+"Ein Beispiel für die Ausgabe des Befehls finden Sie in :numref:`system-"
+"administration-shares-quota-repquota-output`."
+
+#: ../../system-administration/shares/quota.rst:172
+msgid ""
+"Signed-in users can use the :command:`quota -v` command to view their "
+"quota limits and current usage. For more information, run :command:`man "
+"repquota` or :command:`man quota` to read the respective manual page."
+msgstr ""
+"Angemeldete Benutzer können mit dem "
+"Befehl :command:`quota -v` ihre Quota-"
+"Grenzen und die aktuelle Nutzung "
+"anzeigen. "
+"Für weitere Informationen führen Sie :command:`man repquota` oder "
+":command:`man quota` aus, um die jeweilige Handbuchseite zu lesen."
+
+#: ../../system-administration/shares/quota.rst:177
+msgid "Example quota report"
+msgstr "Beispiel für einen Quota-Bericht"
+
+#: ../../system-administration/shares/quota.rst:177
+msgid ""
+"*** Report for user quotas on device /dev/vdb1\n"
+"Block grace time: 7days; Inode grace time: 7days\n"
+"                        Block limits                File limits\n"
+"User            used    soft    hard  grace    used  soft  hard  grace\n"
+"----------------------------------------------------------------------\n"
+"root            --      20       0       0              2     0     0\n"
+"Administrator   --       0       0  102400              0     0     0\n"
+"user01          --  234472 2048000 4096000              2     0     0\n"
+"user02          --       0 2048000 4096000              0     0     0\n"
+"\n"
+"Statistics:\n"
+"Total blocks: 8\n"
+"Data blocks: 1\n"
+"Entries: 4\n"
+"Used average: 4.000000"
+msgstr ""
+"*** Report for user quotas on device /dev/vdb1\n"
+"Block grace time: 7days; Inode grace time: 7days\n"
+"                        Block limits                File limits\n"
+"User            used    soft    hard  grace    used  soft  hard  grace\n"
+"----------------------------------------------------------------------\n"
+"root            --      20       0       0              2     0     0\n"
+"Administrator   --       0       0  102400              0     0     0\n"
+"user01          --  234472 2048000 4096000              2     0     0\n"
+"user02          --       0 2048000 4096000              0     0     0\n"
+"\n"
+"Statistics:\n"
+"Total blocks: 8\n"
+"Data blocks: 1\n"
+"Entries: 4\n"
+"Used average: 4.000000"
 
 #: ../../system-administration/system-services.rst:9
 msgid ""
@@ -5978,7 +6378,7 @@ msgid ""
 "the :guilabel:`Computers` management module."
 msgstr ""
 "Alternativ geben Sie den Server über die Richtlinie *Druckserver* im "
-"Verwaltungsmodul :guilabel:`Computers` an."
+"Verwaltungsmodul :guilabel:`Rechner` an."
 
 #: ../../system-administration/system-services.rst:90
 #: ../../system-administration/system-services.rst:114
@@ -5992,7 +6392,7 @@ msgid ""
 ":guilabel:`Computers` management module"
 msgstr ""
 "in :cite:t:`uv-nubus-manual` für Informationen über das Verwaltungsmodul "
-":guilabel:`Computers`"
+":guilabel:`Rechner`"
 
 #: ../../system-administration/system-services.rst:97
 msgid "Mount NFS shares on a computer"
@@ -6350,7 +6750,7 @@ msgstr "So erstellen Sie eine UCR-Variable:"
 
 #: ../../system-administration/ucr.rst:111
 msgid "Click :guilabel:`Add`."
-msgstr "Klicken Sie auf :guilabel:`Speichern`."
+msgstr "Klicken Sie auf :guilabel:`Hinzufügen`."
 
 #: ../../system-administration/ucr.rst:113
 msgid ""
@@ -7239,7 +7639,7 @@ msgid ""
 "instructions, see :ref:`system-administration-service-management`."
 msgstr ""
 "Starten Sie Squid neu, wenn Sie die Konfiguration ändern. Sie können "
-"Squid über das Verwaltungsmodul :guilabel:`System services` in der "
+"Squid über das Verwaltungsmodul :guilabel:`Systemdienste` in der "
 "*Management UI* neu starten. Sie benötigen eine Berechtigung, um das "
 "Modul zu verwenden. Eine Anleitung finden Sie unter :ref:`system-"
 "administration-service-management`."
@@ -7616,3 +8016,17 @@ msgstr ""
 " Sie vor oder nach den Semikolons keine Leerzeichen hinzu. :ref:`Starten "
 "Sie Squid neu <system-administration-web-proxy-additional-"
 "configuration>`, nachdem Sie die Einstellung geändert haben."
+
+#~ msgid "Paths to shares and references must be lowercase."
+#~ msgstr "Pfade zu Freigaben und Referenzen müssen kleingeschrieben sein."
+
+#~ msgid ""
+#~ "Signed-in users can use the "
+#~ ":command:`quota -v` command to view "
+#~ "their quota limits and current usage."
+#~ msgstr ""
+#~ "Angemeldete Benutzer können mit dem "
+#~ "Befehl :command:`quota -v` ihre Quota-"
+#~ "Grenzen und die aktuelle Nutzung "
+#~ "anzeigen."
+
