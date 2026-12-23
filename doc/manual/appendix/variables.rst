@@ -85,6 +85,17 @@ This appendix lists the |UCSUCRVs| mentioned in the document.
    :ref:`ad-connector-ad-password`.
 
 
+.. envvar:: connector/ad/ldap/host
+
+   Configures the hostname of the Active Directory server
+   that the UCS AD Connector uses for the connection.
+
+   Each additional connector instance uses its own configuration base name.
+   For example, an instance with the configuration base name ``connector2``
+   uses ``connector2/ad/ldap/host``.
+
+   For more information, see :ref:`ad-connector-basicsetup`.
+
 .. envvar:: connector/ad/ldap/ssl
 
    To deactivate encrypted communication between the UCS system and Active
