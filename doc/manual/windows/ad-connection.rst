@@ -308,6 +308,15 @@ server can either be configured as the DNS forwarder under UCS or a DNS host
 record can be created for the AD system in the UMC module :guilabel:`DNS` (see
 :ref:`networks-dns-hostrecord`).
 
+The setup wizard stores the hostname of the Active Directory server
+in the |UCSUCRV| :envvar:`connector/ad/ldap/host`.
+
+During operation, the UCS AD Connector uses the configured hostname.
+It doesn't dynamically select an AD domain controller
+or automatically fail over to another controller.
+It doesn't consider flexible single master operation (FSMO) roles
+when connecting to the configured server.
+
 Alternatively, a static entry can also be adopted in :file:`/etc/hosts` via
 |UCSUCR|, e.g.
 
