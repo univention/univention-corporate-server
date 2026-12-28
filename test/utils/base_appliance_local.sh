@@ -13,7 +13,7 @@ _wrap () {  # <cmd> <identity> <out>
 	TMP_IMAGE="${out}.qcow2"
 	[ -n "${LAZY:-}" ] && [ -s "${out:?}" ] && return
 	rm -f "${out%.*}"*
-	qemu-img create -f qcow2 -b "${SRC_IMAGE}" "${TMP_IMAGE}"
+	qemu-img create -f qcow2 -F qcow2 -b "${SRC_IMAGE}" "${TMP_IMAGE}"
 	"$@"
 	rm -f "${TMP_IMAGE}"
 
