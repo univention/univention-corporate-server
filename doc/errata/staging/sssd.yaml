@@ -1,0 +1,27 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: sssd
+fix: 2.8.2-4+deb12u2A~5.2.8.202612281003
+desc: |
+ This update addresses the following issues:
+ * CVE-2026-14474, CVE-2025-11561 (CVSS score 8.8 -
+   CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H).
+ * CVE-2026-14476 (CVSS score 8.0 -
+   CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H).
+ * CVE-2026-12610 (CVSS score 6.4 -
+   CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H).
+ * CVE-2026-68743, CVE-2026-68742 (CVSS score 5.5 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H).
+ * CVE-2026-68744 (CVSS score 3.3 -
+   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N).
+bug: [60341]
+cve:
+- CVE-2025-11561
+- CVE-2026-12610
+- CVE-2026-14474
+- CVE-2026-14476
+- CVE-2026-68742
+- CVE-2026-68743
+- CVE-2026-68744
