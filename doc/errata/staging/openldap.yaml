@@ -1,0 +1,13 @@
+product: ucs
+release: "5.2"
+version: [7, 8]
+scope: ucs_5.2-0-errata5.2-8
+src: openldap
+fix: 2.5.13+dfsg-5A~5.2.0.202612281547
+desc: |
+ This update addresses the following issue:
+ * The license information for the LDAP server modules that UCS adds to
+   OpenLDAP was partly incorrect or missing. The license headers in the source
+   code and the copyright file of the package now state the correct licenses.
+   The update doesn't change the behavior of the LDAP server.
+bug: [60334]
