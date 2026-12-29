@@ -975,13 +975,19 @@ SPDX-License-Identifier = "AGPL-3.0-only"
 SPDX-FileCopyrightText = "2002-2026 Univention GmbH"
 
 [[annotations]]
+path = [ "services/univention-ldb-modules/modules/univention_ldb_log.c", "services/univention-ldb-modules/modules/univention_samaccountname_ldap_check.c",]
+precedence = "override"
+SPDX-License-Identifier = "AGPL-3.0-only AND LGPL-3.0-or-later"
+SPDX-FileCopyrightText = [ "2011-2026 Univention GmbH", "2007 Jelmer Vernooij <jelmer@samba.org>",]
+
+[[annotations]]
 path = "services/univention-ldb-modules/buildtools/**"
 precedence = "override"
 SPDX-License-Identifier = "LGPL-3.0-or-later"
 SPDX-FileCopyrightText = [ "2004-2010 Andrew Tridgell <tridge@samba.org>", "2004-2010 Simo Sorce <idra@samba.org>", "2005-2010 Andrew Bartlett <abartlet@samba.org>", "2005,2006 Tim Potter <tpot@samba.org>", "2007-2010 Jelmer Vernooij <jelmer@samba.org>", "2009-2010 Matthias Dieter Wallnöfer", "2005-2006 Brad Hards <bradh@frogmouth.net>", "2006 Martin Kuehl <mkhl@samba.org>", "2004 Stefan Metzmacher", "2004-2005 Derrell Lipman",]
 
 [[annotations]]
-path = "services/univention-ldb-modules/src/base64.c"
+path = "services/univention-ldb-modules/modules/base64.c"
 precedence = "override"
 SPDX-License-Identifier = "ISC OR LicenseRef-IBM"
 SPDX-FileCopyrightText = [ "1996, 1998 by Internet Software Consortium", "Portions Copyright (c) 1995 by International Business Machines, Inc.",]
