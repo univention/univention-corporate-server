@@ -1,3 +1,9 @@
+univention-ldb-modules (10.8.1) unstable; urgency=medium
+
+  * Bug #60350: Correct the license information
+
+ -- Lars Richter <lars.richter@univention.de>  Tue, 29 Dec 2026 16:11:04 +0100
+
 univention-ldb-modules (10.8.0) UNRELEASED; urgency=medium
 
   * Bug #60226: UCS 5.2-8 version bump
