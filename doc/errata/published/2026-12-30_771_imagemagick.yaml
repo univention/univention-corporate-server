@@ -93,3 +93,6 @@ cve:
 - CVE-2026-140375
 - CVE-2026-140377
 - CVE-2026-140378
+erratum: 771
+announced: 2026-12-30
+support: core
