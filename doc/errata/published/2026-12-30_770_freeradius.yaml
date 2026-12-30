@@ -12,3 +12,6 @@ bug: [60340]
 cve:
 - CVE-2026-127029
 - CVE-2026-127030
+erratum: 770
+announced: 2026-12-30
+support: core
