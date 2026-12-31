@@ -3,7 +3,7 @@
 # Univention LDAP Server
 #  preinst script for the debian package
 #
-# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-FileCopyrightText: 2026-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 # Bug #47464: The memberOf overlay configuration was merged from the former

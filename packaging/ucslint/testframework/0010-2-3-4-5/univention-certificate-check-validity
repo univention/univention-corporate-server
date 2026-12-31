@@ -4,7 +4,7 @@
 # Univention SSL
 #  checks validity of the local SSL certificate
 #
-# SPDX-FileCopyrightText: 2008-2018 Univention GmbH
+# SPDX-FileCopyrightText: 2008-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 from cryptography import x509

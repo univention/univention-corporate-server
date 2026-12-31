@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-FileCopyrightText: 2026-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 from ipaddress import IPv4Network

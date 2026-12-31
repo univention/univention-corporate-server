@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025-2026 Univention GmbH
+# SPDX-FileCopyrightText: 2025-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
@@ -186,7 +186,7 @@ repos:
     rev: 0.2.1
     hooks:
       - id: update-copyright-year
-        args: ["-y", "2026"]
+        args: ["-y", "2027"]
         stages: [ manual ]
       - id: reuse-toml-dry-run
       - id: reuse-toml

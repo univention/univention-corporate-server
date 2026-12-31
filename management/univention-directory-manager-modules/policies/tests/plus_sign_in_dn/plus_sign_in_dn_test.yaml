@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://api.cerbos.dev/latest/cerbos/policy/v1/TestSuite.schema.json
-# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-FileCopyrightText: 2026-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 name: PlusSignInDn
 description: DNs with a plus sign, escaped in a value or as a multi-valued RDN, in positions, contexts and is-self.

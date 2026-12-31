@@ -3,7 +3,7 @@
 # Univention SSH
 #  ssh wrapper script
 #
-# SPDX-FileCopyrightText: 2004-2026 Univention GmbH
+# SPDX-FileCopyrightText: 2004-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 import os
@@ -21,7 +21,7 @@ def display_help(out=sys.stdout):
     if cmd == 'univention-ssh':
         text = '''
         %(cmd)s: internal managing tool for UCS clients
-        Copyright (c) 2001-2026 Univention GmbH, Germany
+        Copyright (c) 2001-2027 Univention GmbH, Germany
 
         Syntax:
           %(cmd)s [-timeout <seconds>] [--no-split] <pwd_file> [ssh-options] [user@]<host> <command> [<arguments>...]
@@ -51,7 +51,7 @@ def display_help(out=sys.stdout):
     elif cmd == 'univention-scp':
         text = '''
         %(cmd)s: internal managing tool for UCS clients
-        Copyright (c) 2001-2026 Univention GmbH, Germany
+        Copyright (c) 2001-2027 Univention GmbH, Germany
 
         Syntax:
           %(cmd)s [-timeout <seconds>] [--no-split] <pwd_file> [scp-options] files [user@]host:[path]
@@ -80,7 +80,7 @@ def display_help(out=sys.stdout):
     else:
         text = '''
         %(cmd)s: internal managing tool for UCS clients
-        Copyright (c) 2001-2026 Univention GmbH, Germany
+        Copyright (c) 2001-2027 Univention GmbH, Germany
 
         Syntax:
           %(cmd)s [-timeout <seconds>] [--no-split] <pwd_file> [rsync-options] files [user@]host:[path]

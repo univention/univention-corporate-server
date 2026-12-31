@@ -3,7 +3,7 @@
 # Univention AD Connector
 #  check univentionObjectIdentifier 2 objectGUID mapping table
 #
-# SPDX-FileCopyrightText: 2025 Univention GmbH
+# SPDX-FileCopyrightText: 2025-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 

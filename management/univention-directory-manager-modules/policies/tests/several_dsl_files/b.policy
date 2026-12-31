@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Univention GmbH
+# SPDX-FileCopyrightText: 2026-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 access by role="udm:test-roles:only-in-b"
   to objecttype="groups/group" position.subtree="context=udm:contexts:position"

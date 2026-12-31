@@ -1,6 +1,6 @@
 # Univention Directory Manager
 #
-# Copyright 2020-2022 Univention GmbH
+# Copyright 2020-2027 Univention GmbH
 #
 # https://www.univention.de/
 #

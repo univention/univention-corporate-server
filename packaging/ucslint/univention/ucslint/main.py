@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# SPDX-FileCopyrightText: 2008-2026 Univention GmbH
+# SPDX-FileCopyrightText: 2008-2027 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 """
