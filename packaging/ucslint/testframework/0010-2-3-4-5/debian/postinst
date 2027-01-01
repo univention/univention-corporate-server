@@ -3,7 +3,7 @@
 # Univention SSL
 #  postinst script
 #
-# SPDX-FileCopyrightText: 2004-2027 Univention GmbH
+# SPDX-FileCopyrightText: 2004-2018 Univention GmbH
 # SPDX-License-Identifier: AGPL-3.0-only
 
 # update paths (dir name changed on switch from 1.3-2 to 2.0-0)
